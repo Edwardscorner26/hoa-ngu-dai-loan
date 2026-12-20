@@ -1,0 +1,33 @@
+// Tạo bản một tệp (dist/hoa-ngu-dai-loan.html) và bản đăng Artifact (dist/artifact.html)
+const fs = require('fs'), path = require('path');
+const root = path.join(__dirname, '..');
+let html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+html = html.replace(/<link rel="stylesheet" href="css\/app.css">/, () => '<style>\n' + fs.readFileSync(path.join(root, 'css/app.css'), 'utf8') + '\n</style>');
+html = html.replace(/<script src="(js\/[^"]+)"><\/script>/g, (m, f) => '<script>\n' + fs.readFileSync(path.join(root, f), 'utf8').replace(/<\/script/gi, '<\\/script') + '\n</script>');
+fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
+fs.writeFileSync(path.join(root, 'dist/hoa-ngu-dai-loan.html'), html);
+const head = html.match(/<head>([\s\S]*?)<\/head>/)[1].replace(/<meta charset[^>]*>\s*/, '').replace(/<meta name="viewport"[^>]*>\s*/, '');
+const body = html.match(/<body>([\s\S]*?)<\/body>/)[1];
+const title = head.match(/<title>[\s\S]*?<\/title>/)[0];
+fs.writeFileSync(path.join(root, 'dist/artifact.html'), title + '\n<meta name="claude:viewport-fit-sides" content="cover">' + head.replace(title, '') + body);
+console.log('Built', (fs.statSync(path.join(root, 'dist/artifact.html')).size / 1024).toFixed(0) + ' KB');
+
+// Bản web riêng (dist/site): chạy trên mọi máy chủ tĩnh như GitHub Pages, cài được lên màn hình điện thoại, dùng được khi mất mạng
+const crypto = require('crypto');
+const site = path.join(root, 'dist/site');
+fs.rmSync(site, { recursive: true, force: true });
+fs.mkdirSync(site, { recursive: true });
+const version = crypto.createHash('sha256').update(html).digest('hex').slice(0, 10);
+const siteHtml = html
+  .replace('</title>', '</title>\n<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#0e6b5e">\n<link rel="icon" href="icon-192.png">\n<link rel="apple-touch-icon" href="icon-192.png">\n<meta name="apple-mobile-web-app-capable" content="yes">')
+  .replace('</body>', '<script>if (\'serviceWorker\' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register(\'sw.js\').catch(() => {});</script>\n</body>');
+fs.writeFileSync(path.join(site, 'index.html'), siteHtml);
+for (const f of ['manifest.webmanifest', 'icon-192.png', 'icon-512.png']) fs.copyFileSync(path.join(root, 'site-src', f), path.join(site, f));
+fs.writeFileSync(path.join(site, 'sw.js'), fs.readFileSync(path.join(root, 'site-src/sw.js'), 'utf8').replace('__VERSION__', version));
+fs.writeFileSync(path.join(site, '.nojekyll'), '');
+// dữ liệu từ điển nằm ở thư mục gốc của kho (cạnh thư mục source)
+const pick = d => fs.existsSync(path.join(root, d)) ? path.join(root, d) : path.join(root, '..', d);
+fs.cpSync(pick('data'), path.join(site, 'data'), { recursive: true });
+fs.cpSync(pick('vendor'), path.join(site, 'vendor'), { recursive: true });
+if (fs.existsSync(path.join(root, 'site-src/README.md'))) fs.copyFileSync(path.join(root, 'site-src/README.md'), path.join(site, 'README.md'));
+console.log('Site', version, 'in dist/site');

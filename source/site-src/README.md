@@ -1,0 +1,29 @@
+# Hoa Ngữ Đài Loan (bản web riêng)
+
+Trang tự học tiếng Hoa phồn thể theo cách dùng ở Đài Loan, hướng tới TOCFL. Bản này chạy hoàn toàn trên trình duyệt: không cần tài khoản Claude, không tốn lượt dùng Claude.
+
+## Đưa lên mạng miễn phí bằng GitHub Pages
+
+1. Đưa toàn bộ thư mục này lên một kho GitHub (để `index.html` ở thư mục gốc).
+2. Vào **Settings → Pages**, mục *Build and deployment* chọn **Deploy from a branch**, nhánh `main`, thư mục `/ (root)`, bấm **Save**.
+3. Sau 1–2 phút, trang có địa chỉ dạng `https://<tên-tài-khoản>.github.io/<tên-kho>/`.
+
+## Dùng trên điện thoại
+
+- Mở địa chỉ trên bằng Chrome (Android) hoặc Safari (iPhone), chọn **Thêm vào màn hình chính**. Trang mở như một ứng dụng và vẫn dùng được khi mất mạng (từ điển cần mở một lần khi có mạng để lưu dữ liệu).
+- Tiến độ lưu trong trình duyệt của từng máy. Để chuyển tiến độ giữa laptop và điện thoại: trang **Đồng bộ → Chuyển bằng tệp**.
+- Nhắc học: trang **Kế hoạch & nhắc học → Tải tệp lịch** hoặc **Thêm vào Google Calendar**.
+
+## Mở trên máy tính không cần mạng
+
+Từ điển đọc dữ liệu trong thư mục `data/`, nên trình duyệt cần mở trang qua một máy chủ web, không mở trực tiếp tệp `index.html`. Ví dụ, trong thư mục này chạy:
+
+```
+python -m http.server 8000
+```
+
+rồi mở `http://localhost:8000`.
+
+## Nguồn dữ liệu
+
+Xem `data/ATTRIBUTION.md` (CVDICT, Make Me a Hanzi, hanzi-writer-data, Hanzi Writer) và giấy phép đi kèm.

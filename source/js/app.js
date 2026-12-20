@@ -1,0 +1,746 @@
+/* Ứng dụng: khung, điều hướng, thành phần dùng chung, tổng quan, lộ trình, bài học */
+(function () {
+  'use strict';
+  const C = window.Core, Gr = window.Grader, S = C.Store, esc = C.esc;
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+  const G = id => window.GRAMMAR.find(g => g.id === id);
+  const L = id => window.LESSONS.find(l => l.id === id);
+  const view = () => $('#view');
+
+  const App = window.App = {
+    G, L, $, $$,
+    annMode() { return S.state.settings.ann || 'pinyin'; },
+    onSpeechChange() { const b = $('#voiceNote'); if (b) b.innerHTML = speechNote(); $$('[data-say]').forEach(x => { x.disabled = !C.Speech.available(); }); },
+    onAIChange() { $$('.ai-only').forEach(x => { x.hidden = !Gr.AI.mode(); }); $$('.ai-label').forEach(x => { x.textContent = Gr.AI.label(); }); }
+  };
+
+  /* ---------- Chỉ mục bài tập ---------- */
+  const EX = {};
+  window.LESSONS.forEach(l => {
+    l.order.forEach((o, k) => { EX[`${l.id}:o${k}`] = { id: `${l.id}:o${k}`, kind: 'order', lesson: l.id, s: o.s, data: o }; });
+    l.type.forEach((t, k) => { EX[`${l.id}:t${k}`] = { id: `${l.id}:t${k}`, kind: 'type', lesson: l.id, s: t.s, data: t }; });
+  });
+  App.EX = EX;
+
+  /* ---------- Hiển thị chữ Hán ---------- */
+  App.zh = (text, o) => { o = o || {}; return `<span class="zh${o.big ? ' big' : ''}${o.cls ? ' ' + o.cls : ''}" lang="zh-Hant-TW">${C.ruby(text, { gloss: o.gloss })}</span>`; };
+  App.tr = (vi, o) => vi ? `<p class="tr${o && o.inline ? ' inline' : ''}" title="Nhấn để hiện/ẩn bản dịch">${esc(vi)}</p>` : '';
+  App.say = (text, label) => `<button class="say" type="button" data-say="${esc(text)}" ${C.Speech.available() ? '' : 'disabled'} aria-label="Nghe">${icon('play')}${label ? `<span>${label}</span>` : ''}</button>`;
+  App.saySlow = text => `<button class="say slow" type="button" data-say="${esc(text)}" data-rate="0.6" ${C.Speech.available() ? '' : 'disabled'} aria-label="Nghe chậm">${icon('slow')}<span>Chậm</span></button>`;
+  function icon(n) {
+    const p = {
+      play: '<path d="M7 5v14l11-7z"/>', slow: '<path d="M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0zm8-4v4l3 2"/>', home: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>', path: '<path d="M5 19c4 0 4-6 7-6s3 6 7 6M5 5h3M16 5h3"/><circle cx="12" cy="7" r="2"/>',
+      review: '<path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/>', book: '<path d="M5 4h9a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z"/>', grammar: '<path d="M4 6h16M4 12h10M4 18h7"/>', vocab: '<path d="M5 5h14v14H5z M9 9h6M9 13h4"/>',
+      ear: '<path d="M8 10a4 4 0 1 1 8 0c0 3-3 4-3 7a2 2 0 0 1-4 0"/>', read: '<path d="M3 6c3-1 6-1 9 1 3-2 6-2 9-1v12c-3-1-6-1-9 1-3-2-6-2-9-1z"/>', pen: '<path d="M4 20l4-1 11-11-3-3L5 16z"/>', bolt: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
+      alert: '<path d="M12 4l9 16H3zM12 10v4M12 17v.5"/>', gear: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>', more: '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',
+      check: '<path d="M5 12l5 5 9-10"/>', flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>', bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/>', search: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>', image: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>', star: '<path d="M12 4l2.5 5 5.5.8-4 3.9.9 5.5L12 16.6 7.1 19.2 8 13.7 4 9.8l5.5-.8z"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', back: '<path d="M15 5l-7 7 7 7"/>', next: '<path d="M9 5l7 7-7 7"/>', eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', skills: '<path d="M4 18V8M10 18V5M16 18v-7M22 18H2"/>'
+    }[n] || '';
+    return `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+  }
+  App.icon = icon;
+  function speechNote() {
+    if (!C.Speech.ready) return '';
+    if (!C.Speech.available()) return `<div class="notice warn"><b>Không tìm thấy giọng đọc tiếng Hoa.</b> Phần nghe chuyển sang chế độ dự phòng: bạn đọc pinyin rồi đoán chữ, các phần khác vẫn dùng bình thường. Để có giọng Đài Loan: Windows cài gói giọng “中文(台灣)”, macOS/iOS tải giọng “Mei-Jia”, Android cài giọng “國語(台灣)” trong Google TTS.</div>`;
+    if (C.Speech.note) return `<div class="notice">${esc(C.Speech.note)}</div>`;
+    return '';
+  }
+  App.speechNote = speechNote;
+
+  /* ---------- Tiến độ, lỗi, độ thành thạo ---------- */
+  App.mastery = sid => (S.state.structures[sid] || {}).mastery || 0;
+  App.introduced = sid => !!(S.state.structures[sid] || {}).introduced;
+  App.markIntroduced = sid => { const s = S.state.structures[sid] = S.state.structures[sid] || { mastery: 0, attempts: 0, correct: 0 }; if (!s.introduced) { s.introduced = Date.now(); S.save(); } };
+  App.recordAttempt = (sid, ok, hintUsed) => {
+    const s = S.state.structures[sid] = S.state.structures[sid] || { mastery: 0, attempts: 0, correct: 0, introduced: Date.now() };
+    s.attempts++; if (ok) s.correct++;
+    s.mastery = Math.max(0, Math.min(100, s.mastery + (ok ? (hintUsed ? 6 : 12) : -8)));
+    S.save();
+  };
+  App.hintLevel = (sid, idx) => {
+    const m = S.state.settings.hints;
+    if (m === 'always') return 3; if (m === 'off') return 0;
+    const ms = App.mastery(sid); const base = ms < 30 ? 3 : ms < 60 ? 2 : ms < 85 ? 1 : 0;
+    return Math.max(0, Math.min(3, base - Math.floor((idx || 0) / 2)));
+  };
+  App.logError = e => {
+    const list = S.state.errors;
+    let ex = e.ref ? list.find(x => x.ref === e.ref && !x.resolved) : null;
+    if (ex) { Object.assign(ex, { t: Date.now(), mod: Date.now(), user: e.user, correct: e.correct, cats: e.cats, msgs: e.msgs, box: 0, due: Date.now() }); ex.count++; }
+    else list.push(Object.assign({ id: C.uid(), t: Date.now(), count: 1, box: 0, due: Date.now(), resolved: false }, e));
+    S.save();
+  };
+  App.reviewResult = (ref, ok) => {
+    const e = S.state.errors.find(x => x.ref === ref && !x.resolved); if (!e) return;
+    e.mod = Date.now();
+    if (ok) { e.box++; e.due = Date.now() + [1, 3, 7, 14][Math.min(e.box - 1, 3)] * C.DAY; if (e.box >= 3) e.resolved = true; }
+    else { e.box = 0; e.due = Date.now(); e.count++; }
+    S.save();
+  };
+  App.exResult = (id, ok) => { const r = S.state.ex[id] = S.state.ex[id] || { tries: 0, ok: 0 }; r.tries++; if (ok) r.ok++; r.last = Date.now(); r.lastOk = ok; };
+  App.setLast = (route, title) => { S.state.last = { route, title, t: Date.now() }; S.save(); };
+
+  /* ---------- Đánh dấu “đã thuộc” ---------- */
+  App.STATUS_VI = { new: 'Chưa học', learning: 'Đang học', known: 'Đã nhớ', mastered: 'Đã thuộc' };
+  App.masterBtn = (w, small) => { const on = C.SRS.isMastered(w); return `<button type="button" class="mbtn${on ? ' on' : ''}${small ? ' sm' : ''}" data-master="${esc(w)}" aria-pressed="${on}" title="${on ? 'Bấm để học lại từ này' : 'Đánh dấu đã thuộc: không đưa vào ôn tập nữa'}">${icon('check')}<span>${on ? 'Đã thuộc' : 'Đánh dấu đã thuộc'}</span></button>`; };
+  App.setMastered = (words, on) => {
+    words.forEach(w => C.SRS.master(w, on)); S.save();
+    words.forEach(w => $$(`[data-master="${CSS.escape(w)}"]`).forEach(b => { const nb = document.createElement('div'); nb.innerHTML = App.masterBtn(w, b.classList.contains('sm')); b.replaceWith(nb.firstChild); }));
+    words.forEach(w => $$(`.vcard[data-w="${CSS.escape(w)}"]`).forEach(c => c.classList.toggle('mastered', on)));
+    if (App.onMasterChange) App.onMasterChange();
+  };
+
+  /* ---------- Hộp thoại ---------- */
+  App.modal = (html, opts) => {
+    opts = opts || {};
+    const wrap = document.createElement('div'); wrap.className = 'modal-wrap';
+    wrap.innerHTML = `<div class="modal${opts.wide ? ' wide' : ''}" role="dialog" aria-modal="true" aria-label="${esc(opts.title || 'Chi tiết')}"><div class="modal-head"><h3>${esc(opts.title || '')}</h3><button class="icon-btn" data-close aria-label="Đóng">${icon('x')}</button></div><div class="modal-body">${html}</div></div>`;
+    document.body.appendChild(wrap);
+    const close = () => { wrap.remove(); document.removeEventListener('keydown', onKey); if (opts.onClose) opts.onClose(); };
+    const onKey = ev => { if (ev.key === 'Escape') close(); };
+    document.addEventListener('keydown', onKey);
+    wrap.addEventListener('click', ev => { if (ev.target === wrap || ev.target.closest('[data-close]')) close(); });
+    setTimeout(() => { const f = wrap.querySelector('[data-close]'); if (f) f.focus(); }, 30);
+    return { el: wrap.querySelector('.modal-body'), close };
+  };
+  App.toast = msg => { $$('.toast').forEach(x => x.remove()); const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.classList.add('out'), 2200); setTimeout(() => t.remove(), 2700); };
+
+  /* ---------- Thẻ cấu trúc (dùng ở bài học, thư viện, xem lại khi làm bài) ---------- */
+  App.formulaHTML = g => g.formulas.map(f => `<div class="formula"><span class="f-name">${esc(f.name)}</span><div class="f-parts">${f.parts.map(([r, t], i) => `${i ? '<span class="plus">+</span>' : ''}<span class="chip role-${(window.ROLES[r] || {}).c || 'cl'}"><small>${esc((window.ROLES[r] || {}).vi || r)}</small><b lang="zh-Hant-TW">${esc(t)}</b></span>`).join('')}</div></div>`).join('');
+  App.breakdownHTML = (g, reveal) => {
+    const parts = g.breakdown.parts;
+    return `<div class="bd-sentence" lang="zh-Hant-TW">${parts.map(([t, r], i) => `<button type="button" class="bd-part role-${(window.ROLES[r] || {}).c || 'cl'}${reveal === undefined || i < reveal ? ' on' : ''}" data-bd="${i}"><span class="bd-zh">${App.zh(t)}</span><small>${esc((window.ROLES[r] || {}).vi || r)}</small></button>`).join('')}<span class="bd-end">。</span></div>`;
+  };
+  App.structureCard = (g, opts) => {
+    opts = opts || {};
+    return `<div class="s-card">
+      <div class="s-head"><span class="lvl">${g.level}</span><h3>${esc(g.name)}</h3><div class="s-zh" lang="zh-Hant-TW">${esc(g.zh)}</div></div>
+      <p class="lead">${esc(g.purpose)}</p>
+      <h4>Công thức</h4>${App.formulaHTML(g)}
+      <h4>Câu mẫu phân tích</h4>${App.breakdownHTML(g)}
+      <ul class="bd-notes">${g.breakdown.parts.map(([t, r, n]) => `<li><span class="chip mini role-${(window.ROLES[r] || {}).c}">${esc(t)}</span> ${esc(n)}</li>`).join('')}</ul>
+      ${App.tr(g.breakdown.vi)}
+      ${opts.short ? '' : `<h4>Ví dụ</h4><div class="ex-list">${g.examples.map(e => exampleRow(e)).join('')}</div>`}
+      <div class="callouts"><div class="callout"><h5>So với tiếng Việt</h5><p>${esc(g.compareVi)}</p></div><div class="callout tw"><h5>Cách dùng ở Đài Loan</h5><p>${esc(g.taiwan)}</p></div></div>
+      <h4>Lỗi hay gặp</h4><ul class="pitfalls">${g.pitfalls.map(p => `<li lang="zh-Hant-TW">${esc(p)}</li>`).join('')}</ul>
+      <div class="memo"><b>Mẹo nhớ:</b> ${esc(g.memo)}</div>
+    </div>`;
+  };
+  function exampleRow(e) {
+    const lv = ['', 'Đơn giản', 'Trung bình', 'Nâng cao'][e.lv] || '';
+    return `<div class="ex-row"><span class="ex-lv lv${e.lv}">${lv}</span><div class="ex-main">${App.zh(e.zh)}${App.tr(e.vi)}</div><div class="ex-act">${App.say(e.zh)}</div></div>`;
+  }
+  App.exampleRow = exampleRow;
+  App.showStructure = sid => { const g = G(sid); if (!g) return; App.modal(App.structureCard(g, { short: false }), { title: 'Xem lại cấu trúc', wide: true }); };
+
+  /* ---------- Bộ gõ pinyin tích hợp ---------- */
+  const PUNCT = { ',': '，', '.': '。', '?': '？', '!': '！', ';': '；', ':': '：' };
+  App.mountIME = (target, opts) => {
+    opts = opts || {};
+    const box = document.createElement('div'); box.className = 'ime';
+    const iid = 'ime-' + C.uid();
+    box.innerHTML = `<label for="${iid}">Gõ pinyin <span class="muted">(số 1–5 là thanh điệu, dấu cách chọn từ đầu tiên)</span></label><input id="${iid}" class="ime-in" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="vd: wo3 shi4 hoặc woshi"><div class="cands" role="listbox" aria-label="Chữ gợi ý"></div>`;
+    target.insertAdjacentElement('afterend', box);
+    const inp = box.querySelector('input'), cands = box.querySelector('.cands');
+    const state = { commits: [], sel: 0, list: [] };
+    function insert(text) {
+      target.focus({ preventScroll: true });
+      const s = target.selectionStart ?? target.value.length, e = target.selectionEnd ?? target.value.length;
+      target.setRangeText(text, s, e, 'end');
+      target.dispatchEvent(new Event('input', { bubbles: true }));
+      inp.focus({ preventScroll: true });
+    }
+    function choose(i) {
+      const c = state.list[i]; if (!c) return;
+      const { rest, typed } = C.imeConsume(inp.value, c);
+      insert(c.e.w);
+      state.commits.push({ chars: c.e.w, py: c.e.py, typedTones: C.typedTones(typed, c.e.py) });
+      inp.value = rest.replace(/^\s+/, ''); refresh();
+    }
+    function refresh() {
+      const buf = inp.value;
+      state.list = C.imeCandidates(buf, 9); state.sel = 0;
+      if (!buf.trim()) { cands.innerHTML = ''; return; }
+      if (!state.list.length) { cands.innerHTML = `<span class="muted small">Không có “${esc(buf)}” trong từ điển khóa học. Bạn có thể dùng bộ gõ tiếng Hoa của máy để gõ trực tiếp vào ô phía trên.</span>`; return; }
+      cands.innerHTML = state.list.map((c, i) => `<button type="button" class="cand${i === state.sel ? ' sel' : ''}${c.mismatch ? ' mm' : ''}" data-i="${i}" title="${esc(c.e.vi)}"><b lang="zh-Hant-TW">${esc(c.e.w)}</b><small>${esc(c.e.py)}</small></button>`).join('');
+    }
+    function paint() { $$('.cand', cands).forEach((b, i) => b.classList.toggle('sel', i === state.sel)); }
+    inp.addEventListener('input', () => {
+      let v = inp.value;
+      const last = v.slice(-1);
+      if (PUNCT[last] || /[，。？！]/.test(last)) {
+        const head = v.slice(0, -1);
+        if (head.trim() && state.list.length) { inp.value = head; refresh(); choose(0); }
+        insert(PUNCT[last] || last); inp.value = ''; refresh(); return;
+      }
+      if (last === ' ') { inp.value = v.slice(0, -1); refresh(); if (inp.value.trim()) choose(0); return; }
+      if (/^\d$/.test(v)) { inp.value = ''; insert(v); refresh(); return; }
+      refresh();
+    });
+    inp.addEventListener('keydown', ev => {
+      if (ev.key === 'Enter') { ev.preventDefault(); if (inp.value.trim() && state.list.length) choose(state.sel); else if (opts.onEnter) opts.onEnter(); }
+      else if (ev.key === 'Backspace' && !inp.value) {
+        ev.preventDefault();
+        const s = target.selectionStart ?? target.value.length;
+        if (s > 0) { target.setRangeText('', s - 1, s, 'end'); target.dispatchEvent(new Event('input', { bubbles: true })); const lc = state.commits[state.commits.length - 1]; if (lc) { lc.chars = lc.chars.slice(0, -1); if (!lc.chars) state.commits.pop(); } }
+      } else if ((ev.key === 'ArrowRight' || ev.key === 'ArrowDown') && state.list.length) { ev.preventDefault(); state.sel = (state.sel + 1) % state.list.length; paint(); }
+      else if ((ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') && state.list.length) { ev.preventDefault(); state.sel = (state.sel - 1 + state.list.length) % state.list.length; paint(); }
+    });
+    cands.addEventListener('click', ev => { const b = ev.target.closest('.cand'); if (b) choose(+b.dataset.i); });
+    return { input: inp, commits: () => state.commits, reset() { state.commits = []; inp.value = ''; refresh(); }, focus() { inp.focus(); } };
+  };
+
+  /* ---------- Bài ghép câu ---------- */
+  // opts: {hint: 0..3, onResult(ok, res, hintUsed)}
+  App.mountOrder = (el, ex, opts) => {
+    const parts = Gr.parseParts(ex.p);
+    const extra = ex.extra ? Gr.parseParts(ex.extra) : [];
+    const tiles = C.shuffle(parts.concat(extra).map((p, i) => ({ id: i, t: p.t, r: p.r })));
+    // tránh trường hợp xáo trộn trùng đáp án
+    if (tiles.map(x => x.t).join('') === parts.map(x => x.t).join('') && tiles.length > 1) tiles.push(tiles.shift());
+    const st = { ans: [], hint: opts.hint, hintUsed: false, done: false, tries: 0 };
+    const roleOf = r => window.ROLES[r] || { vi: r, c: 'cl' };
+    function render() {
+      const showRoles = st.hint >= 3; const showFrame = st.hint >= 2 || st.frameShown;
+      el.innerHTML = `
+        <div class="task-vi"><span class="muted small">Sắp xếp thành câu có nghĩa:</span><p>${esc(ex.vi)}</p></div>
+        ${showFrame ? `<div class="frame" aria-label="Khung câu">${parts.map(p => `<span class="slot role-${roleOf(p.r).c}">${esc(roleOf(p.r).vi)}</span>`).join('<span class="arrow">→</span>')}</div>` : ''}
+        <div class="answer-zone" data-zone="ans" aria-label="Câu của bạn">${st.ans.length ? st.ans.map(id => tileHTML(tiles.find(x => x.id === id), showRoles, true)).join('') : '<span class="placeholder">Chạm hoặc kéo các mảnh xuống đây theo thứ tự</span>'}</div>
+        <div class="bank" data-zone="bank" aria-label="Các mảnh">${tiles.filter(x => !st.ans.includes(x.id)).map(x => tileHTML(x, showRoles, false)).join('') || '<span class="muted small">Đã dùng hết các mảnh</span>'}</div>
+        ${extra.length ? '<p class="muted small">Có thể có một mảnh thừa không cần dùng.</p>' : ''}
+        <div class="row gap wrap">
+          <button class="btn primary" data-act="check" ${st.ans.length < parts.length || st.done ? 'disabled' : ''}>Kiểm tra</button>
+          <button class="btn ghost" data-act="clear" ${st.done ? 'disabled' : ''}>Làm lại</button>
+          ${!showFrame && !st.done ? '<button class="btn ghost" data-act="frame">Xem khung câu</button>' : ''}
+          ${!showRoles && !st.done && st.hint >= 1 ? '<button class="btn ghost" data-act="roles">Hiện vai trò từ</button>' : ''}
+          <button class="btn ghost" data-act="structure">Xem lại cấu trúc</button>
+        </div>
+        <div class="feedback" aria-live="polite"></div>`;
+    }
+    function tileHTML(x, showRoles, inAns) {
+      return `<button type="button" class="tile${showRoles ? ' role-' + roleOf(x.r).c + ' show-role' : ''}" data-id="${x.id}" ${st.done ? 'disabled' : ''} aria-label="${esc(x.t)}${inAns ? ' (bấm để bỏ ra)' : ''}"><span lang="zh-Hant-TW">${esc(x.t)}</span>${C.Store.state.settings.ann !== 'none' ? `<small class="tpy">${esc(C.pinyinOf(x.t))}</small>` : ''}${showRoles ? `<em>${esc(roleOf(x.r).vi)}</em>` : ''}</button>`;
+    }
+    function feedback(res) {
+      const fb = $('.feedback', el);
+      const target = res.target.join('');
+      if (res.ok) {
+        fb.innerHTML = `<div class="fb ok">${icon('check')}<div><b>Chính xác!</b> ${App.zh(target + '。')} ${App.say(target)}${res.isAlt && res.note ? `<p class="small">Cách sắp xếp này cũng tự nhiên. ${esc(res.note)}</p>` : ''}${App.tr(ex.vi)}</div></div>`;
+      } else {
+        fb.innerHTML = `<div class="fb bad">${icon('x')}<div><b>Chưa đúng.</b>
+          <ul class="issues">${res.issues.map(i => `<li><span class="cat cat-${i.cat}">${esc(Gr.CAT[i.cat] || '')}</span> ${esc(i.msg)}</li>`).join('')}</ul>
+          <div class="row gap wrap"><button class="btn" data-act="retry">Thử lại</button><button class="btn ghost" data-act="reveal">Xem đáp án</button></div></div></div>`;
+      }
+    }
+    function check() {
+      const seq = st.ans.map(id => tiles.find(x => x.id === id).t);
+      const res = Gr.gradeOrder(ex, seq); st.tries++;
+      // đánh dấu vị trí sai
+      if (!res.ok) { const zone = $('[data-zone="ans"]', el); $$('.tile', zone).forEach((b, i) => b.classList.toggle('wrong', res.wrong.includes(i))); }
+      feedback(res);
+      if (res.ok) { st.done = true; $$('.tile', el).forEach(b => b.disabled = true); $('[data-act="check"]', el).disabled = true; }
+      opts.onResult && opts.onResult(res.ok, res, st.hintUsed || st.hint >= 2, st.tries, seq.join(''));
+    }
+    render();
+    el.addEventListener('click', ev => {
+      const t = ev.target.closest('.tile');
+      if (t && !st.done && !dragMoved) {
+        const id = +t.dataset.id;
+        if (st.ans.includes(id)) st.ans = st.ans.filter(x => x !== id); else st.ans.push(id);
+        render(); return;
+      }
+      const a = ev.target.closest('[data-act]'); if (!a) return;
+      const act = a.dataset.act;
+      if (act === 'check') check();
+      else if (act === 'clear') { st.ans = []; render(); }
+      else if (act === 'frame') { st.frameShown = true; st.hintUsed = true; render(); }
+      else if (act === 'roles') { st.hint = 3; st.hintUsed = true; render(); }
+      else if (act === 'structure') { st.hintUsed = true; App.showStructure(ex.s); }
+      else if (act === 'retry') { st.ans = []; render(); }
+      else if (act === 'reveal') {
+        st.done = true; const parts2 = parts.map(p => tiles.find(x => x.t === p.t && true));
+        st.ans = []; const used = new Set(); parts.forEach(p => { const tl = tiles.find(x => x.t === p.t && !used.has(x.id)); used.add(tl.id); st.ans.push(tl.id); });
+        void parts2; render();
+        $('.feedback', el).innerHTML = `<div class="fb info"><div><b>Đáp án:</b> ${App.zh(parts.map(p => p.t).join('') + '。')} ${App.say(parts.map(p => p.t).join(''))}${App.tr(ex.vi)}${ex.why ? `<p class="small">${esc(ex.why)}</p>` : ''}</div></div>`;
+        opts.onReveal && opts.onReveal();
+      }
+    });
+    // Kéo thả bằng con trỏ (chuột, cảm ứng)
+    let drag = null, dragMoved = false;
+    el.addEventListener('pointerdown', ev => {
+      const t = ev.target.closest('.tile'); if (!t || st.done) return;
+      drag = { id: +t.dataset.id, x: ev.clientX, y: ev.clientY, el: t, ghost: null }; dragMoved = false;
+    });
+    window.addEventListener('pointermove', ev => {
+      if (!drag) return;
+      if (!dragMoved && Math.hypot(ev.clientX - drag.x, ev.clientY - drag.y) < 8) return;
+      if (!dragMoved) { dragMoved = true; drag.ghost = drag.el.cloneNode(true); drag.ghost.classList.add('ghost'); document.body.appendChild(drag.ghost); drag.el.classList.add('dragging'); }
+      ev.preventDefault();
+      drag.ghost.style.left = ev.clientX + 'px'; drag.ghost.style.top = ev.clientY + 'px';
+    }, { passive: false });
+    window.addEventListener('pointerup', ev => {
+      if (!drag) return;
+      const d = drag; drag = null;
+      if (!dragMoved) return;
+      d.ghost && d.ghost.remove();
+      const under = document.elementFromPoint(ev.clientX, ev.clientY);
+      const zone = under && under.closest('[data-zone]');
+      if (zone && el.contains(zone)) {
+        st.ans = st.ans.filter(x => x !== d.id);
+        if (zone.dataset.zone === 'ans') {
+          const others = $$('.tile', zone).filter(b => +b.dataset.id !== d.id);
+          let idx = others.length;
+          for (let i = 0; i < others.length; i++) { const r = others[i].getBoundingClientRect(); if (ev.clientY < r.bottom && (ev.clientY < r.top || ev.clientX < r.left + r.width / 2)) { idx = i; break; } }
+          st.ans.splice(idx, 0, d.id);
+        }
+        render();
+      } else d.el.classList.remove('dragging');
+      setTimeout(() => { dragMoved = false; }, 0);
+    });
+    return st;
+  };
+
+  /* ---------- Bài gõ pinyin ---------- */
+  App.mountTyping = (el, ex, opts) => {
+    const st = { hint: opts.hint, hintUsed: false, done: false, tries: 0, frameShown: false, bankShown: false };
+    const words = C.shuffle(Array.from(new Set(C.segment(Gr.norm(ex.a[0])).filter(t => t.han).map(t => t.w))));
+    const fid = 'type-' + C.uid();
+    el.innerHTML = `
+      <div class="task-vi"><span class="muted small">Viết câu tiếng Hoa có nghĩa:</span><p>${esc(ex.vi)}</p></div>
+      <div class="hints"></div>
+      <label class="sr" for="${fid}">Câu trả lời</label>
+      <input id="${fid}" class="zh-input" type="text" lang="zh-Hant-TW" autocomplete="off" placeholder="Câu trả lời bằng chữ phồn thể">
+      <div class="row gap wrap">
+        <button class="btn primary" data-act="check">Kiểm tra</button>
+        <button class="btn ghost" data-act="structure">Xem lại cấu trúc</button>
+      </div>
+      <div class="feedback" aria-live="polite"></div>`;
+    const input = $('.zh-input', el);
+    const ime = App.mountIME(input, { onEnter: () => check() });
+    function hints() {
+      const h = $('.hints', el);
+      const showFrame = st.hint >= 2 || st.frameShown, showBank = st.hint >= 3 || st.bankShown;
+      h.innerHTML = `${showFrame ? `<div class="frame-text"><span class="muted small">Khung câu:</span> <b lang="zh-Hant-TW">${esc(ex.frame || '')}</b></div>` : ''}
+        ${showBank ? `<div class="wordbank"><span class="muted small">Từ cần dùng (không theo thứ tự):</span> ${words.map(w => { const e = C.lookup(w); return `<span class="wb" lang="zh-Hant-TW">${esc(w)}<small>${esc(e ? e.py : '')}</small></span>`; }).join('')}</div>` : ''}
+        <div class="row gap wrap">${!showFrame && !st.done ? '<button class="btn ghost sm" data-act="frame">Xem khung câu</button>' : ''}${!showBank && !st.done && st.hint >= 1 ? '<button class="btn ghost sm" data-act="bank">Xem từ cần dùng</button>' : ''}</div>`;
+    }
+    hints();
+    function check() {
+      if (st.done) return;
+      const res = Gr.gradeTyping(ex, input.value, ime.commits());
+      if (res.empty) { $('.feedback', el).innerHTML = `<div class="fb info">Hãy gõ câu trả lời trước.</div>`; return; }
+      st.tries++;
+      const fb = $('.feedback', el);
+      if (res.ok) {
+        st.done = true;
+        const tw = res.issues.length ? `<ul class="issues">${res.issues.map(i => `<li><span class="cat cat-${i.cat}">${Gr.CAT[i.cat]}</span> ${esc(i.msg)}</li>`).join('')}</ul>` : '';
+        fb.innerHTML = `<div class="fb ok">${icon('check')}<div><b>Chính xác!</b> ${App.zh(res.answer)} ${App.say(res.answer)}${res.isAlt && res.note ? `<p class="small">${esc(res.note)} Đáp án tự nhiên nhất: <span lang="zh-Hant-TW">${esc(ex.a[0])}</span></p>` : ''}${tw}</div></div>`;
+      } else {
+        const diffU = res.U ? res.U.map((ch, i) => `<span class="${res.markU[i] ? '' : 'del'}">${esc(ch)}</span>`).join('') : esc(input.value);
+        const diffA = res.A ? res.A.map((ch, i) => `<span class="${res.markA[i] ? '' : 'ins'}">${esc(ch)}</span>`).join('') : '';
+        const g = G(ex.s);
+        fb.innerHTML = `<div class="fb bad">${icon('x')}<div><b>Chưa đúng.</b>
+          <div class="diff"><div><span class="muted small">Câu của bạn</span><p class="zh-line" lang="zh-Hant-TW">${diffU}</p></div><div><span class="muted small">Đáp án tự nhiên nhất</span><p class="zh-line" lang="zh-Hant-TW">${diffA}</p></div></div>
+          <ul class="issues">${res.issues.map(i => `<li><span class="cat cat-${i.cat}">${esc(Gr.CAT[i.cat] || '')}</span> ${esc(i.msg)}</li>`).join('')}</ul>
+          ${g ? `<p class="memo small"><b>Mẹo nhớ:</b> ${esc(g.memo)}</p>` : ''}
+          <div class="row gap wrap"><button class="btn" data-act="retry">Sửa và thử lại</button><button class="btn ghost" data-act="reveal">Xem đáp án</button></div></div></div>`;
+      }
+      opts.onResult && opts.onResult(res.ok, res, st.hintUsed || st.hint >= 2, st.tries, input.value);
+    }
+    el.addEventListener('click', ev => {
+      const a = ev.target.closest('[data-act]'); if (!a) return;
+      const act = a.dataset.act;
+      if (act === 'check') check();
+      else if (act === 'frame') { st.frameShown = true; st.hintUsed = true; hints(); }
+      else if (act === 'bank') { st.bankShown = true; st.hintUsed = true; hints(); }
+      else if (act === 'structure') { st.hintUsed = true; App.showStructure(ex.s); }
+      else if (act === 'retry') { $('.feedback', el).innerHTML = ''; ime.focus(); }
+      else if (act === 'reveal') {
+        st.done = true;
+        $('.feedback', el).innerHTML = `<div class="fb info"><div><b>Đáp án tự nhiên nhất:</b> ${App.zh(ex.a[0])} ${App.say(ex.a[0])}${(ex.alts || []).length ? `<p class="small">Cũng chấp nhận: ${(ex.alts || []).map(a => `<span lang="zh-Hant-TW">${esc(a.a)}</span>`).join(' · ')}</p>` : ''}${ex.why ? `<p class="small">${esc(ex.why)}</p>` : ''}</div></div>`;
+        opts.onReveal && opts.onReveal();
+      }
+    });
+    return st;
+  };
+
+  /* ---------- Điều hướng ---------- */
+  const NAV = [
+    ['dict', 'Tra từ', 'search'], ['notes', 'Sổ tay', 'star'], ['home', 'Tổng quan', 'home'], ['path', 'Lộ trình', 'path'], ['topics', 'Chủ đề có hình', 'image'], ['review', 'Ôn tập', 'review'], ['grammar', 'Cấu trúc câu', 'grammar'], ['vocab', 'Từ vựng', 'vocab'],
+    ['listen', 'Nghe', 'ear'], ['read', 'Đọc', 'read'], ['write', 'Viết', 'pen'], ['pro', 'Chuyên ngành', 'bolt'], ['exam', 'Luyện thi TOCFL', 'flag'], ['plan', 'Kế hoạch & nhắc học', 'bell'], ['errors', 'Sổ lỗi', 'alert'], ['sync', 'Đồng bộ', 'review'], ['prefs', 'Cài đặt', 'gear']
+  ];
+  const TABS = [['dict', 'Tra từ', 'search'], ['home', 'Tổng quan', 'home'], ['path', 'Lộ trình', 'path'], ['review', 'Ôn tập', 'review'], ['more', 'Thêm', 'more']];
+  App.routes = {};
+  function route() {
+    const h = (location.hash || '#home').slice(1) || 'home';
+    let name = h, arg = '';
+    const m = h.match(/^(lesson|grammar|listen|read|write|pro|w|c|topic|exam)-(.+)$/); if (m) { name = m[1] + '-x'; arg = m[2]; }
+    const fn = App.routes[name] || App.routes.home;
+    C.Speech.stop();
+    $$('.modal-wrap').forEach(x => x.remove());
+    const v = view(); v.innerHTML = ''; v.onclick = v.onchange = v.oninput = v.onsubmit = v.onkeydown = null;
+    fn(arg);
+    const base = name.replace('-x', '');
+    const tabOf = { listen: 'more', read: 'more', write: 'more', skills: 'more', grammar: 'more', vocab: 'more', pro: 'more', errors: 'more', prefs: 'more', more: 'more', notes: 'dict', w: 'dict', c: 'dict', lesson: 'path', topics: 'more', topic: 'more', sync: 'more', exam: 'more', plan: 'more' }[base] || base;
+    $$('.nav a').forEach(a => a.classList.toggle('active', a.dataset.r === base || (base === 'lesson' && a.dataset.r === 'path') || ((base === 'w' || base === 'c') && a.dataset.r === 'dict') || (base === 'topic' && a.dataset.r === 'topics')));
+    $$('.tabs a').forEach(a => a.classList.toggle('active', a.dataset.r === tabOf));
+    window.scrollTo(0, 0);
+    view().focus({ preventScroll: true });
+  }
+  App.go = r => { if (location.hash === '#' + r) route(); else location.hash = r; };
+  App.rerender = () => route();
+
+  function shell() {
+    document.getElementById('app').innerHTML = `
+      <a class="skip" href="#view">Bỏ qua điều hướng</a>
+      <header class="topbar">
+        <a class="brand" href="#home"><span class="seal" lang="zh-Hant-TW">華</span><span class="brand-t"><b>Học Hoa Ngữ</b><small>phồn thể · Đài Loan</small></span></a>
+        <form class="top-search" id="topSearch" role="search"><label class="sr" for="tq">Tra từ</label><input id="tq" type="search" autocomplete="off" placeholder="Tra từ: 漢字, pinyin, Hán Việt, tiếng Việt"></form>
+        <div class="top-tools">
+          <button class="pill" id="annBtn" type="button" title="Đổi kiểu phiên âm"></button>
+          <button class="pill" id="trBtn" type="button" title="Hiện/ẩn bản dịch"></button>
+          <a class="sync" id="syncSt" href="#sync" title="Đồng bộ và sao lưu tiến độ"></a>
+        </div>
+      </header>
+      <nav class="nav" aria-label="Điều hướng chính">${NAV.map(([r, t, i]) => `<a href="#${r}" data-r="${r}">${icon(i)}<span>${t}</span></a>`).join('')}
+        <p class="nav-foot">Mục tiêu dài hạn: TOCFL C2. Lộ trình giúp bạn tiến tới mục tiêu này, nhưng không thể bảo đảm kết quả thi.</p></nav>
+      <main id="view" tabindex="-1"></main>
+      <nav class="tabs" aria-label="Điều hướng nhanh">${TABS.map(([r, t, i]) => `<a href="#${r}" data-r="${r}">${icon(i)}<span>${t}</span></a>`).join('')}</nav>`;
+    paintToggles();
+    $('#annBtn').addEventListener('click', () => {
+      const order = ['pinyin', 'zhuyin', 'both', 'none']; const s = S.state.settings;
+      s.ann = order[(order.indexOf(s.ann) + 1) % order.length]; S.save(); paintToggles(); route();
+    });
+    $('#trBtn').addEventListener('click', () => { S.state.settings.showTrans = !S.state.settings.showTrans; S.save(); paintToggles(); });
+    $('#topSearch').addEventListener('submit', ev => { ev.preventDefault(); const q = $('#tq').value.trim(); if (q) { $('#tq').value = ''; App.topSearch(q); } });
+  }
+  function paintToggles() {
+    const s = S.state.settings;
+    const lab = { pinyin: 'Pinyin', zhuyin: 'Chú âm ㄅㄆㄇ', both: 'Pinyin + chú âm', none: 'Ẩn phiên âm' }[s.ann];
+    $('#annBtn').innerHTML = `<span class="muted">Phiên âm:</span> ${lab}`;
+    $('#trBtn').innerHTML = `Dịch: ${s.showTrans ? 'hiện' : 'ẩn'}`;
+    document.body.classList.toggle('hide-tr', !s.showTrans);
+    document.body.classList.toggle('hide-rt', s.ann === 'none');
+    const st = $('#syncSt'); if (st) st.textContent = App.syncLabel ? App.syncLabel() : 'Lưu trên trình duyệt này';
+  }
+  App.paintToggles = paintToggles;
+
+  // Sự kiện toàn cục
+  document.addEventListener('click', ev => {
+    const s = ev.target.closest('[data-say]');
+    if (s) { ev.preventDefault(); s.classList.add('playing'); C.Speech.speak(s.dataset.say, s.dataset.rate ? +s.dataset.rate : undefined).then(ok => { s.classList.remove('playing'); if (!ok && !C.Speech.available()) App.toast('Trình duyệt này chưa có giọng đọc tiếng Hoa.'); }); return; }
+    // Bấm lại liên kết của trang đang mở (vd: đang ôn thẻ ở #vocab) thì tải lại trang đó
+    const sameLink = ev.target.closest('a[href^="#"]'); if (sameLink && sameLink.getAttribute('href') === (location.hash || '#home')) { ev.preventDefault(); route(); return; }
+    const mb = ev.target.closest('[data-master]');
+    if (mb) { ev.preventDefault(); ev.stopPropagation(); const w = mb.dataset.master; const on = !C.SRS.isMastered(w); App.setMastered([w], on); App.toast(on ? `Đã thuộc 「${w}」: từ này sẽ không vào ôn tập nữa.` : `Đã đưa 「${w}」 trở lại danh sách ôn tập.`); return; }
+    const tr = ev.target.closest('.tr'); if (tr && document.body.classList.contains('hide-tr')) { tr.classList.toggle('shown'); return; }
+    const z = ev.target.closest('.zh'); if (z && document.body.classList.contains('hide-rt') && !ev.target.closest('.w')) { z.classList.toggle('reveal'); }
+  });
+
+  /* ---------- Tổng quan ---------- */
+  App.routes.home = () => {
+    const st = S.state;
+    const lessonsDone = window.LESSONS.filter(l => (st.lessons[l.id] || {}).done).length;
+    const introduced = window.GRAMMAR.filter(g => App.introduced(g.id)).length;
+    const known = Object.keys(st.vocab).filter(w => ['known', 'mastered'].includes(C.SRS.status(w))).length;
+    const learning = Object.keys(st.vocab).length;
+    const dueErr = st.errors.filter(e => !e.resolved && e.due <= Date.now() && App.EX[e.ref]).length;
+    const dueVoc = C.SRS.due().length;
+    const next = window.LESSONS.find(l => !(st.lessons[l.id] || {}).done && !l.pro) || window.LESSONS.find(l => !(st.lessons[l.id] || {}).done);
+    const cats = {}; st.errors.filter(e => !e.resolved).forEach(e => (e.cats || []).forEach(c => { if (c !== 'note') cats[c] = (cats[c] || 0) + 1; }));
+    const catList = Object.entries(cats).sort((a, b) => b[1] - a[1]);
+    const maxC = catList.length ? catList[0][1] : 1;
+    const days = []; for (let i = 13; i >= 0; i--) { const d = new Date(Date.now() - i * C.DAY).toISOString().slice(0, 10); days.push([d, st.days[d] || 0]); }
+    const maxD = Math.max(1, ...days.map(d => d[1]));
+    view().innerHTML = `
+      <section class="hero">
+        <div><p class="eyebrow">Hôm nay</p><h1>${st.last ? 'Tiếp tục từ chỗ bạn dừng lại' : 'Bắt đầu học tiếng Hoa Đài Loan'}</h1>
+        <p class="lead">${st.last ? 'Lần trước bạn đang học: <b>' + esc(st.last.title) + '</b>.' : 'Mỗi bài dạy cấu trúc câu trước, rồi mới luyện ghép câu và gõ pinyin.'}</p>
+        <div class="row gap wrap">${st.last ? `<a class="btn primary" href="#${esc(st.last.route)}">Tiếp tục học</a>` : ''}${next && !(st.last && st.last.route === 'lesson-' + next.id) ? `<a class="btn ${st.last ? '' : 'primary'}" href="#lesson-${next.id}">${st.last ? 'Bài tiếp theo' : 'Học bài đầu tiên'}: ${esc(next.title)}</a>` : ''}<a class="btn ghost" href="#review">Ôn tập (${dueErr + dueVoc})</a></div></div>
+      </section>
+      <div class="xp-row" id="xpBadge">${App.xpBadge ? App.xpBadge() : ''}</div>
+      <div id="voiceNote">${speechNote()}</div>
+      <section class="panel"><div class="row gap wrap" style="justify-content:space-between"><h2>Từ vựng theo chủ đề có hình</h2><a class="btn sm" href="#topics">Xem tất cả ${window.TOPICS ? window.TOPICS.length : ''} chủ đề</a></div><p class="muted small">Học bằng thẻ có hình, chơi nhìn hình chọn chữ, nghe chọn hình và ghép cặp.</p><div class="topic-grid2">${(window.TOPICS || []).slice(0, 4).map(t => App.topicCard(t)).join('')}</div></section>
+      <section class="stats">
+        <div class="stat"><b>${lessonsDone}<small>/${window.LESSONS.length}</small></b><span>Bài đã hoàn thành</span></div>
+        <div class="stat"><b>${introduced}<small>/${window.GRAMMAR.length}</small></b><span>Cấu trúc đã học</span></div>
+        <div class="stat"><b>${known}<small>/${learning}</small></b><span>Từ đã nhớ hoặc đã thuộc / tổng số từ đang học</span></div>
+        <div class="stat ${dueErr ? 'attn' : ''}"><b>${dueErr}</b><span>Câu sai cần làm lại</span></div>
+      </section>
+      <div class="grid2">
+        <section class="panel"><h2>Lỗi thường gặp của bạn</h2>
+          ${catList.length ? `<div class="bars">${catList.map(([c, n]) => `<a class="bar-row" href="#errors"><span>${Gr.CAT[c]}</span><span class="bar"><i class="cat-bg-${c}" style="width:${Math.round(n / maxC * 100)}%"></i></span><b>${n}</b></a>`).join('')}</div><a class="btn sm" href="#review">Ôn theo lỗi</a>` : '<p class="muted">Chưa có lỗi nào được ghi lại. Khi làm bài, các lỗi sẽ được nhóm theo loại ở đây để tạo bài ôn riêng.</p>'}
+        </section>
+        <section class="panel"><h2>Hoạt động 14 ngày</h2>
+          <div class="spark" role="img" aria-label="Số hoạt động học mỗi ngày trong 14 ngày qua">${days.map(([d, n]) => `<span title="${d}: ${n} lượt"><i style="height:${Math.max(4, Math.round(n / maxD * 100))}%" class="${n ? 'on' : ''}"></i></span>`).join('')}</div>
+          <p class="muted small">Mỗi cột là một ngày; cột cao hơn nghĩa là bạn làm nhiều bài hơn.</p>
+        </section>
+      </div>
+      <section class="panel"><h2>Lộ trình theo cấp TOCFL</h2><div class="lvl-row">${window.LEVELS.map(lv => {
+        const ls = window.LESSONS.filter(l => l.level === lv.id && !l.pro); const d = ls.filter(l => (st.lessons[l.id] || {}).done).length;
+        return `<a class="lvl-card" href="#path"><span class="lvl">${lv.id}</span><b>${esc(lv.name)}</b><small>${d}/${ls.length} bài mẫu</small><span class="meter"><i style="width:${ls.length ? d / ls.length * 100 : 0}%"></i></span></a>`;
+      }).join('')}</div></section>
+      <section class="panel"><h2>Chủ đề chuyên ngành: điện tử công suất</h2><p class="muted">Từ vựng và cách diễn đạt kỹ thuật ở nhiều cấp ngôn ngữ, từ câu đơn giản đến báo cáo thử nghiệm.</p><a class="btn" href="#pro">Mở chủ đề chuyên ngành</a></section>`;
+  };
+
+  /* ---------- Lộ trình ---------- */
+  App.routes.path = () => {
+    const st = S.state;
+    view().innerHTML = `<h1>Lộ trình học</h1>
+      <p class="lead">Các bài mẫu được xếp theo cấp độ gần với TOCFL. Bạn có thể học theo thứ tự hoặc chọn bài bất kỳ. Mỗi bài đi theo các bước: cấu trúc → phân tích → ví dụ → từ vựng → ghép câu → gõ câu → tự đặt câu.</p>
+      ${window.LEVELS.map(lv => {
+        const ls = window.LESSONS.filter(l => l.level === lv.id);
+        return `<section class="level"><div class="level-head"><span class="lvl big">${lv.id}</span><div><h2>${esc(lv.band)} · ${esc(lv.name)}</h2><p class="muted small">${esc(lv.desc)} Từ vựng tham khảo: ${esc(lv.vocab)}.</p></div></div>
+        <div class="lesson-list">${ls.map(l => lessonCard(l, st)).join('') || '<p class="muted small">Chưa có bài mẫu ở cấp này.</p>'}</div></section>`;
+      }).join('')}
+      <p class="muted small">Ghi chú: phân cấp dựa trên mô tả công khai của TOCFL (Band A–C, cấp 1–6). Lượng bài hiện có là bài mẫu minh họa; mục tiêu C2 cần nhiều văn bản dài và luyện tập hơn nữa.</p>`;
+  };
+  function lessonCard(l, st) {
+    const p = st.lessons[l.id] || {}; const steps = buildSteps(l).length;
+    const pct = p.done ? 100 : Math.round(((p.max || 0) / steps) * 100);
+    return `<a class="lesson-card${p.done ? ' done' : ''}" href="#lesson-${l.id}">
+      <div class="lc-top"><span class="lvl">${l.level}</span>${l.pro ? '<span class="tag pro">Chuyên ngành</span>' : ''}${p.done ? '<span class="tag ok">Đã xong</span>' : pct ? `<span class="tag">${pct}%</span>` : ''}</div>
+      <h3>${esc(l.title)}</h3><p class="small muted">${esc(l.goal)}</p>
+      <div class="lc-s">${l.structures.map(s => `<span class="chip mini" lang="zh-Hant-TW">${esc(G(s).zh)}</span>`).join('')}</div>
+      <span class="meter"><i style="width:${pct}%"></i></span></a>`;
+  }
+  App.lessonCard = lessonCard;
+
+  /* ---------- Bài học ---------- */
+  function buildSteps(l) {
+    const s = [];
+    l.structures.forEach(id => { s.push({ t: 'intro', s: id }, { t: 'breakdown', s: id }, { t: 'examples', s: id }); });
+    s.push({ t: 'vocab' });
+    l.order.forEach((o, k) => s.push({ t: 'order', k, s: o.s }));
+    l.type.forEach((o, k) => s.push({ t: 'type', k, s: o.s }));
+    s.push({ t: 'create' }, { t: 'summary' });
+    return s;
+  }
+  App.buildSteps = buildSteps;
+  const STEP_LABEL = { intro: 'Cấu trúc', breakdown: 'Phân tích', examples: 'Ví dụ', vocab: 'Từ vựng', order: 'Ghép câu', type: 'Gõ câu', create: 'Tự đặt câu', summary: 'Tổng kết' };
+
+  App.routes['lesson-x'] = id => {
+    const l = L(id); if (!l) return App.go('path');
+    const steps = buildSteps(l);
+    const p = S.state.lessons[id] = S.state.lessons[id] || { step: 0, max: 0, results: {}, errors: [] };
+    if (p.step >= steps.length) p.step = 0;
+    App.setLast('lesson-' + id, `${l.level} · ${l.title}`);
+    let cur = p.step;
+    function canGo(i) { return i <= (p.max || 0); }
+    function render() {
+      const s = steps[cur];
+      view().innerHTML = `
+        <div class="lesson-head"><a class="back" href="#path">${icon('back')} Lộ trình</a><div><span class="lvl">${l.level}</span> <b>${esc(l.title)}</b></div></div>
+        <ol class="stepper" aria-label="Các bước của bài">${steps.map((x, i) => `<li><button type="button" class="${i === cur ? 'cur' : ''} ${i < (p.max || 0) || p.done ? 'seen' : ''}" data-step="${i}" ${canGo(i) || p.done ? '' : 'disabled'} title="${STEP_LABEL[x.t]}${x.k !== undefined ? ' ' + (x.k + 1) : ''}"><span class="sr">${STEP_LABEL[x.t]}</span></button></li>`).join('')}</ol>
+        <p class="step-label">Bước ${cur + 1}/${steps.length}: <b>${STEP_LABEL[s.t]}${s.k !== undefined ? ' ' + (s.k + 1) : ''}</b>${s.s && s.t !== 'intro' && s.t !== 'breakdown' && s.t !== 'examples' ? ` · <button class="linkish" data-show-s="${s.s}">Xem lại cấu trúc ${esc(G(s.s).zh)}</button>` : ''}</p>
+        <section class="step" id="stepBody"></section>
+        <div class="step-nav"><button class="btn ghost" data-nav="prev" ${cur === 0 ? 'disabled' : ''}>${icon('back')} Bước trước</button><button class="btn primary" data-nav="next" ${cur >= steps.length - 1 ? 'hidden' : ''}>Tiếp tục ${icon('next')}</button></div>`;
+      const body = $('#stepBody');
+      STEP[s.t](body, s, l, p, unlockNext);
+      const nextBtn = $('[data-nav="next"]');
+      if (nextBtn && !(cur < (p.max || 0) || p.done || s.free)) nextBtn.disabled = !s.unlocked;
+    }
+    function unlockNext() { const s = steps[cur]; s.unlocked = true; const nb = $('[data-nav="next"]'); if (nb) nb.disabled = false; }
+    function move(i) {
+      if (i < 0 || i >= steps.length) return;
+      const s = steps[cur];
+      if (i > cur) {
+        if (['intro', 'breakdown', 'vocab'].includes(s.t)) s.unlocked = true;
+        if (s.t === 'examples') App.markIntroduced(s.s);
+        if (s.t === 'vocab') l.vocab.forEach(v => C.SRS.card(v[0]));
+      }
+      cur = i; p.step = i; p.max = Math.max(p.max || 0, i); if (App.markDaily) App.markDaily('lesson'); S.save(); render(); window.scrollTo(0, 0);
+    }
+    view().onclick = ev => {
+      const n = ev.target.closest('[data-nav]'); if (n) { move(cur + (n.dataset.nav === 'next' ? 1 : -1)); return; }
+      const st = ev.target.closest('[data-step]'); if (st) { move(+st.dataset.step); return; }
+      const ss = ev.target.closest('[data-show-s]'); if (ss) App.showStructure(ss.dataset.showS);
+    };
+    App.lessonMove = move;
+    render();
+  };
+
+  const STEP = {
+    intro(body, s, l, p, unlock) {
+      const g = G(s.s); s.unlocked = true; unlock();
+      body.innerHTML = `<div class="s-head"><span class="lvl">${g.level}</span><h2>${esc(g.name)}</h2><div class="s-zh big" lang="zh-Hant-TW">${esc(g.zh)}</div></div>
+        <div class="panel flat"><h4>Dùng để làm gì?</h4><p class="lead">${esc(g.purpose)}</p><h4>Khi nào dùng?</h4><ul>${g.when.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>
+        <h4>Công thức</h4>${App.formulaHTML(g)}
+        <div class="callouts"><div class="callout"><h5>So với tiếng Việt</h5><p>${esc(g.compareVi)}</p></div><div class="callout tw"><h5>Cách dùng ở Đài Loan</h5><p>${esc(g.taiwan)}</p></div></div>
+        <div class="memo"><b>Mẹo nhớ:</b> ${esc(g.memo)}</div>`;
+    },
+    breakdown(body, s, l, p, unlock) {
+      const g = G(s.s); let shown = 1; const n = g.breakdown.parts.length;
+      function draw() {
+        body.innerHTML = `<h2>Phân tích câu mẫu</h2><p class="muted">Bấm “Hiện phần tiếp theo” để xem từng thành phần và vai trò của nó.</p>
+          <div class="bd-wrap">${App.breakdownHTML(g, shown)} ${App.say(g.breakdown.zh)} ${App.saySlow(g.breakdown.zh)}</div>
+          <ol class="bd-steps">${g.breakdown.parts.slice(0, shown).map(([t, r, note]) => `<li><span class="chip role-${window.ROLES[r].c}"><small>${esc(window.ROLES[r].vi)}</small><b lang="zh-Hant-TW">${esc(t)}</b></span><p>${esc(note)}</p></li>`).join('')}</ol>
+          ${shown < n ? '<button class="btn" data-more>Hiện phần tiếp theo</button>' : App.tr(g.breakdown.vi) + `<h4>Lỗi hay gặp</h4><ul class="pitfalls">${g.pitfalls.map(x => `<li lang="zh-Hant-TW">${esc(x)}</li>`).join('')}</ul>`}`;
+        if (shown >= n) { s.unlocked = true; unlock(); }
+      }
+      draw();
+      body.onclick = ev => { if (ev.target.closest('[data-more]')) { shown++; draw(); } else { const b = ev.target.closest('[data-bd]'); if (b && +b.dataset.bd >= shown) { shown = +b.dataset.bd + 1; draw(); } } };
+    },
+    examples(body, s, l, p, unlock) {
+      const g = G(s.s); s.unlocked = true; unlock();
+      const groups = [1, 2, 3].map(lv => [lv, g.examples.filter(e => e.lv === lv)]).filter(x => x[1].length);
+      body.innerHTML = `<h2>Ví dụ từ dễ đến khó</h2><p class="muted">Nghe từng câu, che bản dịch (nút “Bản dịch” ở trên) để tự kiểm tra.</p>
+        ${groups.map(([lv, ex]) => `<h4>${['', 'Đơn giản', 'Trung bình', 'Nâng cao'][lv]}</h4><div class="ex-list">${ex.map(e => App.exampleRow(e)).join('')}</div>`).join('')}
+        <div class="notice">Sau bước này cấu trúc <b lang="zh-Hant-TW">${esc(g.zh)}</b> được tính là đã học, và các bài ghép câu, gõ câu với cấu trúc này sẽ mở ra.</div>`;
+    },
+    vocab(body, s, l, p, unlock) {
+      s.unlocked = true; unlock();
+      let hide = false; try { hide = localStorage.getItem('tocfl-tw-hide-mastered') === '1'; } catch (e) { /* bỏ qua */ }
+      const words = l.vocab.map(v => v[0]);
+      const draw = () => {
+        const n = words.filter(w => C.SRS.isMastered(w)).length;
+        body.innerHTML = `<h2>Từ vựng của bài</h2>
+          <p class="muted">Các từ chưa thuộc sẽ được thêm vào thẻ ôn tập khi bạn bấm Tiếp tục. Từ nào đã thuộc, bấm “Đánh dấu đã thuộc” để bỏ qua: từ đó sẽ không xuất hiện trong ôn tập nữa.</p>
+          <div class="row gap wrap vocab-tools"><span class="small"><b>${n}/${words.length}</b> từ đã thuộc</span>
+            <button class="btn sm" data-all="1" ${n === words.length ? 'disabled' : ''}>Tôi đã thuộc cả bài</button>
+            ${n ? `<button class="btn sm ghost" data-all="0">Bỏ đánh dấu cả bài</button><label class="check small"><input type="checkbox" id="hideM" ${hide ? 'checked' : ''}> Ẩn từ đã thuộc</label>` : ''}</div>
+          ${n === words.length ? '<div class="notice">Bạn đã thuộc toàn bộ từ của bài. Có thể bấm Tiếp tục để sang phần luyện câu.</div>' : ''}
+          <div class="vocab-grid${hide ? ' hide-mastered' : ''}">${l.vocab.map(v => App.vocabCard(v[0], v[1], v[2], v[3])).join('')}</div>`;
+      };
+      draw();
+      body.onclick = ev => { const b = ev.target.closest('[data-all]'); if (b) { App.setMastered(words, b.dataset.all === '1'); draw(); } };
+      body.onchange = ev => { if (ev.target.id === 'hideM') { hide = ev.target.checked; try { localStorage.setItem('tocfl-tw-hide-mastered', hide ? '1' : '0'); } catch (e) { /* bỏ qua */ } $('.vocab-grid', body).classList.toggle('hide-mastered', hide); } };
+      App.onMasterChange = () => { if (document.body.contains(body)) draw(); };
+    },
+    order(body, s, l, p, unlock) {
+      const ex = l.order[s.k]; const id = `${l.id}:o${s.k}`;
+      const prev = p.results[id];
+      const hint = App.hintLevel(ex.s, s.k);
+      body.innerHTML = `<div class="ex-box"></div>${hintBadge(hint)}`;
+      App.mountOrder($('.ex-box', body), ex, {
+        hint,
+        onResult(ok, res, hintUsed, tries, user) {
+          App.exResult(id, ok);
+          if (tries === 1) App.recordAttempt(ex.s, ok, hintUsed);
+          if (!ok && tries === 1) { App.logError({ kind: 'order', ref: id, sid: ex.s, lesson: l.id, user, correct: res.target.join(''), cats: res.cats, msgs: res.issues.map(i => i.msg) }); p.errors = (p.errors || []).concat(id); }
+          if (ok) { p.results[id] = p.results[id] || (tries === 1 ? 'ok' : 'retry'); s.unlocked = true; unlock(); if (tries === 1 && App.addXP) App.addXP(10, body); }
+          S.save();
+        },
+        onReveal() { p.results[id] = p.results[id] || 'shown'; s.unlocked = true; unlock(); S.save(); }
+      });
+      if (prev) { s.unlocked = true; unlock(); }
+    },
+    type(body, s, l, p, unlock) {
+      const ex = l.type[s.k]; const id = `${l.id}:t${s.k}`;
+      const hint = App.hintLevel(ex.s, s.k);
+      body.innerHTML = `<div class="ex-box"></div>${hintBadge(hint)}`;
+      App.mountTyping($('.ex-box', body), ex, {
+        hint,
+        onResult(ok, res, hintUsed, tries, user) {
+          App.exResult(id, ok);
+          if (tries === 1) App.recordAttempt(ex.s, ok, hintUsed);
+          if (!ok && tries === 1) { App.logError({ kind: 'type', ref: id, sid: ex.s, lesson: l.id, user, correct: res.answer, cats: res.cats, msgs: res.issues.map(i => i.msg) }); p.errors = (p.errors || []).concat(id); }
+          if (ok) { p.results[id] = p.results[id] || (tries === 1 ? 'ok' : 'retry'); s.unlocked = true; unlock(); if (tries === 1 && App.addXP) App.addXP(10, body); if (res.cats.includes('tone')) App.logError({ kind: 'tone', ref: id + ':tone', sid: ex.s, lesson: l.id, user, correct: res.answer, cats: ['tone'], msgs: res.issues.map(i => i.msg) }); }
+          S.save();
+        },
+        onReveal() { p.results[id] = p.results[id] || 'shown'; s.unlocked = true; unlock(); S.save(); }
+      });
+      if (p.results[id]) { s.unlocked = true; unlock(); }
+    },
+    create(body, s, l, p, unlock) {
+      const names = l.structures.map(id => `<span lang="zh-Hant-TW">${esc(G(id).zh)}</span>`).join(' và ');
+      body.innerHTML = `<h2>Tự đặt câu mới</h2>
+        <p class="lead">${esc(l.create.prompt)}</p>
+        <p class="muted small">Hãy tự viết, không nhìn lại ví dụ. Bạn có thể dùng bộ gõ pinyin bên dưới hoặc bộ gõ tiếng Hoa của máy. Cấu trúc cần dùng: ${names}.</p>
+        <label class="sr" for="createIn">Câu của bạn</label>
+        <textarea id="createIn" class="zh-input area" lang="zh-Hant-TW" rows="3" placeholder="Viết 1–2 câu, mỗi câu kết thúc bằng 。"></textarea>
+        <div class="row gap wrap"><button class="btn primary" data-act="check">Kiểm tra</button><button class="btn ai-only" data-act="ai" ${Gr.AI.mode() ? '' : 'hidden'}>Nhờ Claude chữa</button><button class="btn ghost" data-act="structure">Xem lại cấu trúc</button></div>
+        <div class="feedback" aria-live="polite"></div>
+        <div class="models" hidden><h4>Câu tham khảo</h4>${l.create.models.map(m => `<div class="ex-row"><div class="ex-main">${App.zh(m)}</div><div class="ex-act">${App.say(m)}</div></div>`).join('')}
+          <div class="selfcheck"><h4>Tự đánh giá</h4><label><input type="checkbox" class="sc"> Câu của tôi đúng công thức đã học</label><label><input type="checkbox" class="sc"> Tôi tự nghĩ nội dung, không chép ví dụ</label><label><input type="checkbox" class="sc"> Tôi đọc to câu của mình được</label></div></div>`;
+      const ta = $('#createIn', body); App.mountIME(ta, {});
+      const prev = (S.state.created || []).filter(c => c.lesson === l.id).slice(-1)[0];
+      if (prev) { ta.value = prev.text; s.unlocked = true; unlock(); }
+      body.onclick = async ev => {
+        const a = ev.target.closest('[data-act]'); if (!a) return;
+        if (a.dataset.act === 'structure') return App.showStructure(l.structures[0]);
+        const text = ta.value.trim(); const fb = $('.feedback', body);
+        if (!text) { fb.innerHTML = '<div class="fb info">Hãy viết ít nhất một câu.</div>'; return; }
+        if (a.dataset.act === 'check') {
+          const sentences = text.split(/(?<=[。！？!?])/).map(x => x.trim()).filter(Boolean);
+          const results = sentences.map(se => ({ se, r: Gr.checkFree(se, l.structures, l.create.models) }));
+          fb.innerHTML = results.map(({ se, r }) => {
+            const errs = r.issues.filter(i => i.cat !== 'note');
+            return `<div class="fb ${errs.length ? 'bad' : 'ok'}">${icon(errs.length ? 'x' : 'check')}<div>${App.zh(se)}
+              ${r.passed.length ? `<p class="small">Đã dùng đúng khung: ${r.passed.map(g => `<b lang="zh-Hant-TW">${esc(g.zh)}</b>`).join(', ')}.</p>` : ''}
+              ${r.issues.length ? `<ul class="issues">${r.issues.map(i => `<li><span class="cat cat-${i.cat}">${esc(Gr.CAT[i.cat])}</span> ${esc(i.msg)}</li>`).join('')}</ul>` : '<p class="small">Không phát hiện lỗi theo các quy tắc tự động.</p>'}
+              ${r.unknown.length ? `<p class="small muted">Có từ ngoài từ điển khóa học (${r.unknown.map(esc).join('、')}), nên phần chấm tự động chỉ kiểm tra cấu trúc và các lỗi thường gặp. ${Gr.AI.mode() ? 'Bấm “Nhờ Claude chữa” để được chấm kỹ hơn.' : ''}</p>` : ''}</div></div>`;
+          }).join('') + `<p class="muted small">Bộ chấm tự động kiểm tra khung cấu trúc và các lỗi phổ biến của người Việt; nó không thay được giáo viên. ${Gr.AI.mode() ? '' : 'Muốn chấm kỹ về độ tự nhiên, hãy bật chức năng AI trong Cài đặt.'}</p>`;
+          const anyErr = results.some(x => x.r.issues.some(i => i.cat !== 'note'));
+          l.structures.forEach(sid => App.recordAttempt(sid, !anyErr, false));
+          if (anyErr) App.logError({ kind: 'free', ref: 'free:' + l.id + ':' + C.uid(), sid: l.structures[0], lesson: l.id, user: text, correct: '', cats: Array.from(new Set(results.flatMap(x => x.r.issues.map(i => i.cat)).filter(c => c !== 'note'))), msgs: results.flatMap(x => x.r.issues.map(i => i.msg)) });
+          S.state.created = (S.state.created || []).concat({ lesson: l.id, s: l.structures, text, t: Date.now(), ok: !anyErr }).slice(-200);
+          S.save(); $('.models', body).hidden = false; s.unlocked = true; unlock();
+        } else if (a.dataset.act === 'ai') {
+          App.aiReview(fb, { text, task: l.create.prompt, level: l.level, kind: 'câu', structures: l.structures.map(id => G(id).zh).join(', ') });
+          $('.models', body).hidden = false; s.unlocked = true; unlock();
+        }
+      };
+    },
+    summary(body, s, l, p) {
+      p.done = true; p.doneAt = p.doneAt || Date.now(); S.save();
+      const ids = l.order.map((o, k) => `${l.id}:o${k}`).concat(l.type.map((o, k) => `${l.id}:t${k}`));
+      const okFirst = ids.filter(id => p.results[id] === 'ok').length;
+      const errs = S.state.errors.filter(e => e.lesson === l.id && !e.resolved);
+      const cats = {}; errs.forEach(e => (e.cats || []).forEach(c => { if (c !== 'note') cats[c] = (cats[c] || 0) + 1; }));
+      const idx = window.LESSONS.indexOf(l); const nxt = window.LESSONS[idx + 1];
+      body.innerHTML = `<h2>Tổng kết bài</h2>
+        <div class="stats"><div class="stat"><b>${okFirst}<small>/${ids.length}</small></b><span>Đúng ngay lần đầu</span></div>${l.structures.map(id => `<div class="stat"><b>${App.mastery(id)}%</b><span lang="zh-Hant-TW">${esc(G(id).zh)}</span></div>`).join('')}</div>
+        ${Object.keys(cats).length ? `<h4>Lỗi trong bài này</h4><div class="chips">${Object.entries(cats).map(([c, n]) => `<span class="cat cat-${c}">${Gr.CAT[c]}: ${n}</span>`).join('')}</div><p class="muted small">Các câu sai đã được lưu vào Sổ lỗi và sẽ xuất hiện trong buổi ôn tập.</p>` : '<p>Bạn không mắc lỗi nào ở lần làm đầu tiên. Rất tốt!</p>'}
+        <div class="row gap wrap">${errs.length ? `<a class="btn primary" href="#review">Ôn lại lỗi của bài (${errs.length})</a>` : ''}${nxt ? `<a class="btn ${errs.length ? '' : 'primary'}" href="#lesson-${nxt.id}">Bài tiếp theo: ${esc(nxt.title)}</a>` : ''}<a class="btn ghost" href="#path">Về lộ trình</a></div>`;
+    }
+  };
+  function hintBadge(h) { return `<p class="muted small hint-lv">Mức gợi ý: ${['không gợi ý', 'gợi ý khi cần', 'có khung câu', 'đầy đủ'][h]}. Gợi ý giảm dần khi bạn làm đúng nhiều hơn.</p>`; }
+
+  App.vocabCard = (w, ex, exVi, note) => {
+    const e = C.lookup(w) || { py: '', vi: '' };
+    const tw = window.CHECKS.MAINLAND.find(m => m[1] === w || m[1].split(' / ').includes(w));
+    return `<div class="vcard${C.SRS.isMastered(w) ? ' mastered' : ''}" data-w="${esc(w)}">${App.pic ? App.pic(w, 'md') : ''}<div class="v-top"><span class="v-w" lang="zh-Hant-TW">${esc(w)}</span>${App.say(w)}</div>
+      <div class="v-py">${esc(e.py)} <span class="zy" lang="zh-Hant-TW">${esc(C.toZhuyin(e.py))}</span></div><div class="v-vi">${esc(e.vi)}</div>
+      ${ex ? `<div class="v-ex">${App.zh(ex)}${App.tr(exVi)}</div>` : ''}${note ? `<p class="v-note">${esc(note)}</p>` : ''}${tw ? `<p class="v-note tw">Đài Loan: <b lang="zh-Hant-TW">${esc(tw[1])}</b> · Đại lục: <span lang="zh-Hant-TW">${esc(tw[0])}</span></p>` : ''}<div class="v-foot">${App.masterBtn(w, true)}</div></div>`;
+  };
+
+  /* ---------- AI chữa bài ---------- */
+  App.aiReview = async (fb, o, onDone) => {
+    const holder = document.createElement('div'); holder.className = 'ai-box'; holder.innerHTML = `<p class="muted">Claude đang chữa bài…</p>`;
+    fb.appendChild(holder);
+    try {
+      const r = await Gr.AI.review(o);
+      holder.innerHTML = App.renderAI(o.text, r);
+      if (r.edits.length) App.logError({ kind: 'ai', ref: 'ai:' + C.uid(), sid: '', lesson: '', user: o.text, correct: r.corrected, cats: Array.from(new Set(r.edits.map(e => e.category))), msgs: r.edits.map(e => `${e.original} → ${e.corrected}: ${e.explain}`) });
+      onDone && onDone(r);
+    } catch (e) {
+      holder.innerHTML = `<div class="fb info">Không gọi được Claude (${esc(e.message === 'no-ai' ? 'chưa bật' : e.code || e.message || 'lỗi')}). Phần chấm theo quy tắc ở trên vẫn dùng được.</div>`;
+    }
+  };
+  App.renderAI = (text, r) => {
+    let marked = esc(text);
+    r.edits.forEach((e, i) => { const o = esc(e.original); if (o && marked.includes(o)) marked = marked.replace(o, `<mark class="m-${esc(e.category)}" title="${esc(e.explain)}">${o}<sup>${i + 1}</sup></mark>`); });
+    const sc = r.scores || {}; const names = { grammar: 'Ngữ pháp', word: 'Chọn từ', order: 'Trật tự câu', natural: 'Độ tự nhiên', register: 'Hợp ngữ cảnh' };
+    return `<div class="ai-res"><h4>Claude chữa bài <span class="muted small ai-label">${esc(Gr.AI.label())}</span></h4>
+      <div class="scores">${Object.keys(names).map(k => `<span class="score"><small>${names[k]}</small><b>${sc[k] ?? '–'}<small>/5</small></b></span>`).join('')}</div>
+      <p>${esc(r.overall)}</p>
+      <div class="orig"><span class="muted small">Bài gốc (phần cần sửa được đánh dấu)</span><p class="zh-line" lang="zh-Hant-TW">${marked}</p></div>
+      ${r.edits.length ? `<ol class="edits">${r.edits.map(e => `<li><span class="cat cat-${esc(e.category)}">${esc(Gr.CAT[e.category] || e.category)}</span> <s lang="zh-Hant-TW">${esc(e.original)}</s> → <b lang="zh-Hant-TW">${esc(e.corrected)}</b><p class="small">${esc(e.explain)}</p>${e.tip ? `<p class="small memo">Mẹo: ${esc(e.tip)}</p>` : ''}</li>`).join('')}</ol>` : '<p>Không có lỗi cần sửa.</p>'}
+      ${r.corrected ? `<div class="corr"><span class="muted small">Bản đã sửa</span>${App.zh(r.corrected)} ${App.say(r.corrected)}</div>` : ''}</div>`;
+  };
+
+  /* ---------- Khởi động ---------- */
+  App.start = () => {
+    C.loadLexicon(window.LEXICON_TEXT);
+    if (App.initTopics) App.initTopics();
+    S.load();
+    shell();
+    C.Speech.init();
+    Gr.AI.init();
+    S.listeners.push(kind => { paintToggles(); if (kind === 'remote') route(); });
+    S.connectRemote().then(() => { if (App.startSync) App.startSync(); });
+    window.addEventListener('hashchange', route);
+    route();
+  };
+})();
+

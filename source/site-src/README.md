@@ -27,3 +27,7 @@ rồi mở `http://localhost:8000`.
 ## Nguồn dữ liệu
 
 Xem `data/ATTRIBUTION.md` (CVDICT, Make Me a Hanzi, hanzi-writer-data, Hanzi Writer) và giấy phép đi kèm.
+
+## Mã nguồn
+
+Thư mục `source/` chứa mã nguồn (`js/`, `css/`, `index.html`). Sau khi sửa, chạy `node source/tools/build.js` rồi chép nội dung `source/dist/site/` ra thư mục gốc của kho.

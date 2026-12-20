@@ -225,7 +225,7 @@
   function freshState() {
     return {
       v: 1, updatedAt: 0,
-      settings: { ann: 'pinyin', showTrans: true, hints: 'auto', rate: 0.9, voiceURI: '', ai: true, claudeVoice: false, theme: '' },
+      settings: { ann: 'pinyin', showTrans: true, hints: 'auto', rate: 0.9, voiceURI: '', ai: true, claudeVoice: false, en: true, theme: '' },
       lessons: {}, structures: {}, vocab: {}, errors: [], ex: {}, listening: {}, reading: {}, writing: {}, created: [],
       notebooks: [{ id: 'nb-main', name: 'Sổ tay của tôi', words: [] }], history: [], wordInfo: {}, aiCache: {},
       last: null, days: {}

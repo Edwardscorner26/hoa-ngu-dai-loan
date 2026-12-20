@@ -24,10 +24,17 @@
         push(D.byW, c[0], i); if (c[1]) push(D.byS, c[1], i);
       }
       D.ready = true;
+      if (C.Store.state.settings.en !== false) return D.loadEn();
     }).catch(e => { D.error = location.protocol === 'file:' ? 'Từ điển cần được mở qua máy chủ web (xem README) hoặc trên claude.ai.' : 'Không tải được dữ liệu từ điển (' + e.message + ').'; D.loading = null; throw e; });
     return D.loading;
   };
   function push(map, k, v) { const a = map.get(k); if (a) a.push(v); else map.set(k, [v]); }
+  // Nghĩa tiếng Anh (CC-CEDICT), mỗi dòng ứng với một mục từ của dict.txt
+  D.E = null; D.enLoading = null;
+  D.loadEn = () => D.E ? Promise.resolve(D.E) : (D.enLoading = D.enLoading || getText('en.txt').then(t => { D.E = t.split('\n'); return D.E; }).catch(() => { D.enLoading = null; return null; }));
+  D.enSenses = i => !D.E || !D.E[i] ? [] : D.E[i].split('/').map(s => s.trim()).filter(s => s && !/^CL:/.test(s));
+  D.enShort = i => { const s = D.enSenses(i).filter(x => !/^(variant of|old variant of|see |also pr\.|also written)/.test(x)); let t = s.slice(0, 2).join('; '); return t.length > 80 ? t.slice(0, 77).replace(/\s+\S*$/, '') + '…' : t; };
+  D.enFor = w => { if (!D.E) return ''; const ix = (D.byW.get(w) || []); return ix.length ? D.enShort(ix[0]) : ''; };
   D.loadChars = () => D.chars ? Promise.resolve(D.chars) : getText('chars.json').then(t => (D.chars = JSON.parse(t)));
   D.strokeData = ch => {
     const n = 's' + String(ch.codePointAt(0) % 64).padStart(2, '0');
@@ -141,6 +148,17 @@
       }
       sc.sort((a, b) => b[1] - a[1] || byRank(a[0], b[0]));
       if (sc.length) secs.push({ title: 'Theo nghĩa tiếng Việt', items: sc.slice(0, 80).map(x => x[0]), kind: 'vi' });
+    }
+    // Nghĩa tiếng Anh (chỉ khi gõ chữ Latin không dấu)
+    if (D.E && ql.length >= 2 && /^[a-z][a-z '\-]*$/.test(ql)) {
+      const sc = []; const re = new RegExp('(^|[\\s/;,(])' + ql.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[\\s/;,)])');
+      for (let i = 0; i < D.E.length; i++) {
+        const m = D.E[i]; if (!m) continue; const ml = m.toLowerCase(); if (!ml.includes(ql) || !re.test(ml)) continue;
+        let s = 1; for (const part of ml.split('/')) { const p = part.trim().replace(/^\([^)]*\)\s*/, '').replace(/^to /, ''); if (p === ql || p === 'to ' + ql) { s = 3; break; } if (p.startsWith(ql + ' ')) s = Math.max(s, 2); }
+        sc.push([i, s]);
+      }
+      sc.sort((a, b) => b[1] - a[1] || byRank(a[0], b[0]));
+      if (sc.length) secs.push({ title: 'Theo nghĩa tiếng Anh', items: sc.slice(0, 60).map(x => x[0]), kind: 'en' });
     }
     if (VI.test(q)) secs.sort((a, b) => ['vi', 'hv', 'py'].indexOf(a.kind) - ['vi', 'hv', 'py'].indexOf(b.kind));
     out.sections = secs;

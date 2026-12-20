@@ -133,7 +133,7 @@
         else { combo = 0; b.classList.add('wrongopt'); missed.push(w); C.SRS.card(w); C.SRS.grade(w, 0); }
         S.save();
         const x = info(w);
-        $('.g-fb', box).innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}">${A.pic(w, 'sm')}<div><b lang="zh-Hant-TW">${esc(w)}</b> <span class="d-py">${esc(x.py)}</span> · ${esc(x.vi)} ${A.say(w)}${ok ? '' : '<p class="small">Từ này đã được thêm vào thẻ ôn tập.</p>'}</div></div><div class="row center"><button class="btn primary" id="gNext">${k < qs.length - 1 ? 'Câu tiếp' : 'Xem kết quả'} ${icon('next')}</button></div>`;
+        $('.g-fb', box).innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}">${A.pic(w, 'sm')}<div><b lang="zh-Hant-TW">${esc(w)}</b> <span class="d-py">${esc(x.py)}</span> · ${esc(x.vi)}${A.en(w, true)} ${A.say(w)}${ok ? '' : '<p class="small">Từ này đã được thêm vào thẻ ôn tập.</p>'}</div></div><div class="row center"><button class="btn primary" id="gNext">${k < qs.length - 1 ? 'Câu tiếp' : 'Xem kết quả'} ${icon('next')}</button></div>`;
         $('#gNext').onclick = () => { k++; delete box.dataset.lock; next(); }; $('#gNext').focus();
       };
     }

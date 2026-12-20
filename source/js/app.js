@@ -26,6 +26,9 @@
   /* ---------- Hiển thị chữ Hán ---------- */
   App.zh = (text, o) => { o = o || {}; return `<span class="zh${o.big ? ' big' : ''}${o.cls ? ' ' + o.cls : ''}" lang="zh-Hant-TW">${C.ruby(text, { gloss: o.gloss })}</span>`; };
   App.tr = (vi, o) => vi ? `<p class="tr${o && o.inline ? ' inline' : ''}" title="Nhấn để hiện/ẩn bản dịch">${esc(vi)}</p>` : '';
+  // Nghĩa tiếng Anh (phụ, ẩn được trong Cài đặt)
+  App.enOf = w => (window.LEX_EN && window.LEX_EN[w]) || (window.Dict && window.Dict.enFor ? window.Dict.enFor(w) : '');
+  App.en = (w, inline) => { const t = App.enOf(w); return t ? (inline ? ` <span class="en" lang="en">${esc(t)}</span>` : `<div class="en v-en" lang="en">${esc(t)}</div>`) : ''; };
   App.say = (text, label) => `<button class="say" type="button" data-say="${esc(text)}" ${C.Speech.available() ? '' : 'disabled'} aria-label="Nghe">${icon('play')}${label ? `<span>${label}</span>` : ''}</button>`;
   App.saySlow = text => `<button class="say slow" type="button" data-say="${esc(text)}" data-rate="0.6" ${C.Speech.available() ? '' : 'disabled'} aria-label="Nghe chậm">${icon('slow')}<span>Chậm</span></button>`;
   function icon(n) {
@@ -419,7 +422,7 @@
     $('#annBtn').innerHTML = `<span class="muted">Phiên âm:</span> ${lab}`;
     $('#trBtn').innerHTML = `Dịch: ${s.showTrans ? 'hiện' : 'ẩn'}`;
     document.body.classList.toggle('hide-tr', !s.showTrans);
-    document.body.classList.toggle('hide-rt', s.ann === 'none');
+    document.body.classList.toggle('hide-rt', s.ann === 'none'); document.body.classList.toggle('hide-en', s.en === false);
     const st = $('#syncSt'); if (st) st.textContent = App.syncLabel ? App.syncLabel() : 'Lưu trên trình duyệt này';
   }
   App.paintToggles = paintToggles;
@@ -700,7 +703,7 @@
     const e = C.lookup(w) || { py: '', vi: '' };
     const tw = window.CHECKS.MAINLAND.find(m => m[1] === w || m[1].split(' / ').includes(w));
     return `<div class="vcard${C.SRS.isMastered(w) ? ' mastered' : ''}" data-w="${esc(w)}">${App.pic ? App.pic(w, 'md') : ''}<div class="v-top"><span class="v-w" lang="zh-Hant-TW">${esc(w)}</span>${App.say(w)}</div>
-      <div class="v-py">${esc(e.py)} <span class="zy" lang="zh-Hant-TW">${esc(C.toZhuyin(e.py))}</span></div><div class="v-vi">${esc(e.vi)}</div>
+      <div class="v-py">${esc(e.py)} <span class="zy" lang="zh-Hant-TW">${esc(C.toZhuyin(e.py))}</span></div><div class="v-vi">${esc(e.vi)}</div>${App.en(w)}
       ${ex ? `<div class="v-ex">${App.zh(ex)}${App.tr(exVi)}</div>` : ''}${note ? `<p class="v-note">${esc(note)}</p>` : ''}${tw ? `<p class="v-note tw">Đài Loan: <b lang="zh-Hant-TW">${esc(tw[1])}</b> · Đại lục: <span lang="zh-Hant-TW">${esc(tw[0])}</span></p>` : ''}<div class="v-foot">${App.masterBtn(w, true)}</div></div>`;
   };
 

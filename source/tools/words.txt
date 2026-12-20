@@ -1,0 +1,2535 @@
+我|wǒ
+你|nǐ
+您|nín
+他|tā
+她|tā
+它|tā
+我們|wǒ mén
+你們|nǐ mén
+他們|tā mén
+她們|tā mén
+們|mén
+是|shì
+不|bù
+不是|bú shì
+的|de
+了|le
+嗎|ma
+吧|ba
+啊|a
+很|hěn
+也|yě
+都|dōu
+在|zài
+再|zài
+有|yǒu
+沒|méi
+沒有|méi yǒu
+這|zhè
+那|nà
+這個|zhè ge
+那個|nà ge
+哪|nǎ
+哪裡|nǎ lǐ
+誰|shéi
+什麼|shén me
+怎麼|zěn me
+怎麼樣|zěn me yàng
+為什麼|wèi shén me
+幾|jǐ
+多少|duō shǎo
+叫|jiào
+姓|xìng
+名字|míng zì
+好|hǎo
+好的|hǎo de
+謝謝|xiè xie
+歡迎|huān yíng
+請|qǐng
+對|duì
+人|rén
+越南|yuè nán
+越南人|yuè nán rén
+台灣|tái wān
+臺灣|tái wān
+台灣人|tái wān rén
+台語|tái yǔ
+台北|tái běi
+台中|tái zhōng
+台南|tái nán
+新竹|xīn zhú
+墾丁|kěn dīng
+士林|shì lín
+安平|ān píng
+阮|ruǎn
+阮明|ruǎn míng
+林|lín
+陳|chén
+王|wáng
+張|zhāng
+明|míng
+阿明|ā míng
+美玲|měi líng
+小姐|xiǎo jiě
+先生|xiān shēng
+林小姐|lín xiǎo jiě
+林先生|lín xiān shēng
+經理|jīng lǐ
+林經理|lín jīng lǐ
+王經理|wáng jīng lǐ
+工程師|gōng chéng shī
+張工程師|zhāng gōng chéng shī
+學生|xué shēng
+老師|lǎo shī
+同事|tóng shì
+新同事|xīn tóng shì
+業務|yè wù
+主管|zhǔ guǎn
+學長|xué zhǎng
+教授|jiào shòu
+陳教授|chén jiào shòu
+朋友|péng yǒu
+客戶|kè hù
+採購|cǎi gòu
+主持人|zhǔ chí rén
+主播|zhǔ bō
+醫生|yī shēng
+業者|yè zhě
+專家|zhuān jiā
+政府|zhèng fǔ
+經濟部|jīng jì bù
+能源署|néng yuán shǔ
+本報訊|běn bào xùn
+一|yī
+二|èr
+兩|liǎng
+三|sān
+四|sì
+五|wǔ
+六|liù
+七|qī
+八|bā
+九|jiǔ
+十|shí
+百|bǎi
+千|qiān
+萬|wàn
+半|bàn
+第|dì
+第一次|dì yī cì
+百分之|bǎi fēn zhī
+點|diǎn
+個|ge
+位|wèi
+台|tái
+支|zhī
+本|běn
+份|fèn
+顆|kē
+杯|bēi
+部|bù
+家|jiā
+間|jiān
+件|jiàn
+次|cì
+種|zhǒng
+批|pī
+趟|tàng
+頓|dùn
+款|kuǎn
+條|tiáo
+天|tiān
+年|nián
+月|yuè
+週|zhōu
+號|hào
+度|dù
+今天|jīn tiān
+明天|míng tiān
+昨天|zuó tiān
+每天|měi tiān
+早上|zǎo shàng
+上午|shàng wǔ
+中午|zhōng wǔ
+下午|xià wǔ
+晚上|wǎn shàng
+每天早上|měi tiān zǎo shàng
+現在|xiàn zài
+以前|yǐ qián
+以後|yǐ hòu
+星期|xīng qí
+星期一|xīng qí yī
+星期四|xīng qí sì
+星期五|xīng qí wǔ
+星期六|xīng qí liù
+禮拜一|lǐ bài yī
+每個星期一|měi ge xīng qí yī
+週末|zhōu mò
+上個週末|shàng ge zhōu mò
+上個月|shàng ge yuè
+下個月|xià ge yuè
+上週|shàng zhōu
+下週|xià zhōu
+本週|běn zhōu
+這週|zhè zhōu
+今年|jīn nián
+去年|qù nián
+上半年|shàng bàn nián
+夏天|xià tiān
+冬天|dōng tiān
+時間|shí jiān
+時候|shí hòu
+到時候|dào shí hòu
+時段|shí duàn
+時程|shí chéng
+近來|jìn lái
+如今|rú jīn
+下班|xià bān
+上班|shàng bān
+上課|shàng kè
+第一天|dì yī tiān
+十分鐘|shí fēn zhōng
+分鐘|fēn zhōng
+長期|cháng qí
+短期|duǎn qí
+同期|tóng qí
+保固期|bǎo gù qí
+去|qù
+來|lái
+到|dào
+回|huí
+看|kàn
+聽|tīng
+說|shuō
+講|jiǎng
+寫|xiě
+讀|dú
+吃|chī
+喝|hē
+吃飯|chī fàn
+飯|fàn
+睡覺|shuì jiào
+買|mǎi
+賣|mài
+做|zuò
+作|zuò
+工作|gōng zuò
+學|xué
+學習|xué xí
+用|yòng
+想|xiǎng
+要|yào
+會|huì
+能|néng
+可以|kě yǐ
+知道|zhī dào
+覺得|jué de
+認為|rèn wéi
+喜歡|xǐ huān
+見|jiàn
+見面|jiàn miàn
+走|zǒu
+走走|zǒu zǒu
+跑|pǎo
+開|kāi
+開車|kāi chē
+騎|qí
+坐|zuò
+住|zhù
+放|fàng
+給|gěi
+寄|jì
+寄給|jì gěi
+寄出去|jì chū qù
+傳|chuán
+等|děng
+找|zhǎo
+問|wèn
+回覆|huí fù
+休息|xiū xí
+請假|qǐng jià
+生病|shēng bìng
+加班|jiā bān
+遲到|chí dào
+開會|kāi huì
+吃了|chī le
+去了|qù le
+很忙|hěn máng
+忙|máng
+累|lèi
+熱|rè
+冷|lěng
+貴|guì
+便宜|pián yí
+好吃|hǎo chī
+好看|hǎo kàn
+快|kuài
+慢|màn
+大|dà
+小|xiǎo
+多|duō
+少|shǎo
+高|gāo
+低|dī
+長|cháng
+短|duǎn
+新|xīn
+舊|jiù
+真|zhēn
+太|tài
+太好了|tài hǎo le
+非常|fēi cháng
+比較|bǐ jiào
+有點|yǒu diǎn
+更|gèng
+最|zuì
+真的|zhēn de
+開心|kāi xīn
+漂亮|piào liàng
+清楚|qīng chǔ
+流利|liú lì
+方便|fāng biàn
+方便嗎|fāng biàn ma
+安靜|ān jìng
+特別|tè bié
+有名|yǒu míng
+有意思|yǒu yì sī
+重要|zhòng yào
+容易|róng yì
+難|nán
+近|jìn
+遠|yuǎn
+孤單|gū dān
+熱情|rè qíng
+穩定|wěn dìng
+異常|yì cháng
+正常|zhèng cháng
+正確|zhèng què
+明顯|míng xiǎn
+天氣|tiān qì
+咖啡|kā fēi
+咖啡店|kā fēi diàn
+牛肉麵|niú ròu miàn
+臭豆腐|chòu dòu fǔ
+小吃|xiǎo chī
+夜市|yè shì
+士林夜市|shì lín yè shì
+老街|lǎo jiē
+味道|wèi dào
+電影|diàn yǐng
+海|hǎi
+店|diàn
+公司|gōng sī
+會議室|huì yì shì
+辦公室|bàn gōng shì
+工廠|gōng chǎng
+桌上|zhuō shàng
+旁邊|páng biān
+門|mén
+水|shuǐ
+手機|shǒu jī
+電腦|diàn nǎo
+新電腦|xīn diàn nǎo
+中文|zhōng wén
+中文字|zhōng wén zì
+字|zì
+寫字|xiě zì
+說中文|shuō zhōng wén
+說話|shuō huà
+捷運|jié yùn
+捷運站|jié yùn zhàn
+出口|chū kǒu
+公車|gōng chē
+機車|jī chē
+電動機車|diàn dòng jī chē
+交通工具|jiāo tōng gōng jù
+馬路|mǎ lù
+大馬路|dà mǎ lù
+左轉|zuǒ zhuǎn
+直行|zhí xíng
+紅燈|hóng dēng
+機車待轉區|jī chē dài zhuǎn qū
+規定|guī dìng
+比如說|bǐ rú shuō
+另外|lìng wài
+環保|huán bǎo
+意識|yì shì
+補助|bǔ zhù
+鼓勵|gǔ lì
+年紀|nián jì
+地方|dì fāng
+下雨|xià yǔ
+雷陣雨|léi zhèn yǔ
+颱風|tái fēng
+塞車|sāi chē
+沒問題|méi wèn tí
+問題|wèn tí
+聽說|tīng shuō
+是的|shì de
+好啊|hǎo a
+習慣|xí guàn
+後悔|hòu huǐ
+決定|jué dìng
+抱怨|bào yuàn
+辦法|bàn fǎ
+想辦法|xiǎng bàn fǎ
+花|huā
+大錢|dà qián
+錢|qián
+養成|yǎng chéng
+改|gǎi
+改變|gǎi biàn
+不要|bú yào
+別|bié
+不同|bù tóng
+一起|yì qǐ
+然後|rán hòu
+最後|zuì hòu
+首先|shǒu xiān
+接著|jiē zhe
+先|xiān
+又|yòu
+還|hái
+還是|hái shì
+還沒|hái méi
+還沒有|hái méi yǒu
+已經|yǐ jīng
+常常|cháng cháng
+只|zhǐ
+只要|zhǐ yào
+就|jiù
+才|cái
+一定|yí dìng
+應該|yīng gāi
+可能|kě néng
+一點|yì diǎn
+一下|yí xià
+如果|rú guǒ
+因為|yīn wèi
+所以|suǒ yǐ
+雖然|suī rán
+但是|dàn shì
+但|dàn
+可是|kě shì
+不過|bú guò
+而且|ér qiě
+和|hé
+跟|gēn
+或|huò
+或許|huò xǔ
+如何|rú hé
+例如|lì rú
+其他|qí tā
+自己|zì jǐ
+大家|dà jiā
+所有|suǒ yǒu
+每|měi
+越南朋友|yuè nán péng yǒu
+把|bǎ
+被|bèi
+受到|shòu dào
+得|de
+過|guò
+著|zhe
+越|yuè
+越來越|yuè lái yuè
+隨著|suí zhe
+跟著|gēn zhe
+由於|yóu yú
+因此|yīn cǐ
+因而|yīn ér
+情況|qíng kuàng
+情況下|qíng kuàng xià
+固然|gù rán
+然而|rán ér
+與其|yǔ qí
+不如|bù rú
+寧可|níng kě
+一旦|yí dàn
+根據|gēn jù
+為了|wèi le
+建議|jiàn yì
+以|yǐ
+為準|wéi zhǔn
+作為|zuò wéi
+倒也不是|dào yě bú shì
+換言之|huàn yán zhī
+事實上|shì shí shàng
+未必|wèi bì
+並非|bìng fēi
+不僅|bù jǐn
+甚至|shèn zhì
+乃至|nǎi zhì
+無論|wú lùn
+除了|chú le
+以外|yǐ wài
+轉換成|zhuǎn huàn chéng
+變成|biàn chéng
+檔案|dǎng àn
+資料|zī liào
+報告|bào gào
+測試報告|cè shì bào gào
+主旨|zhǔ zhǐ
+副本|fù běn
+申請|shēn qǐng
+請假申請|qǐng jià shēn qǐng
+敬上|jìng shàng
+會議|huì yì
+改到|gǎi dào
+整理|zhěng lǐ
+打開|dǎ kāi
+關|guān
+關掉|guān diào
+關上|guān shàng
+掉|diào
+確認|què rèn
+數據|shù jù
+專案|zhuān àn
+進度|jìn dù
+人手|rén shǒu
+不足|bù zú
+落後|luò hòu
+有些|yǒu xiē
+活動|huó dòng
+取消|qǔ xiāo
+延後|yán hòu
+延遲|yán chí
+出貨|chū huò
+交貨|jiāo huò
+出貨時間|chū huò shí jiān
+交期|jiāo qí
+報價|bào jià
+樣品|yàng pǐn
+承認書|chéng rèn shū
+料號|liào hào
+替代料|tì dài liào
+量產|liàng chǎn
+良率|liáng lǜ
+供應商|gōng yìng shāng
+市場|shì chǎng
+需求|xū qiú
+成本|chéng běn
+價格|jià gé
+低價|dī jià
+原物料|yuán wù liào
+上漲|shàng zhǎng
+調整|tiáo zhěng
+本公司|běn gōng sī
+貴公司|guì gōng sī
+麻煩|má fán
+生產|shēng chǎn
+生產線|shēng chǎn xiàn
+停工|tíng gōng
+被迫|bèi pò
+恢復|huī fù
+港口|gǎng kǒu
+關閉|guān bì
+貨物|huò wù
+表示|biǎo shì
+指出|zhǐ chū
+預計|yù jì
+約|yuē
+大約|dà yuē
+目前|mù qián
+關於|guān yú
+目標|mù biāo
+之一|zhī yī
+經驗|jīng yàn
+態度|tài dù
+品質|pǐn zhí
+關鍵|guān jiàn
+吸引人|xī yǐn rén
+吸引|xī yǐn
+企業|qì yè
+員工|yuán gōng
+團隊|tuán duì
+成員|chéng yuán
+研發|yán fā
+研發團隊|yán fā tuán duì
+責任|zé rèn
+判斷|pàn duàn
+取代|qǔ dài
+取捨|qǔ shě
+工具|gōng jù
+疫情|yì qíng
+許多|xǔ duō
+採用|cǎi yòng
+混合辦公|hùn hé bàn gōng
+遠距|yuǎn jù
+遠距工作|yuǎn jù gōng zuò
+在家工作|zài jiā gōng zuò
+通勤|tōng qín
+通勤時間|tōng qín shí jiān
+節省|jié shěng
+溝通|gōu tōng
+溝通成本|gōu tōng chéng běn
+隨之|suí zhī
+爭論|zhēng lùn
+思考|sī kǎo
+建立|jiàn lì
+有效|yǒu xiào
+協作|xié zuò
+機制|jī zhì
+互相|hù xiāng
+信任|xìn rèn
+地點|dì diǎn
+反而|fǎn ér
+選擇題|xuǎn zé tí
+繼續|jì xù
+討論|tǎo lùn
+焦點|jiāo diǎn
+支持|zhī chí
+反對|fǎn duì
+則|zé
+擔心|dān xīn
+缺乏|quē fá
+面對面|miàn duì miàn
+交流|jiāo liú
+凝聚力|níng jù lì
+逐漸|zhú jiàn
+說法|shuō fǎ
+一定的道理|yí dìng de dào lǐ
+道理|dào lǐ
+工作性質|gōng zuò xìng zhí
+性質|xìng zhí
+硬性|yìng xìng
+解決|jiě jué
+密集|mì jí
+階段|jiē duàn
+集中|jí zhōng
+現場|xiàn chǎng
+專注|zhuān zhù
+自行|zì xíng
+安排|ān pái
+務實|wù shí
+做法|zuò fǎ
+真正|zhēn zhèng
+資訊|zī xùn
+順暢|shùn chàng
+流通|liú tōng
+得以|dé yǐ
+制度|zhì dù
+發揮|fā huī
+效果|xiào guǒ
+難以|nán yǐ
+彈性|tán xìng
+一律|yí lǜ
+另一方面|lìng yì fāng miàn
+為例|wéi lì
+撰寫|zhuàn xiě
+文件|wén jiàn
+打斷|dǎ duàn
+人工智慧|rén gōng zhì huì
+寫程式|xiě chéng shì
+程式|chéng shì
+電路圖|diàn lù tú
+產生|chǎn shēng
+憂心|yōu xīn
+苦學|kǔ xué
+專業|zhuān yè
+終將|zhōng jiāng
+機器|jī qì
+焦慮|jiāo lǜ
+理解|lǐ jiě
+若|ruò
+等同|děng tóng
+價值|jià zhí
+看得太窄|kàn de tài zhǎi
+往往|wǎng wǎng
+始於|shǐ yú
+追問|zhuī wèn
+潮濕|cháo shī
+環境|huán jìng
+運作|yùn zuò
+撐過|chēng guò
+背後|bèi hòu
+牽涉|qiān shè
+商業|shāng yè
+安全|ān quán
+使用者|shǐ yòng zhě
+同理心|tóng lǐ xīn
+單憑|dān píng
+演算法|yǎn suàn fǎ
+駕馭|jià yù
+繁瑣|fán suǒ
+參數|cān shù
+掃描|sǎo miáo
+初步|chū bù
+佈局|bù jú
+定義|dìng yì
+假設|jiǎ shè
+承擔|chéng dān
+決策|jué cè
+後果|hòu guǒ
+分工|fēn gōng
+應有|yīng yǒu
+位置|wèi zhì
+時代|shí dài
+令人|lìng rén
+驚訝|jīng yà
+重心|zhòng xīn
+競爭力|jìng zhēng lì
+助手|zhù shǒu
+標準答案|biāo zhǔn dá àn
+答案|dá àn
+及早|jí zǎo
+電|diàn
+電源|diàn yuán
+電壓|diàn yā
+電流|diàn liú
+電阻|diàn zǔ
+電阻值|diàn zǔ zhí
+電容|diàn róng
+電感|diàn gǎn
+電路|diàn lù
+電路板|diàn lù bǎn
+功率|gōng lǜ
+功率元件|gōng lǜ yuán jiàn
+元件|yuán jiàn
+零件|líng jiàn
+直流電|zhí liú diàn
+交流電|jiāo liú diàn
+電能|diàn néng
+光能|guāng néng
+高電壓|gāo diàn yā
+低電壓|dī diàn yā
+伏特|fú tè
+逆變器|nì biàn qì
+變頻器|biàn pín qì
+轉換器|zhuǎn huàn qì
+降壓轉換器|jiàng yā zhuǎn huàn qì
+升壓轉換器|shēng yā zhuǎn huàn qì
+整流器|zhěng liú qì
+變壓器|biàn yā qì
+電源供應器|diàn yuán gōng yìng qì
+交換式電源|jiāo huàn shì diàn yuán
+功率因數校正|gōng lǜ yīn shù jiào zhèng
+隔離|gé lí
+充電器|chōng diàn qì
+電池|diàn chí
+太陽能|tài yáng néng
+太陽能板|tài yáng néng bǎn
+太陽能發電|tài yáng néng fā diàn
+發電量|fā diàn liàng
+供電量|gōng diàn liàng
+用電量|yòng diàn liàng
+電網|diàn wǎng
+調度|diào dù
+儲能系統|chǔ néng xì tǒng
+電網支援|diàn wǎng zhī yuán
+屋頂型|wū dǐng xíng
+降壓|jiàng yā
+升壓|shēng yā
+電晶體|diàn jīng tǐ
+二極體|èr jí tǐ
+金氧半場效電晶體|jīn yǎng bàn chǎng xiào diàn jīng tǐ
+絕緣閘雙極電晶體|jué yuán zhá shuāng jí diàn jīng tǐ
+碳化矽|tàn huà xì
+氮化鎵|dàn huà jiā
+導通電阻|dǎo tōng diàn zǔ
+閘極|zhá jí
+閘極電荷|zhá jí diàn hè
+汲極|jí jí
+源極|yuán jí
+汲極電流|jí jí diàn liú
+N通道|N tōng dào
+通道|tōng dào
+效率|xiào lǜ
+滿載|mǎn zài
+輕載|qīng zài
+空載|kōng zài
+負載|fù zài
+負載電流|fù zài diàn liú
+負載點|fù zài diǎn
+電子負載|diàn zǐ fù zài
+損耗|sǔn hào
+切換|qiē huàn
+切換頻率|qiē huàn pín lǜ
+切換損耗|qiē huàn sǔn hào
+導通損耗|dǎo tōng sǔn hào
+固定損耗|gù dìng sǔn hào
+總損耗|zǒng sǔn hào
+頻率|pín lǜ
+溫度|wēn dù
+溫度穩定|wēn dù wěn dìng
+環境溫度|huán jìng wēn dù
+工作溫度|gōng zuò wēn dù
+操作溫度|cāo zuò wēn dù
+接面溫度|jiē miàn wēn dù
+散熱|sàn rè
+散熱片|sàn rè piàn
+散熱設計|sàn rè shè jì
+熱阻|rè zǔ
+熱影像|rè yǐng xiàng
+量測|liáng cè
+量測結果|liáng cè jié guǒ
+測試|cè shì
+測試點|cè shì diǎn
+測試結果|cè shì jié guǒ
+實測|shí cè
+實測數據|shí cè shù jù
+示波器|shì bō qì
+探棒|tàn bàng
+差動探棒|chā dòng tàn bàng
+電表|diàn biǎo
+功率計|gōng lǜ jì
+校正|jiào zhèng
+接線|jiē xiàn
+接地|jiē dì
+接地夾|jiē dì jiá
+接地線|jiē dì xiàn
+漣波|lián bō
+波動|bō dòng
+濾波電路|lǜ bō diàn lù
+前級|qián jí
+後端|hòu duān
+控制器|kòng zhì qì
+輸入|shū rù
+輸出|shū chū
+輸入電壓|shū rù diàn yā
+輸出電壓|shū chū diàn yā
+輸入功率|shū rù gōng lǜ
+輸出功率|shū chū gōng lǜ
+除以|chú yǐ
+效能|xiào néng
+可靠度|kě kào dù
+短路|duǎn lù
+保護電路|bǎo hù diàn lù
+保護|bǎo hù
+切斷|qiē duàn
+切斷電源|qiē duàn diàn yuán
+立刻|lì kè
+觸電|chù diàn
+危險|wéi xiǎn
+放電|fàng diàn
+放電電阻|fàng diàn diàn zǔ
+電磁干擾|diàn cí gān rǎo
+電磁相容|diàn cí xiāng róng
+干擾|gān rǎo
+過電流|guò diàn liú
+過電流保護|guò diàn liú bǎo hù
+過電壓|guò diàn yā
+過電壓保護|guò diàn yā bǎo hù
+故障|gù zhàng
+故障排除|gù zhàng pái chú
+根本原因|gēn běn yuán yīn
+超過|chāo guò
+絕緣|jué yuán
+不良|bù liáng
+損壞|sǔn huài
+燒壞|shāo huài
+燒毀|shāo huǐ
+弄壞|nòng huài
+永久|yǒng jiǔ
+規格|guī gé
+規格書|guī gé shū
+耐壓|nài yā
+最大耐壓|zuì dà nài yā
+額定值|é dìng zhí
+絕對最大額定值|jué duì zuì dà é dìng zhí
+降額|jiàng é
+降額準則|jiàng é zhǔn zé
+降額曲線|jiàng é qū xiàn
+驗證|yàn zhèng
+電路設計|diàn lù shè jì
+設計|shè jì
+回授|huí shòu
+控制迴路|kòng zhì huí lù
+相位邊限|xiàng wèi biān xiàn
+模擬|mó nǐ
+模擬結果|mó nǐ jié guǒ
+韌體|rèn tǐ
+微控制器|wéi kòng zhì qì
+除錯|chú cuò
+改善|gǎi shàn
+改善對策|gǎi shàn duì cè
+改善建議|gǎi shàn jiàn yì
+問題描述|wèn tí miáo shù
+原因分析|yuán yīn fēn xī
+突波|tú bō
+漏感|lòu gǎn
+緩衝電路|huǎn chōng diàn lù
+關斷|guān duàn
+開機|kāi jī
+關機|guān jī
+插頭|chā tóu
+拔下來|bá xià lái
+訊號|xùn hào
+高側|gāo cè
+步驟|bù zòu
+節錄|jié lù
+概述|gài shù
+產品|chǎn pǐn
+新一代|xīn yí dài
+溝槽式|gōu cáo shì
+製程|zhì chéng
+特性|tè xìng
+適用於|shì yòng yú
+馬達驅動|mǎ dá qū dòng
+驅動|qū dòng
+驅動電路|qū dòng diàn lù
+驅動電壓|qū dòng diàn yā
+脈衝|mài chōng
+連續|lián xù
+注意事項|zhù yì shì xiàng
+實際|shí jì
+依照|yī zhào
+曲線|qū xiàn
+頁|yè
+圖騰柱|tú téng zhù
+樣機|yàng jī
+條件|tiáo jiàn
+測試條件|cè shì tiáo jiàn
+測試目的|cè shì mù dì
+目的|mù dì
+偏低|piān dī
+偏高|piān gāo
+佔|zhàn
+比例|bǐ lì
+加上|jiā shàng
+開關|kāi guān
+並無|bìng wú
+跳週期模式|tiào zhōu qí mó shì
+模式|mó shì
+評估|píng gū
+可行性|kě xíng xìng
+修改|xiū gǎi
+再次|zài cì
+重新|chóng xīn
+未|wèi
+僅|jǐn
+較|jiào
+為|wéi
+提高|tí gāo
+提升|tí shēng
+降低|jiàng dī
+減少|jiǎn shǎo
+增加|zēng jiā
+增設|zēng shè
+升高|shēng gāo
+大幅|dà fú
+大幅下降|dà fú xià jiàng
+下降|xià jiàng
+成長|chéng zhǎng
+發展|fā zhǎn
+科技|kē jì
+電動車|diàn dòng chē
+普及|pǔ jí
+創下|chuàng xià
+歷史新高|lì shǐ xīn gāo
+創新高|chuàng xīn gāo
+統計|tǒng jì
+最新|zuì xīn
+面臨|miàn lín
+挑戰|tiǎo zhàn
+造成|zào chéng
+壓力|yā lì
+具備|jù bèi
+功能|gōng néng
+自動|zì dòng
+停止|tíng zhǐ
+停止輸出|tíng zhǐ shū chū
+影響|yǐng xiǎng
+不影響|bù yǐng xiǎng
+肯定|kěn dìng
+限制|xiàn zhì
+達到|dá dào
+可以達到|kě yǐ dá dào
+無法|wú fǎ
+完成|wán chéng
+加入|jiā rù
+提供|tí gōng
+相近|xiāng jìn
+同樣|tóng yàng
+稍微|shāo wéi
+參考|cān kǎo
+最終|zuì zhōng
+仍|réng
+仍然|réng rán
+仍須|réng xū
+妥協|tuǒ xié
+追求|zhuī qiú
+一味|yí wèi
+平衡|píng héng
+之間|zhī jiān
+找到|zhǎo dào
+維護|wéi hù
+設備|shè bèi
+新設備|xīn shè bèi
+現有|xiàn yǒu
+值得|zhí dé
+考慮|kǎo lǜ
+值得考慮|zhí dé kǎo lǜ
+讓人|ràng rén
+感到|gǎn dào
+避免|bì miǎn
+誤判|wù pàn
+縮短|suō duǎn
+使用|shǐ yòng
+改用|gǎi yòng
+加大|jiā dà
+要求|yāo qiú
+客戶的要求|kè hù de yāo qiú
+上一版|shàng yí bǎn
+新版|xīn bǎn
+第一版|dì yī bǎn
+第二版|dì èr bǎn
+版|bǎn
+修改了|xiū gǎi le
+天氣預報|tiān qì yù bào
+準時|zhǔn shí
+出發|chū fā
+早一點|zǎo yì diǎn
+面對|miàn duì
+進行|jìn xíng
+功能是|gōng néng shì
+穩定的|wěn dìng de
+再提供給|zài tí gōng gěi
+立即|lì jí
+發生|fā shēng
+完全|wán quán
+沒有完全|méi yǒu wán quán
+決定了|jué dìng le
+很難|hěn nán
+很難改|hěn nán gǎi
+注意|zhù yì
+檢查|jiǎn chá
+碰到|pèng dào
+大容量|dà róng liàng
+低於|dī yú
+高於|gāo yú
+差動|chā dòng
+甚至損壞|shèn zhì sǔn huài
+開始|kāi shǐ
+才能|cái néng
+下週才能|xià zhōu cái néng
+快速|kuài sù
+速度|sù dù
+可靠度更值得考慮|kě kào dù gèng zhí dé kǎo lǜ
+划算|huá suàn
+方案|fāng àn
+長期來看|cháng qí lái kàn
+來得及|lái de jí
+有點趕|yǒu diǎn gǎn
+趕|gǎn
+記得|jì de
+加進|jiā jìn
+收到|shōu dào
+解釋|jiě shì
+這種|zhè zhǒng
+種電路|zhǒng diàn lù
+看得懂|kàn de dǒng
+連|lián
+懂|dǒng
+份報告|fèn bào gào
+不太漂亮|bú tài piào liàng
+真流利|zhēn liú lì
+很流利|hěn liú lì
+很快|hěn kuài
+很慢|hěn màn
+真好|zhēn hǎo
+很清楚|hěn qīng chǔ
+很好|hěn hǎo
+在桌上|zài zhuō shàng
+給你|gěi nǐ
+到測試點上|dào cè shì diǎn shàng
+接|jiē
+請你|qǐng nǐ
+是越南人|shì yuè nán rén
+說得很好|shuō de hěn hǎo
+很累|hěn lèi
+很貴|hěn guì
+很開心|hěn kāi xīn
+今天請假|jīn tiān qǐng jià
+很多|hěn duō
+越來越多|yuè lái yuè duō
+越來越大|yuè lái yuè dà
+越來越冷|yuè lái yuè lěng
+越高|yuè gāo
+越大|yuè dà
+越小|yuè xiǎo
+越低|yuè dī
+就越大|jiù yuè dà
+就越小|jiù yuè xiǎo
+就越低|jiù yuè dī
+就會|jiù huì
+會增加|huì zēng jiā
+跟著增加|gēn zhe zēng jiā
+跟著改變|gēn zhe gǎi biàn
+到來|dào lái
+環保意識|huán bǎo yì shì
+有關|yǒu guān
+關係|guān xì
+的關係|de guān xì
+自下個月起|zì xià ge yuè qǐ
+起|qǐ
+將|jiāng
+希望|xī wàng
+部分|bù fèn
+最重要|zuì zhòng yào
+只能|zhǐ néng
+不夠|bú gòu
+夠|gòu
+時間不夠|shí jiān bú gòu
+人手不足|rén shǒu bù zú
+專案進度|zhuān àn jìn dù
+本週無法完成測試|běn zhōu wú fǎ wán chéng cè shì
+較大|jiào dà
+過低|guò dī
+過高|guò gāo
+以保護|yǐ bǎo hù
+進辦公室|jìn bàn gōng shì
+敬請見諒|jìng qǐng jiàn liàng
+不便|bú biàn
+呢|ne
+未免|wèi miǎn
+罵|mà
+偷|tōu
+玩|wán
+玩得很開心|wán de hěn kāi xīn
+電荷|diàn hè
+南|nán
+工|gōng
+程|chéng
+師|shī
+生|shēng
+老|lǎo
+灣|wān
+姐|jiě
+公|gōng
+司|sī
+業|yè
+務|wù
+今|jīn
+氣|qì
+咖|kā
+啡|fēi
+北|běi
+夏|xià
+牛|niú
+肉|ròu
+麵|miàn
+而|ér
+且|qiě
+早|zǎo
+上|shàng
+中|zhōng
+晚|wǎn
+下|xià
+午|wǔ
+議|yì
+室|shì
+經|jīng
+理|lǐ
+星|xīng
+期|qí
+竹|zhú
+廠|chǎng
+昨|zuó
+腦|nǎo
+臭|chòu
+豆|dòu
+腐|fǔ
+墾|kěn
+丁|dīng
+路|lù
+可|kě
+解|jiě
+釋|shì
+文|wén
+流|liú
+利|lì
+漂|piào
+亮|liàng
+報|bào
+告|gào
+清|qīng
+楚|chǔ
+同|tóng
+事|shì
+源|yuán
+檔|dǎng
+案|àn
+桌|zhuō
+旁|páng
+邊|biān
+量|liàng
+量|liáng
+測|cè
+前|qián
+容|róng
+探|tàn
+棒|bàng
+試|shì
+雖|suī
+然|rán
+速|sù
+心|xīn
+語|yǔ
+雨|yǔ
+夜|yè
+市|shì
+方|fāng
+成|chéng
+比|bǐ
+靠|kào
+划|huá
+算|suàn
+因|yīn
+塞|sāi
+車|chē
+所|suǒ
+遲|chí
+病|bìng
+假|jiǎ
+假|jià
+加|jiā
+班|bān
+零|líng
+交|jiāo
+延|yán
+後|hòu
+產|chǎn
+線|xiàn
+始|shǐ
+晶|jīng
+體|tǐ
+燒|shāo
+壞|huài
+手|shǒu
+機|jī
+取|qǔ
+消|xiāo
+主|zhǔ
+管|guǎn
+颱|tái
+風|fēng
+出|chū
+貨|huò
+時|shí
+受|shòu
+影|yǐng
+響|xiǎng
+品|pǐn
+散|sàn
+設|shè
+計|jì
+客|kè
+戶|hù
+肯|kěn
+定|dìng
+限|xiàn
+制|zhì
+隨|suí
+溫|wēn
+升|shēng
+元|yuán
+損|sǔn
+耗|hào
+增|zēng
+紀|jì
+變|biàn
+喜|xǐ
+歡|huān
+安|ān
+靜|jìng
+地|dì
+地|de
+科|kē
+技|jì
+發|fā
+展|zhǎn
+冬|dōng
+動|dòng
+場|chǎng
+碳|tàn
+化|huà
+矽|xì
+功|gōng
+率|lǜ
+需|xū
+求|qiú
+幅|fú
+由|yóu
+於|yú
+供|gōng
+應|yīng
+應|yìng
+商|shāng
+此|cǐ
+無|wú
+法|fǎ
+完|wán
+活|huó
+足|zú
+專|zhuān
+進|jìn
+些|xiē
+落|luò
+輸|shū
+入|rù
+壓|yā
+波|bō
+級|jí
+濾|lǜ
+原|yuán
+物|wù
+料|liào
+價|jià
+格|gé
+漲|zhǎng
+係|xì
+自|zì
+調|tiáo
+調|diào
+整|zhěng
+滿|mǎn
+載|zài
+情|qíng
+況|kuàng
+效|xiào
+達|dá
+分|fēn
+之|zhī
+重|zhòng
+重|chóng
+希|xī
+望|wàng
+降|jiàng
+控|kòng
+器|qì
+停|tíng
+止|zhǐ
+保|bǎo
+護|hù
+端|duān
+固|gù
+值|zhí
+考|kǎo
+慮|lǜ
+距|jù
+便|biàn
+便|pián
+易|yì
+讓|ràng
+感|gǎn
+孤|gū
+單|dān
+目|mù
+標|biāo
+全|quán
+絕|jué
+妥|tuǒ
+協|xié
+模|mó
+擬|nǐ
+結|jié
+果|guǒ
+參|cān
+終|zhōng
+須|xū
+實|shí
+數|shù
+據|jù
+準|zhǔn
+與|yǔ
+其|qí
+覆|fù
+如|rú
+己|jǐ
+睡|shuì
+覺|jué
+覺|jiào
+備|bèi
+現|xiàn
+維|wéi
+味|wèi
+追|zhuī
+平|píng
+衡|héng
+逆|nì
+直|zhí
+轉|zhuǎn
+換|huàn
+伏|fú
+特|tè
+陽|yáng
+板|bǎn
+光|guāng
+充|chōng
+穩|wěn
+提|tí
+池|chí
+切|qiē
+頻|pín
+阻|zǔ
+負|fù
+導|dǎo
+通|tōng
+旦|dàn
+立|lì
+刻|kè
+斷|duàn
+決|jué
+悔|huǐ
+習|xí
+慣|guàn
+養|yǎng
+超|chāo
+永|yǒng
+久|jiǔ
+造|zào
+觸|chù
+危|wéi
+險|xiǎn
+根|gēn
+規|guī
+書|shū
+耐|nài
+預|yù
+修|xiū
+建|jiàn
+片|piàn
+避|bì
+免|miǎn
+誤|wù
+判|pàn
+校|xiào
+校|jiào
+正|zhèng
+輕|qīng
+宜|yí
+已|yǐ
+士|shì
+末|mò
+蓮|lián
+燈|dēng
+打|dǎ
+資|zī
+記|jì
+弄|nòng
+減|jiǎn
+佳|jiā
+缺|quē
+顯|xiǎn
+抱|bào
+怨|yuàn
+驗|yàn
+態|tài
+吸|xī
+引|yǐn
+質|zhí
+鍵|jiàn
+辦|bàn
+氮|dàn
+鎵|jiā
+偏|piān
+確|què
+認|rèn
+極|jí
+示|shì
+漣|lián
+磁|cí
+干|gān
+擾|rǎo
+相|xiāng
+相|xiàng
+故|gù
+障|zhàng
+緣|yuán
+良|liáng
+錯|cuò
+樣|yàng
+承|chéng
+替|tì
+代|dài
+額|é
+證|zhèng
+操|cāo
+縮|suō
+使|shǐ
+式|shì
+隔|gé
+離|lí
+金|jīn
+氧|yǎng
+閘|zhá
+雙|shuāng
+授|shòu
+迴|huí
+韌|rèn
+微|wéi
+除|chú
+排|pái
+善|shàn
+策|cè
+裡|lǐ
+迎|yíng
+謝|xiè
+阿|ā
+什|shén
+麼|me
+道|dào
+名|míng
+面|miàn
+捷|jié
+運|yùn
+站|zhàn
+口|kǒu
+題|tí
+候|hòu
+收|shōu
+副|fù
+該|gāi
+及|jí
+迫|pò
+濟|jì
+子|zǐ
+者|zhě
+表|biǎo
+恢|huī
+復|fù
+常|cháng
+港|gǎng
+閉|bì
+疫|yì
+許|xǔ
+採|cǎi
+混|hùn
+合|hé
+怎|zěn
+節|jié
+省|shěng
+勤|qín
+溝|gōu
+倒|dào
+爭|zhēng
+論|lùn
+思|sī
+何|hé
+團|tuán
+隊|duì
+員|yuán
+互|hù
+信|xìn
+任|rèn
+反|fǎn
+荷|hé
+稍|shāo
+麻|má
+煩|fán
+美|měi
+玲|líng
+旨|zhǐ
+申|shēn
+醫|yī
+休|xiū
+息|xí
+敬|jìng
+具|jù
+馬|mǎ
+左|zuǒ
+待|dài
+區|qū
+紅|hóng
+行|xíng
+朋|péng
+友|yǒu
+剛|gāng
+另|lìng
+外|wài
+環|huán
+意|yì
+識|shì
+政|zhèng
+府|fǔ
+補|bǔ
+助|zhù
+鼓|gǔ
+勵|lì
+創|chuàng
+網|wǎng
+臨|lín
+挑|tiāo
+戰|zhàn
+訊|xùn
+署|shǔ
+統|tǒng
+歷|lì
+史|shǐ
+屋|wū
+頂|dǐng
+型|xíng
+普|pǔ
+段|duàn
+雷|léi
+陣|zhèn
+鐘|zhōng
+內|nèi
+力|lì
+指|zhǐ
+儲|chǔ
+系|xì
+援|yuán
+例|lì
+選|xuǎn
+擇|zé
+繼|jì
+續|xù
+企|qì
+討|tǎo
+焦|jiāo
+持|chí
+擔|dān
+乏|fá
+凝|níng
+聚|jù
+逐|zhú
+漸|jiàn
+性|xìng
+硬|yìng
+必|bì
+研|yán
+密|mì
+集|jí
+階|jiē
+注|zhù
+言|yán
+順|shùn
+暢|chàng
+揮|huī
+當|dāng
+智|zhì
+慧|huì
+畫|huà
+圖|tú
+甚|shèn
+至|zhì
+憂|yōu
+苦|kǔ
+否|fǒu
+窄|zhǎi
+往|wǎng
+潮|cháo
+濕|shī
+境|jìng
+撐|chēng
+捨|shě
+背|bèi
+牽|qiān
+涉|shè
+責|zé
+乃|nǎi
+並|bìng
+非|fēi
+憑|píng
+演|yǎn
+駕|jià
+馭|yù
+處|chù
+處|chǔ
+處理|chǔ lǐ
+繁|fán
+瑣|suǒ
+掃|sǎo
+描|miáo
+初|chū
+步|bù
+佈|bù
+局|jú
+義|yì
+置|zhì
+驟|zòu
+插|chā
+頭|tóu
+拔|bá
+夾|jiá
+側|cè
+差|chà
+差|chā
+檢|jiǎn
+查|chá
+碰|pèng
+錄|lù
+概|gài
+述|shù
+槽|cáo
+製|zhì
+適|shì
+驅|qū
+汲|jí
+脈|mài
+衝|chōng
+項|xiàng
+際|jì
+依|yī
+照|zhào
+曲|qū
+騰|téng
+柱|zhù
+析|xī
+總|zǒng
+像|xiàng
+異|yì
+跳|tiào
+評|píng
+估|gū
+街|jiē
+話|huà
+知|zhī
+首|shǒu
+從|cóng
+撰|zhuàn
+彈|tán
+律|lǜ
+毀|huǐ
+突|tú
+漏|lòu
+緩|huǎn
+令|lìng
+驚|jīng
+訝|yà
+答|dá
+競|jìng
+長|zhǎng
+了|liǎo
+得|dé
+為|wèi
+還|huán
+缺少|quē shǎo
+不少|bù shǎo
+量一次|liáng yí cì
+直接|zhí jiē
+當成|dàng chéng
+發現|fā xiàn
+看著|kàn zhe
+實物|shí wù
+分析|fēn xī
+設定|shè dìng
+設定為|shè dìng wéi
+珍|zhēn
+珠|zhū
+奶|nǎi
+滷|lǔ
+籠|lóng
+包|bāo
+附|fù
+附近|fù jìn
+餐|cān
+漿|jiāng
+鳳|fèng
+梨|lí
+鳳梨|fèng lí
+酥|sū
+伴|bàn
+禮|lǐ
+禮物|lǐ wù
+伴手禮|bàn shǒu lǐ
+芒|máng
+芒果|máng guǒ
+冰|bīng
+鹽|yán
+雞|jī
+餃|jiǎo
+烏|wū
+龍|lóng
+烏龍茶|wū lóng chá
+香|xiāng
+甜|tián
+飲|yǐn
+搭|dā
+銀|yín
+銀行|yín háng
+鐵|tiě
+火|huǒ
+河|hé
+河邊|hé biān
+踏|tà
+飛|fēi
+桃|táo
+園|yuán
+桃園|táo yuán
+悠|yōu
+遊|yóu
+卡|kǎ
+綠|lǜ
+戴|dài
+帽|mào
+右|yòu
+床|chuáng
+刷|shuā
+牙|yá
+洗|xǐ
+澡|zǎo
+東|dōng
+西|xī
+東西|dōng xī
+音|yīn
+樂|yuè
+音樂|yīn yuè
+房|fáng
+房間|fáng jiān
+衣|yī
+服|fú
+衣服|yī fú
+洗衣機|xǐ yī jī
+帶|dài
+傘|sǎn
+怕|pà
+可怕|kě pà
+穿|chuān
+春|chūn
+秋|qiū
+舒|shū
+舒服|shū fú
+彩|cǎi
+虹|hóng
+印|yìn
+紙|zhǐ
+盤|pán
+滑|huá
+鼠|shǔ
+螢|yíng
+幕|mù
+簽|qiān
+簽名|qiān míng
+共|gòng
+共用|gòng yòng
+曆|lì
+郵|yóu
+郵件|yóu jiàn
+教|jiào
+指教|zhǐ jiào
+請多指教|qǐng duō zhǐ jiào
+借|jiè
+紋|wén
+針|zhēn
+薪|xīn
+菜|cài
+買菜|mǎi cài
+票|piào
+獎|jiǎng
+對獎|duì jiǎng
+折|zhé
+打八折|dǎ bā zhé
+鞋|xié
+送|sòng
+送給|sòng gěi
+塑|sù
+膠|jiāo
+袋|dài
+陪|péi
+院|yuàn
+看病|kàn bìng
+幫|bāng
+冒|mào
+鼻|bí
+鼻水|bí shuǐ
+流鼻水|liú bí shuǐ
+痛|tòng
+健|jiàn
+體溫|tǐ wēn
+量體溫|liáng tǐ wēn
+罩|zhào
+眼|yǎn
+睛|jīng
+耳|ěr
+朵|duǒ
+痠|suān
+臟|zàng
+爸|bà
+媽|mā
+哥|gē
+歲|suì
+弟|dì
+爺|yé
+孩|hái
+隻|zhī
+愛|ài
+可愛|kě ài
+友善|yǒu shàn
+緊|jǐn
+害|hài
+聊|liáo
+厭|yàn
+廳|tīng
+訂|dìng
+訂位|dìng wèi
+館|guǎn
+樓|lóu
+日|rì
+日落|rì luò
+廁|cè
+梯|tī
+大門|dà mén
+洗手間|xǐ shǒu jiān
+歐|ōu
+姆|mǔ
+歐姆|ōu mǔ
+千歐姆|qiān ōu mǔ
+向|xiàng
+方向|fāng xiàng
+色|sè
+綠色|lǜ sè
+絲|sī
+座|zuò
+泡|pào
+裝|zhuāng
+形|xíng
+殼|ké
+機殼|jī ké
+培|péi
+安培|ān péi
+扇|shàn
+塊|kuài
+看起來|kàn qǐ lái
+當機|dàng jī
+靜音|jìng yīn
+打字|dǎ zì
+發薪水|fā xīn shuǐ
+早餐店|zǎo cān diàn
+一籠|yì lóng
+陽明山|yáng míng shān
+合歡山|hé huān shān
+花蓮|huā lián
+太太|tài tai
+一邊|yì biān
+平常|píng cháng
+消息|xiāo xí
+考試|kǎo shì
+故事|gù shì
+生活|shēng huó
+電子|diàn zǐ
+換錢|huàn qián
+開門|kāi mén
+讀書|dú shū
+高山|gāo shān
+突然|tú rán
+正負極|zhèng fù jí
+電解電容|diàn jiě diàn róng
+燒斷|shāo duàn
+拔掉|bá diào
+轉速|zhuàn sù
+充電|chōng diàn
+正常運作|zhèng cháng yùn zuò
+動作|dòng zuò
+小時|xiǎo shí
+兩個小時|liǎng ge xiǎo shí
+十樓|shí lóu
+五號|wǔ hào
+台南人|tái nán rén
+需要|xū yào
+一直|yì zhí
+量一下|liáng yí xià
+不用|bú yòng
+男|nán
+女|nǚ
+男的|nán de
+女的|nǚ de
+各|gè
+各位|gè wèi
+旅|lǚ
+旅客|lǚ kè
+雪|xuě
+下雪|xià xuě
+售|shòu
+售票處|shòu piào chù
+筆|bǐ
+筆電|bǐ diàn
+裹|guǒ
+包裹|bāo guǒ
+山|shān
+山上|shān shàng
+練|liàn
+練習|liàn xí
+課|kè
+停課|tíng kè
+腳|jiǎo
+腳踏車|jiǎo tà chē
+忘|wàng
+忘了|wàng le
+訴|sù
+告訴|gào sù
+封|fēng
+闆|bǎn
+老闆|lǎo bǎn
+搬|bān
+搬家|bān jiā
+租|zū
+房租|fáng zū
+鄰|lín
+居|jū
+鄰居|lín jū
+吵|chǎo
+嚴|yán
+嚴重|yán zhòng
+宣|xuān
+布|bù
+宣布|xuān bù
+醒|xǐng
+提醒|tí xǐng
+民|mín
+眾|zhòng
+民眾|mín zhòng
+聞|wén
+新聞|xīn wén
+繳|jiǎo
+費|fèi
+電費|diàn fèi
+電話費|diàn huà fèi
+族|zú
+上班族|shàng bān zú
+糰|tuán
+飯糰|fàn tuán
+卻|què
+施|shī
+施工|shī gōng
+仁|rén
+同仁|tóng rén
+配|pèi
+配電|pèi diàn
+棟|dòng
+全棟|quán dòng
+勿|wù
+請勿|qǐng wù
+存|cún
+存在|cún zài
+雲|yún
+雲端|yún duān
+伺|sì
+伺服器|sì fú qì
+邀|yāo
+邀請|yāo qǐng
+介|jiè
+紹|shào
+介紹|jiè shào
+急|jí
+急著|jí zhe
+歉|qiàn
+道歉|dào qiàn
+界|jiè
+業界|yè jiè
+談|tán
+材|cái
+材料|cái liào
+層|céng
+層面|céng miàn
+舉|jǔ
+舉例|jǔ lì
+略|lüè
+策略|cè lüè
+省略|shěng lüè
+基|jī
+基本功|jī běn gōng
+觀|guān
+觀點|guān diǎn
+唯|wéi
+唯一|wéi yī
+遍|biàn
+普遍|pǔ biàn
+視|shì
+視訊|shì xùn
+句|jù
+換句話說|huàn jù huà shuō
+這句話|zhè jù huà
+拖|tuō
+拖延|tuō yán
+熟|shóu
+成熟|chéng shóu
+辨|biàn
+分辨|fēn biàn
+努|nǔ
+努力|nǔ lì
+失|shī
+敗|bài
+失敗|shī bài
+爬|pá
+爬山|pá shān
+套|tào
+外套|wài tào
+覽|lǎn
+展覽|zhǎn lǎn
+豐|fēng
+富|fù
+豐富|fēng fù
+攤|tān
+攤位|tān wèi
+獨|dú
+獨立|dú lì
+作業|zuò yè
+油|yóu
+康|kāng
+健康|jiàn kāng
+廚|chú
+廚師|chú shī
+廚房|chú fáng
+廚餘|chú yú
+垃|lè
+圾|sè
+垃圾|lè sè
+垃圾車|lè sè chē
+垃圾袋|lè sè dài
+社|shè
+社區|shè qū
+社會|shè huì
+拿|ná
+拿著|ná zhe
+國|guó
+外國人|wài guó rén
+國外|guó wài
+國發會|guó fā huì
+播|bò
+播放|bò fàng
+奇|qí
+新奇|xīn qí
+般|bān
+一般|yì bān
+餘|yú
+類|lèi
+購|gòu
+購買|gòu mǎi
+丟|diū
+玻|bō
+璃|lí
+玻璃|bō lí
+塑膠|sù jiāo
+懶|lǎn
+偷懶|tōu lǎn
+既|jì
+既然|jì rán
+既是|jì shì
+雅|yǎ
+雅房|yǎ fáng
+含|hán
+押|yā
+押金|yā jīn
+坪|píng
+櫃|guì
+衣櫃|yī guì
+浴|yù
+浴室|yù shì
+寵|chǒng
+寵物|chǒng wù
+禁|jìn
+禁止|jìn zhǐ
+抽|chōu
+菸|yān
+抽菸|chōu yān
+最短|zuì duǎn
+退|tuì
+退還|tuì huán
+退休|tuì xiū
+括|kuò
+包括|bāo kuò
+付|fù
+狗|gǒu
+小狗|xiǎo gǒu
+媒|méi
+媒體|méi tǐ
+守|shǒu
+保守|bǎo shǒu
+氛|fēn
+氣氛|qì fēn
+致|zhì
+大致上|dà zhì shàng
+違|wéi
+違約|wéi yuē
+條款|tiáo kuǎn
+糾|jiū
+紛|fēn
+糾紛|jiū fēn
+審|shěn
+審查|shěn chá
+職|zhí
+離職|lí zhí
+離職率|lí zhí lǜ
+深|shēn
+深入|shēn rù
+深遠|shēn yuǎn
+資深|zī shēn
+遷|qiān
+升遷|shēng qiān
+管道|guǎn dào
+扛|káng
+究|jiù
+追究|zhuī jiù
+束|shù
+結束|jié shù
+仰|yǎng
+賴|lài
+仰賴|yǎng lài
+積|jī
+積極|jī jí
+推|tuī
+推動|tuī dòng
+推估|tuī gū
+岸|àn
+離岸風電|lí àn fēng diàn
+角|jiǎo
+角色|jué sè
+白|bái
+白天|bái tiān
+尖|jiān
+峰|fēng
+尖峰|jiān fēng
+庫|kù
+水庫|shuǐ kù
+喻|yù
+比喻|bǐ yù
+里|lǐ
+一日千里|yí rì qiān lǐ
+隱|yǐn
+私|sī
+隱私|yǐn sī
+權|quán
+著作權|zhù zuò quán
+範|fàn
+規範|guī fàn
+圍|wéi
+範圍|fàn wéi
+儘|jǐn
+儘管|jǐn guǎn
+擊|jí
+衝擊|chōng jí
+齡|líng
+高齡|gāo líng
+超高齡社會|chāo gāo líng shè huì
+年齡|nián líng
+勞|láo
+勞動|láo dòng
+療|liáo
+醫療|yī liáo
+照護|zhào hù
+願|yuàn
+願意|yuàn yì
+投|tóu
+投資|tóu zī
+貢|gòng
+獻|xiàn
+貢獻|gòng xiàn
+構|gòu
+結構|jié gòu
+趨|qū
+勢|shì
+趨勢|qū shì
+困|kùn
+困難|kùn nán
+招|zhāo
+募|mù
+招募|zhāo mù
+移|yí
+珍珠奶茶|zhēn zhū nǎi chá
+滷肉飯|lǔ ròu fàn
+小籠包|xiǎo lóng bāo
+便當|biàn dāng
+豆漿|dòu jiāng
+鳳梨酥|fèng lí sū
+芒果冰|máng guǒ bīng
+鹽酥雞|yán sū jī
+水餃|shuǐ jiǎo
+茶|chá
+水果|shuǐ guǒ
+蛋|dàn
+早餐|zǎo cān
+飲料|yǐn liào
+計程車|jì chéng chē
+高鐵|gāo tiě
+火車|huǒ chē
+飛機|fēi jī
+機場|jī chǎng
+悠遊卡|yōu yóu kǎ
+紅綠燈|hóng lǜ dēng
+車站|chē zhàn
+停車場|tíng chē chǎng
+安全帽|ān quán mào
+右轉|yòu zhuǎn
+起床|qǐ chuáng
+刷牙|shuā yá
+洗澡|xǐ zǎo
+買東西|mǎi dōng xī
+運動|yùn dòng
+跑步|pǎo bù
+看電影|kàn diàn yǐng
+聽音樂|tīng yīn yuè
+打掃|dǎ sǎo
+洗衣服|xǐ yī fú
+做飯|zuò fàn
+散步|sàn bù
+太陽|tài yáng
+雨傘|yǔ sǎn
+打雷|dǎ léi
+春天|chūn tiān
+秋天|qiū tiān
+冷氣|lěng qì
+彩虹|cǎi hóng
+印表機|yìn biǎo jī
+鍵盤|jiàn pán
+滑鼠|huá shǔ
+螢幕|yíng mù
+資料夾|zī liào jiá
+行事曆|xíng shì lì
+電子郵件|diàn zǐ yóu jiàn
+名片|míng piàn
+迴紋針|huí wén zhēn
+薪水|xīn shuǐ
+便利商店|biàn lì shāng diàn
+超市|chāo shì
+信用卡|xìn yòng kǎ
+發票|fā piào
+打折|dǎ zhé
+鞋子|xié zi
+包包|bāo bāo
+試穿|shì chuān
+排隊|pái duì
+塑膠袋|sù jiāo dài
+醫院|yī yuàn
+護理師|hù lǐ shī
+藥|yào
+感冒|gǎn mào
+發燒|fā shāo
+頭痛|tóu tòng
+牙醫|yá yī
+健保卡|jiàn bǎo kǎ
+口罩|kǒu zhào
+眼睛|yǎn jīng
+耳朵|ěr duo
+心臟|xīn zàng
+爸爸|bà ba
+媽媽|mā ma
+哥哥|gē ge
+姐姐|jiě jie
+弟弟|dì di
+爺爺|yé ye
+奶奶|nǎi nai
+小孩|xiǎo hái
+貓|māo
+難過|nán guò
+生氣|shēng qì
+緊張|jǐn zhāng
+害怕|hài pà
+無聊|wú liáo
+感動|gǎn dòng
+放心|fàng xīn
+討厭|tǎo yàn
+學校|xué xiào
+公園|gōng yuán
+郵局|yóu jú
+餐廳|cān tīng
+圖書館|tú shū guǎn
+飯店|fàn diàn
+海邊|hǎi biān
+廁所|cè suǒ
+電梯|diàn tī
+發光二極體|fā guāng èr jí tǐ
+保險絲|bǎo xiǎn sī
+插座|chā zuò
+燈泡|dēng pào
+馬達|mǎ dá
+波形|bō xíng
+風扇|fēng shàn
+我|
+你|
+他|
+她|
+是|
+不|
+嗎|
+叫|
+越南人|
+台灣人|
+工程師|
+學生|
+老師|
+同事|
+很|
+忙|
+累|
+熱|
+冷|
+貴|
+便宜|
+好吃|
+天氣|
+今天|
+太|
+咖啡|
+每天|
+早上|
+晚上|
+下午|
+明天|
+在|
+公司|
+家|
+咖啡店|
+工作|
+吃飯|
+喝|
+開會|
+上班|
+了|
+過|
+沒有|
+還沒|
+已經|
+買|
+去|
+看|
+電影|
+夜市|
+電腦|
+台|
+次|
+手機|
+得|
+說|
+寫|
+中文|
+字|
+開車|
+跑|
+快|
+慢|
+流利|
+清楚|
+漂亮|
+講|
+把|
+檔案|
+寄|
+給|
+放|
+關|
+打開|
+電源|
+整理|
+報告|
+資料|
+傳|
+探棒|
+雖然|
+但是|
+可是|
+因為|
+所以|
+塞車|
+遲到|
+請假|
+生病|
+加班|
+開心|
+速度|
+還是|
+被|
+受到|
+影響|
+取消|
+延後|
+偷|
+罵|
+燒壞|
+損壞|
+颱風|
+出貨|
+主管|
+弄壞|
+隨著|
+發展|
+科技|
+越來越|
+增加|
+減少|
+需求|
+市場|
+成長|
+升高|
+跟著|
+電動車|
+方便|
+由於|
+因此|
+無法|
+本週|
+供應商|
+延遲|
+情況|
+滿載|
+效率|
+達到|
+降低|
+成本|
+輸入電壓|
+不足|
+固然|
+然而|
+與其|
+不如|
+可靠度|
+值得|
+考慮|
+妥協|
+追求|
+平衡|
+實測|
+一味|
+維護|
+抱怨|
+逆變器|
+轉換器|
+變壓器|
+電源供應器|
+直流電|
+交流電|
+電壓|
+電流|
+功率|
+電容|
+電感|
+二極體|
+電晶體|
+伏特|
+降壓|
+升壓|
+損耗|
+切換頻率|
+切換損耗|
+導通損耗|
+溫度|
+散熱片|
+量測|
+示波器|
+負載|
+漣波|
+熱阻|
+電阻|
+一旦|
+短路|
+保護電路|
+切斷|
+立刻|
+觸電|
+危險|
+放電|
+電磁干擾|
+電磁相容|
+接地|
+過電流|
+故障|
+超過|
+絕緣|
+根據|
+規格書|
+測試結果|
+為了|
+建議|
+耐壓|
+交期|
+報價|
+樣品|
+承認書|
+料號|
+替代料|
+降額|
+驗證|
+量產|
+良率|

@@ -80,8 +80,8 @@
     const e = C.lookup(w) || { py: '', vi: '' };
     const ex = findExample(w);
     if (C.SRS.isMastered(w)) { el.innerHTML = `<div class="flash"><div class="f-w" lang="zh-Hant-TW">${esc(w)}</div><p class="muted">Bạn đã đánh dấu thuộc từ này, nên bỏ qua.</p></div>`; onGrade(3); return; }
-    el.innerHTML = `<div class="flash"><div class="f-front">${reverse ? `<p class="f-vi">${esc(e.vi)}</p><p class="muted small">Nhớ lại chữ Hán và cách đọc</p>` : `<div class="f-w" lang="zh-Hant-TW">${esc(w)}</div>${A.say(w)}<p class="muted small">Bạn có nhớ cách đọc và nghĩa không?</p>`}</div>
-      <div class="f-back" hidden>${A.pic ? A.pic(w, 'lg') : ''}<div class="f-w sm" lang="zh-Hant-TW">${esc(w)}</div><div class="v-py">${esc(e.py)} <span class="zy">${esc(C.toZhuyin(e.py))}</span></div><div class="v-vi">${esc(e.vi)}</div>${ex ? `<div class="v-ex">${A.zh(ex.zh)}${A.tr(ex.vi)}</div>` : ''}</div>
+    el.innerHTML = `<div class="flash"><div class="f-front">${reverse ? `<p class="f-vi">${esc(e.vi)}</p>${A.en(w)}<p class="muted small">Nhớ lại chữ Hán và cách đọc</p>` : `<div class="f-w" lang="zh-Hant-TW">${esc(w)}</div>${A.say(w)}<p class="muted small">Bạn có nhớ cách đọc và nghĩa không?</p>`}</div>
+      <div class="f-back" hidden>${A.pic ? A.pic(w, 'lg') : ''}<div class="f-w sm" lang="zh-Hant-TW">${esc(w)}</div><div class="v-py">${esc(e.py)} <span class="zy">${esc(C.toZhuyin(e.py))}</span></div><div class="v-vi">${esc(e.vi)}</div>${A.en(w)}${ex ? `<div class="v-ex">${A.zh(ex.zh)}${A.tr(ex.vi)}</div>` : ''}</div>
       <div class="row gap wrap center"><button class="btn primary" data-flip>Xem đáp án</button><button class="btn ghost" data-g="m">Đã thuộc, bỏ qua</button></div>
       <div class="grades" hidden><button class="btn g0" data-g="0">Quên</button><button class="btn g1" data-g="1">Khó</button><button class="btn g2" data-g="2">Nhớ</button><button class="btn g3" data-g="3">Dễ</button></div>
       <p class="grades-m center-t" hidden><button class="linkish small" data-g="m">Tôi đã thuộc từ này, không cần ôn lại nữa</button></p></div>`;
@@ -128,7 +128,7 @@
         if (st.f !== 'all' && status !== st.f) return false; if (st.src !== 'all' && x.src !== st.src) return false;
         if (!q) return true; return x.w.includes(q) || e.vi.toLowerCase().includes(q) || C.toneless(e.py).includes(q.replace(/\s/g, '')) || e.py.includes(q);
       });
-      $('#vlist').innerHTML = rows.length ? rows.map(x => { const e = C.lookup(x.w) || { py: '', vi: '' }; const s = C.SRS.status(x.w); return `<button class="vrow" data-w="${esc(x.w)}"><span class="v-w" lang="zh-Hant-TW">${esc(x.w)}</span><span class="v-py">${esc(e.py)}</span><span class="v-vi">${esc(e.vi)}</span><span class="tag ${s}">${A.STATUS_VI[s]}</span></button>`; }).join('') : '<p class="muted">Không có từ phù hợp.</p>';
+      $('#vlist').innerHTML = rows.length ? rows.map(x => { const e = C.lookup(x.w) || { py: '', vi: '' }; const s = C.SRS.status(x.w); return `<button class="vrow" data-w="${esc(x.w)}"><span class="v-w" lang="zh-Hant-TW">${esc(x.w)}</span><span class="v-py">${esc(e.py)}</span><span class="v-vi">${esc(e.vi)}${A.en(x.w, true)}</span><span class="tag ${s}">${A.STATUS_VI[s]}</span></button>`; }).join('') : '<p class="muted">Không có từ phù hợp.</p>';
       const notM = rows.filter(x => !C.SRS.isMastered(x.w)).length, isM = rows.length - notM;
       $('#vbulk').innerHTML = rows.length ? `<span class="small muted">${rows.length} từ đang hiển thị, ${isM} từ đã thuộc.</span>${notM ? `<button class="btn sm" data-bulk="1">Đánh dấu đã thuộc ${notM} từ này</button>` : ''}${isM ? `<button class="btn sm ghost" data-bulk="0">Học lại ${isM} từ đã thuộc</button>` : ''}` : '';
       $('#vbulk').onclick = ev => { const b = ev.target.closest('[data-bulk]'); if (b) { A.setMastered(rows.map(x => x.w), b.dataset.bulk === '1'); A.toast(b.dataset.bulk === '1' ? 'Đã đánh dấu thuộc. Các từ này sẽ không vào ôn tập nữa.' : 'Đã đưa các từ trở lại danh sách ôn tập.'); } };
@@ -154,7 +154,7 @@
     const meta = allVocab().find(x => x.w === w);
     const inSrs = !!S.state.vocab[w];
     const m = A.modal(`<div class="wm">${A.pic ? A.pic(w, 'lg') : ''}<div class="v-top"><span class="v-w big" lang="zh-Hant-TW">${esc(w)}</span>${A.say(w)}${A.saySlow(w)}</div>
-      <p class="v-py">${esc(e.py)} · <span class="zy">${esc(C.toZhuyin(e.py))}</span></p><p class="v-vi">${esc(e.vi)}</p>
+      <p class="v-py">${esc(e.py)} · <span class="zy">${esc(C.toZhuyin(e.py))}</span></p><p class="v-vi">${esc(e.vi)}</p>${A.en(w)}
       ${meta && meta.note ? `<p class="v-note">${esc(meta.note)}</p>` : ''}
       ${tw ? `<p class="v-note tw">Đài Loan dùng <b lang="zh-Hant-TW">${esc(tw[1])}</b>; đại lục dùng <span lang="zh-Hant-TW">${esc(tw[0])}</span>.</p>` : ''}
       ${ex ? `<h4>Ví dụ</h4>${A.zh(ex.zh)}${A.tr(ex.vi)}` : ''}

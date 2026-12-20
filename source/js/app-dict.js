@@ -33,7 +33,7 @@
     const pys = Array.from(new Set(g.map(k => D.twPy(k).py))).slice(0, 3).join(', ');
     const hv = D.hvWord(w, D.P[i]);
     const tw = g.some(k => D.parseMeaning(k).twOnly);
-    return `<a class="drow" href="${A.wordHref(w)}"><span class="d-w" lang="zh-Hant-TW">${esc(w)}</span><span class="d-mid"><span class="d-py">${esc(pys)}</span><span class="d-hv">${esc(hv.toUpperCase())}</span></span><span class="d-vi">${esc(g.map(k => D.short(k)).filter(Boolean).slice(0, 2).join(' · '))}</span>${C.LEX.has(w) ? '<span class="tag pro">Khóa học</span>' : ''}${tw ? '<span class="tag">Đài Loan</span>' : ''}</a>`;
+    return `<a class="drow" href="${A.wordHref(w)}"><span class="d-w" lang="zh-Hant-TW">${esc(w)}</span><span class="d-mid"><span class="d-py">${esc(pys)}</span><span class="d-hv">${esc(hv.toUpperCase())}</span></span><span class="d-vi">${esc(g.map(k => D.short(k)).filter(Boolean).slice(0, 2).join(' · '))}${D.enShort(i) ? `<span class="en d-en" lang="en">${esc(D.enShort(i))}</span>` : ''}</span>${C.LEX.has(w) ? '<span class="tag pro">Khóa học</span>' : ''}${tw ? '<span class="tag">Đài Loan</span>' : ''}</a>`;
   }
 
   /* ---------- Trang tra từ ---------- */
@@ -161,7 +161,7 @@
         <div class="chips">${nbs.map(n => `<button class="chip-btn ${n.id === nb.id ? 'on' : ''}" data-nb="${n.id}">${esc(n.name)} · ${n.words.length}</button>`).join('')}<button class="chip-btn" id="nbNew">+ Sổ mới</button></div>
         <div id="nbForm"></div>
         <div class="row gap wrap"><button class="btn primary" id="nbStudy" ${nb.words.length ? '' : 'disabled'}>Ôn sổ này bằng thẻ</button><button class="btn ghost" id="nbRen">Đổi tên</button>${nbs.length > 1 ? '<button class="btn ghost danger" id="nbDel">Xóa sổ</button>' : ''}</div>
-        <div class="dlist nb-list">${nb.words.length ? nb.words.map(x => { const inf = wordInfo(x.w); return `<div class="drow nbrow"><a class="d-w" href="${A.wordHref(x.w)}" lang="zh-Hant-TW">${esc(x.w)}</a><span class="d-mid"><span class="d-py">${esc(inf.py)}</span></span><span class="d-vi">${esc(inf.vi)}</span>${A.masterBtn(x.w, true)}<button class="icon-btn" data-rm="${esc(x.w)}" aria-label="Bỏ khỏi sổ">${icon('x')}</button></div>`; }).join('') : '<p class="muted">Sổ này chưa có từ nào. Mở <a href="#dict">Tra từ</a>, tra một từ rồi bấm “Lưu vào sổ tay”.</p>'}</div>`;
+        <div class="dlist nb-list">${nb.words.length ? nb.words.map(x => { const inf = wordInfo(x.w); return `<div class="drow nbrow"><a class="d-w" href="${A.wordHref(x.w)}" lang="zh-Hant-TW">${esc(x.w)}</a><span class="d-mid"><span class="d-py">${esc(inf.py)}</span></span><span class="d-vi">${esc(inf.vi)}${A.en(x.w, true)}</span>${A.masterBtn(x.w, true)}<button class="icon-btn" data-rm="${esc(x.w)}" aria-label="Bỏ khỏi sổ">${icon('x')}</button></div>`; }).join('') : '<p class="muted">Sổ này chưa có từ nào. Mở <a href="#dict">Tra từ</a>, tra một từ rồi bấm “Lưu vào sổ tay”.</p>'}</div>`;
       view().onclick = ev => {
         const t = ev.target.closest('[data-nb]'); if (t) { cur = t.dataset.nb; draw(); return; }
         const rm = ev.target.closest('[data-rm]'); if (rm) { nb.words = nb.words.filter(x => x.w !== rm.dataset.rm); S.save(); draw(); return; }
@@ -214,7 +214,7 @@
           <div class="row gap wrap">${A.say(w, 'Nghe')}${A.saySlow(w)}</div>
           <div class="row gap wrap"><label class="sr" for="nbSel">Chọn sổ tay</label><select id="nbSel">${nbs.map(n => `<option value="${n.id}">${esc(n.name)}</option>`).join('')}</select><button class="btn ${inNb.length ? '' : 'primary'} sm" id="saveW">${inNb.length ? 'Đã lưu · lưu thêm' : 'Lưu vào sổ tay'}</button>${A.masterBtn(w, true)}</div>
           ${inNb.length ? `<p class="muted small">Có trong: ${inNb.map(n => esc(n.name)).join(', ')}</p>` : ''}</div></header>
-      ${core ? `<section class="panel flat"><h4>Trong khóa học</h4><p><span class="d-py big">${esc(core[0].py)}</span> <span class="zy">${esc(C.toZhuyin(core[0].py))}</span></p><p>${esc(core.map(e => e.vi).join('; '))}</p>${vocabNote && vocabNote.v[3] ? `<p class="v-note">${esc(vocabNote.v[3])}</p>` : ''}${lessons.length ? `<p class="small">Bài: ${lessons.map(l => `<a href="#lesson-${l.id}">${esc(l.level + ' · ' + l.title)}</a>`).join(', ')}</p>` : ''}</section>` : ''}
+      ${core ? `<section class="panel flat"><h4>Trong khóa học</h4><p><span class="d-py big">${esc(core[0].py)}</span> <span class="zy">${esc(C.toZhuyin(core[0].py))}</span></p><p>${esc(core.map(e => e.vi).join('; '))}</p>${A.en(w)}${vocabNote && vocabNote.v[3] ? `<p class="v-note">${esc(vocabNote.v[3])}</p>` : ''}${lessons.length ? `<p class="small">Bài: ${lessons.map(l => `<a href="#lesson-${l.id}">${esc(l.level + ' · ' + l.title)}</a>`).join(', ')}</p>` : ''}</section>` : ''}
       ${mainland ? `<div class="notice">${mainland[1].split(' / ').includes(w) ? `Ở Đài Loan dùng <b lang="zh-Hant-TW">${esc(w)}</b>; đại lục thường nói <span lang="zh-Hant-TW">${esc(mainland[0])}</span> (${esc(mainland[2])}).` : `<b lang="zh-Hant-TW">${esc(w)}</b> là cách nói thường gặp ở đại lục. Ở Đài Loan thường dùng <a lang="zh-Hant-TW" href="${A.wordHref(mainland[1].split(' / ')[0])}">${esc(mainland[1])}</a> (${esc(mainland[2])}).`}</div>` : ''}
       ${Array.from(groups.values()).map((g, gi) => readingBlock(w, g, gi)).join('')}
       <section class="panel"><h2>Chữ Hán trong từ</h2><div class="charcards">${chars.map(c => `<a class="charcard" href="${A.charHref(c)}"><span class="cc-c" lang="zh-Hant-TW">${esc(c)}</span><span class="cc-hv">${esc((D.hv[c] ? D.hvChar(c, '') : '').split(',')[0].toUpperCase())}</span><span class="small muted">Thứ tự nét, bộ thủ →</span></a>`).join('')}</div>${chars.length === 1 ? '<div id="inlineStroke"></div>' : ''}</section>
@@ -240,6 +240,7 @@
     return `<section class="panel reading"><div class="rd-head"><span class="d-py big">${esc(tp.py)}</span><span class="zy">${esc(C.toZhuyin(tp.py.toLowerCase()))}</span><span class="d-hv big">${esc(D.hvWord(w, D.P[i]).toUpperCase())}</span>${tp.tw && tp.py.toLowerCase() !== cv.toLowerCase() ? `<span class="tag pro" title="Cách đọc chuẩn chung: ${esc(cv)}">Cách đọc Đài Loan</span>` : ''}${tw ? '<span class="tag">Dùng ở Đài Loan</span>' : ''}${gi === 0 ? '' : A.say(w)}</div>
       ${tp.tw && tp.py.toLowerCase() !== cv.toLowerCase() ? `<p class="muted small">Cách đọc chuẩn chung (đại lục): ${esc(cv)}</p>` : ''}
       <ol class="senses">${senses.map(s => `<li>${linkify(s)}</li>`).join('')}</ol>
+      ${D.E ? (() => { const en = Array.from(new Set(g.flatMap(k => D.enSenses(k)))); return en.length ? `<div class="en rd-en" lang="en"><span class="tag">English</span> ${esc(en.join('; '))}</div>` : ''; })() : ''}
       ${measure.length ? `<p class="small"><b>Lượng từ:</b> ${measure.map(m => `<a class="chip mini" href="${A.wordHref(m)}" lang="zh-Hant-TW">${esc(m)}</a>`).join(' ')}</p>` : ''}
       ${notes.length ? `<p class="small muted">${notes.map(esc).join(' · ')}</p>` : ''}</section>`;
   }

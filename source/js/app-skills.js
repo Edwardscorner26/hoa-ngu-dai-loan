@@ -227,7 +227,7 @@
     const lis = t.listening.map(r => window.LISTENING.find(x => x.id === r)).filter(Boolean);
     const writes = window.WRITING.filter(w => w.pro === id);
     view().innerHTML = `<a class="back" href="#pro">${icon('back')} Chuyên ngành</a><h1>${esc(t.title)}</h1><p class="muted">${esc(t.en)}</p>
-      <section class="panel"><h2>Thuật ngữ</h2><div class="terms">${t.terms.map(([w, vi]) => { const e = C.lookup(w) || { py: '' }; const ex = A.findExample(w); return `<div class="term"><div class="v-top"><span class="v-w" lang="zh-Hant-TW">${esc(w)}</span>${A.say(w)}</div><div class="v-py">${esc(e.py)}</div><p>${esc(vi)}</p>${ex ? `<div class="v-ex">${A.zh(ex.zh)}${A.tr(ex.vi)}</div>` : ''}</div>`; }).join('')}</div>
+      <section class="panel"><h2>Thuật ngữ</h2><div class="terms">${t.terms.map(([w, vi]) => { const e = C.lookup(w) || { py: '' }; const ex = A.findExample(w); return `<div class="term"><div class="v-top"><span class="v-w" lang="zh-Hant-TW">${esc(w)}</span>${A.say(w)}</div><div class="v-py">${esc(e.py)}</div><p>${esc(vi)}</p>${A.en(w)}${ex ? `<div class="v-ex">${A.zh(ex.zh)}${A.tr(ex.vi)}</div>` : ''}</div>`; }).join('')}</div>
         <button class="btn" id="addAll">Thêm tất cả vào thẻ ôn tập</button></section>
       <section class="panel"><h2>Học theo cấp độ ngôn ngữ</h2>
         ${lessons.length ? `<h4>Bài học (cấu trúc trước, luyện sau)</h4><div class="lesson-list">${lessons.map(l => A.lessonCard(l, S.state)).join('')}</div>` : ''}
@@ -256,6 +256,7 @@
     view().innerHTML = `<h1>Cài đặt</h1>
       <section class="panel"><h2>Hiển thị</h2>
         <label class="field">Phiên âm<select id="pAnn"><option value="pinyin">Pinyin (Hanyu Pinyin, cách đọc Đài Loan)</option><option value="zhuyin">Chú âm ㄅㄆㄇㄈ</option><option value="both">Pinyin + chú âm</option><option value="none">Ẩn (bấm vào câu để xem)</option></select></label>
+        <label class="check"><input type="checkbox" id="pEn" ${s.en !== false ? 'checked' : ''}> Hiện nghĩa tiếng Anh bên dưới nghĩa tiếng Việt (chữ nhỏ, để học thêm tiếng Anh)</label>
         <label class="check"><input type="checkbox" id="pTr" ${s.showTrans ? 'checked' : ''}> Hiện bản dịch tiếng Việt (tắt để tự kiểm tra; bấm vào bản dịch bị che để xem)</label>
         <label class="field">Gợi ý trong bài tập<select id="pHint"><option value="auto">Tự động giảm dần theo tiến bộ</option><option value="always">Luôn hiện đầy đủ</option><option value="off">Không gợi ý (tự kiểm tra)</option></select></label></section>
       <section class="panel"><h2>Giọng đọc</h2>
@@ -286,6 +287,7 @@
       const id = ev.target.id;
       if (id === 'pAnn') { s.ann = ev.target.value; }
       if (id === 'pTr') s.showTrans = ev.target.checked;
+      if (id === 'pEn') { s.en = ev.target.checked; if (s.en && window.Dict && window.Dict.ready) window.Dict.loadEn(); }
       if (id === 'pHint') s.hints = ev.target.value;
       if (id === 'pRate') s.rate = +ev.target.value;
       if (id === 'pVoice') { s.voiceURI = ev.target.value; C.Speech.voice = C.Speech.voices.find(v => v.voiceURI === s.voiceURI) || C.Speech.voice; C.Speech.mode = 'web'; }

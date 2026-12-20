@@ -541,3 +541,10 @@ div.review p { margin: 4px 0; } div.review .transcript { margin-top: 6px; }
 .weeks .wk { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .weeks .chip-btn { text-decoration: none; max-width: 100%; }
 .panel.today h2 { margin: 0; }
+
+/* ---------- Nghĩa tiếng Anh (phụ) ---------- */
+.en { color: var(--muted); font-size: .84em; font-family: var(--f-py); font-style: italic; overflow-wrap: anywhere; }
+.v-en { margin-top: 2px; }
+.d-en { display: block; margin-top: 2px; }
+.rd-en { margin: 6px 0 0; line-height: 1.5; } .rd-en .tag { font-style: normal; margin-right: 4px; }
+body.hide-en .en { display: none !important; }

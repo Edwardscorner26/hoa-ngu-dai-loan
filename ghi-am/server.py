@@ -352,6 +352,9 @@ class Engine:
                 self.q.put(('job', j))
             else:
                 shutil.rmtree(os.path.dirname(p), ignore_errors=True)
+        for d in os.listdir(TMP):  # dọn tệp tạm còn sót của bài lỗi hoặc đã hủy
+            if d not in self.jobs:
+                shutil.rmtree(os.path.join(TMP, d), ignore_errors=True)
         threading.Thread(target=self.work, daemon=True).start()
 
     def work(self):
@@ -372,7 +375,6 @@ class Engine:
                 self.run(x)
             except Cancelled:
                 log('Đã hủy:', x.title)
-                shutil.rmtree(x.dir, ignore_errors=True)
                 self.jobs.pop(x.id, None)
             except Exception as e:
                 import traceback
@@ -386,7 +388,11 @@ class Engine:
                 x.set(state='error', error=msg)
                 self.models.drop('asr')
                 self.models.drop('mt')
-                shutil.rmtree(x.dir, ignore_errors=True)
+            # Ra khỏi khối except thì tệp âm thanh tạm mới hết bị giữ, lúc đó mới xóa được trên Windows
+            gc.collect()
+            shutil.rmtree(x.dir, ignore_errors=True)
+            if os.path.exists(x.dir):
+                log('Chưa xóa được tệp tạm, sẽ xóa ở lần mở sau:', x.dir)
 
     def run(self, j):
         import numpy as np
@@ -451,7 +457,6 @@ class Engine:
         del pcm
         gc.collect()
         j.set(state='done', progress=1, eta=0, file=name)
-        shutil.rmtree(j.dir, ignore_errors=True)  # xóa bản sao âm thanh tạm
         log('Xong:', j.title, len(j.segs), 'câu')
 
 
@@ -604,6 +609,8 @@ class Handler(SimpleHTTPRequestHandler):
                 return self.send_json(j.public(segs=parse_qs(urlparse(self.path).query).get('segs') == ['1']))
             if m == 'DELETE':
                 j.stop = True
+                if j.state == 'queued':
+                    en.jobs.pop(j.id, None)  # tệp tạm được dọn khi tới lượt
                 if j.state in ('upload', 'done', 'error'):
                     en.jobs.pop(j.id, None)
                     shutil.rmtree(j.dir, ignore_errors=True)

@@ -730,7 +730,7 @@ window.LEXICON_TEXT = `
 用電量|yòng diàn liàng|lượng điện tiêu thụ
 電網|diàn wǎng|lưới điện
 調度|diào dù|điều độ
-儲能系統|chǔ néng xì tǒng|hệ thống lưu trữ năng lượng
+儲能系統|chú néng xì tǒng|hệ thống lưu trữ năng lượng
 電網支援|diàn wǎng zhī yuán|hỗ trợ lưới điện
 屋頂型|wū dǐng xíng|loại lắp mái nhà
 降壓|jiàng yā|hạ áp
@@ -834,7 +834,7 @@ N通道|N tōng dào|kênh N
 不良|bù liáng|kém, không tốt
 損壞|sǔn huài|hư hỏng
 燒壞|shāo huài|cháy hỏng
-燒毀|shāo huǐ|cháy hủy
+燒毀|shāo huǐ|cháy hỏng
 弄壞|nòng huài|làm hỏng
 永久|yǒng jiǔ|vĩnh viễn
 規格|guī gé|thông số, quy cách
@@ -1591,7 +1591,7 @@ N通道|N tōng dào|kênh N
 內|nèi|trong
 力|lì|sức
 指|zhǐ|chỉ
-儲|chǔ|trữ
+儲|chú|trữ
 系|xì|hệ
 援|yuán|viện trợ
 例|lì|ví dụ

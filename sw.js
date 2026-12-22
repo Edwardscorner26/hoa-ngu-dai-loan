@@ -1,5 +1,5 @@
 /* Bộ nhớ đệm ngoại tuyến cho bản web riêng: trang chính lấy bản mới khi có mạng, dữ liệu từ điển lưu lại sau lần tải đầu */
-const VERSION = '9a727c88e7';
+const VERSION = '6420b793c7';
 const CORE = 'hn-core-' + VERSION, DATA = 'hn-data-v1';
 const PRECACHE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'vendor/hanzi-writer.min.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CORE).then(c => c.addAll(PRECACHE)).then(() => self.skipWaiting())); });

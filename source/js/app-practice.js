@@ -95,6 +95,7 @@
   }
   A.flashcard = flashcard;
   function findExample(w) {
+    const own = (S.state.wordInfo || {})[w]; if (own && own.ex) return own.ex; // câu trong bản ghi âm của người học
     for (const l of window.LESSONS) for (const v of l.vocab) if (v[0] === w && v[1]) return { zh: v[1], vi: v[2] };
     for (const g of window.GRAMMAR) for (const e of g.examples) if (e.zh.includes(w)) return e;
     for (const l of window.LISTENING) for (const x of l.lines) if (x[1].includes(w)) return { zh: x[1], vi: x[2] };
@@ -223,6 +224,7 @@
   };
   A.routes.more = () => {
     view().innerHTML = `<h1>Thêm</h1><div class="hub">
+      <a class="hub-card" href="#rec">${icon('mic')}<b>Học từ ghi âm</b><span>Chép lời, dịch, lọc từ mới từ bản ghi âm đến 3 tiếng</span></a>
       <a class="hub-card" href="#exam">${icon('flag')}<b>Luyện thi TOCFL</b><span>Đề luyện nghe – đọc, thi thử tính giờ, đoán dạng đề</span></a>
       <a class="hub-card" href="#plan">${icon('bell')}<b>Kế hoạch & nhắc học</b><span>Lộ trình theo tuần, việc hôm nay, nhắc qua lịch và email</span></a>
       <a class="hub-card" href="#listen">${icon('ear')}<b>Nghe</b><span>Hội thoại, bản tin, chép chính tả</span></a>

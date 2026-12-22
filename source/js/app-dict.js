@@ -143,6 +143,7 @@
 
   /* ---------- Sổ tay ---------- */
   function wordInfo(w) {
+    const own = (S.state.wordInfo || {})[w]; if (own && own.ex) return own;
     const e = C.LEX.get(w); if (e) return { py: e[0].py, vi: e[0].vi };
     const ids = D.ready ? D.entries(w) : []; if (ids.length) return { py: D.twPy(ids[0]).py, vi: D.short(ids[0]) };
     return (S.state.wordInfo || {})[w] || { py: '', vi: '' };

@@ -92,7 +92,8 @@
     });
   }
   // Tra từ: từ điển khóa học, rồi tới thông tin đã lưu khi người học thêm từ từ trang Tra từ
-  const lookup = w => (LEX.get(w) || [])[0] || (function () { const s = W.Core && W.Core.Store && W.Core.Store.state.wordInfo; const x = s && s[w]; return x ? { w, py: x.py, vi: x.vi, key: toneless(x.py), tones: tonesOf(x.py) } : null; })();
+  const lookup = w => (function () { // nghĩa người học tự sửa khi lưu từ bản ghi âm được ưu tiên
+    const l = (LEX.get(w) || [])[0], s = l && W.Core && W.Core.Store && W.Core.Store.state.wordInfo, x = s && s[w]; return l && x && x.ex && x.vi ? Object.assign({}, l, { vi: x.vi }) : l; })() || (function () { const s = W.Core && W.Core.Store && W.Core.Store.state.wordInfo; const x = s && s[w]; return x ? { w, py: x.py, vi: x.vi, key: toneless(x.py), tones: tonesOf(x.py) } : null; })();
 
   const isHan = ch => /[㐀-鿿豈-﫿]/.test(ch);
   // Tách từ tối đa từ trái sang (forward maximum matching)
@@ -417,6 +418,6 @@
   const stripPunct = s => (s || '').replace(/[\s，。！？、；：「」『』（）,.!?;:"'()…—\-]/g, '');
   const uid = () => Math.random().toString(36).slice(2, 10);
 
-  W.Core = { segmentShow, parseSyl, sylls, mark, numToMarked, toneless, tonesOf, sylToZhuyin, toZhuyin, loadLexicon, addEntry, lookup, LEX, LEX_LIST, segment, pinyinOf, esc, ruby, isHan, imeCandidates, imeConsume, typedTones, Store, SRS, Speech, mergeState, gz, gunz, b64, portable, lcs, shuffle, stripPunct, uid, DAY };
+  W.Core = { sandhi, segmentShow, parseSyl, sylls, mark, numToMarked, toneless, tonesOf, sylToZhuyin, toZhuyin, loadLexicon, addEntry, lookup, LEX, LEX_LIST, segment, pinyinOf, esc, ruby, isHan, imeCandidates, imeConsume, typedTones, Store, SRS, Speech, mergeState, gz, gunz, b64, portable, lcs, shuffle, stripPunct, uid, DAY };
 })();
 

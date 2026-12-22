@@ -548,3 +548,36 @@ div.review p { margin: 4px 0; } div.review .transcript { margin-top: 6px; }
 .d-en { display: block; margin-top: 2px; }
 .rd-en { margin: 6px 0 0; line-height: 1.5; } .rd-en .tag { font-style: normal; margin-right: 4px; }
 body.hide-en .en { display: none !important; }
+
+/* ---------- Học từ ghi âm ---------- */
+.rec-drop { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 22px 16px; margin: 8px 0; border: 2px dashed var(--line); border-radius: var(--radius); background: var(--surface-2); text-align: center; cursor: pointer; overflow-wrap: anywhere; }
+.rec-drop:hover, .rec-drop.on, .rec-drop:focus-within { border-color: var(--accent); }
+.rec-job { display: grid; gap: 8px; padding: 14px 16px; margin: 12px 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.rec-list { display: grid; gap: 8px; margin: 8px 0 14px; }
+.rec-card { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; }
+.rec-card > a { flex: 1; min-width: 0; display: grid; gap: 2px; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; } .rec-card > .fb { flex-basis: 100%; }
+.rec-bar { position: sticky; top: var(--top-h); z-index: 6; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; margin: 10px 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.rec-bar input[type=range] { flex: 1 1 120px; min-width: 90px; accent-color: var(--accent); }
+.rec-bar .big { background: var(--accent); color: var(--accent-ink); width: 42px; height: 42px; border-radius: 50%; }
+.rec-time { font-variant-numeric: tabular-nums; font-size: .85rem; white-space: nowrap; }
+.rec-parts { max-height: 112px; overflow-y: auto; font-variant-numeric: tabular-nums; }
+#rOpts { scroll-margin-top: calc(var(--top-h) + 70px); } #rQ { flex: 1 1 160px; max-width: 280px; }
+.rec-lines { list-style: none; margin: 10px 0; padding: 0; display: grid; }
+.rl { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 4px 10px; padding: 10px 8px; border-bottom: 1px solid var(--line); border-left: 3px solid transparent; }
+.rl.cur { background: var(--accent-soft); border-left-color: var(--accent); } .rl.star { border-left-color: var(--gold); }
+.rl-t { font-size: .8rem; font-variant-numeric: tabular-nums; display: grid; gap: 4px; align-content: start; justify-items: start; padding-top: 14px; } .rl-t .linkish { display: inline-flex; align-items: center; gap: 4px; }
+.rl-zh { overflow-wrap: anywhere; } .rl-vi { margin: 2px 0 0; color: var(--muted); font-size: .95rem; overflow-wrap: anywhere; }
+.rl .veil { filter: blur(6px); cursor: pointer; user-select: none; }
+.r-term { box-shadow: inset 0 -2px 0 var(--gold); }
+.rl-w { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.rw { font: inherit; font-size: .8rem; text-align: left; padding: 3px 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); cursor: pointer; } .rw b { font-family: var(--f-zh); font-weight: 500; font-size: 1.1em; } .rw:hover { border-color: var(--accent); }
+.rl-n { margin: 6px 0 0; padding: 6px 10px; border-radius: 6px; background: var(--warn-soft); font-size: .88rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.rl-a { display: grid; gap: 4px; align-content: start; } .rl.star [data-star] { color: var(--gold); }
+.rl-e { grid-column: 1 / -1; padding: 6px 12px 12px; border-radius: 8px; background: var(--surface-2); }
+.rec-words { display: grid; margin: 8px 0 14px; }
+.rwd { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; } .rwd p { margin: 2px 0; }
+.rwd-w { font: inherit; font-family: var(--f-zh); font-size: 1.25rem; font-weight: 500; border: 0; padding: 0; background: none; color: var(--ink); cursor: pointer; } .rwd-w:hover { color: var(--accent); }
+.rwd-a { display: grid; gap: 6px; align-content: start; justify-items: end; } .rwd .linkish { display: inline-flex; align-items: center; gap: 2px; margin-right: 8px; }
+.rec-sel { position: fixed; z-index: 40; max-width: 210px; box-shadow: 0 4px 16px rgba(0, 0, 0, .25); }
+@media (max-width: 640px) { .rl { grid-template-columns: minmax(0, 1fr) auto; } .rl-t { grid-column: 1 / -1; display: flex; padding-top: 0; } .rec-bar { padding: 6px 8px; gap: 6px; } }
+.rec-sel[hidden] { display: none; }

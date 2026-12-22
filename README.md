@@ -14,6 +14,10 @@ Trang tự học tiếng Hoa phồn thể theo cách dùng ở Đài Loan, hư�
 - Tiến độ lưu trong trình duyệt của từng máy. Để chuyển tiến độ giữa laptop và điện thoại: trang **Đồng bộ → Chuyển bằng tệp**.
 - Nhắc học: trang **Kế hoạch & nhắc học → Tải tệp lịch** hoặc **Thêm vào Google Calendar**.
 
+## Học từ ghi âm
+
+Trang **Học từ ghi âm** chép lời và dịch bản ghi âm tiếng Hoa (đến 3–4 tiếng) bằng AI chạy ngay trên laptop, không tốn lượt Claude và không gửi âm thanh lên mạng. Cài và mở máy nghe theo `ghi-am/README.md`. Muốn học trên điện thoại: xuất tệp bài học (.json) ở laptop rồi mở tệp đó trên điện thoại.
+
 ## Mở trên máy tính không cần mạng
 
 Từ điển đọc dữ liệu trong thư mục `data/`, nên trình duyệt cần mở trang qua một máy chủ web, không mở trực tiếp tệp `index.html`. Ví dụ, trong thư mục này chạy:

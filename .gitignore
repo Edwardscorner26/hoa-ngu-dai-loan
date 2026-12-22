@@ -1,1 +1,8 @@
 source/dist/
+# Máy nghe ghi âm: thư viện, mô hình và dữ liệu riêng của người dùng, không đưa lên mạng
+ghi-am/.venv/
+ghi-am/models/
+ghi-am/bin/
+ghi-am/tam/
+ghi-am/ket-qua/
+__pycache__/

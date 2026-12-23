@@ -1,7 +1,7 @@
 """Máy nghe ghi âm cho trang Hoa Ngữ Đài Loan.
 
 Chạy hoàn toàn trên máy này (chỉ nghe ở 127.0.0.1): chép lời tiếng Hoa Đài Loan, sửa thuật ngữ đồng âm,
-dịch sang tiếng Việt. Không gửi âm thanh hay chữ đi đâu, không dùng Claude.
+đặt dấu câu, chia thành từng câu, dịch sang tiếng Việt và tiếng Anh. Không gửi âm thanh hay chữ đi đâu, không dùng Claude.
 
   python server.py --setup   tải mô hình (một lần, khoảng 5 GB tải về, còn lại khoảng 3,5 GB)
   python server.py --open    chạy và mở trang
@@ -14,6 +14,7 @@ import os
 import queue
 import re
 import shutil
+import socket
 import sys
 import threading
 import time
@@ -23,14 +24,18 @@ import webbrowser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, unquote, urlparse
 
+import tach_cau
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
 MODELS = os.path.join(HERE, 'models')
 ASR_DIR = os.path.join(MODELS, 'asr', 'int8_float16')
 MT_DIR = os.path.join(MODELS, 'dich')
+PUNCT_DIR = os.path.join(MODELS, 'dau-cau')
+DICT = os.path.join(SITE, 'data', 'dict.txt')
 TMP = os.path.join(HERE, 'tam')
 OUT = os.path.join(HERE, 'ket-qua')
-VERSION = 1
+VERSION = 2
 PORT = 8770
 WEB = 'https://edwardscorner26.github.io'
 PAGE = WEB + '/hoa-ngu-dai-loan/#rec'
@@ -56,14 +61,15 @@ class Terms:
     def __init__(self):
         src = os.path.join(SITE, 'source', 'js', 'data-power.js')
         text = open(src, encoding='utf-8').read()
-        self.vi, self.py = {}, {}
+        self.vi, self.py, self.en = {}, {}, {}
         for line in text.split('window.POWER_EN_TEXT')[0].split('`')[1].split('\n'):
             if line.count('|') == 3:
-                w, p, v, _ = line.split('|')
+                w, p, v, en = line.split('|')
+                self.en[w] = en
                 self.vi[w] = re.sub(r'\s*\(.*?\)', '', v)
                 self.py[w] = [self.syl(x) for x in p.split()]
         self.words, self.read = set(), {}
-        with open(os.path.join(SITE, 'data', 'dict.txt'), encoding='utf-8') as f:
+        with open(DICT, encoding='utf-8') as f:
             for line in f:
                 c = line.split('\t')
                 if len(c) < 4:
@@ -96,7 +102,12 @@ class Terms:
             cut.add(i)
         return cut, single
 
+    # Chỗ máy hay nghe nhầm mà không phải đồng âm; cụm sai không có nghĩa trong ngành này
+    ALIAS = [(re.compile(r'電力電池|(?<!力)電電子(?!零)'), '電力電子')]
+
     def fix(self, t):
+        for a, b in self.ALIAS:
+            t = a.sub(b, t)
         for w in self.by_len:
             n, ss = len(w), self.py[w]
             i = 0
@@ -115,6 +126,13 @@ class Terms:
                 if n >= 4 or (n == 3 and (exact or aligned)) or (n == 2 and exact and a in single and a + 1 in single):
                     t = t[:a] + w + t[a + n:]
         return t
+
+    def refs(self, t, lang):
+        """Các cặp từ bắt buộc dịch đúng trong câu này."""
+        d = self.vi if lang == 'vi' else self.en
+        out = [(w, d[w]) for w in self.used(t)]
+        out += [(w, x[lang == 'en']) for w, x in TALK.items() if w in t]
+        return [f'{w} 翻译成 {v}' for w, v in out if v][:8]
 
     def used(self, t):
         out, rest = [], t
@@ -169,32 +187,38 @@ class Models:
             self.drop('asr')
             self.drop('mt')
 
-    def translate(self, items, terms):
-        """[câu tiếng Hoa] -> [bản dịch tiếng Việt]"""
+    def translate(self, items, terms, lang='vi'):
+        """[câu tiếng Hoa] -> [bản dịch]; lang là 'vi' hoặc 'en'."""
         gen = self.get_mt()
-        todo = [t for t in items if t.strip('，。！？ ') not in SHORT]
+        short = [SHORT.get(t.strip('，。！？ '), ('', ''))[lang == 'en'] for t in items]
+        todo = [t for t, x in zip(items, short) if not x]
         if not todo:
-            return [SHORT[t.strip('，。！？ ')] for t in items]
-        prompts = [self.tok.encode(mt_prompt(t, terms), add_special_tokens=False).tokens for t in todo]
-        res = gen.generate_batch(prompts, max_batch_size=8, max_length=256, sampling_topk=1, repetition_penalty=1.05,
+            return short
+        prompts = [self.tok.encode(mt_prompt(t, terms, lang), add_special_tokens=False).tokens for t in todo]
+        res = gen.generate_batch(prompts, max_batch_size=8, max_length=300, sampling_topk=1, repetition_penalty=1.05,
                                  include_prompt_in_result=False, end_token=['<｜hy_place▁holder▁no▁2｜>'])
         self.used = time.time()
         out = iter([re.sub(r'\s+', ' ', self.tok.decode(r.sequences_ids[0], skip_special_tokens=True)).strip() for r in res])
-        return [SHORT.get(t.strip('，。！？ ')) or next(out) for t in items]
+        return [x or next(out) for x in short]
 
 
 # Lời đáp ngắn: dịch rời từng chữ dễ sai (對 -> "đối"), nên ghi sẵn
-SHORT = {'對': 'Đúng.', '對對': 'Đúng đúng.', '對對對': 'Đúng đúng đúng.', '對啊': 'Đúng vậy.', '好': 'Được.', '好的': 'Được.', '好啊': 'Được thôi.',
-         '嗯': 'Ừm.', '嗯嗯': 'Ừ ừ.', '是': 'Vâng.', '是的': 'Vâng.', '是啊': 'Đúng vậy.', '有': 'Có.', '沒有': 'Không có.', '沒錯': 'Chính xác.',
-         '了解': 'Đã hiểu.', '可以': 'Được.', '不行': 'Không được.', 'OK': 'OK.', '然後': 'Rồi…', '那': 'Vậy…', '沒問題': 'Không vấn đề gì.', '謝謝': 'Cảm ơn.'}
+SHORT = {'對': ('Đúng.', 'Right.'), '對對': ('Đúng đúng.', 'Right, right.'), '對對對': ('Đúng đúng đúng.', 'Right, right, right.'),
+         '對啊': ('Đúng vậy.', "That's right."), '好': ('Được.', 'OK.'), '好的': ('Được.', 'OK.'), '好啊': ('Được thôi.', 'Sure.'),
+         '嗯': ('Ừm.', 'Mm.'), '嗯嗯': ('Ừ ừ.', 'Mm-hmm.'), '是': ('Vâng.', 'Yes.'), '是的': ('Vâng.', 'Yes.'), '是啊': ('Đúng vậy.', 'Yes, indeed.'),
+         '有': ('Có.', 'Yes.'), '沒有': ('Không có.', 'No.'), '沒錯': ('Chính xác.', 'Exactly.'), '了解': ('Đã hiểu.', 'Understood.'),
+         '可以': ('Được.', 'OK.'), '不行': ('Không được.', 'No, not possible.'), 'OK': ('OK.', 'OK.'), '然後': ('Rồi…', 'Then…'), '那': ('Vậy…', 'So…'),
+         '沒問題': ('Không vấn đề gì.', 'No problem.'), '謝謝': ('Cảm ơn.', 'Thank you.')}
+
+# Cách xưng hô ở trường và công ty Đài Loan mà mô hình dịch hay hiểu sai
+TALK = {'學弟妹': ('các em khóa dưới', 'junior students'), '學長姐': ('các anh chị khóa trên', 'senior students'), '學長': ('anh khóa trên', 'senior'),
+        '學姐': ('chị khóa trên', 'senior'), '專題': ('đồ án', 'project'), '研究所': ('cao học', 'graduate school')}
 
 
-def mt_prompt(text, terms):
-    p = ''
-    ref = [f'{w} 翻译成 {terms.vi[w]}' for w in terms.used(text)][:8]
-    if ref:
-        p += '参考下面的翻译：\n' + '\n'.join(ref) + '\n'
-    p += f'将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n{text}'
+def mt_prompt(text, terms, lang='vi'):
+    ref = terms.refs(text, lang)
+    p = '参考下面的翻译：\n' + '\n'.join(ref) + '\n' if ref else ''
+    p += f'将以下文本翻译为{"越南语" if lang == "vi" else "英语"}，注意只需要输出翻译后的结果，不要额外解释：\n\n{text}'
     return f'<｜hy_begin▁of▁sentence｜><｜hy_User｜>{p}<｜hy_Assistant｜>'
 
 
@@ -250,35 +274,25 @@ def next_cut(pcm, start):
     return lo + int((x ** 2).mean(1).argmin()) * w + w // 2
 
 
-# ---------------------------------------------------------------- Gộp mảnh thành câu
-JOIN_NEXT = re.compile(r'(的話|的時候|時候|之前|以前|之後|以後|雖然|因為|如果|而且|但是|可是|所以|然後|就是|還有|比如說|例如)$')
-JOIN_PREV = re.compile(r'^(就|會|才|都|也|還|所以|而且|但是|可是|不過|因為|然後|並且|或者|或是)')
-STOP = re.compile(r'(嗎|呢|吧|啊|喔|謝謝|沒問題)$')
-
-
+# ---------------------------------------------------------------- Chữ và mốc giờ
 def size(t):
-    return len(re.findall(r'[\u3400-\u9fff]|[A-Za-z0-9.%]+', t))
-
-
-def merge(segs):
-    out = []
-    for s in segs:
-        p = out[-1] if out else None
-        if p and s['s'] - p['e'] < 1.0 and s['e'] - p['s'] < 14:
-            a, b = size(p['zh']), size(s['zh'])
-            if a + b <= 34 and not STOP.search(p['zh']) and (a <= 5 or JOIN_NEXT.search(p['zh']) or JOIN_PREV.search(s['zh'])):
-                p['zh'] += '，' + s['zh']
-                p['e'] = s['e']
-                p['p'] = min(p['p'], s['p'])
-                continue
-        out.append(dict(s))
-    return out
+    return len(tach_cau.words_of(t))
 
 
 def tidy(t):
     t = unicodedata.normalize('NFKC', t).strip()
     t = re.sub(r'(?<=[\u3400-\u9fff])\s+(?=[\u3400-\u9fff])', '，', t)
     return t.replace(',', '，').replace('?', '？').replace('!', '！').strip('，')
+
+
+def word_times(words, text, off):
+    """Mốc giờ của từng tiếng trong câu, lấy từ mốc từng từ của mô hình chép lời."""
+    at = []
+    for w in words or []:
+        n = len(tach_cau.words_of(tidy(w.word)))
+        d = (w.end - w.start) / max(1, n)
+        at += [(round(off + w.start + d * i, 2), round(off + w.start + d * (i + 1), 2)) for i in range(n)]
+    return at if len(at) == len(tach_cau.words_of(text)) else None
 
 
 # ---------------------------------------------------------------- Công việc
@@ -291,11 +305,11 @@ class Cancelled(Exception):
 
 
 class Job:
-    KEEP = ('id', 'name', 'title', 'ext', 'hot', 'power', 'state', 'progress', 'duration', 'segs', 'sample', 'raw', 'created', 'error', 'file', 'eta')
+    KEEP = ('id', 'name', 'title', 'ext', 'hot', 'power', 'state', 'progress', 'duration', 'segs', 'sample', 'raw', 'created', 'error', 'file', 'eta', 'rid')
 
     def __init__(self, **kw):
         self.__dict__.update(id=uuid.uuid4().hex[:12], name='', title='', ext='.bin', hot='', power=True, state='upload', progress=0,
-                             duration=0, segs=[], raw=[], sample=0, created=int(time.time() * 1000), error='', file='', eta=0)
+                             duration=0, segs=[], raw=[], sample=0, created=int(time.time() * 1000), error='', file='', eta=0, rid='')
         self.__dict__.update({k: v for k, v in kw.items() if k in self.KEEP})
         self.stop = False
 
@@ -322,7 +336,7 @@ class Job:
         os.replace(p + '.moi', p)
 
     def public(self, segs=False):
-        d = {k: getattr(self, k) for k in ('id', 'name', 'title', 'state', 'progress', 'duration', 'created', 'error', 'file', 'eta')}
+        d = {k: getattr(self, k) for k in ('id', 'name', 'title', 'state', 'progress', 'duration', 'created', 'error', 'file', 'eta', 'rid')}
         d['lines'] = len(self.segs) or len(self.raw)
         d['done'] = sum(1 for s in self.segs if s.get('vi'))
         if segs:
@@ -330,14 +344,14 @@ class Job:
         return d
 
     def result(self):
-        return {'app': 'hoa-ngu-ghi-am', 'v': 1, 'id': 'r-' + self.id, 'title': self.title, 'name': self.name,
+        return {'app': 'hoa-ngu-ghi-am', 'v': 2, 'cs': 1, 'id': self.rid or 'r-' + self.id, 'title': self.title, 'name': self.name,
                 'created': self.created, 'duration': self.duration, 'lines': self.segs}
 
 
 class Engine:
     def __init__(self):
         self.jobs, self.q, self.models = {}, queue.Queue(), Models()
-        self.terms = Terms()
+        self.terms, self.punct = Terms(), None
         os.makedirs(TMP, exist_ok=True)
         os.makedirs(OUT, exist_ok=True)
         for p in sorted(glob.glob(os.path.join(TMP, '*', 'job.json'))):
@@ -345,7 +359,7 @@ class Engine:
                 j = Job(**json.load(open(p, encoding='utf-8')))
             except (ValueError, OSError):
                 continue
-            if j.state in ('queued', 'decode', 'asr', 'mt') and os.path.exists(j.audio):
+            if j.state in ('queued', 'decode', 'asr', 'split', 'mt') and (j.rid or os.path.exists(j.audio)):
                 log('Làm tiếp bài dang dở:', j.title)
                 j.state = 'queued'
                 self.jobs[j.id] = j
@@ -366,7 +380,7 @@ class Engine:
                 continue
             if kind == 'mt':
                 try:
-                    x['out'] = self.models.translate(x['items'], self.terms)
+                    x['out'] = {k: self.models.translate(x['items'], self.terms, k) for k in x['langs']}
                 except Exception as e:  # trả lỗi về cho trang
                     x['err'] = str(e)
                 x['ev'].set()
@@ -395,8 +409,39 @@ class Engine:
                 log('Chưa xóa được tệp tạm, sẽ xóa ở lần mở sau:', x.dir)
 
     def run(self, j):
-        import numpy as np
         j.check()
+        if not j.rid:
+            self.listen(j)
+        if not j.segs:
+            j.set(state='split', progress=0, eta=0)
+            if self.punct is None:
+                self.punct = tach_cau.Punct(PUNCT_DIR, DICT)
+            j.segs = tach_cau.resplit(j.raw, self.punct)
+            if not j.segs:
+                raise UserError('Không có câu tiếng nói nào trong bài này.')
+            j.save()
+        j.set(state='mt', progress=0, eta=0)
+        t0, todo = time.time(), [i for i, s in enumerate(j.segs) if not s.get('en')]
+        for k in range(0, len(todo), 16):
+            j.check()
+            part = todo[k:k + 16]
+            for lang in ('vi', 'en'):
+                for i, v in zip(part, self.models.translate([j.segs[i]['zh'] for i in part], self.terms, lang)):
+                    j.segs[i][lang] = v or '…'
+            f = (k + len(part)) / len(todo)
+            j.set(progress=f, eta=round((time.time() - t0) / f * (1 - f)))
+            if k % 160 == 0:
+                j.save()
+        safe = re.sub(r'[\\/:*?"<>|\x00-\x1f]+', '_', j.title)[:60].strip(' .') or 'ghi-am'
+        name = time.strftime('%Y-%m-%d_%H%M%S_', time.localtime(j.created / 1000)) + safe + '.json'
+        with open(os.path.join(OUT, name), 'w', encoding='utf-8') as f:
+            json.dump(j.result(), f, ensure_ascii=False)
+        j.set(state='done', progress=1, eta=0, file=name)
+        log('Xong:', j.title, len(j.segs), 'câu')
+
+    def listen(self, j):
+        """Âm thanh -> j.raw: các mảnh chữ có mốc giờ từng tiếng."""
+        import numpy as np
         pcm_path = os.path.join(j.dir, 'pcm')
         mark = os.path.join(j.dir, 'pcm.ok')
         if not os.path.exists(mark):
@@ -415,7 +460,7 @@ class Engine:
                 end = next_cut(pcm, j.sample)
                 x = np.asarray(pcm[j.sample:end], dtype=np.float32) / 32768
                 off = j.sample / SR
-                segs, _ = model.transcribe(x, language='zh', beam_size=5, vad_filter=True, condition_on_previous_text=False, hotwords=hot)
+                segs, _ = model.transcribe(x, language='zh', beam_size=5, vad_filter=True, condition_on_previous_text=False, hotwords=hot, word_timestamps=True)
                 new = []
                 for s in segs:
                     j.check()
@@ -424,7 +469,9 @@ class Engine:
                     if not size(t) or s.compression_ratio > 2.6 or len(same) == 3:
                         continue
                     f = self.terms.fix(t) if j.power else t
-                    new.append({'s': round(off + s.start, 2), 'e': round(off + s.end, 2), 'zh': f, 'zh0': t, 'p': round(float(np.exp(s.avg_logprob)), 2)})
+                    ws = s.words or []
+                    new.append({'s': round(off + (ws[0].start if ws else s.start), 2), 'e': round(off + (ws[-1].end if ws else s.end), 2), 'zh': f, 'zh0': t,
+                                'w': word_times(ws, f, off), 'p': round(float(np.exp(s.avg_logprob)), 2)})
                     done = (j.sample + s.end * SR - s0) / max(1, len(pcm) - s0)
                     j.set(progress=(j.sample + s.end * SR) / len(pcm), eta=round((time.time() - t0) / max(done, 1e-6) * (1 - done)))
                 j.raw += new
@@ -434,30 +481,8 @@ class Engine:
             del model, segs  # bỏ hết tham chiếu, nếu không card không trả lại bộ nhớ cho mô hình dịch
         if not j.raw:
             raise UserError('Không nghe thấy tiếng nói nào trong tệp này.')
-        if not j.segs:
-            j.segs = merge([{**{k: r[k] for k in ('s', 'e', 'zh', 'p')}, **({'o': r['zh0']} if r['zh0'] != r['zh'] else {})} for r in j.raw])
-            for i, s in enumerate(j.segs):
-                s['i'] = i
-        j.set(state='mt', progress=0, eta=0)
-        t0, todo = time.time(), [i for i, s in enumerate(j.segs) if not s.get('vi')]
-        for k in range(0, len(todo), 8):
-            j.check()
-            part = todo[k:k + 8]
-            vis = self.models.translate([j.segs[i]['zh'] for i in part], self.terms)
-            for i, v in zip(part, vis):
-                j.segs[i]['vi'] = v or '…'
-            f = (k + len(part)) / len(todo)
-            j.set(progress=f, eta=round((time.time() - t0) / f * (1 - f)))
-            if k % 160 == 0:
-                j.save()
-        safe = re.sub(r'[\\/:*?"<>|\x00-\x1f]+', '_', j.title)[:60].strip(' .') or 'ghi-am'
-        name = time.strftime('%Y-%m-%d_%H%M_', time.localtime(j.created / 1000)) + safe + '.json'
-        with open(os.path.join(OUT, name), 'w', encoding='utf-8') as f:
-            json.dump(j.result(), f, ensure_ascii=False)
         del pcm
         gc.collect()
-        j.set(state='done', progress=1, eta=0, file=name)
-        log('Xong:', j.title, len(j.segs), 'câu')
 
 
 # ---------------------------------------------------------------- HTTP
@@ -580,8 +605,19 @@ class Handler(SimpleHTTPRequestHandler):
             ext = os.path.splitext(name)[1].lower()
             j = Job(name=name, title=str(d.get('title') or os.path.splitext(name)[0])[:120], hot=str(d.get('hot') or '')[:300],
                     power=bool(d.get('power', True)), ext=ext if re.fullmatch(r'\.[a-z0-9]{1,5}', ext) else '.bin')
+            if d.get('lines'):  # bài đã có chữ: chỉ chia câu và dịch lại
+                num = lambda x: float(x) if isinstance(x, (int, float)) else 0.0
+                j.raw = [{'s': num(x.get('s')), 'e': num(x.get('e')), 'zh': self.engine.terms.fix(tidy(str(x['zh'])[:600])) if j.power else tidy(str(x['zh'])[:600]),
+                          'p': num(x.get('p', 1))} for x in d['lines'][:20000]]
+                j.duration = num(d.get('duration'))
+                j.rid = str(d['rid'])
+                if not re.fullmatch(r'r-[a-z0-9]{4,20}', j.rid) or not any(size(x['zh']) for x in j.raw):
+                    raise UserError('Bài này không có chữ để chia câu.')
+                j.state = 'queued'
             en.jobs[j.id] = j
             j.save()
+            if j.rid:
+                en.q.put(('job', j))
             return self.send_json(j.public())
         if len(a) >= 2 and a[0] == 'jobs':
             j = en.jobs.get(a[1])
@@ -616,20 +652,35 @@ class Handler(SimpleHTTPRequestHandler):
                     shutil.rmtree(j.dir, ignore_errors=True)
                 return self.send_json({'ok': True})
         if m == 'POST' and a == ['translate']:
-            items = [str(x)[:400] for x in self.body()['items']][:200]
-            if any(j.state in ('queued', 'decode', 'asr', 'mt') for j in list(en.jobs.values())):
+            d = self.body()
+            items = [str(x)[:600] for x in d['items']][:200]
+            if any(j.state in ('queued', 'decode', 'asr', 'split', 'mt') for j in list(en.jobs.values())):
                 return self.send_json({'error': 'Máy nghe đang bận xử lý một bài khác.', 'busy': True}, 409)
-            x = {'items': items, 'ev': threading.Event()}
+            x = {'items': items, 'langs': ('vi', 'en') if d.get('en') else ('vi',), 'ev': threading.Event()}
             en.q.put(('mt', x))
-            if not x['ev'].wait(180) or 'err' in x:
+            if not x['ev'].wait(240) or 'err' in x:
                 raise UserError('Không dịch được: ' + x.get('err', 'quá lâu'))
-            return self.send_json({'vi': x['out']})
+            return self.send_json(x['out'])
         self.send_json({'error': 'Không có chức năng này.'}, 404)
+
+
+class Server(ThreadingHTTPServer):
+    allow_reuse_address = False  # Windows: nếu bật thì mở được hai máy nghe cùng lúc
+    daemon_threads = True
+
+    def server_bind(self):
+        if hasattr(socket, 'SO_EXCLUSIVEADDRUSE'):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
 
 
 # ---------------------------------------------------------------- Cài đặt
 def setup():
     from huggingface_hub import snapshot_download
+    if not os.path.exists(os.path.join(PUNCT_DIR, 'model.onnx')):
+        log('Tải mô hình đặt dấu câu (0,3 GB)…')
+        snapshot_download('csukuangfj/sherpa-onnx-punct-ct-transformer-zh-en-vocab272727-2024-04-12', revision='432aeba669265e7aeb06b9359753419683b38597',
+                          allow_patterns=['model.onnx'], local_dir=PUNCT_DIR)
     if not os.path.exists(os.path.join(ASR_DIR, 'model.bin')):
         log('Tải mô hình chép lời Breeze-ASR-25 (1,5 GB)…')
         snapshot_download('shdennlin/breeze-asr-25-ct2', revision='70660216b01a6f6b7b8c5690767a4763df61755f',
@@ -657,14 +708,15 @@ def main():
     for p in (ASR_DIR, MT_DIR):
         if not os.path.exists(os.path.join(p, 'model.bin')):
             sys.exit('Chưa có mô hình. Hãy chạy cai-dat.bat trước.')
+    if not os.path.exists(os.path.join(PUNCT_DIR, 'model.onnx')):
+        setup()  # máy đã cài bản cũ: chỉ tải thêm phần còn thiếu
     try:
-        srv = ThreadingHTTPServer(('127.0.0.1', PORT), Handler)
+        srv = Server(('127.0.0.1', PORT), Handler)
     except OSError:
         log('Máy nghe đã chạy sẵn ở cửa sổ khác.')
         if o.open:
             webbrowser.open(PAGE)
         return
-    srv.daemon_threads = True
     Handler.engine = Engine()
     log(f'Máy nghe ghi âm đang chạy ({Models.device()}). Giữ cửa sổ này mở; đóng cửa sổ để tắt.')
     log('Trang học:', PAGE)

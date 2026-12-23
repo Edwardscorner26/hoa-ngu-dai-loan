@@ -268,6 +268,14 @@ window.POWER_TERMS_TEXT = `
 太陽能逆變器|tài yáng néng nì biàn qì|biến tần điện mặt trời|solar inverter
 併網|bìng wǎng|hòa lưới|grid connection
 電網|diàn wǎng|lưới điện|power grid
+故障穿越|gù zhàng chuān yuè|vượt qua sự cố lưới (không ngắt kết nối)|fault ride-through
+儲能|chú néng|tích trữ năng lượng|energy storage
+雙向轉換器|shuāng xiàng zhuǎn huàn qì|bộ biến đổi hai chiều|bidirectional converter
+機櫃|jī guì|tủ rack|rack
+電池備援|diàn chí bèi yuán|pin dự phòng|battery backup
+固態變壓器|gù tài biàn yā qì|biến áp bán dẫn (SST)|solid-state transformer
+能量回收|néng liàng huí shōu|thu hồi năng lượng|energy recovery
+模組化|mó zǔ huà|mô-đun hóa|modular
 `;
 /* Từ tiếng Anh kỹ sư hay nói xen vào câu tiếng Hoa: từ|tiếng Việt */
 window.POWER_EN_TEXT = `

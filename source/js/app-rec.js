@@ -212,10 +212,16 @@
       <p class="lead">Đưa vào một đoạn ghi âm tiếng Hoa (họp, thuyết trình, bài giảng, dài đến 3 tiếng). Bạn nhận lại từng câu, dưới mỗi câu có pinyin, tiếng Việt và tiếng Anh, kèm danh sách thuật ngữ, từ mới, cụm từ để lưu và ôn.</p>
       <div id="rHelp"></div><div id="rJobs" aria-live="polite"></div>
       <section class="panel"><h2>Bài ghi âm của bạn</h2><div id="rList"><p class="muted">Đang mở…</p></div>
-        <div class="row gap wrap"><label class="btn" for="rImp">Mở tệp bài học hoặc phụ đề</label><input id="rImp" class="sr" type="file" accept=".json,.srt,.vtt,.txt"><span class="small muted">.json (xuất từ máy khác), .srt, .vtt, .txt</span></div><p id="rMsg" class="small" aria-live="polite"></p></section>
+        <div class="row gap wrap"><label class="btn" for="rImp">Mở tệp bài học hoặc phụ đề</label><input id="rImp" class="sr" type="file" accept=".json,.srt,.vtt,.txt,audio/*" multiple><span class="small muted">Tệp gửi từ máy khác, hoặc phụ đề .srt, .vtt, .txt. Có tệp ghi âm thì chọn cùng lúc để nghe được.</span></div><p id="rMsg" class="small" aria-live="polite"></p></section>
       <details class="panel"><summary>Dữ liệu của bạn nằm ở đâu?</summary><p class="small">Âm thanh chỉ đi từ trình duyệt sang máy nghe chạy trên chính laptop này, không lên mạng. Âm thanh và bài học được giữ trong trình duyệt; máy nghe xóa bản sao âm thanh sau khi chép xong và giữ bản chữ trong thư mục <b>ghi-am/ket-qua</b>. Từ bạn lưu vào sổ tay thì theo tiến độ học (và đồng bộ nếu bạn bật). Nếu là cuộc họp công ty, hãy chắc rằng bạn được phép ghi âm.</p></details>`;
     drawList(); drawHelper();
-    $('#rImp').onchange = async ev => { const f = ev.target.files[0]; if (!f) return; ev.target.value = ''; try { const r = await importRec(parseText(await f.text(), f.name)); A.go('rec-' + r.id); } catch (e) { $('#rMsg').innerHTML = `<span class="bad-t">Không mở được: ${esc(e.message)}</span>`; } };
+    const take = async fs => {
+      const isAu = f => /^(audio|video)\//.test(f.type) || /\.(mp3|m4a|wav|aac|ogg|opus|flac|amr|3gp|mp4|webm|wma)$/i.test(f.name); const text = fs.filter(f => !isAu(f)), au = fs.filter(isAu);
+      if (!text.length) { $('#rMsg').innerHTML = '<span class="bad-t">Đây chỉ là tệp âm thanh.</span> ' + (H.st ? 'Hãy chọn nó ở ô “Chọn tệp ghi âm” phía trên để chép lời.' : 'Muốn chép lời thì mở trang này trên laptop có máy nghe; nếu đã có bài học, hãy chọn cùng lúc cả tệp bài học.'); return; }
+      try { let r; for (const f of text) r = await importRec(parseText(await f.text(), f.name)); if (au.length && text.length === 1) try { await DB.put('audio', { id: r.id, blob: au[0] }); } catch (e) { A.toast('Máy không đủ chỗ giữ âm thanh; phần chữ vẫn mở được.'); } A.go('rec-' + r.id); } catch (e) { $('#rMsg').innerHTML = `<span class="bad-t">Không mở được: ${esc(e.message)}</span>`; }
+    };
+    $('#rImp').onchange = ev => { const fs = Array.from(ev.target.files); ev.target.value = ''; if (fs.length) take(fs); };
+    if (A.sharedFiles) A.sharedFiles().then(fs => { if (fs.length && location.hash === '#rec') take(fs); });
     if (H.known()) tick(); 
     poll = setInterval(() => { if (location.hash !== '#rec') { clearInterval(poll); return; } if (H.known()) tick(); }, 2500);
   };
@@ -237,7 +243,7 @@
       box.innerHTML = `<section class="panel"><h2>Kết nối máy nghe</h2><p>Việc nghe và dịch chạy bằng AI ngay trên laptop của bạn: miễn phí, không tốn lượt Claude, không gửi ghi âm đi đâu.</p>
         <ol class="small"><li>Trên laptop, mở thư mục <b>hoa-ngu-dai-loan\\ghi-am</b> và bấm đúp <b>mo-ghi-am.bat</b>. Máy mới thì chạy <b>cai-dat.bat</b> một lần trước.</li><li>Giữ cửa sổ đen đó mở, quay lại đây bấm nút dưới. Nếu trình duyệt hỏi quyền truy cập thiết bị hoặc mạng cục bộ, chọn <b>Cho phép</b>.</li></ol>
         <div class="row gap wrap"><button class="btn primary" id="rCon">Kết nối máy nghe</button><span id="rConMsg" class="small" aria-live="polite"></span></div>
-        <p class="small muted">Trên điện thoại: chép lời ở laptop trước, xuất tệp bài học, rồi mở tệp đó bằng nút bên dưới.</p></section>`;
+        <p class="small muted">Trên điện thoại: chép lời ở laptop trước, trong bài bấm “Gửi sang điện thoại”, rồi mở tệp nhận được bằng nút bên dưới.</p></section>`;
       $('#rCon').onclick = async () => { $('#rCon').disabled = true; for (let k = 0; k < 6 && !H.st; k++) { if (!$('#rConMsg')) return; $('#rConMsg').textContent = 'Đang kết nối…'; if (k) await new Promise(r => setTimeout(r, 2000)); await H.ping(); } if ($('#rCon')) $('#rCon').disabled = false; if (H.st) { drawHelper(); tick(); } else if ($('#rConMsg')) $('#rConMsg').innerHTML = `<span class="bad-t">Chưa thấy máy nghe.</span> Kiểm tra cửa sổ đen còn mở không, và trình duyệt có đang chặn quyền mạng cục bộ của trang này không (biểu tượng cạnh thanh địa chỉ); hoặc thử mở trang tại <a href="${HELPER}/#rec">127.0.0.1:8770</a>.`; };
       return;
     }
@@ -316,7 +322,7 @@
     if (byTime) rec.lines.forEach((l, i) => { const k = Math.floor(l.s / PART); const p = parts[parts.length - 1]; if (!p || p.k !== k) parts.push({ k, a: i, b: i + 1 }); else p.b = i + 1; });
     else for (let i = 0; i < rec.lines.length; i += 120) parts.push({ k: parts.length, a: i, b: Math.min(rec.lines.length, i + 120) });
     const partOf = i => parts.findIndex(p => i >= p.a && i < p.b);
-    let cur = -1, part = 0, loop = false, stopAt = null, url = null, timer = null, only = false, q = '', dead = false;
+    let cur = -1, part = 0, loop = false, stopAt = null, url = null, timer = null, only = false, q = '', dead = false, tts = null;
     const audio = new Audio(); audio.preload = 'auto';
     const setBlob = b => { if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(b); audio.src = url; audio.playbackRate = o.rate; };
     if (blob) setBlob(blob);
@@ -324,19 +330,19 @@
     const optSave = () => lsSet('hn-rec-opt', JSON.stringify(o));
     const fresh = l => { delete l._t; };
     const gone = () => dead || location.hash !== here;
-    live = { end() { dead = true; audio.pause(); audio.removeAttribute('src'); if (url) URL.revokeObjectURL(url); clearTimeout(timer); store(rec); document.removeEventListener('selectionchange', onSel); document.removeEventListener('keydown', onKey); window.removeEventListener('hashchange', bye); live = null; } };
+    live = { end() { dead = true; tts = null; C.Speech.stop(); if (navigator.mediaSession) { navigator.mediaSession.metadata = null; ['play', 'pause', 'previoustrack', 'nexttrack'].forEach(k => { try { navigator.mediaSession.setActionHandler(k, null); } catch (e) { /* bỏ qua */ } }); } audio.pause(); audio.removeAttribute('src'); if (url) URL.revokeObjectURL(url); clearTimeout(timer); store(rec); document.removeEventListener('selectionchange', onSel); document.removeEventListener('keydown', onKey); window.removeEventListener('hashchange', bye); live = null; } };
     const bye = () => { if (location.hash !== here && live) live.end(); }; window.addEventListener('hashchange', bye);
     const start = rec.pos ? Math.max(0, lineAt(rec.pos)) : 0; part = Math.max(0, partOf(start));
 
     box.innerHTML = `<a class="back" href="#rec">${icon('back')} Học từ ghi âm</a>
       <div class="row gap wrap" style="justify-content:space-between"><h1 id="rT">${esc(rec.title)}</h1></div>
-      <p class="muted small">${timed ? long(rec.duration) + ' · ' : ''}${rec.lines.length} câu · <button class="linkish small" id="rRen">Đổi tên</button> · <button class="linkish small" id="rExp">Xuất tệp bài học</button> · <button class="linkish small" id="rSrt">Xuất phụ đề .srt</button></p>
+      <p class="muted small">${timed ? long(rec.duration) + ' · ' : ''}${rec.lines.length} câu · <button class="linkish small" id="rRen">Đổi tên</button> · <button class="linkish small" id="rSend">Gửi sang điện thoại</button> · <button class="linkish small" id="rExp">Xuất tệp bài học</button> · <button class="linkish small" id="rSrt">Xuất phụ đề .srt</button></p>
       <div id="rRenBox"></div><div id="rOld"></div><div id="rAudio"></div>
-      <div class="rec-bar" id="rBar"></div>
+      <div class="rec-2"><div class="rec-main"><div class="rec-bar" id="rBar"></div>
       <div class="chips" id="rOpts"></div>
       ${parts.length > 1 ? `<div class="chips rec-parts" id="rParts" role="group" aria-label="Chọn phần"></div>` : ''}
-      <div id="rFix"></div><div id="rStale"></div><ol class="rec-lines" id="rLines"></ol><div class="row gap wrap" id="rNav"></div>
-      <section class="panel" id="rWords"></section><button class="btn primary sm rec-sel" id="rSel" hidden>Thêm cụm này</button>`;
+      <div id="rFix"></div><div id="rStale"></div><ol class="rec-lines" id="rLines"></ol><div class="row gap wrap" id="rNav"></div></div>
+      <section class="panel" id="rWords"></section></div><button class="btn primary sm rec-sel" id="rSel" hidden>Thêm cụm này</button>`;
     const $l = i => $(`#rLines [data-i="${i}"]`);
 
     function lineAt(t) { let a = 0, b = rec.lines.length - 1, r = -1; while (a <= b) { const m = (a + b) >> 1; if (rec.lines[m].s <= t + 0.05) { r = m; a = m + 1; } else b = m - 1; } return r; }
@@ -345,7 +351,7 @@
       const i = $('#rAu'); if (i) i.onchange = async ev => { const f = ev.target.files[0]; if (!f) return; setBlob(f); drawAudio(); drawBar(); try { await DB.put('audio', { id: rec.id, blob: f }); } catch (e) { A.toast('Nghe được, nhưng trình duyệt không đủ chỗ để lưu âm thanh.'); } };
     }
     function drawBar() {
-      $('#rBar').innerHTML = `<button class="icon-btn big" id="bPlay" aria-label="Phát hoặc dừng">${audio.paused ? icon('play') : '<b aria-hidden="true">❚❚</b>'}</button><button class="icon-btn" id="bPrev" aria-label="Câu trước">${icon('back')}</button><button class="icon-btn" id="bNext" aria-label="Câu sau">${icon('next')}</button>
+      $('#rBar').innerHTML = `<button class="icon-btn big" id="bPlay" aria-label="Phát hoặc dừng">${audio.paused && !tts ? icon('play') : '<b aria-hidden="true">❚❚</b>'}</button><button class="icon-btn" id="bPrev" aria-label="Câu trước">${icon('back')}</button><button class="icon-btn" id="bNext" aria-label="Câu sau">${icon('next')}</button>
         <span class="rec-time"><span id="bT">${fmt(audio.currentTime)}</span>${timed ? ' / ' + fmt(rec.duration) : ''}</span>${timed ? `<input type="range" id="bR" min="0" max="${Math.ceil(rec.duration)}" step="1" value="${audio.currentTime}" aria-label="Vị trí nghe">` : ''}
         <button class="chip-btn ${loop ? 'on' : ''}" id="bLoop" aria-pressed="${loop}">Lặp câu</button><button class="chip-btn ${o.pause ? 'on' : ''}" id="bPause" aria-pressed="${o.pause}">Dừng sau mỗi câu</button><label class="sr" for="bS">Tốc độ</label><select id="bS">${[0.6, 0.75, 0.9, 1, 1.25, 1.5].map(x => `<option value="${x}" ${x === o.rate ? 'selected' : ''}>${x}×</option>`).join('')}</select>`;
     }
@@ -400,7 +406,8 @@
     function mark(i, scroll) { if (i === cur) return; const a = $l(cur); if (a) a.classList.remove('cur'); cur = i; if (i < 0) return; if (!$l(i) && !q && !only && o.follow) { const k = partOf(i); if (k !== part) toPart(k); } const e = $l(i); if (e) { e.classList.add('cur'); if (scroll && o.follow) { const r = e.getBoundingClientRect(); if (r.top < 130 || r.bottom > innerHeight - 90) e.scrollIntoView({ block: 'center', behavior: 'smooth' }); } } }
     function playLine(i, solo) {
       const l = rec.lines[i]; if (A.markDaily) A.markDaily('rec');
-      if (!audio.src || !timed) { mark(i, true); C.Speech.speak(l.zh, o.rate * 0.9).then(ok => { if (!ok && !C.Speech.available()) A.toast('Chưa có âm thanh cho bài này.'); }); return; }
+      if (!audio.src || !timed) { mark(i, true); if (!C.Speech.available()) return A.toast('Chưa có âm thanh cho bài này, và máy không có giọng đọc tiếng Hoa.');
+        const me = tts = {}; drawBar(); C.Speech.speak(l.zh, o.rate * 0.9).then(ok => { if (tts !== me || gone()) return; const nx = loop ? i : i + 1; if (ok && !solo && !o.pause && nx < rec.lines.length) setTimeout(() => { if (tts === me && !gone()) playLine(nx); }, 250); else { tts = null; drawBar(); } }); return; }
       stopAt = solo || o.pause ? l.e : null; audio.currentTime = l.s; mark(i, true); audio.play().catch(() => A.toast('Trình duyệt không phát được định dạng này. Hãy đổi tệp sang MP3 hoặc M4A.'));
     }
     audio.ontimeupdate = () => {
@@ -453,6 +460,17 @@
       $('#fxY').onclick = async ev => { ev.target.disabled = true; ids.forEach(i => { const l = rec.lines[i]; l.o = l.o || l.zh; l.zh = l.zh.split(x).join(y); l.stale = 1; fresh(l); }); await retrans(ids); save(); if (gone()) return; $('#rFix').innerHTML = ''; refresh(); A.toast(`Đã sửa ${ids.length} câu.`); };
     }
 
+    // Chia sẻ tệp chữ kèm âm thanh qua hộp thoại của hệ điều hành; không có thì tải tệp về
+    async function sendOut(btn) {
+      await store(rec); const base = rec.title.replace(/[\\/:*?"<>|]+/g, '_'), txt = JSON.stringify(Object.assign({ app: 'hoa-ngu-ghi-am', v: 1 }, bare(rec)));
+      const f = [new File([txt], base + '.txt', { type: 'text/plain' })], ab = blob || (await DB.get('audio', rec.id) || {}).blob;
+      if (ab && ab.size < 200e6) { const ext = ((ab.name || rec.name || '').match(/\.[a-z0-9]{2,4}$/i) || ['.mp3'])[0]; f.push(new File([ab], base + ext, { type: ab.type || 'audio/mpeg' })); }
+      try {
+        for (const set of [f, f.slice(0, 1)]) if (navigator.canShare && navigator.canShare({ files: set })) { await navigator.share({ files: set, title: rec.title }); return; }
+      } catch (e) { if (e.name === 'AbortError') return; }
+      download(base + '.txt', txt, 'text/plain'); if (!$('#rSendN')) $('#rRenBox').insertAdjacentHTML('afterend', '<div class="notice" id="rSendN">Đã tải tệp bài học (.txt). Gửi tệp này' + (ab ? ' cùng tệp ghi âm gốc' : '') + ' sang điện thoại qua Zalo, Google Drive hoặc cáp, rồi mở trong <b>Học từ ghi âm</b>' + (ab ? ', chọn cả hai tệp một lần' : '') + '.</div>'); void btn;
+    }
+
     async function claude() {
       const p = parts[part], btn = $('#wAI'), msg = t => { if (!gone() && $('#wAIMsg')) $('#wAIMsg').innerHTML = t; }; btn.disabled = true; let fixed = 0, added = 0;
       const schema = { type: 'object', additionalProperties: false, required: ['fix', 'phrases'], properties: { fix: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['i', 'zh', 'vi', 'en'], properties: { i: { type: 'integer' }, zh: { type: 'string' }, vi: { type: 'string' }, en: { type: 'string' } } } }, phrases: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['w', 'vi', 'note'], properties: { w: { type: 'string' }, vi: { type: 'string' }, note: { type: 'string' } } } } } };
@@ -488,6 +506,7 @@ ${rec.lines.slice(a, b).map((l, k) => `${a + k} | ${l.zh} | ${l.vi || ''}`).join
       if ((e = c('[data-save]'))) { saveWord(rec, e.dataset.save, +e.dataset.at); return drawWords(); }
       if ((e = c('[data-know]'))) { A.setMastered([e.dataset.know], true); return refresh(); }
       const b = t.closest('button'); const id = b && b.id;
+      if (id === 'bPlay' && tts) { tts = null; C.Speech.stop(); drawBar(); return; }
       if (id === 'bPlay') { stopAt = null; if (audio.src && timed) { if (audio.paused) { if (o.pause && cur >= 0 && cur < rec.lines.length - 1 && audio.currentTime >= rec.lines[cur].e - 0.1 && audio.currentTime <= rec.lines[cur].e + 0.6) return playLine(cur + 1); if (!audio.currentTime && rec.pos && rec.pos < rec.duration - 3) audio.currentTime = rec.pos; audio.play().catch(() => A.toast('Trình duyệt không phát được định dạng này. Hãy đổi tệp sang MP3 hoặc M4A.')); } else audio.pause(); } else playLine(cur < 0 ? parts[part].a : cur); }
       if (id === 'bPrev') playLine(Math.max(0, cur < 0 ? parts[part].a : cur - 1)); if (id === 'bNext') playLine(Math.min(rec.lines.length - 1, cur < 0 ? parts[part].a : cur + 1));
       if (id === 'bLoop') { loop = !loop; if (loop && cur < 0) playLine(parts[part].a); drawBar(); }
@@ -501,6 +520,7 @@ ${rec.lines.slice(a, b).map((l, k) => `${a + k} | ${l.zh} | ${l.vi || ''}`).join
       if (id === 'wAI') claude();
       if (id === 'rSel' && picked) { const w = picked; if (!rec.my.some(m => m.w === w)) rec.my.push({ w }); save(); getSelection().removeAllRanges(); wordBox(w); }
       if (id === 'rExp') { await store(rec); download(rec.title.replace(/[\\/:*?"<>|]+/g, '_') + '.json', JSON.stringify(Object.assign({ app: 'hoa-ngu-ghi-am', v: 1 }, bare(rec))), 'application/json'); }
+      if (id === 'rSend') sendOut(b);
       if (id === 'rSrt') { const ts = x => { const ms = Math.round(x * 1000); return new Date(ms).toISOString().slice(11, 23).replace('.', ','); }; download(rec.title.replace(/[\\/:*?"<>|]+/g, '_') + '.srt', rec.lines.map((l, i) => `${i + 1}\n${ts(l.s)} --> ${ts(l.e)}\n${[l.zh, l.vi, l.en].filter(Boolean).join('\n')}`).join('\n\n') + '\n', 'text/plain'); }
       if (id === 'rRen') { $('#rRenBox').innerHTML = `<form class="row gap wrap" id="rRenF"><label class="sr" for="rRenI">Tên bài</label><input id="rRenI" type="text" maxlength="80" value="${esc(rec.title)}"><button class="btn sm primary">Lưu tên</button></form>`; $('#rRenI').focus(); $('#rRenF').onsubmit = x => { x.preventDefault(); const n = $('#rRenI').value.trim(); if (n) { rec.title = n; $('#rT').textContent = n; const nb = S.state.notebooks.find(z => z.id === 'nb-' + rec.id); if (nb) { nb.name = ('Ghi âm: ' + n).slice(0, 40); S.save(); } save(); } $('#rRenBox').innerHTML = ''; }; }
     };
@@ -547,6 +567,9 @@ ${rec.lines.slice(a, b).map((l, k) => `${a + k} | ${l.zh} | ${l.vi || ''}`).join
       } catch (e) { msg(`<span class="bad-t">${esc(e.offline ? 'Mất kết nối với máy nghe. Mở lại mo-ghi-am.bat, bài sẽ được làm tiếp.' : e.message)}</span>`); btn(true); }
     }
 
+    A.repaint = () => { drawOpts(); drawLines(); drawWords(); };
+    // Điều khiển từ màn hình khóa và tai nghe: bấm tới, lui để chuyển câu
+    if (navigator.mediaSession && window.MediaMetadata) { try { navigator.mediaSession.metadata = new MediaMetadata({ title: rec.title, artist: 'Học từ ghi âm' }); const on = (k, f) => navigator.mediaSession.setActionHandler(k, f); on('play', () => $('#bPlay').click()); on('pause', () => $('#bPlay').click()); on('previoustrack', () => $('#bPrev').click()); on('nexttrack', () => $('#bNext').click()); } catch (e) { /* trình duyệt cũ */ } }
     drawOld(); drawAudio(); drawBar(); drawOpts(); drawParts(); refresh();
     if (rec.pos && $l(start)) $l(start).scrollIntoView({ block: 'center' });
   }

@@ -11,27 +11,37 @@
 
   /* ---------- Tải ---------- */
   async function getText(f) { const r = await fetch(BASE + f); if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }
+  // Nhường luồng chính giữa các lát việc để trang không bao giờ đứng hình
+  const now = () => performance.now();
+  const tick = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); r(); }; c.port2.postMessage(0); });
+  const idle = () => new Promise(r => window.requestIdleCallback ? requestIdleCallback(() => r(), { timeout: 200 }) : setTimeout(r, 12));
   D.load = () => {
     if (D.ready) return Promise.resolve();
     if (D.loading) return D.loading;
-    D.loading = Promise.all([getText('dict.txt'), getText('hanviet.json')]).then(([txt, hv]) => {
+    const en = C.Store.state.settings.en !== false ? D.loadEn() : null;
+    D.loading = Promise.all([getText('dict.txt'), getText('hanviet.json')]).then(async ([txt, hv]) => {
       D.hv = JSON.parse(hv);
-      const lines = txt.split('\n');
-      for (const l of lines) {
-        if (!l || l.charCodeAt(0) === 35) continue;
-        const c = l.split('\t'); const i = D.T.length;
-        D.T.push(c[0]); D.S.push(c[1] || c[0]); D.P.push(c[2]); D.M.push(c[3]); D.R.push(+c[4] || 0);
-        push(D.byW, c[0], i); if (c[1]) push(D.byS, c[1], i);
+      let p = 0, t0 = now();
+      while (p < txt.length) {
+        let e = txt.indexOf('\n', p); if (e < 0) e = txt.length;
+        if (e > p && txt.charCodeAt(p) !== 35) {
+          const c = txt.slice(p, e).split('\t'); const i = D.T.length;
+          D.T.push(c[0]); D.S.push(c[1] || c[0]); D.P.push(c[2]); D.M.push(c[3]); D.R.push(+c[4] || 0);
+          push(D.byW, c[0], i); if (c[1]) push(D.byS, c[1], i);
+          if (!(i & 255) && now() - t0 > 14) { await tick(); t0 = now(); }
+        }
+        p = e + 1;
       }
       D.ready = true;
-      if (C.Store.state.settings.en !== false) return D.loadEn();
-    }).catch(e => { D.error = location.protocol === 'file:' ? 'Từ điển cần được mở qua máy chủ web (xem README) hoặc trên claude.ai.' : 'Không tải được dữ liệu từ điển (' + e.message + ').'; D.loading = null; throw e; });
+      if (en) await Promise.race([en, new Promise(r => setTimeout(r, 300))]); // nghĩa tiếng Anh đến sau cũng được
+      setTimeout(() => D.prepare(), 400);
+    }).catch(e => { D.error = location.protocol === 'file:' ? 'Từ điển cần được mở qua máy chủ web (xem README) hoặc trên claude.ai.' : navigator.onLine === false ? 'Đang không có mạng và từ điển chưa được tải về máy này. Khi có mạng, hãy vào “Học không cần mạng” để tải sẵn.' : 'Không tải được dữ liệu từ điển (' + e.message + ').'; D.loading = null; D.T.length = D.S.length = D.P.length = D.M.length = D.R.length = 0; D.byW.clear(); D.byS.clear(); throw e; });
     return D.loading;
   };
   function push(map, k, v) { const a = map.get(k); if (a) a.push(v); else map.set(k, [v]); }
   // Nghĩa tiếng Anh (CC-CEDICT), mỗi dòng ứng với một mục từ của dict.txt
   D.E = null; D.enLoading = null;
-  D.loadEn = () => D.E ? Promise.resolve(D.E) : (D.enLoading = D.enLoading || getText('en.txt').then(t => { D.E = t.split('\n'); return D.E; }).catch(() => { D.enLoading = null; return null; }));
+  D.loadEn = () => D.E ? Promise.resolve(D.E) : (D.enLoading = D.enLoading || getText('en.txt').then(t => { D.E = t.split('\n'); if (D.idx) buildEn(); return D.E; }).catch(() => { D.enLoading = null; return null; }));
   D.enSenses = i => !D.E || !D.E[i] ? [] : D.E[i].split('/').map(s => s.trim()).filter(s => s && !/^CL:/.test(s));
   D.enShort = i => { const s = D.enSenses(i).filter(x => !/^(variant of|old variant of|see |also pr\.|also written)/.test(x)); let t = s.slice(0, 2).join('; '); return t.length > 80 ? t.slice(0, 77).replace(/\s+\S*$/, '') + '…' : t; };
   D.enFor = w => { if (!D.E) return ''; const ix = (D.byW.get(w) || []); return ix.length ? D.enShort(ix[0]) : ''; };
@@ -77,15 +87,41 @@
   D.noTone = noTone;
 
   /* ---------- Chỉ mục ---------- */
-  function buildIdx() {
-    if (D.pyIdx) return;
-    D.pyIdx = new Map(); D.hvIdx = new Map();
-    for (let i = 0; i < D.T.length; i++) {
-      push(D.pyIdx, keyOf(D.P[i]), i);
-      D.P[i].split(' ').forEach(s => { const k = s.toLowerCase().replace(/[1-5]/, ''); if (/^[a-zv]+$/.test(k)) D.sylls.add(k); });
-      if (D.T[i].length <= 4) push(D.hvIdx, noTone(D.hvWord(D.T[i], D.P[i])).replace(/\s+/g, ' '), i);
+  // Dựng từng lát ngắn lúc máy rảnh; người dùng đang chờ thì lát dài hơn. Nghĩa được ghép thành khối lớn để dò bằng indexOf.
+  D.idx = false; let prep = null, urgent = false, enPrep = null;
+  const BLOCK = 3000, strip = new Map();
+  const flat1 = c => { let x = strip.get(c); if (x === undefined) { const n = noTone(c); strip.set(c, x = n.length === 1 ? n : c); } return x; };
+  const flatten = s => s.replace(/[\u00c0-\u1ef9]/g, flat1); // bỏ dấu, giữ nguyên độ dài
+  function block(lines, a) {
+    const part = lines.slice(a, a + BLOCK); const off = new Int32Array(part.length + 1);
+    part.forEach((l, k) => { off[k + 1] = off[k] + l.length + 1; });
+    let s = part.join('\n').toLowerCase(); if (s.length !== off[part.length] - 1) s = part.map(l => { const x = l.toLowerCase(); return x.length === l.length ? x : l; }).join('\n');
+    return { a, off, s };
+  }
+  function scan(blocks, q, key, fn) {
+    for (const b of blocks) {
+      const s = b[key]; let p = s.indexOf(q);
+      while (p >= 0) {
+        let lo = 0, hi = b.off.length - 2; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (b.off[m] <= p) lo = m; else hi = m - 1; }
+        fn(b.a + lo, s.slice(b.off[lo], b.off[lo + 1] - 1), b, lo); p = s.indexOf(q, b.off[lo + 1]);
+      }
     }
   }
+  async function buildEn() { if (enPrep || !D.E) return; enPrep = true; const out = []; for (let a = 0; a < D.E.length; a += BLOCK) { out.push(block(D.E, a)); await (urgent ? tick() : idle()); } D.enB = out; if (D.onEn) D.onEn(); }
+  async function build() {
+    const py = new Map(), hv = new Map(), hvc = new Map(), out = []; let t0 = now();
+    const pause = async () => { if (now() - t0 > (urgent ? 30 : 7)) { await (urgent ? tick() : idle()); t0 = now(); } };
+    const one = (c, p) => { const k = c + p; let x = hvc.get(k); if (x === undefined) hvc.set(k, x = noTone(/[\u3400-\u9fff]/.test(c) ? (D.hvChar(c, p).split(',')[0] || '_') : c)); return x; };
+    for (let i = 0; i < D.T.length; i++) {
+      const p = D.P[i].toLowerCase(), ss = p.split(' '); push(py, p.replace(/[^a-zv]/g, ''), i);
+      for (const s of ss) { const k = s.replace(/[1-5]/, ''); if (!D.sylls.has(k) && /^[a-zv]+$/.test(k)) D.sylls.add(k); }
+      if (D.T[i].length <= 4) { let h = ''; const w = D.T[i]; let k = 0; for (const c of w) { h += (k ? ' ' : '') + one(c, ss[k] || ''); k++; } push(hv, h.replace(/\s+/g, ' '), i); }
+      if (!(i & 127)) await pause();
+    }
+    for (let a = 0; a < D.M.length; a += BLOCK) { const b = block(D.M, a); await pause(); b.f = flatten(b.s); out.push(b); await pause(); }
+    D.pyIdx = py; D.hvIdx = hv; D.viB = out; D.idx = true; buildEn();
+  }
+  D.prepare = now1 => { if (now1) urgent = true; return prep || (prep = build()); };
   function isPinyin(q) {
     const s = q.toLowerCase().replace(/ü/g, 'v').replace(/[\s'1-5]/g, '');
     if (!s || !/^[a-zv]+$/.test(s)) return false;
@@ -102,8 +138,7 @@
   D.isHanQuery = q => /[\u3400-\u9fff\uf900-\ufaff]/.test(q);
   D.search = raw => {
     const q = raw.trim(); const out = { q, sections: [], sentence: null };
-    if (!q || !D.ready) return out;
-    buildIdx();
+    if (!q || !D.ready || (!D.idx && !D.isHanQuery(q))) return out;
     if (D.isHanQuery(q)) {
       const h = q.replace(/[\s，。！？、；：,.!?]/g, '');
       const exact = uniq((D.byW.get(h) || []).concat(D.byS.get(h) || []));
@@ -137,26 +172,27 @@
     if (VI.test(q)) hvRes.sort((a, b) => (D.hvWord(D.T[b], D.P[b]).toLowerCase() === ql) - (D.hvWord(D.T[a], D.P[a]).toLowerCase() === ql) || byRank(a, b));
     if (hvRes.length) secs.push({ title: 'Theo âm Hán Việt', items: hvRes.slice(0, 60), kind: 'hv' });
     // Nghĩa tiếng Việt
+    const wordRe = x => new RegExp('(^|[\\s/;,(])' + x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[\\s/;,)])');
     if (ql.length >= 2) {
-      const sc = [];
-      for (let i = 0; i < D.M.length; i++) {
-        const m = D.M[i]; const ml = m.toLowerCase(); if (!ml.includes(ql)) continue;
-        let s = 1;
-        for (const part of ml.split(/[/;]/)) { const p = part.trim().replace(/^\([^)]*\)\s*/, ''); if (p === ql) { s = 3; break; } if (p.startsWith(ql + ' ') || p.startsWith(ql + ',')) s = Math.max(s, 2); }
-        if (s === 1 && !new RegExp('(^|[\\s/;,(])' + ql.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[\\s/;,)])').test(ml)) continue;
+      const sc = [], tone = VI.test(q), k = tone ? ql : flatten(ql), re = wordRe(k); // gõ không dấu vẫn tìm được
+      scan(D.viB, k, tone ? 's' : 'f', (i, ml, b, lo) => {
+        let s = 0; if (ml.length > 600) ml = ml.slice(0, 600);
+        for (const part of ml.split(/[/;]/)) { const p = part.trim().replace(/^\([^)]*\)\s*/, ''); if (p === k) { s = 3; break; } if (p.startsWith(k + ' ') || p.startsWith(k + ',')) s = 2; }
+        if (!s) { if (!re.test(ml)) return; s = 1; }
+        if (!tone && b.s.slice(b.off[lo], b.off[lo + 1] - 1).includes(ql)) s += .5;
         sc.push([i, s]);
-      }
+      });
       sc.sort((a, b) => b[1] - a[1] || byRank(a[0], b[0]));
-      if (sc.length) secs.push({ title: 'Theo nghĩa tiếng Việt', items: sc.slice(0, 80).map(x => x[0]), kind: 'vi' });
+      if (sc.length) secs.push({ title: tone ? 'Theo nghĩa tiếng Việt' : 'Theo nghĩa tiếng Việt (gõ không dấu)', items: sc.slice(0, 80).map(x => x[0]), kind: 'vi' });
     }
     // Nghĩa tiếng Anh (chỉ khi gõ chữ Latin không dấu)
-    if (D.E && ql.length >= 2 && /^[a-z][a-z '\-]*$/.test(ql)) {
-      const sc = []; const re = new RegExp('(^|[\\s/;,(])' + ql.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[\\s/;,)])');
-      for (let i = 0; i < D.E.length; i++) {
-        const m = D.E[i]; if (!m) continue; const ml = m.toLowerCase(); if (!ml.includes(ql) || !re.test(ml)) continue;
+    if (D.enB && ql.length >= 2 && /^[a-z][a-z '\-]*$/.test(ql)) {
+      const sc = [], re = wordRe(ql);
+      scan(D.enB, ql, 's', (i, ml) => {
+        if (!re.test(ml)) return;
         let s = 1; for (const part of ml.split('/')) { const p = part.trim().replace(/^\([^)]*\)\s*/, '').replace(/^to /, ''); if (p === ql || p === 'to ' + ql) { s = 3; break; } if (p.startsWith(ql + ' ')) s = Math.max(s, 2); }
         sc.push([i, s]);
-      }
+      });
       sc.sort((a, b) => b[1] - a[1] || byRank(a[0], b[0]));
       if (sc.length) secs.push({ title: 'Theo nghĩa tiếng Anh', items: sc.slice(0, 60).map(x => x[0]), kind: 'en' });
     }

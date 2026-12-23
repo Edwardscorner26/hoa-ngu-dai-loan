@@ -35,3 +35,9 @@ Xem `data/ATTRIBUTION.md` (CVDICT, Make Me a Hanzi, hanzi-writer-data, Hanzi Wri
 ## Mã nguồn
 
 Thư mục `source/` chứa mã nguồn (`js/`, `css/`, `index.html`). Sau khi sửa, chạy `node source/tools/build.js` rồi chép nội dung `source/dist/site/` ra thư mục gốc của kho.
+
+## Dùng ở mọi nơi
+
+- **Mất mạng vẫn học được:** trang mở từ bộ nhớ máy, bản mới tải ngầm rồi mới hỏi tải lại. Vào **Học không cần mạng** để tải sẵn từ điển (khoảng 8 MB) và thứ tự nét chữ (khoảng 13 MB), hoặc cài lên máy như một ứng dụng.
+- **Giao diện theo màn hình:** điện thoại có thanh tab dưới; máy tính bảng và điện thoại xoay ngang có thanh biểu tượng bên trái; màn rộng có thanh bên đầy đủ, bài ghi âm chia hai cột.
+- **Phím tắt:** `/` hoặc Ctrl+K tra từ; ôn thẻ: phím cách để lật, 1–4 để chấm, S để nghe; ghi âm: A/D câu trước, câu sau, S nghe lại, Q dừng sau mỗi câu.

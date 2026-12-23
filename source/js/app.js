@@ -37,7 +37,7 @@
       review: '<path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/>', book: '<path d="M5 4h9a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z"/>', grammar: '<path d="M4 6h16M4 12h10M4 18h7"/>', vocab: '<path d="M5 5h14v14H5z M9 9h6M9 13h4"/>',
       ear: '<path d="M8 10a4 4 0 1 1 8 0c0 3-3 4-3 7a2 2 0 0 1-4 0"/>', read: '<path d="M3 6c3-1 6-1 9 1 3-2 6-2 9-1v12c-3-1-6-1-9 1-3-2-6-2-9-1z"/>', pen: '<path d="M4 20l4-1 11-11-3-3L5 16z"/>', bolt: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
       alert: '<path d="M12 4l9 16H3zM12 10v4M12 17v.5"/>', gear: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>', more: '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',
-      check: '<path d="M5 12l5 5 9-10"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/>', flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>', bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/>', search: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>', image: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>', star: '<path d="M12 4l2.5 5 5.5.8-4 3.9.9 5.5L12 16.6 7.1 19.2 8 13.7 4 9.8l5.5-.8z"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', back: '<path d="M15 5l-7 7 7 7"/>', next: '<path d="M9 5l7 7-7 7"/>', eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', skills: '<path d="M4 18V8M10 18V5M16 18v-7M22 18H2"/>'
+      check: '<path d="M5 12l5 5 9-10"/>', down: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>', share: '<path d="M12 15V4M8 8l4-4 4 4M6 12H5v8h14v-8h-1"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/>', flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>', bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/>', search: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>', image: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>', star: '<path d="M12 4l2.5 5 5.5.8-4 3.9.9 5.5L12 16.6 7.1 19.2 8 13.7 4 9.8l5.5-.8z"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', back: '<path d="M15 5l-7 7 7 7"/>', next: '<path d="M9 5l7 7-7 7"/>', eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', skills: '<path d="M4 18V8M10 18V5M16 18v-7M22 18H2"/>'
     }[n] || '';
     return `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
   }
@@ -99,7 +99,9 @@
     const wrap = document.createElement('div'); wrap.className = 'modal-wrap';
     wrap.innerHTML = `<div class="modal${opts.wide ? ' wide' : ''}" role="dialog" aria-modal="true" aria-label="${esc(opts.title || 'Chi tiết')}"><div class="modal-head"><h3>${esc(opts.title || '')}</h3><button class="icon-btn" data-close aria-label="Đóng">${icon('x')}</button></div><div class="modal-body">${html}</div></div>`;
     document.body.appendChild(wrap);
-    const close = () => { wrap.remove(); document.removeEventListener('keydown', onKey); if (opts.onClose) opts.onClose(); };
+    const close = () => { if (!wrap.isConnected) return; wrap.remove(); document.removeEventListener('keydown', onKey); if (opts.onClose) opts.onClose(); if (touch) try { if (history.state && history.state.box === boxId) history.back(); } catch (e) { /* bỏ qua */ } };
+    // Trên điện thoại, nút Quay lại đóng hộp thoại chứ không rời trang
+    const touch = matchMedia('(pointer: coarse)').matches, boxId = C.uid(); if (touch) try { history.pushState(Object.assign({}, history.state, { box: boxId }), ''); } catch (e) { /* bỏ qua */ }
     const onKey = ev => { if (ev.key === 'Escape') close(); };
     document.addEventListener('keydown', onKey);
     wrap.addEventListener('click', ev => { if (ev.target === wrap || ev.target.closest('[data-close]')) close(); });
@@ -272,15 +274,17 @@
     el.addEventListener('pointerdown', ev => {
       const t = ev.target.closest('.tile'); if (!t || st.done) return;
       drag = { id: +t.dataset.id, x: ev.clientX, y: ev.clientY, el: t, ghost: null }; dragMoved = false;
+      window.addEventListener('pointermove', onMove, { passive: false }); window.addEventListener('pointerup', onUp); window.addEventListener('pointercancel', onUp);
     });
-    window.addEventListener('pointermove', ev => {
+    function onMove(ev) {
       if (!drag) return;
       if (!dragMoved && Math.hypot(ev.clientX - drag.x, ev.clientY - drag.y) < 8) return;
       if (!dragMoved) { dragMoved = true; drag.ghost = drag.el.cloneNode(true); drag.ghost.classList.add('ghost'); document.body.appendChild(drag.ghost); drag.el.classList.add('dragging'); }
       ev.preventDefault();
       drag.ghost.style.left = ev.clientX + 'px'; drag.ghost.style.top = ev.clientY + 'px';
-    }, { passive: false });
-    window.addEventListener('pointerup', ev => {
+    }
+    function onUp(ev) {
+      window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp); window.removeEventListener('pointercancel', onUp);
       if (!drag) return;
       const d = drag; drag = null;
       if (!dragMoved) return;
@@ -298,7 +302,7 @@
         render();
       } else d.el.classList.remove('dragging');
       setTimeout(() => { dragMoved = false; }, 0);
-    });
+    }
     return st;
   };
 
@@ -372,25 +376,49 @@
     ['listen', 'Nghe', 'ear'], ['rec', 'Học từ ghi âm', 'mic'], ['read', 'Đọc', 'read'], ['write', 'Viết', 'pen'], ['pro', 'Chuyên ngành', 'bolt'], ['exam', 'Luyện thi TOCFL', 'flag'], ['plan', 'Kế hoạch & nhắc học', 'bell'], ['errors', 'Sổ lỗi', 'alert'], ['sync', 'Đồng bộ', 'review'], ['prefs', 'Cài đặt', 'gear']
   ];
   const TABS = [['dict', 'Tra từ', 'search'], ['home', 'Tổng quan', 'home'], ['path', 'Lộ trình', 'path'], ['review', 'Ôn tập', 'review'], ['more', 'Thêm', 'more']];
+  if (!(window.claude && window.claude.use)) NAV.splice(NAV.length - 1, 0, ['offline', 'Học không cần mạng', 'down']);
+  const RAIL = { home: 'Tổng quan', topics: 'Chủ đề', grammar: 'Cấu trúc', rec: 'Ghi âm', pro: 'Ngành', exam: 'TOCFL', plan: 'Kế hoạch', offline: 'Ngoại tuyến' };
+  // Lối tắt ở trang chủ: mục hay dùng lên trước
+  const USED = 'hn-hay-dung'; const used = () => { try { return JSON.parse(localStorage.getItem(USED) || '{}'); } catch (e) { return {}; } };
+  const countUse = r => { if (['home', 'more', 'prefs'].includes(r) || !NAV.some(n => n[0] === r)) return; const u = used(); u[r] = (u[r] || 0) + 1; try { localStorage.setItem(USED, JSON.stringify(u)); } catch (e) { /* bỏ qua */ } };
+  App.shortcuts = () => { const u = used(), base = ['dict', 'rec', 'review', 'topics', 'listen', 'vocab', 'exam', 'notes', 'read', 'grammar', 'write', 'pro', 'plan', 'errors', 'sync', 'path']; const l = base.filter(r => NAV.some(n => n[0] === r)).sort((x, y) => (u[y] || 0) - (u[x] || 0) || base.indexOf(x) - base.indexOf(y)).slice(0, 8);
+    return `<nav class="quick" aria-label="Lối tắt">${l.map(r => { const n = NAV.find(z => z[0] === r); return `<a href="#${r}">${icon(n[2])}<span>${RAIL[r] || n[1]}</span></a>`; }).join('')}</nav>`; };
+  // Nhớ chỗ đang đọc: bấm Quay lại thì về đúng vị trí cũ
+  const POS = 'hn-vi-tri'; let pos = {}, key = '', lastY = 0; try { pos = JSON.parse(sessionStorage.getItem(POS) || '{}'); history.scrollRestoration = 'manual'; } catch (e) { /* bỏ qua */ }
+  addEventListener('scroll', () => { lastY = scrollY; }, { passive: true });
+  const keep = () => { if (!key) return; pos[key] = lastY; try { const ks = Object.keys(pos); if (ks.length > 60) delete pos[ks[0]]; sessionStorage.setItem(POS, JSON.stringify(pos)); } catch (e) { /* bỏ qua */ } };
+  addEventListener('pagehide', keep);
+  function goTo(y) { // trang tải dữ liệu sau thì chờ đủ dài rồi mới cuộn; người dùng chạm vào thì thôi
+    window.scrollTo(0, y); if (y < 50) return; const t0 = Date.now(); let stop = false; const off = () => { stop = true; }; ['wheel', 'touchstart', 'keydown'].forEach(e => addEventListener(e, off, { once: true, passive: true }));
+    const at = location.hash; (function again() { if (stop || location.hash !== at || Date.now() - t0 > 2000) return; if (Math.abs(scrollY - y) > 4) window.scrollTo(0, y); else if (Date.now() - t0 > 600) return; requestAnimationFrame(again); })();
+  }
+  // Đang làm bài, ôn thẻ, chơi hoặc gõ dở thì không được vẽ lại trang
+  App.busy = () => { const v = view(), f = document.activeElement; return !!v && (!!$('[data-quit],.exam-top,.g-top,.ex-box,.rl-e', v) || !!(f && v.contains(f) && f.matches('input,textarea') && f.value) || !!$('.modal-wrap') || !!$$('textarea', v).some(t => t.value)); };
   App.routes = {};
-  function route() {
+  function route(how) {
+    how = typeof how === 'string' ? how : ''; const y0 = scrollY; if (!how) keep();
     const h = (location.hash || '#home').slice(1) || 'home';
     let name = h, arg = '';
     const m = h.match(/^(lesson|grammar|listen|read|write|pro|w|c|topic|exam|rec)-(.+)$/); if (m) { name = m[1] + '-x'; arg = m[2]; }
     const fn = App.routes[name] || App.routes.home;
     C.Speech.stop();
     $$('.modal-wrap').forEach(x => x.remove());
-    const v = view(); v.innerHTML = ''; v.onclick = v.onchange = v.oninput = v.onsubmit = v.onkeydown = null;
+    App.repaint = null; const v = view(); v.innerHTML = ''; v.onclick = v.onchange = v.oninput = v.onsubmit = v.onkeydown = null;
+    document.body.classList.toggle('wide', name === 'rec-x');
     fn(arg);
-    const base = name.replace('-x', '');
-    const tabOf = { listen: 'more', read: 'more', write: 'more', skills: 'more', grammar: 'more', vocab: 'more', pro: 'more', errors: 'more', prefs: 'more', more: 'more', notes: 'dict', w: 'dict', c: 'dict', lesson: 'path', topics: 'more', topic: 'more', sync: 'more', exam: 'more', plan: 'more', rec: 'more' }[base] || base;
+    const base = name.replace('-x', ''); if (!how && !arg) countUse(base);
+    const tabOf = { listen: 'more', read: 'more', write: 'more', skills: 'more', grammar: 'more', vocab: 'more', pro: 'more', errors: 'more', prefs: 'more', more: 'more', notes: 'dict', w: 'dict', c: 'dict', lesson: 'path', topics: 'more', topic: 'more', sync: 'more', exam: 'more', plan: 'more', rec: 'more', offline: 'more' }[base] || base;
     $$('.nav a').forEach(a => a.classList.toggle('active', a.dataset.r === base || (base === 'lesson' && a.dataset.r === 'path') || ((base === 'w' || base === 'c') && a.dataset.r === 'dict') || (base === 'topic' && a.dataset.r === 'topics')));
     $$('.tabs a').forEach(a => a.classList.toggle('active', a.dataset.r === tabOf));
-    window.scrollTo(0, 0);
+    if (how === 'keep') goTo(y0);
+    else {
+      let back = 0; try { const s = history.state; if (s && s.hn) { key = s.hn; back = how ? 0 : pos[key] || 0; } else { key = C.uid(); history.replaceState({ hn: key }, ''); } } catch (e) { /* bỏ qua */ }
+      if (name === 'rec-x' && !how) { /* trang ghi âm tự về câu đang nghe */ window.scrollTo(0, 0); } else goTo(back);
+    }
     view().focus({ preventScroll: true });
   }
-  App.go = r => { if (location.hash === '#' + r) route(); else location.hash = r; };
-  App.rerender = () => route();
+  App.go = r => { if (location.hash === '#' + r) route('top'); else location.hash = r; };
+  App.rerender = () => route('top');
 
   function shell() {
     document.getElementById('app').innerHTML = `
@@ -404,14 +432,14 @@
           <a class="sync" id="syncSt" href="#sync" title="Đồng bộ và sao lưu tiến độ"></a>
         </div>
       </header>
-      <nav class="nav" aria-label="Điều hướng chính">${NAV.map(([r, t, i]) => `<a href="#${r}" data-r="${r}">${icon(i)}<span>${t}</span></a>`).join('')}
+      <nav class="nav" aria-label="Điều hướng chính">${NAV.map(([r, t, i]) => `<a href="#${r}" data-r="${r}" title="${t}">${icon(i)}<span class="n-l">${t}</span><span class="n-s" aria-hidden="true">${RAIL[r] || t}</span></a>`).join('')}
         <p class="nav-foot">Mục tiêu dài hạn: TOCFL C2. Lộ trình giúp bạn tiến tới mục tiêu này, nhưng không thể bảo đảm kết quả thi.</p></nav>
       <main id="view" tabindex="-1"></main>
       <nav class="tabs" aria-label="Điều hướng nhanh">${TABS.map(([r, t, i]) => `<a href="#${r}" data-r="${r}">${icon(i)}<span>${t}</span></a>`).join('')}</nav>`;
     paintToggles();
     $('#annBtn').addEventListener('click', () => {
       const order = ['pinyin', 'zhuyin', 'both', 'none']; const s = S.state.settings;
-      s.ann = order[(order.indexOf(s.ann) + 1) % order.length]; S.save(); paintToggles(); route();
+      s.ann = order[(order.indexOf(s.ann) + 1) % order.length]; S.save(); paintToggles(); if (App.busy()) App.toast('Kiểu phiên âm mới áp dụng từ câu sau, để không mất bài đang làm.'); else if (App.repaint) App.repaint(); else route('keep');
     });
     $('#trBtn').addEventListener('click', () => { S.state.settings.showTrans = !S.state.settings.showTrans; S.save(); paintToggles(); });
     $('#topSearch').addEventListener('submit', ev => { ev.preventDefault(); const q = $('#tq').value.trim(); if (q) { $('#tq').value = ''; App.topSearch(q); } });
@@ -427,15 +455,20 @@
   }
   App.paintToggles = paintToggles;
 
+  addEventListener('popstate', () => $$('.modal-wrap').forEach(x => x.remove()));
+  document.addEventListener('click', ev => { // liên kết trong hộp thoại: thay chỗ hộp thoại trong lịch sử, bấm Quay lại về đúng trang trước
+    const a = ev.target.closest('.modal-wrap a[href^="#"]'); if (!a || !(history.state && history.state.box) || ev.ctrlKey || ev.metaKey) return;
+    ev.preventDefault(); ev.stopPropagation(); const h = a.getAttribute('href'); $$('.modal-wrap').forEach(x => x.remove()); if (h === location.hash) history.back(); else location.replace(h);
+  }, true);
   // Sự kiện toàn cục
   document.addEventListener('click', ev => {
     const s = ev.target.closest('[data-say]');
     if (s) { ev.preventDefault(); s.classList.add('playing'); C.Speech.speak(s.dataset.say, s.dataset.rate ? +s.dataset.rate : undefined).then(ok => { s.classList.remove('playing'); if (!ok && !C.Speech.available()) App.toast('Trình duyệt này chưa có giọng đọc tiếng Hoa.'); }); return; }
     // Bấm lại liên kết của trang đang mở (vd: đang ôn thẻ ở #vocab) thì tải lại trang đó
-    const sameLink = ev.target.closest('a[href^="#"]'); if (sameLink && sameLink.getAttribute('href') === (location.hash || '#home')) { ev.preventDefault(); route(); return; }
+    const sameLink = ev.target.closest('a[href^="#"]'); if (sameLink && sameLink.getAttribute('href') === (location.hash || '#home')) { ev.preventDefault(); route('top'); return; }
     const mb = ev.target.closest('[data-master]');
     if (mb) { ev.preventDefault(); ev.stopPropagation(); const w = mb.dataset.master; const on = !C.SRS.isMastered(w); App.setMastered([w], on); App.toast(on ? `Đã thuộc 「${w}」: từ này sẽ không vào ôn tập nữa.` : `Đã đưa 「${w}」 trở lại danh sách ôn tập.`); return; }
-    const tr = ev.target.closest('.tr'); if (tr && document.body.classList.contains('hide-tr')) { tr.classList.toggle('shown'); return; }
+    const tr = ev.target.closest('.tr,.rl-vi,.rl-en'); if (tr && document.body.classList.contains('hide-tr')) { tr.classList.toggle('shown'); return; }
     const z = ev.target.closest('.zh'); if (z && document.body.classList.contains('hide-rt') && !ev.target.closest('.w')) { z.classList.toggle('reveal'); }
   });
 
@@ -452,7 +485,7 @@
     const cats = {}; st.errors.filter(e => !e.resolved).forEach(e => (e.cats || []).forEach(c => { if (c !== 'note') cats[c] = (cats[c] || 0) + 1; }));
     const catList = Object.entries(cats).sort((a, b) => b[1] - a[1]);
     const maxC = catList.length ? catList[0][1] : 1;
-    const days = []; for (let i = 13; i >= 0; i--) { const d = new Date(Date.now() - i * C.DAY).toISOString().slice(0, 10); days.push([d, st.days[d] || 0]); }
+    const days = []; for (let i = 13; i >= 0; i--) { const d = C.day(i); days.push([d, st.days[d] || 0]); }
     const maxD = Math.max(1, ...days.map(d => d[1]));
     view().innerHTML = `
       <section class="hero">
@@ -460,6 +493,7 @@
         <p class="lead">${st.last ? 'Lần trước bạn đang học: <b>' + esc(st.last.title) + '</b>.' : 'Mỗi bài dạy cấu trúc câu trước, rồi mới luyện ghép câu và gõ pinyin.'}</p>
         <div class="row gap wrap">${st.last ? `<a class="btn primary" href="#${esc(st.last.route)}">Tiếp tục học</a>` : ''}${next && !(st.last && st.last.route === 'lesson-' + next.id) ? `<a class="btn ${st.last ? '' : 'primary'}" href="#lesson-${next.id}">${st.last ? 'Bài tiếp theo' : 'Học bài đầu tiên'}: ${esc(next.title)}</a>` : ''}<a class="btn ghost" href="#review">Ôn tập (${dueErr + dueVoc})</a></div></div>
       </section>
+      ${App.shortcuts()}
       <div class="xp-row" id="xpBadge">${App.xpBadge ? App.xpBadge() : ''}</div>
       <div id="voiceNote">${speechNote()}</div>
       <section class="panel"><div class="row gap wrap" style="justify-content:space-between"><h2>Từ vựng theo chủ đề có hình</h2><a class="btn sm" href="#topics">Xem tất cả ${window.TOPICS ? window.TOPICS.length : ''} chủ đề</a></div><p class="muted small">Học bằng thẻ có hình, chơi nhìn hình chọn chữ, nghe chọn hình và ghép cặp.</p><div class="topic-grid2">${(window.TOPICS || []).slice(0, 4).map(t => App.topicCard(t)).join('')}</div></section>
@@ -740,10 +774,16 @@
     shell();
     C.Speech.init();
     Gr.AI.init();
-    S.listeners.push(kind => { paintToggles(); if (kind === 'remote') route(); });
+    S.listeners.push(kind => { paintToggles(); if (kind === 'remote' && !App.busy()) route('keep'); });
     S.connectRemote().then(() => { if (App.startSync) App.startSync(); });
-    window.addEventListener('hashchange', route);
+    window.addEventListener('hashchange', () => route());
+    // Phím “/” hoặc Ctrl+K: tra từ từ bất kỳ trang nào
+    document.addEventListener('keydown', ev => {
+      if (!(ev.key === '/' && !ev.target.closest('input,textarea,select')) && !((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k')) return;
+      ev.preventDefault(); const t = $('#dq') || ($('#tq').offsetParent ? $('#tq') : null); if (t) { t.focus(); t.select(); } else App.go('dict');
+    });
     route();
+    if (App.startOffline) App.startOffline();
   };
 })();
 

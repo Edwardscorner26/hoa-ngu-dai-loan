@@ -44,6 +44,15 @@
       <div id="session"></div>`;
     view().onclick = ev => { const b = ev.target.closest('[data-sess]'); if (b) runSession(buildSession(b.dataset.sess, b.dataset.cat)); };
   };
+  // Chấm thẻ xong thì tự sang thẻ kế, khỏi phải bấm thêm lần nữa
+  function autoNext(nx) { setTimeout(() => { if (nx.isConnected) nx.click(); }, 320); }
+  // Phím tắt khi ôn thẻ: cách để lật, 1–4 để chấm, S để nghe
+  document.addEventListener('keydown', ev => {
+    const f = $('.flash'); if (!f || ev.ctrlKey || ev.metaKey || ev.altKey || ev.target.closest('input,textarea,select') || $('.modal-wrap')) return;
+    const flip = $('[data-flip]', f), k = ev.key.toLowerCase(); let b = null;
+    if ((k === ' ' || k === 'enter') && flip && !flip.hidden) b = flip; else if (/^[1-4]$/.test(k) && flip && flip.hidden) b = $(`.grades [data-g="${k - 1}"]`, f); else if (k === 's') b = $('[data-say]', f);
+    if (b) { ev.preventDefault(); b.click(); }
+  });
   function runSession(q) {
     const box = view(); let i = 0, okN = 0;
     if (!q.length) { A.toast('Không có mục nào để ôn lúc này.'); return; }
@@ -53,10 +62,10 @@
         return;
       }
       const it = q[i];
-      box.innerHTML = `<div class="lesson-head"><button class="back linkish" data-quit>${icon('back')} Thoát</button><div>Ôn tập · ${i + 1}/${q.length}</div></div><span class="meter"><i style="width:${i / q.length * 100}%"></i></span><p class="muted small">${esc(it.why || '')}</p><section class="step" id="sb"></section><div class="step-nav"><span></span><button class="btn primary" id="nx" disabled>Tiếp ${icon('next')}</button></div>`;
+      box.innerHTML = `<div class="lesson-head"><button class="back linkish" data-quit>${icon('back')} Thoát</button><div>Ôn tập · ${i + 1}/${q.length}</div></div><span class="meter"><i style="width:${i / q.length * 100}%"></i></span><p class="muted small">${esc(it.why || '')}</p><section class="step" id="sb"></section><div class="step-nav${it.t === 'card' ? ' auto' : ''}"><span></span><button class="btn primary" id="nx" disabled>Tiếp ${icon('next')}</button></div>`;
       const sb = $('#sb'); const nx = $('#nx');
       const done = ok => { if (ok) okN++; nx.disabled = false; };
-      if (it.t === 'card') flashcard(sb, it.w, g => { done(g >= 2); });
+      if (it.t === 'card') flashcard(sb, it.w, g => { done(g >= 2); autoNext(nx); });
       else {
         const ex = it.ex; const hint = A.hintLevel(ex.s, 4);
         let first = true;
@@ -81,12 +90,12 @@
     const ex = findExample(w);
     if (C.SRS.isMastered(w)) { el.innerHTML = `<div class="flash"><div class="f-w" lang="zh-Hant-TW">${esc(w)}</div><p class="muted">Bạn đã đánh dấu thuộc từ này, nên bỏ qua.</p></div>`; onGrade(3); return; }
     el.innerHTML = `<div class="flash"><div class="f-front">${reverse ? `<p class="f-vi">${esc(e.vi)}</p>${A.en(w)}<p class="muted small">Nhớ lại chữ Hán và cách đọc</p>` : `<div class="f-w" lang="zh-Hant-TW">${esc(w)}</div>${A.say(w)}<p class="muted small">Bạn có nhớ cách đọc và nghĩa không?</p>`}</div>
-      <div class="f-back" hidden>${A.pic ? A.pic(w, 'lg') : ''}<div class="f-w sm" lang="zh-Hant-TW">${esc(w)}</div><div class="v-py">${esc(e.py)} <span class="zy">${esc(C.toZhuyin(e.py))}</span></div><div class="v-vi">${esc(e.vi)}</div>${A.en(w)}${ex ? `<div class="v-ex">${A.zh(ex.zh)}${A.tr(ex.vi)}</div>` : ''}</div>
+      <div class="f-back" hidden>${A.pic ? A.pic(w, 'lg') : ''}<div class="f-w" lang="zh-Hant-TW">${esc(w)}</div><div class="v-py">${esc(e.py)} ${A.say(w)} <span class="zy">${esc(C.toZhuyin(e.py))}</span></div><div class="v-vi">${esc(e.vi)}</div>${A.en(w)}${ex ? `<div class="v-ex">${A.zh(ex.zh)}${A.tr(ex.vi)}</div>` : ''}</div>
       <div class="row gap wrap center"><button class="btn primary" data-flip>Xem đáp án</button><button class="btn ghost" data-g="m">Đã thuộc, bỏ qua</button></div>
       <div class="grades" hidden><button class="btn g0" data-g="0">Quên</button><button class="btn g1" data-g="1">Khó</button><button class="btn g2" data-g="2">Nhớ</button><button class="btn g3" data-g="3">Dễ</button></div>
-      <p class="grades-m center-t" hidden><button class="linkish small" data-g="m">Tôi đã thuộc từ này, không cần ôn lại nữa</button></p></div>`;
+      <p class="grades-m center-t" hidden><button class="linkish small" data-g="m">Tôi đã thuộc từ này, không cần ôn lại nữa</button></p><p class="muted small center-t keys">Phím tắt: cách để xem đáp án, 1–4 để chấm, S để nghe</p></div>`;
     el.onclick = ev => {
-      if (ev.target.closest('[data-flip]')) { $('.f-back', el).hidden = false; $('[data-flip]', el).hidden = true; const sk = $('[data-flip] + [data-g="m"]', el); if (sk) sk.hidden = true; $('.grades', el).hidden = false; $('.grades-m', el).hidden = false; if (reverse) C.Speech.speak(w); }
+      if (ev.target.closest('[data-flip]')) { $('.f-back', el).hidden = false; $('.f-front', el).hidden = true; $('[data-flip]', el).hidden = true; const sk = $('[data-flip] + [data-g="m"]', el); if (sk) sk.hidden = true; $('.grades', el).hidden = false; $('.grades-m', el).hidden = false; if (reverse) C.Speech.speak(w); }
       const g = ev.target.closest('[data-g]'); if (!g || g.disabled) return;
       $$('[data-g]', el).forEach(b => b.disabled = true);
       if (g.dataset.g === 'm') { C.SRS.master(w, true); S.save(); $('.f-back', el).hidden = false; $('.grades-m', el).innerHTML = '<span class="small ok-t">Đã đánh dấu thuộc. Từ này sẽ không vào ôn tập nữa (bỏ đánh dấu ở trang Từ vựng).</span>'; $('.grades-m', el).hidden = false; onGrade(3); return; }
@@ -145,7 +154,7 @@
     $('#revBtn').onclick = () => {
       const pool = Object.keys(S.state.vocab).filter(w => !C.SRS.isMastered(w)); if (!pool.length) return A.toast('Chưa có từ nào cần ôn. Hãy học bước Từ vựng của một bài, hoặc bỏ đánh dấu “đã thuộc” ở một số từ.');
       const q = C.shuffle(pool).slice(0, 12); let i = 0; const box = view();
-      const step = () => { if (i >= q.length) return A.rerender(); box.innerHTML = `<div class="lesson-head"><button class="back linkish" data-quit>${icon('back')} Thoát</button><div>Ôn ngược · ${i + 1}/${q.length}</div></div><section class="step" id="sb"></section><div class="step-nav"><span></span><button class="btn primary" id="nx" disabled>Tiếp ${icon('next')}</button></div>`; flashcard($('#sb'), q[i], () => { $('#nx').disabled = false; }, true); $('#nx').onclick = () => { i++; step(); }; $('[data-quit]').onclick = () => A.rerender(); };
+      const step = () => { if (i >= q.length) return A.rerender(); box.innerHTML = `<div class="lesson-head"><button class="back linkish" data-quit>${icon('back')} Thoát</button><div>Ôn ngược · ${i + 1}/${q.length}</div></div><section class="step" id="sb"></section><div class="step-nav auto"><span></span><button class="btn primary" id="nx" disabled>Tiếp ${icon('next')}</button></div>`; flashcard($('#sb'), q[i], () => { $('#nx').disabled = false; autoNext($('#nx')); }, true); $('#nx').onclick = () => { i++; step(); }; $('[data-quit]').onclick = () => A.rerender(); };
       step();
     };
   };
@@ -223,7 +232,7 @@
       <a class="hub-card" href="#pro">${icon('bolt')}<b>Chuyên ngành</b><span>Điện tử công suất</span></a></div>`;
   };
   A.routes.more = () => {
-    view().innerHTML = `<h1>Thêm</h1><div class="hub">
+    view().innerHTML = `<h1>Thêm</h1><div class="hub compact">
       <a class="hub-card" href="#rec">${icon('mic')}<b>Học từ ghi âm</b><span>Chép lời, dịch, lọc từ mới từ bản ghi âm đến 3 tiếng</span></a>
       <a class="hub-card" href="#exam">${icon('flag')}<b>Luyện thi TOCFL</b><span>Đề luyện nghe – đọc, thi thử tính giờ, đoán dạng đề</span></a>
       <a class="hub-card" href="#plan">${icon('bell')}<b>Kế hoạch & nhắc học</b><span>Lộ trình theo tuần, việc hôm nay, nhắc qua lịch và email</span></a>
@@ -237,6 +246,7 @@
       <a class="hub-card" href="#errors">${icon('alert')}<b>Sổ lỗi</b><span>Lỗi theo loại, làm lại</span></a>
       <a class="hub-card" href="#pro">${icon('bolt')}<b>Chuyên ngành</b><span>Điện tử công suất</span></a>
       <a class="hub-card" href="#sync">${icon('review')}<b>Đồng bộ</b><span>Laptop ↔ điện thoại, hai tài khoản</span></a>
+      ${window.claude && window.claude.use ? '' : `<a class="hub-card" href="#offline">${icon('down')}<b>Học không cần mạng</b><span>Cài lên máy, tải sẵn từ điển</span></a>`}
       <a class="hub-card" href="#prefs">${icon('gear')}<b>Cài đặt</b><span>Phiên âm, giọng đọc, AI, sao lưu</span></a></div>`;
   };
 })();

@@ -17,10 +17,12 @@ const crypto = require('crypto');
 const site = path.join(root, 'dist/site');
 fs.rmSync(site, { recursive: true, force: true });
 fs.mkdirSync(site, { recursive: true });
-const version = crypto.createHash('sha256').update(html).digest('hex').slice(0, 10);
+const version = crypto.createHash('sha256').update(html + fs.readFileSync(path.join(root, 'site-src/sw.js'), 'utf8') + fs.readFileSync(path.join(root, 'site-src/manifest.webmanifest'), 'utf8')).digest('hex').slice(0, 10);
 const siteHtml = html
-  .replace('</title>', '</title>\n<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#0e6b5e">\n<link rel="icon" href="icon-192.png">\n<link rel="apple-touch-icon" href="icon-192.png">\n<meta name="apple-mobile-web-app-capable" content="yes">')
-  .replace('</body>', '<script>if (\'serviceWorker\' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register(\'sw.js\').catch(() => {});</script>\n</body>');
+  .replace('</title>', '</title>\n<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#0e6b5e">\n<link rel="icon" href="icon-192.png">\n<link rel="apple-touch-icon" href="icon-192.png">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="hn-version" content="' + version + '">')
+  // phông chữ tải sau, không chặn trang hiện ra
+  .replace(/<link rel="stylesheet" href="(https:\/\/fonts[^"]+)">/, '<link rel="stylesheet" href="$1" media="print" onload="this.media=\'all\'">')
+  .replace('</body>', '<script>if (\'serviceWorker\' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register(\'sw.js\', { updateViaCache: \'none\' }).catch(() => {});</script>\n</body>');
 fs.writeFileSync(path.join(site, 'index.html'), siteHtml);
 for (const f of ['manifest.webmanifest', 'icon-192.png', 'icon-512.png']) fs.copyFileSync(path.join(root, 'site-src', f), path.join(site, f));
 fs.writeFileSync(path.join(site, 'sw.js'), fs.readFileSync(path.join(root, 'site-src/sw.js'), 'utf8').replace('__VERSION__', version));

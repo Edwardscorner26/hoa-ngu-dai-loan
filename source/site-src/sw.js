@@ -1,24 +1,36 @@
-/* Bộ nhớ đệm ngoại tuyến cho bản web riêng: trang chính lấy bản mới khi có mạng, dữ liệu từ điển lưu lại sau lần tải đầu */
+/* Bộ nhớ đệm ngoại tuyến cho bản web riêng: mở trang từ máy ngay lập tức, bản mới tải ngầm; dữ liệu từ điển lưu lại sau lần tải đầu */
 const VERSION = '__VERSION__';
-const CORE = 'hn-core-' + VERSION, DATA = 'hn-data-v1';
-const PRECACHE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'vendor/hanzi-writer.min.js'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(CORE).then(c => c.addAll(PRECACHE)).then(() => self.skipWaiting())); });
+const CORE = 'hn-core-' + VERSION, DATA = 'hn-data-v1', SHARE = 'hn-chia-se';
+const PRECACHE = ['manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'vendor/hanzi-writer.min.js'];
+self.addEventListener('install', e => {
+  e.waitUntil((async () => {
+    const c = await caches.open(CORE);
+    // Chỉ nhận đúng trang của bản này; máy chủ còn trả bản cũ thì bỏ, lần sau thử lại
+    const r = await fetch('index.html?v=' + VERSION, { cache: 'no-store' }); const t = await r.clone().text();
+    if (!r.ok || !t.includes('content="' + VERSION + '"')) { await caches.delete(CORE); throw new Error('chưa có bản mới'); }
+    await c.put('index.html', new Response(t, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
+    await c.addAll(PRECACHE.map(u => new Request(u, { cache: 'reload' })));
+    await self.skipWaiting();
+  })());
+});
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('hn-core-') && k !== CORE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+const keep = (req, opts) => caches.open(DATA).then(c => c.match(req).then(hit => hit || fetch(req).then(r => { if (r.ok || (opts && r.type === 'opaque')) c.put(req, r.clone()); return r; })));
+async function share(req) {
+  try {
+    const f = await req.formData(), c = await caches.open(SHARE); let k = 0;
+    for (const x of f.getAll('tep')) if (x && x.name) await c.put('chia-se/' + k++, new Response(x, { headers: { 'Content-Type': x.type || 'text/plain', 'X-Name': encodeURIComponent(x.name) } }));
+  } catch (e) { /* mở trang bình thường */ }
+  return Response.redirect('./#rec', 303);
+}
 self.addEventListener('fetch', e => {
-  const req = e.request; if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  if (url.origin !== location.origin) {
-    // phông chữ và thư viện từ CDN: dùng bản đã lưu nếu mất mạng
-    if (/fonts\.(googleapis|gstatic)\.com|cdn\.jsdelivr\.net/.test(url.host)) e.respondWith(caches.open(DATA).then(c => c.match(req).then(hit => hit || fetch(req).then(r => { if (r.ok || r.type === 'opaque') c.put(req, r.clone()); return r; }))));
+  const req = e.request, url = new URL(req.url);
+  if (req.method === 'POST' && url.origin === location.origin && url.pathname.endsWith('/nhan-tep')) { e.respondWith(share(req)); return; }
+  if (req.method !== 'GET' || url.pathname.startsWith('/api/')) return;
+  if (url.origin !== location.origin) { // phông chữ và thư viện từ CDN: dùng bản đã lưu nếu có
+    if (/fonts\.(googleapis|gstatic)\.com|cdn\.jsdelivr\.net/.test(url.host)) e.respondWith(keep(req, true));
     return;
   }
-  if (url.pathname.includes('/data/')) {
-    e.respondWith(caches.open(DATA).then(c => c.match(req).then(hit => hit || fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; }))));
-    return;
-  }
-  if (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('index.html')) {
-    e.respondWith(fetch(req).then(r => { const copy = r.clone(); caches.open(CORE).then(c => c.put('index.html', copy)); return r; }).catch(() => caches.match('index.html')));
-    return;
-  }
-  e.respondWith(caches.match(req).then(hit => hit || fetch(req)));
+  if (url.pathname.includes('/data/')) { e.respondWith(keep(req)); return; }
+  if (req.mode === 'navigate') { e.respondWith(caches.open(CORE).then(c => c.match('index.html')).then(hit => hit || fetch(req))); return; }
+  e.respondWith(caches.open(CORE).then(c => c.match(req)).then(hit => hit || fetch(req)));
 });

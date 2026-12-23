@@ -21,7 +21,7 @@
   A.topicInfo = w => INFO[w];
 
   /* ---------- Điểm kinh nghiệm, chuỗi ngày ---------- */
-  const today = () => new Date().toISOString().slice(0, 10);
+  const today = () => C.day();
   A.addXP = (n, el) => {
     const x = S.state.xp = S.state.xp || { total: 0, days: {} };
     x.total += n; x.days[today()] = (x.days[today()] || 0) + n; S.save();
@@ -30,7 +30,7 @@
   };
   A.streak = () => {
     const days = Object.assign({}, S.state.days || {}); let n = 0;
-    for (let i = 0; i < 400; i++) { const d = new Date(Date.now() - i * C.DAY).toISOString().slice(0, 10); if (days[d]) n++; else if (i > 0) break; }
+    for (let i = 0; i < 400; i++) { const d = C.day(i); if (days[d]) n++; else if (i > 0) break; }
     return n;
   };
   A.xpToday = () => ((S.state.xp || {}).days || {})[today()] || 0;

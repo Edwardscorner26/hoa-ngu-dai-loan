@@ -17,9 +17,10 @@
   }
   function loadingBox(msg) { return `<div class="dict-loading"><span class="spinner" aria-hidden="true"></span>${esc(msg || 'Đang tải từ điển (122.000 mục)…')}</div>`; }
   function withDict(el, fn) {
-    if (D.ready) return fn();
+    if (!el) return; if (D.ready) return fn();
     el.innerHTML = loadingBox();
-    D.load().then(fn, () => { el.innerHTML = `<div class="notice warn">${esc(D.error)} Các phần học khác vẫn dùng được.</div>`; });
+    const ok = () => { if (el.isConnected) fn(); }; // người dùng đã sang trang khác thì thôi
+    D.load().then(ok, () => { if (el.isConnected) { el.innerHTML = `<div class="notice warn">${esc(D.error)} Các phần học khác vẫn dùng được. <button class="btn sm" data-again>Thử lại</button></div>`; $('[data-again]', el).onclick = () => withDict(el, fn); } });
   }
 
   /* ---------- Hàng kết quả ---------- */
@@ -38,18 +39,22 @@
 
   /* ---------- Trang tra từ ---------- */
   A.routes.dict = () => {
-    view().innerHTML = `<div class="dict-head"><h1>Tra từ</h1><p class="muted small">Từ điển Trung–Việt phồn thể. Gõ chữ Hán, pinyin (có hoặc không dấu, vd: <i>diannao</i>, <i>dian4nao3</i>), âm Hán Việt (<i>điện não</i>) hoặc nghĩa tiếng Việt. Dán cả câu để phân tích từng từ.</p></div>
+    view().innerHTML = `<div class="dict-head"><h1>Tra từ</h1><p class="muted small">Từ điển Trung–Việt phồn thể. Gõ chữ Hán, pinyin (<i>diannao</i>), âm Hán Việt (<i>điện não</i>), nghĩa tiếng Việt có dấu hoặc không dấu, hoặc tiếng Anh. Dán cả câu để phân tích từng từ.</p></div>
       <form class="dsearch" id="dform" role="search"><label class="sr" for="dq">Từ cần tra</label><input id="dq" type="search" autocomplete="off" lang="zh-Hant-TW" placeholder="Tra chữ Hán, pinyin, Hán Việt, tiếng Việt" value="${esc(A.dictQuery)}"><button type="button" class="icon-btn" id="hwBtn" aria-label="Viết tay" title="Viết tay">${icon('pen')}</button><button class="btn primary" type="submit">Tra</button></form>
       <div id="hwPad" hidden></div>
       <div id="dres" aria-live="polite"></div>`;
     const inp = $('#dq'); let tmr;
     const run = (save) => {
       const q = inp.value.trim(); A.dictQuery = q; try { localStorage.setItem('tocfl-tw-dq', q); } catch (e) { /* bỏ qua */ }
-      withDict($('#dres'), () => { renderResults(q); if (save) addHistory(q); });
+      withDict($('#dres'), () => {
+        if (q && !D.idx && !D.isHanQuery(q)) { $('#dres').innerHTML = loadingBox('Đang chuẩn bị tra cứu lần đầu…'); D.prepare(true).then(() => { if (inp.isConnected && inp.value.trim() === q) run(save); }); return; }
+        renderResults(q); if (save) addHistory(q);
+      });
     };
-    inp.addEventListener('input', () => { clearTimeout(tmr); tmr = setTimeout(() => run(false), 250); });
+    inp.addEventListener('input', () => { clearTimeout(tmr); tmr = setTimeout(() => run(false), 90); });
     $('#dform').addEventListener('submit', ev => { ev.preventDefault(); run(true); });
     $('#hwBtn').onclick = () => { const p = $('#hwPad'); p.hidden = !p.hidden; if (!p.hidden) mountHandwriting(p, ch => { inp.value += ch; run(true); }); };
+    D.onEn = () => { const q = inp.value.trim(); if (inp.isConnected && q && !D.isHanQuery(q) && scrollY < 80) run(false); }; // nghĩa tiếng Anh vừa sẵn sàng
     run(false);
     if (!('ontouchstart' in window)) inp.focus();
   };
@@ -138,7 +143,7 @@
       if (ev.target.id === 'hwClr') { strokes.length = 0; draw(); rec(); }
     };
     draw();
-    D.loadHW().then(rec, () => { $('#hwC', box).innerHTML = `<span class="muted small">${esc(D.error || 'Không tải được dữ liệu nhận dạng.')}</span>`; });
+    D.loadHW().then(() => { if (cv.isConnected) rec(); }, () => { if (cv.isConnected) $('#hwC', box).innerHTML = `<span class="muted small">${esc(D.error || 'Không tải được dữ liệu nhận dạng.')}</span>`; });
   }
 
   /* ---------- Sổ tay ---------- */
@@ -273,8 +278,8 @@
     if (window.HanziWriter) return Promise.resolve(window.HanziWriter);
     if (hwLib) return hwLib;
     const add = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = () => window.HanziWriter ? res(window.HanziWriter) : rej(new Error('no lib')); s.onerror = () => rej(new Error('load')); document.head.appendChild(s); });
-    // Ưu tiên CDN; nếu bị chặn thì dùng bản đi kèm trong thư mục vendor/
-    hwLib = add('https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js').catch(() => add('vendor/hanzi-writer.min.js')).catch(() => { hwLib = null; throw new Error('Không tải được thư viện vẽ nét'); });
+    // Ưu tiên bản đi kèm (nhanh, dùng được khi mất mạng); bị chặn thì lấy từ CDN
+    hwLib = add('vendor/hanzi-writer.min.js').catch(() => add('https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js')).catch(() => { hwLib = null; throw new Error('Không tải được thư viện vẽ nét'); });
     return hwLib;
   }
 
@@ -282,7 +287,7 @@
   A.routes['c-x'] = hex => {
     const ch = Array.from(decW(hex))[0]; if (!ch) return A.go('dict');
     view().innerHTML = `<a class="back" href="#dict">${icon('back')} Tra từ</a><div id="cbody"></div>`;
-    withDict($('#cbody'), () => D.loadChars().then(() => renderChar(ch), () => renderChar(ch)));
+    withDict($('#cbody'), () => { const at = $('#cbody'), go = () => { if (at && at.isConnected) renderChar(ch); }; D.loadChars().then(go, go); });
   };
   function renderChar(ch) {
     const info = D.charInfo(ch); const rad = window.findRadical(info.radical, info.decomp);
@@ -313,14 +318,15 @@
     let writer = null, outline = true;
     const css = getComputedStyle(document.documentElement);
     const size = Math.min(280, $('#writer').clientWidth || 280);
-    loadWriter().then(HW => {
+    const here = $('#writer'); loadWriter().then(HW => {
+      if (!here.isConnected) return;
       writer = HW.create('writer', ch, {
         width: size, height: size, padding: 12, showOutline: true, strokeAnimationSpeed: 1, delayBetweenStrokes: 250,
         strokeColor: css.getPropertyValue('--ink').trim(), outlineColor: css.getPropertyValue('--line').trim(), radicalColor: css.getPropertyValue('--seal').trim(), highlightColor: css.getPropertyValue('--accent').trim(), drawingColor: css.getPropertyValue('--accent').trim(),
         charDataLoader: (c, ok, bad) => { D.strokeData(c).then(ok, bad); },
-        onLoadCharDataError: () => { $('#wMsg').textContent = 'Không có dữ liệu nét cho chữ này.'; }
+        onLoadCharDataError: () => { if (here.isConnected) $('#wMsg').textContent = 'Không có dữ liệu nét cho chữ này.'; }
       });
-    }, e => { $('#wMsg').textContent = e.message + '. Các bước nét bên dưới vẫn xem được.'; });
+    }, e => { if (here.isConnected) $('#wMsg').textContent = e.message + '. Các bước nét bên dưới vẫn xem được.'; });
     $('#cbody').onclick = ev => {
       if (!writer) return;
       const id = ev.target.id;

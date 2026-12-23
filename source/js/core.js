@@ -257,6 +257,7 @@
     each(b.days, (d, n) => { o.days[d] = Math.max(tm(o.days[d]), tm(n)); });
     if (b.xp) { const x = o.xp = o.xp || { total: 0, days: {} }; each(b.xp.days, (d, n) => { x.days[d] = Math.max(tm(x.days[d]), tm(n)); }); x.total = Math.max(tm(x.total), tm(b.xp.total), Object.values(x.days).reduce((s, n) => s + n, 0)); }
     each(b.topicBest, (id, r) => { const l = (o.topicBest = o.topicBest || {})[id]; if (!l) { o.topicBest[id] = r; return; } if (r.quiz !== undefined) l.quiz = Math.max(l.quiz ?? 0, r.quiz); if (r.match) l.match = l.match ? Math.min(l.match, r.match) : r.match; });
+    each(b.hanzi, (c, r) => { const l = (o.hanzi = o.hanzi || {})[c]; if (!l || tm(r.t) > tm(l.t)) o.hanzi[c] = r; });
     if (b.last && (!o.last || tm(b.last.t) > tm(o.last.t))) o.last = b.last;
     o.updatedAt = Math.max(tm(a.updatedAt), tm(b.updatedAt));
     return o;

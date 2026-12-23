@@ -30,6 +30,5 @@ fs.writeFileSync(path.join(site, '.nojekyll'), '');
 // dữ liệu từ điển nằm ở thư mục gốc của kho (cạnh thư mục source)
 const pick = d => fs.existsSync(path.join(root, d)) ? path.join(root, d) : path.join(root, '..', d);
 fs.cpSync(pick('data'), path.join(site, 'data'), { recursive: true });
-fs.cpSync(pick('vendor'), path.join(site, 'vendor'), { recursive: true });
 if (fs.existsSync(path.join(root, 'site-src/README.md'))) fs.copyFileSync(path.join(root, 'site-src/README.md'), path.join(site, 'README.md'));
 console.log('Site', version, 'in dist/site');

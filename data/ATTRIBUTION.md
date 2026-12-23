@@ -7,5 +7,4 @@
 | `chars.json` | Make Me a Hanzi (https://github.com/skishore/makemeahanzi): bộ thủ, cấu tạo, loại cấu tạo; số nét lấy từ hanzi-writer-data | LGPL (dictionary.txt của Make Me a Hanzi) |
 | `strokes/*.json`, `hw.txt` | hanzi-writer-data 2.0.1 (https://github.com/chanind/hanzi-writer-data), dựa trên Make Me a Hanzi và phông Arphic | Arphic Public License (xem `strokes/ARPHICPL.TXT`) |
 | Thứ tự xếp hạng trong `dict.txt` | Tần suất từ và chữ SUBTLEX-CH (Cai & Brysbaert, 2010), chỉ dùng để sắp xếp | Theo điều khoản của SUBTLEX-CH |
-| `../vendor/hanzi-writer.min.js` | Hanzi Writer 3.7.3 (https://github.com/chanind/hanzi-writer) | MIT |
 | `en.txt`, `../js/data-en.js` | Nghĩa tiếng Anh từ CC-CEDICT (https://cc-cedict.org, qua gói npm cedict-json 1.3.20251213), một số thuật ngữ bổ sung thủ công | CC BY-SA 4.0 |

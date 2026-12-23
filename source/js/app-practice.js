@@ -228,6 +228,7 @@
     view().innerHTML = `<h1>Luyện kỹ năng</h1><div class="hub">
       <a class="hub-card" href="#listen">${icon('ear')}<b>Nghe</b><span>Hội thoại, bản tin, chép chính tả</span></a>
       <a class="hub-card" href="#read">${icon('read')}<b>Đọc</b><span>Tin nhắn, email, tin tức, tài liệu kỹ thuật</span></a>
+      <a class="hub-card" href="#viet">${icon('brush')}<b>Luyện viết chữ</b><span>Viết từng nét bằng tay, chấm ngay</span></a>
       <a class="hub-card" href="#write">${icon('pen')}<b>Viết</b><span>Từ câu đến báo cáo, có chữa bài</span></a>
       <a class="hub-card" href="#pro">${icon('bolt')}<b>Chuyên ngành</b><span>Điện tử công suất</span></a></div>`;
   };
@@ -238,6 +239,7 @@
       <a class="hub-card" href="#plan">${icon('bell')}<b>Kế hoạch & nhắc học</b><span>Lộ trình theo tuần, việc hôm nay, nhắc qua lịch và email</span></a>
       <a class="hub-card" href="#listen">${icon('ear')}<b>Nghe</b><span>Hội thoại, bản tin, chép chính tả</span></a>
       <a class="hub-card" href="#read">${icon('read')}<b>Đọc</b><span>Tin nhắn, email, tài liệu kỹ thuật</span></a>
+      <a class="hub-card" href="#viet">${icon('brush')}<b>Luyện viết chữ</b><span>Viết từng nét bằng tay, chấm ngay</span></a>
       <a class="hub-card" href="#write">${icon('pen')}<b>Viết</b><span>Từ câu đến báo cáo, có chữa bài</span></a>
       <a class="hub-card" href="#topics">${icon('image')}<b>Chủ đề có hình</b><span>Từ vựng theo chủ đề, trò chơi</span></a>
       <a class="hub-card" href="#notes">${icon('star')}<b>Sổ tay</b><span>Từ đã lưu khi tra cứu</span></a>

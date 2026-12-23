@@ -242,19 +242,25 @@
     return { radical: c ? c[0] : '', decomp: c ? c[1] : '', strokes: c ? c[2] : 0, etym: c ? c[3] : '', sem: c ? c[4] : '', phon: c ? c[5] : '', hv: hvAll };
   };
 
-  /* ---------- Nhận dạng chữ viết tay ---------- */
+  /* ---------- Nhận dạng chữ viết tay ----------
+     Hai cách so khớp, lấy kết quả tốt hơn: (1) từng nét, chấp nhận sai thứ tự; (2) cả đường bút, kể cả đoạn nhấc bút,
+     nên viết dính nhiều nét thành một vẫn nhận ra. */
   const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+  const K = 40, sqrt = Math.sqrt, abs = Math.abs, min = Math.min, max = Math.max; // K: số điểm trên đường bút của cả chữ
   D.loadHW = () => {
     if (D.hwData) return Promise.resolve(D.hwData);
-    return getText('hw.txt').then(t => {
-      D.hwData = t.split('\n').filter(Boolean).map(l => {
+    return D.hwLoading = D.hwLoading || getText('hw.txt').then(async t => {
+      const lines = t.split('\n').filter(Boolean), out = []; let t0 = performance.now();
+      for (const l of lines) {
         const [ch, s] = l.split('\t');
-        const strokes = s.split(' ').map(st => { const p = []; for (let k = 0; k < st.length; k += 2) p.push([A.indexOf(st[k]), A.indexOf(st[k + 1])]); return p; });
-        return { ch, strokes: normalize(strokes) };
-      });
-      return D.hwData;
-    });
+        const strokes = normalize(s.split(' ').map(st => { const p = []; for (let k = 0; k < st.length; k += 2) p.push([A.indexOf(st[k]), A.indexOf(st[k + 1])]); return p; }));
+        out.push({ ch, n: strokes.length, s: flat(strokes), p: flat([resample([].concat(...strokes), K)]) });
+        if (performance.now() - t0 > 12) { await new Promise(r => setTimeout(r)); t0 = performance.now(); } // chia nhỏ để không khựng lúc đang viết
+      }
+      return D.hwData = out;
+    }).catch(e => { D.hwLoading = null; throw e; });
   };
+  const flat = strokes => Float32Array.from([].concat(...[].concat(...strokes)));
   function normalize(strokes) {
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
     strokes.forEach(s => s.forEach(([x, y]) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }));
@@ -264,35 +270,67 @@
   function resample(pts, n) {
     if (pts.length === 1) return Array.from({ length: n }, () => pts[0].slice());
     const d = [0]; for (let i = 1; i < pts.length; i++) d.push(d[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
-    const L = d[d.length - 1] || 1; const out = [];
-    for (let k = 0; k < n; k++) { const t = L * k / (n - 1); let j = 1; while (j < d.length - 1 && d[j] < t) j++; const a = pts[j - 1], b = pts[j]; const seg = (d[j] - d[j - 1]) || 1; const u = Math.max(0, Math.min(1, (t - d[j - 1]) / seg)); out.push([a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]); }
+    const L = d[d.length - 1] || 1; const out = []; let j = 1;
+    for (let k = 0; k < n; k++) { const t = L * k / (n - 1); while (j < d.length - 1 && d[j] < t) j++; const a = pts[j - 1], b = pts[j]; const seg = (d[j] - d[j - 1]) || 1; const u = Math.max(0, Math.min(1, (t - d[j - 1]) / seg)); out.push([a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]); }
     return out;
   }
-  function sDist(a, b) { let s = 0; for (let k = 0; k < 5; k++) s += Math.hypot(a[k][0] - b[k][0], a[k][1] - b[k][1]); return s / 5; }
+  // khoảng cách trung bình giữa nét i của a và nét j của b (mỗi nét 5 điểm)
+  function sDist(a, i, b, j) { let s = 0; i *= 10; j *= 10; for (let k = 0; k < 10; k += 2) { const x = a[i + k] - b[j + k], y = a[i + k + 1] - b[j + k + 1]; s += sqrt(x * x + y * y); } return s / 5; }
+  // so hai đường bút, cho phép nhanh chậm khác nhau một chút
+  let row0 = new Float32Array(K + 1), row1 = new Float32Array(K + 1);
+  function warp(a, b) {
+    const W = 5; row0.fill(1e9); row0[0] = 0;
+    for (let i = 1; i <= K; i++) {
+      row1.fill(1e9);
+      for (let j = max(1, i - W), e = min(K, i + W); j <= e; j++) { const x = a[2 * i - 2] - b[2 * j - 2], y = a[2 * i - 1] - b[2 * j - 1]; row1[j] = sqrt(x * x + y * y) + min(row0[j - 1], row0[j] + 1.5, row1[j - 1] + 1.5); }
+      const t = row0; row0 = row1; row1 = t;
+    }
+    return row0[K] / K;
+  }
+  // ghép lần lượt từng nét người viết với 1–4 nét liền nhau của mẫu (viết dính)
+  const G = 9, seg = new Float32Array(G * 2);
+  function mergedDist(u, i, s, j, m) { // u: nét người viết, G điểm; mẫu: nét j..j+m-1, mỗi nét 5 điểm, nối bằng đoạn thẳng
+    const a = j * 10, n = m * 5; let L = 0;
+    for (let k = 1; k < n; k++) { const x = s[a + 2 * k] - s[a + 2 * k - 2], y = s[a + 2 * k + 1] - s[a + 2 * k - 1]; L += sqrt(x * x + y * y); }
+    let k = 1, acc = 0, len = 0, x0 = s[a], y0 = s[a + 1], d = 0; const o = i * G * 2;
+    const next = () => { x0 = s[a + 2 * k - 2]; y0 = s[a + 2 * k - 1]; const x = s[a + 2 * k] - x0, y = s[a + 2 * k + 1] - y0; len = sqrt(x * x + y * y); };
+    next();
+    for (let g = 0; g < G; g++) { const t = L * g / (G - 1); while (k < n - 1 && acc + len < t) { acc += len; k++; next(); } const f = len ? min(1, (t - acc) / len) : 0; const x = x0 + (s[a + 2 * k] - x0) * f - u[o + 2 * g], y = y0 + (s[a + 2 * k + 1] - y0) * f - u[o + 2 * g + 1]; d += sqrt(x * x + y * y); }
+    return d / G;
+  }
+  function joined(u, M, c) {
+    const N = c.n; let prev = new Float32Array(N + 1).fill(1e9); prev[0] = 0;
+    for (let i = 0; i < M; i++) {
+      const cur = new Float32Array(N + 1).fill(1e9);
+      for (let j = i; j < N; j++) { if (prev[j] > 1e8) continue; for (let m = 1; m <= 4 && j + m <= N; m++) { if (N - j - m < M - i - 1 || N - j - m > (M - i - 1) * 4) continue; const v = prev[j] + mergedDist(u, i, c.s, j, m) * m; if (v < cur[j + m]) cur[j + m] = v; } }
+      prev = cur;
+    }
+    return prev[N] / N;
+  }
   D.recognize = (userStrokes, limit) => {
     if (!D.hwData || !userStrokes.length) return [];
-    const U = normalize(userStrokes.map(s => resample(s, 5)));
-    const M = U.length; const pass1 = [];
-    // Lượt 1: so khớp theo thứ tự viết (nhanh)
+    const M = userStrokes.length, norm = normalize(userStrokes);
+    const U = flat(normalize(userStrokes.map(s => resample(s, 5)))), P = flat([resample([].concat(...norm.map(s => resample(s, 9))), K)]);
+    const cost = new Map(), put = (c, v) => { const o = cost.get(c); if (o === undefined || v < o) cost.set(c, v); };
+    const path = [], used = new Uint8Array(64);
     for (const c of D.hwData) {
-      const N = c.strokes.length; if (Math.abs(N - M) > 2) continue;
-      let ord = 0; const k = Math.min(N, M);
-      for (let i = 0; i < k; i++) ord += sDist(U[i], c.strokes[i]);
-      pass1.push([c, ord / k + Math.abs(N - M) * 9]);
-    }
-    pass1.sort((a, b) => a[1] - b[1]);
-    // Lượt 2: với các ứng viên tốt nhất và các chữ cùng số nét, thử ghép nét không theo thứ tự
-    const res = pass1.map(([c, cost], idx) => {
-      const N = c.strokes.length;
-      if (idx < 200 || N === M) {
-        const used = new Set(); let gr = 0;
-        for (let i = 0; i < M; i++) { let best = 1e9, bj = -1; for (let j = 0; j < N; j++) { if (used.has(j)) continue; const d = sDist(U[i], c.strokes[j]); if (d < best) { best = d; bj = j; } } if (bj >= 0) { used.add(bj); gr += best; } }
-        cost = Math.min(cost, gr * 1.15 / Math.min(N, M) + Math.abs(N - M) * 9);
+      const N = c.n, df = abs(N - M);
+      // đường bút: số nét của người viết có thể ít hơn hẳn vì viết dính
+      if (N >= M - 1 && N <= M * 3 + 2) { let s = 0; const q = c.p; for (let k = 0; k < 2 * K; k += 4) { const x = P[k] - q[k], y = P[k + 1] - q[k + 1]; s += sqrt(x * x + y * y); } path.push([c, s / (K / 2)]); }
+      if (df > 2) continue;
+      const k = min(N, M); let ord = 0;
+      for (let i = 0; i < k; i++) ord += sDist(U, i, c.s, i);
+      let v = ord / k;
+      if (v > 9) { // không khớp theo thứ tự: ghép mỗi nét với nét gần nhất còn lại
+        used.fill(0, 0, N); let gr = 0; const stop = v * k / 1.15;
+        for (let i = 0; i < M && gr < stop; i++) { let best = 1e9, bj = -1; for (let j = 0; j < N; j++) { if (used[j]) continue; const d = sDist(U, i, c.s, j); if (d < best) { best = d; bj = j; } } if (bj >= 0) { used[bj] = 1; gr += best; } }
+        v = min(v, gr * 1.15 / k);
       }
-      return [c.ch, cost];
-    });
-    res.sort((a, b) => a[1] - b[1]);
-    return res.slice(0, limit || 12).map(r => r[0]);
+      put(c, v + df * 9);
+    }
+    path.sort((a, b) => a[1] - b[1]);
+    const V = flat(norm.map(s => resample(s, G)));
+    for (let i = 0; i < path.length && i < 220; i++) { const c = path[i][0], w = warp(P, c.p) * 1.25 + 2; put(c, w + min(12, abs(c.n - M) * 1.2)); if (c.n > M) put(c, joined(V, M, c) * 1.05 + min(4, (c.n - M) * .5)); }
+    return Array.from(cost).sort((a, b) => a[1] - b[1]).slice(0, limit || 12).map(r => r[0].ch);
   };
 })();
-

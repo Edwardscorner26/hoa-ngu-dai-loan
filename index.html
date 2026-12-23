@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="hn-version" content="c67c483a97">
+<meta name="hn-version" content="00f18287e6">
 <meta name="description" content="Tự học tiếng Hoa phồn thể theo cách dùng tại Đài Loan cho người Việt: cấu trúc trước, luyện sau, hướng tới TOCFL.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -396,7 +396,8 @@ details summary { cursor: pointer; }
 .wotd-w { font-family: var(--f-zh-serif); font-size: 2.6rem; color: var(--ink); text-decoration: none; line-height: 1.2; }
 .hw { display: flex; flex-wrap: wrap; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; margin-bottom: 10px; }
 .hw-canvas-wrap { display: flex; flex-direction: column; gap: 4px; width: min(300px, 100%); }
-#hwCv { width: 100%; aspect-ratio: 1; max-width: 100%; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface-2); touch-action: none; cursor: crosshair; }
+#hwBox { position: relative; width: 100%; aspect-ratio: 1; border: 1.5px solid var(--line); border-radius: 8px; overflow: hidden; background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat, linear-gradient(var(--line), var(--line)) center / 1px 100% no-repeat, var(--surface-2); }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 .hw-hint { font-size: .74rem; color: var(--muted); }
 .hw-side { flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
 .hw-cands { display: flex; flex-wrap: wrap; gap: 6px; min-height: 52px; align-content: flex-start; }
@@ -415,12 +416,21 @@ details summary { cursor: pointer; }
 .strip-i { display: flex; flex-direction: column; align-items: center; border: 1px solid var(--line); border-radius: 6px; padding: 2px; background: var(--surface); }
 .strip-i small { font-size: .62rem; color: var(--muted); }
 .sk-done { fill: var(--ink); } .sk-cur { fill: var(--seal); } .sk-todo { fill: var(--line); }
-.char-top { display: grid; grid-template-columns: 300px 1fr; gap: 22px; align-items: start; margin: 8px 0 16px; }
+.char-top { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: 22px; align-items: start; margin: 8px 0 16px; }
 @media (max-width: 720px) { .char-top { grid-template-columns: 1fr; } }
 .writer-box { display: flex; flex-direction: column; gap: 8px; align-items: center; max-width: 100%; }
-.writer { width: min(280px, 100%); aspect-ratio: 1; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface);
-  background-image: linear-gradient(var(--line), var(--line)), linear-gradient(var(--line), var(--line)); background-size: 100% 1px, 1px 100%; background-position: center; background-repeat: no-repeat; }
-.writer svg { display: block; }
+.wp { display: flex; flex-direction: column; gap: 8px; align-items: center; width: 100%; }
+.wp-box { position: relative; width: min(100%, 420px, 62vh); width: min(100%, 420px, 62svh); aspect-ratio: 1; border: 1.5px solid var(--line); border-radius: 10px; overflow: hidden; background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat, linear-gradient(var(--line), var(--line)) center / 1px 100% no-repeat, var(--surface); }
+.wp-base { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wp-msg { margin: 0; min-height: 1.5em; text-align: center; font-size: .92rem; color: var(--muted); } .wp-msg.ok { color: var(--accent); font-weight: 600; } .wp-msg.bad { color: var(--seal); font-weight: 600; }
+.wp-opts { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: center; } .wp-opts select { width: auto; min-height: 36px; }
+.segc { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; } .segc button { font: inherit; font-size: .84rem; min-height: 38px; padding: 5px 13px; border: 0; background: var(--surface); color: var(--ink); cursor: pointer; } .segc button.on { background: var(--accent); color: var(--accent-ink); }
+.vw { display: grid; gap: 12px; margin-top: 12px; } .vw-q { text-align: center; } .vw-q p { margin: 2px 0; } .vw-w { font-family: var(--f-zh); font-size: 2.1rem; line-height: 1.3; } .vw-w span { color: var(--muted); padding: 0 3px; border-bottom: 3px solid transparent; } .vw-w span.on { color: var(--ink); border-color: var(--accent); } .vw-vi { font-weight: 600; } .v-prev { font-family: var(--f-zh); font-size: 1.3rem; }
+@media (min-width: 820px), (orientation: landscape) and (max-height: 520px) { .vw { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; } }
+.wp-box, #hwBox { scroll-margin: 62px 0 0; } .hw, .wp { overflow-anchor: none; } .dsearch.flow { position: static; } /* đang viết tay: thanh tìm kiếm không đè lên bảng viết */
+@media (min-width: 641px) { .hw-cands { min-height: 168px; } }
+@media (max-width: 640px) { .hw-side { display: contents; } .hw-cands { order: -1; flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; min-height: 56px; align-items: center; } .hw-c { flex: none; } .hw-canvas-wrap { margin: 0 auto; } .hw { gap: 8px; } }
+@media (orientation: landscape) and (max-height: 520px) { .wp-box { width: min(100%, calc(100vh - 96px)); } .hw-canvas-wrap { width: min(300px, 100%, calc(100vh - 120px)); } .vw { align-items: start; margin-top: 6px; } }
 .center-t { text-align: center; }
 .char-info { min-width: 0; }
 .kv { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: .94rem; }
@@ -909,6 +919,7 @@ button, a, label, select, summary { touch-action: manipulation; -webkit-tap-high
     each(b.days, (d, n) => { o.days[d] = Math.max(tm(o.days[d]), tm(n)); });
     if (b.xp) { const x = o.xp = o.xp || { total: 0, days: {} }; each(b.xp.days, (d, n) => { x.days[d] = Math.max(tm(x.days[d]), tm(n)); }); x.total = Math.max(tm(x.total), tm(b.xp.total), Object.values(x.days).reduce((s, n) => s + n, 0)); }
     each(b.topicBest, (id, r) => { const l = (o.topicBest = o.topicBest || {})[id]; if (!l) { o.topicBest[id] = r; return; } if (r.quiz !== undefined) l.quiz = Math.max(l.quiz ?? 0, r.quiz); if (r.match) l.match = l.match ? Math.min(l.match, r.match) : r.match; });
+    each(b.hanzi, (c, r) => { const l = (o.hanzi = o.hanzi || {})[c]; if (!l || tm(r.t) > tm(l.t)) o.hanzi[c] = r; });
     if (b.last && (!o.last || tm(b.last.t) > tm(o.last.t))) o.last = b.last;
     o.updatedAt = Math.max(tm(a.updatedAt), tm(b.updatedAt));
     return o;
@@ -4816,7 +4827,7 @@ Nếu bài không có lỗi, trả "edits": []. Giải thích phù hợp trình 
     const p = {
       play: '<path d="M7 5v14l11-7z"/>', slow: '<path d="M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0zm8-4v4l3 2"/>', home: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>', path: '<path d="M5 19c4 0 4-6 7-6s3 6 7 6M5 5h3M16 5h3"/><circle cx="12" cy="7" r="2"/>',
       review: '<path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/>', book: '<path d="M5 4h9a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z"/>', grammar: '<path d="M4 6h16M4 12h10M4 18h7"/>', vocab: '<path d="M5 5h14v14H5z M9 9h6M9 13h4"/>',
-      ear: '<path d="M8 10a4 4 0 1 1 8 0c0 3-3 4-3 7a2 2 0 0 1-4 0"/>', read: '<path d="M3 6c3-1 6-1 9 1 3-2 6-2 9-1v12c-3-1-6-1-9 1-3-2-6-2-9-1z"/>', pen: '<path d="M4 20l4-1 11-11-3-3L5 16z"/>', bolt: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
+      ear: '<path d="M8 10a4 4 0 1 1 8 0c0 3-3 4-3 7a2 2 0 0 1-4 0"/>', read: '<path d="M3 6c3-1 6-1 9 1 3-2 6-2 9-1v12c-3-1-6-1-9 1-3-2-6-2-9-1z"/>', brush: '<path d="M5 5h14v14H5zM12 8v8M8 11h8M9.5 16l2.5-5 2.5 5"/>', pen: '<path d="M4 20l4-1 11-11-3-3L5 16z"/>', bolt: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
       alert: '<path d="M12 4l9 16H3zM12 10v4M12 17v.5"/>', gear: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>', more: '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',
       check: '<path d="M5 12l5 5 9-10"/>', down: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>', share: '<path d="M12 15V4M8 8l4-4 4 4M6 12H5v8h14v-8h-1"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/>', flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>', bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/>', search: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>', image: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>', star: '<path d="M12 4l2.5 5 5.5.8-4 3.9.9 5.5L12 16.6 7.1 19.2 8 13.7 4 9.8l5.5-.8z"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', back: '<path d="M15 5l-7 7 7 7"/>', next: '<path d="M9 5l7 7-7 7"/>', eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', skills: '<path d="M4 18V8M10 18V5M16 18v-7M22 18H2"/>'
     }[n] || '';
@@ -5154,15 +5165,15 @@ Nếu bài không có lỗi, trả "edits": []. Giải thích phù hợp trình 
   /* ---------- Điều hướng ---------- */
   const NAV = [
     ['dict', 'Tra từ', 'search'], ['notes', 'Sổ tay', 'star'], ['home', 'Tổng quan', 'home'], ['path', 'Lộ trình', 'path'], ['topics', 'Chủ đề có hình', 'image'], ['review', 'Ôn tập', 'review'], ['grammar', 'Cấu trúc câu', 'grammar'], ['vocab', 'Từ vựng', 'vocab'],
-    ['listen', 'Nghe', 'ear'], ['rec', 'Học từ ghi âm', 'mic'], ['read', 'Đọc', 'read'], ['write', 'Viết', 'pen'], ['pro', 'Chuyên ngành', 'bolt'], ['exam', 'Luyện thi TOCFL', 'flag'], ['plan', 'Kế hoạch & nhắc học', 'bell'], ['errors', 'Sổ lỗi', 'alert'], ['sync', 'Đồng bộ', 'review'], ['prefs', 'Cài đặt', 'gear']
+    ['listen', 'Nghe', 'ear'], ['rec', 'Học từ ghi âm', 'mic'], ['read', 'Đọc', 'read'], ['viet', 'Luyện viết chữ', 'brush'], ['write', 'Viết', 'pen'], ['pro', 'Chuyên ngành', 'bolt'], ['exam', 'Luyện thi TOCFL', 'flag'], ['plan', 'Kế hoạch & nhắc học', 'bell'], ['errors', 'Sổ lỗi', 'alert'], ['sync', 'Đồng bộ', 'review'], ['prefs', 'Cài đặt', 'gear']
   ];
   const TABS = [['dict', 'Tra từ', 'search'], ['home', 'Tổng quan', 'home'], ['path', 'Lộ trình', 'path'], ['review', 'Ôn tập', 'review'], ['more', 'Thêm', 'more']];
   if (!(window.claude && window.claude.use)) NAV.splice(NAV.length - 1, 0, ['offline', 'Học không cần mạng', 'down']);
-  const RAIL = { home: 'Tổng quan', topics: 'Chủ đề', grammar: 'Cấu trúc', rec: 'Ghi âm', pro: 'Ngành', exam: 'TOCFL', plan: 'Kế hoạch', offline: 'Ngoại tuyến' };
+  const RAIL = { home: 'Tổng quan', topics: 'Chủ đề', grammar: 'Cấu trúc', rec: 'Ghi âm', viet: 'Viết chữ', pro: 'Ngành', exam: 'TOCFL', plan: 'Kế hoạch', offline: 'Ngoại tuyến' };
   // Lối tắt ở trang chủ: mục hay dùng lên trước
   const USED = 'hn-hay-dung'; const used = () => { try { return JSON.parse(localStorage.getItem(USED) || '{}'); } catch (e) { return {}; } };
   const countUse = r => { if (['home', 'more', 'prefs'].includes(r) || !NAV.some(n => n[0] === r)) return; const u = used(); u[r] = (u[r] || 0) + 1; try { localStorage.setItem(USED, JSON.stringify(u)); } catch (e) { /* bỏ qua */ } };
-  App.shortcuts = () => { const u = used(), base = ['dict', 'rec', 'review', 'topics', 'listen', 'vocab', 'exam', 'notes', 'read', 'grammar', 'write', 'pro', 'plan', 'errors', 'sync', 'path']; const l = base.filter(r => NAV.some(n => n[0] === r)).sort((x, y) => (u[y] || 0) - (u[x] || 0) || base.indexOf(x) - base.indexOf(y)).slice(0, 8);
+  App.shortcuts = () => { const u = used(), base = ['dict', 'rec', 'review', 'topics', 'listen', 'vocab', 'exam', 'notes', 'read', 'grammar', 'viet', 'write', 'pro', 'plan', 'errors', 'sync', 'path']; const l = base.filter(r => NAV.some(n => n[0] === r)).sort((x, y) => (u[y] || 0) - (u[x] || 0) || base.indexOf(x) - base.indexOf(y)).slice(0, 8);
     return `<nav class="quick" aria-label="Lối tắt">${l.map(r => { const n = NAV.find(z => z[0] === r); return `<a href="#${r}">${icon(n[2])}<span>${RAIL[r] || n[1]}</span></a>`; }).join('')}</nav>`; };
   // Nhớ chỗ đang đọc: bấm Quay lại thì về đúng vị trí cũ
   const POS = 'hn-vi-tri'; let pos = {}, key = '', lastY = 0; try { pos = JSON.parse(sessionStorage.getItem(POS) || '{}'); history.scrollRestoration = 'manual'; } catch (e) { /* bỏ qua */ }
@@ -5174,13 +5185,13 @@ Nếu bài không có lỗi, trả "edits": []. Giải thích phù hợp trình 
     const at = location.hash; (function again() { if (stop || location.hash !== at || Date.now() - t0 > 2000) return; if (Math.abs(scrollY - y) > 4) window.scrollTo(0, y); else if (Date.now() - t0 > 600) return; requestAnimationFrame(again); })();
   }
   // Đang làm bài, ôn thẻ, chơi hoặc gõ dở thì không được vẽ lại trang
-  App.busy = () => { const v = view(), f = document.activeElement; return !!v && (!!$('[data-quit],.exam-top,.g-top,.ex-box,.rl-e', v) || !!(f && v.contains(f) && f.matches('input,textarea') && f.value) || !!$('.modal-wrap') || !!$$('textarea', v).some(t => t.value)); };
+  App.busy = () => { const v = view(), f = document.activeElement; return !!v && (!!$('[data-quit],.exam-top,.g-top,.ex-box,.rl-e,.wp', v) || !!(f && v.contains(f) && f.matches('input,textarea') && f.value) || !!$('.modal-wrap') || !!$$('textarea', v).some(t => t.value)); };
   App.routes = {};
   function route(how) {
     how = typeof how === 'string' ? how : ''; const y0 = scrollY; if (!how) keep();
     const h = (location.hash || '#home').slice(1) || 'home';
     let name = h, arg = '';
-    const m = h.match(/^(lesson|grammar|listen|read|write|pro|w|c|topic|exam|rec)-(.+)$/); if (m) { name = m[1] + '-x'; arg = m[2]; }
+    const m = h.match(/^(lesson|grammar|listen|read|write|pro|w|c|topic|exam|rec|viet)-(.+)$/); if (m) { name = m[1] + '-x'; arg = m[2]; }
     const fn = App.routes[name] || App.routes.home;
     C.Speech.stop();
     $$('.modal-wrap').forEach(x => x.remove());
@@ -5188,7 +5199,7 @@ Nếu bài không có lỗi, trả "edits": []. Giải thích phù hợp trình 
     document.body.classList.toggle('wide', name === 'rec-x');
     fn(arg);
     const base = name.replace('-x', ''); if (!how && !arg) countUse(base);
-    const tabOf = { listen: 'more', read: 'more', write: 'more', skills: 'more', grammar: 'more', vocab: 'more', pro: 'more', errors: 'more', prefs: 'more', more: 'more', notes: 'dict', w: 'dict', c: 'dict', lesson: 'path', topics: 'more', topic: 'more', sync: 'more', exam: 'more', plan: 'more', rec: 'more', offline: 'more' }[base] || base;
+    const tabOf = { listen: 'more', read: 'more', write: 'more', skills: 'more', grammar: 'more', vocab: 'more', pro: 'more', errors: 'more', prefs: 'more', more: 'more', notes: 'dict', w: 'dict', c: 'dict', lesson: 'path', topics: 'more', topic: 'more', sync: 'more', exam: 'more', plan: 'more', rec: 'more', viet: 'more', offline: 'more' }[base] || base;
     $$('.nav a').forEach(a => a.classList.toggle('active', a.dataset.r === base || (base === 'lesson' && a.dataset.r === 'path') || ((base === 'w' || base === 'c') && a.dataset.r === 'dict') || (base === 'topic' && a.dataset.r === 'topics')));
     $$('.tabs a').forEach(a => a.classList.toggle('active', a.dataset.r === tabOf));
     if (how === 'keep') goTo(y0);
@@ -5801,6 +5812,7 @@ Nếu bài không có lỗi, trả "edits": []. Giải thích phù hợp trình 
     view().innerHTML = `<h1>Luyện kỹ năng</h1><div class="hub">
       <a class="hub-card" href="#listen">${icon('ear')}<b>Nghe</b><span>Hội thoại, bản tin, chép chính tả</span></a>
       <a class="hub-card" href="#read">${icon('read')}<b>Đọc</b><span>Tin nhắn, email, tin tức, tài liệu kỹ thuật</span></a>
+      <a class="hub-card" href="#viet">${icon('brush')}<b>Luyện viết chữ</b><span>Viết từng nét bằng tay, chấm ngay</span></a>
       <a class="hub-card" href="#write">${icon('pen')}<b>Viết</b><span>Từ câu đến báo cáo, có chữa bài</span></a>
       <a class="hub-card" href="#pro">${icon('bolt')}<b>Chuyên ngành</b><span>Điện tử công suất</span></a></div>`;
   };
@@ -5811,6 +5823,7 @@ Nếu bài không có lỗi, trả "edits": []. Giải thích phù hợp trình 
       <a class="hub-card" href="#plan">${icon('bell')}<b>Kế hoạch & nhắc học</b><span>Lộ trình theo tuần, việc hôm nay, nhắc qua lịch và email</span></a>
       <a class="hub-card" href="#listen">${icon('ear')}<b>Nghe</b><span>Hội thoại, bản tin, chép chính tả</span></a>
       <a class="hub-card" href="#read">${icon('read')}<b>Đọc</b><span>Tin nhắn, email, tài liệu kỹ thuật</span></a>
+      <a class="hub-card" href="#viet">${icon('brush')}<b>Luyện viết chữ</b><span>Viết từng nét bằng tay, chấm ngay</span></a>
       <a class="hub-card" href="#write">${icon('pen')}<b>Viết</b><span>Từ câu đến báo cáo, có chữa bài</span></a>
       <a class="hub-card" href="#topics">${icon('image')}<b>Chủ đề có hình</b><span>Từ vựng theo chủ đề, trò chơi</span></a>
       <a class="hub-card" href="#notes">${icon('star')}<b>Sổ tay</b><span>Từ đã lưu khi tra cứu</span></a>
@@ -6610,19 +6623,25 @@ window.findRadical = (r, decomp) => {
     return { radical: c ? c[0] : '', decomp: c ? c[1] : '', strokes: c ? c[2] : 0, etym: c ? c[3] : '', sem: c ? c[4] : '', phon: c ? c[5] : '', hv: hvAll };
   };
 
-  /* ---------- Nhận dạng chữ viết tay ---------- */
+  /* ---------- Nhận dạng chữ viết tay ----------
+     Hai cách so khớp, lấy kết quả tốt hơn: (1) từng nét, chấp nhận sai thứ tự; (2) cả đường bút, kể cả đoạn nhấc bút,
+     nên viết dính nhiều nét thành một vẫn nhận ra. */
   const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+  const K = 40, sqrt = Math.sqrt, abs = Math.abs, min = Math.min, max = Math.max; // K: số điểm trên đường bút của cả chữ
   D.loadHW = () => {
     if (D.hwData) return Promise.resolve(D.hwData);
-    return getText('hw.txt').then(t => {
-      D.hwData = t.split('\n').filter(Boolean).map(l => {
+    return D.hwLoading = D.hwLoading || getText('hw.txt').then(async t => {
+      const lines = t.split('\n').filter(Boolean), out = []; let t0 = performance.now();
+      for (const l of lines) {
         const [ch, s] = l.split('\t');
-        const strokes = s.split(' ').map(st => { const p = []; for (let k = 0; k < st.length; k += 2) p.push([A.indexOf(st[k]), A.indexOf(st[k + 1])]); return p; });
-        return { ch, strokes: normalize(strokes) };
-      });
-      return D.hwData;
-    });
+        const strokes = normalize(s.split(' ').map(st => { const p = []; for (let k = 0; k < st.length; k += 2) p.push([A.indexOf(st[k]), A.indexOf(st[k + 1])]); return p; }));
+        out.push({ ch, n: strokes.length, s: flat(strokes), p: flat([resample([].concat(...strokes), K)]) });
+        if (performance.now() - t0 > 12) { await new Promise(r => setTimeout(r)); t0 = performance.now(); } // chia nhỏ để không khựng lúc đang viết
+      }
+      return D.hwData = out;
+    }).catch(e => { D.hwLoading = null; throw e; });
   };
+  const flat = strokes => Float32Array.from([].concat(...[].concat(...strokes)));
   function normalize(strokes) {
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
     strokes.forEach(s => s.forEach(([x, y]) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }));
@@ -6632,38 +6651,256 @@ window.findRadical = (r, decomp) => {
   function resample(pts, n) {
     if (pts.length === 1) return Array.from({ length: n }, () => pts[0].slice());
     const d = [0]; for (let i = 1; i < pts.length; i++) d.push(d[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
-    const L = d[d.length - 1] || 1; const out = [];
-    for (let k = 0; k < n; k++) { const t = L * k / (n - 1); let j = 1; while (j < d.length - 1 && d[j] < t) j++; const a = pts[j - 1], b = pts[j]; const seg = (d[j] - d[j - 1]) || 1; const u = Math.max(0, Math.min(1, (t - d[j - 1]) / seg)); out.push([a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]); }
+    const L = d[d.length - 1] || 1; const out = []; let j = 1;
+    for (let k = 0; k < n; k++) { const t = L * k / (n - 1); while (j < d.length - 1 && d[j] < t) j++; const a = pts[j - 1], b = pts[j]; const seg = (d[j] - d[j - 1]) || 1; const u = Math.max(0, Math.min(1, (t - d[j - 1]) / seg)); out.push([a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]); }
     return out;
   }
-  function sDist(a, b) { let s = 0; for (let k = 0; k < 5; k++) s += Math.hypot(a[k][0] - b[k][0], a[k][1] - b[k][1]); return s / 5; }
+  // khoảng cách trung bình giữa nét i của a và nét j của b (mỗi nét 5 điểm)
+  function sDist(a, i, b, j) { let s = 0; i *= 10; j *= 10; for (let k = 0; k < 10; k += 2) { const x = a[i + k] - b[j + k], y = a[i + k + 1] - b[j + k + 1]; s += sqrt(x * x + y * y); } return s / 5; }
+  // so hai đường bút, cho phép nhanh chậm khác nhau một chút
+  let row0 = new Float32Array(K + 1), row1 = new Float32Array(K + 1);
+  function warp(a, b) {
+    const W = 5; row0.fill(1e9); row0[0] = 0;
+    for (let i = 1; i <= K; i++) {
+      row1.fill(1e9);
+      for (let j = max(1, i - W), e = min(K, i + W); j <= e; j++) { const x = a[2 * i - 2] - b[2 * j - 2], y = a[2 * i - 1] - b[2 * j - 1]; row1[j] = sqrt(x * x + y * y) + min(row0[j - 1], row0[j] + 1.5, row1[j - 1] + 1.5); }
+      const t = row0; row0 = row1; row1 = t;
+    }
+    return row0[K] / K;
+  }
+  // ghép lần lượt từng nét người viết với 1–4 nét liền nhau của mẫu (viết dính)
+  const G = 9, seg = new Float32Array(G * 2);
+  function mergedDist(u, i, s, j, m) { // u: nét người viết, G điểm; mẫu: nét j..j+m-1, mỗi nét 5 điểm, nối bằng đoạn thẳng
+    const a = j * 10, n = m * 5; let L = 0;
+    for (let k = 1; k < n; k++) { const x = s[a + 2 * k] - s[a + 2 * k - 2], y = s[a + 2 * k + 1] - s[a + 2 * k - 1]; L += sqrt(x * x + y * y); }
+    let k = 1, acc = 0, len = 0, x0 = s[a], y0 = s[a + 1], d = 0; const o = i * G * 2;
+    const next = () => { x0 = s[a + 2 * k - 2]; y0 = s[a + 2 * k - 1]; const x = s[a + 2 * k] - x0, y = s[a + 2 * k + 1] - y0; len = sqrt(x * x + y * y); };
+    next();
+    for (let g = 0; g < G; g++) { const t = L * g / (G - 1); while (k < n - 1 && acc + len < t) { acc += len; k++; next(); } const f = len ? min(1, (t - acc) / len) : 0; const x = x0 + (s[a + 2 * k] - x0) * f - u[o + 2 * g], y = y0 + (s[a + 2 * k + 1] - y0) * f - u[o + 2 * g + 1]; d += sqrt(x * x + y * y); }
+    return d / G;
+  }
+  function joined(u, M, c) {
+    const N = c.n; let prev = new Float32Array(N + 1).fill(1e9); prev[0] = 0;
+    for (let i = 0; i < M; i++) {
+      const cur = new Float32Array(N + 1).fill(1e9);
+      for (let j = i; j < N; j++) { if (prev[j] > 1e8) continue; for (let m = 1; m <= 4 && j + m <= N; m++) { if (N - j - m < M - i - 1 || N - j - m > (M - i - 1) * 4) continue; const v = prev[j] + mergedDist(u, i, c.s, j, m) * m; if (v < cur[j + m]) cur[j + m] = v; } }
+      prev = cur;
+    }
+    return prev[N] / N;
+  }
   D.recognize = (userStrokes, limit) => {
     if (!D.hwData || !userStrokes.length) return [];
-    const U = normalize(userStrokes.map(s => resample(s, 5)));
-    const M = U.length; const pass1 = [];
-    // Lượt 1: so khớp theo thứ tự viết (nhanh)
+    const M = userStrokes.length, norm = normalize(userStrokes);
+    const U = flat(normalize(userStrokes.map(s => resample(s, 5)))), P = flat([resample([].concat(...norm.map(s => resample(s, 9))), K)]);
+    const cost = new Map(), put = (c, v) => { const o = cost.get(c); if (o === undefined || v < o) cost.set(c, v); };
+    const path = [], used = new Uint8Array(64);
     for (const c of D.hwData) {
-      const N = c.strokes.length; if (Math.abs(N - M) > 2) continue;
-      let ord = 0; const k = Math.min(N, M);
-      for (let i = 0; i < k; i++) ord += sDist(U[i], c.strokes[i]);
-      pass1.push([c, ord / k + Math.abs(N - M) * 9]);
-    }
-    pass1.sort((a, b) => a[1] - b[1]);
-    // Lượt 2: với các ứng viên tốt nhất và các chữ cùng số nét, thử ghép nét không theo thứ tự
-    const res = pass1.map(([c, cost], idx) => {
-      const N = c.strokes.length;
-      if (idx < 200 || N === M) {
-        const used = new Set(); let gr = 0;
-        for (let i = 0; i < M; i++) { let best = 1e9, bj = -1; for (let j = 0; j < N; j++) { if (used.has(j)) continue; const d = sDist(U[i], c.strokes[j]); if (d < best) { best = d; bj = j; } } if (bj >= 0) { used.add(bj); gr += best; } }
-        cost = Math.min(cost, gr * 1.15 / Math.min(N, M) + Math.abs(N - M) * 9);
+      const N = c.n, df = abs(N - M);
+      // đường bút: số nét của người viết có thể ít hơn hẳn vì viết dính
+      if (N >= M - 1 && N <= M * 3 + 2) { let s = 0; const q = c.p; for (let k = 0; k < 2 * K; k += 4) { const x = P[k] - q[k], y = P[k + 1] - q[k + 1]; s += sqrt(x * x + y * y); } path.push([c, s / (K / 2)]); }
+      if (df > 2) continue;
+      const k = min(N, M); let ord = 0;
+      for (let i = 0; i < k; i++) ord += sDist(U, i, c.s, i);
+      let v = ord / k;
+      if (v > 9) { // không khớp theo thứ tự: ghép mỗi nét với nét gần nhất còn lại
+        used.fill(0, 0, N); let gr = 0; const stop = v * k / 1.15;
+        for (let i = 0; i < M && gr < stop; i++) { let best = 1e9, bj = -1; for (let j = 0; j < N; j++) { if (used[j]) continue; const d = sDist(U, i, c.s, j); if (d < best) { best = d; bj = j; } } if (bj >= 0) { used[bj] = 1; gr += best; } }
+        v = min(v, gr * 1.15 / k);
       }
-      return [c.ch, cost];
-    });
-    res.sort((a, b) => a[1] - b[1]);
-    return res.slice(0, limit || 12).map(r => r[0]);
+      put(c, v + df * 9);
+    }
+    path.sort((a, b) => a[1] - b[1]);
+    const V = flat(norm.map(s => resample(s, G)));
+    for (let i = 0; i < path.length && i < 220; i++) { const c = path[i][0], w = warp(P, c.p) * 1.25 + 2; put(c, w + min(12, abs(c.n - M) * 1.2)); if (c.n > M) put(c, joined(V, M, c) * 1.05 + min(4, (c.n - M) * .5)); }
+    return Array.from(cost).sort((a, b) => a[1] - b[1]).slice(0, limit || 12).map(r => r[0].ch);
   };
 })();
 
+</script>
+<script>
+/* Viết chữ Hán bằng tay: mặt giấy nhận bút/ngón tay/chuột, bộ chấm nét, ô luyện viết */
+(function () {
+  'use strict';
+  const C = window.Core, A = window.App, D = window.Dict, esc = C.esc, { $, $$ } = A;
+  const hyp = Math.hypot, sum = a => a.reduce((s, x) => s + x, 0);
+
+  /* ---------- Mặt giấy: mỗi lần nhấc bút trả về một nét, không bỏ sót nét nào ----------
+     box: phần tử chứa; size: cạnh của hệ tọa độ trả về. Mực được vẽ ngay khi tay chạm, vẽ nối tiếp chứ không vẽ lại cả hình. */
+  A.ink = (box, { size, width, color, onStart, onStroke, onResize }) => {
+    const cv = document.createElement('canvas'); cv.className = 'ink'; box.appendChild(cv);
+    const ctx = cv.getContext('2d', { desynchronized: true }) || cv.getContext('2d');
+    let k = 1, cur = null, id = null, penAt = 0, rect = null;
+    function fit() {
+      const w = box.clientWidth; if (!w) return; const r = Math.min(3, window.devicePixelRatio || 1), px = Math.round(w * r);
+      if (cv.width !== px) { cv.width = cv.height = px; } k = px / size; if (onResize) onResize(px);
+    }
+    const at = ev => [(ev.clientX - rect.left) * size / rect.width, (ev.clientY - rect.top) * size / rect.height];
+    function seg(a, b, c) { // nét cong mượt qua trung điểm
+      ctx.beginPath(); const m1 = a ? [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] : b; ctx.moveTo(m1[0], m1[1]); if (c) ctx.quadraticCurveTo(b[0], b[1], (b[0] + c[0]) / 2, (b[1] + c[1]) / 2); else ctx.lineTo(b[0] + .01, b[1]); ctx.stroke();
+    }
+    function pen() { ctx.setTransform(k, 0, 0, k, 0, 0); ctx.strokeStyle = color(); ctx.lineWidth = width; ctx.lineCap = ctx.lineJoin = 'round'; }
+    function add(p) { const n = cur.length, l = cur[n - 1]; if (hyp(p[0] - l[0], p[1] - l[1]) < size / 400) return; cur.push(p); seg(cur[n - 2], l, p); }
+    function finish() { if (!cur) return; const s = cur, i = id; cur = null; id = null; if (s.length > 1) seg(s[s.length - 2], s[s.length - 1]); try { cv.releasePointerCapture(i); } catch (e) { /* đã nhả */ } onStroke(s); }
+    cv.addEventListener('pointerdown', ev => {
+      if (ev.button > 0) return; ev.preventDefault();
+      if (ev.pointerType === 'pen') penAt = Date.now(); else if (ev.pointerType === 'touch' && Date.now() - penAt < 1500) return; // đang dùng bút thì bỏ qua lòng bàn tay
+      if (cur) { if (!ev.isPrimary && ev.pointerType === 'touch') return; finish(); } // chưa kịp nhận lúc nhấc tay: chốt nét cũ rồi viết tiếp
+      rect = cv.getBoundingClientRect(); if (Math.abs(rect.width * Math.min(3, window.devicePixelRatio || 1) - cv.width) > 1) fit();
+      id = ev.pointerId; try { cv.setPointerCapture(id); } catch (e) { /* bỏ qua */ }
+      if (onStart) onStart(ev.pointerType); cur = [at(ev)]; pen(); seg(null, cur[0]);
+    });
+    cv.addEventListener('pointermove', ev => {
+      if (!cur || ev.pointerId !== id) return; if (ev.pointerType === 'pen') penAt = Date.now();
+      if (ev.pointerType === 'mouse' && !(ev.buttons & 1)) return finish(); // nhả chuột ở ngoài cửa sổ
+      const l = ev.getCoalescedEvents ? ev.getCoalescedEvents() : []; (l.length ? l : [ev]).forEach(e => add(at(e)));
+    });
+    const up = ev => { if (cur && ev.pointerId === id) { if (ev.type === 'pointerup') add(at(ev)); finish(); } };
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => cv.addEventListener(t, up));
+    // iPhone/iPad: không cuộn trang, không bật kính lúp hay menu khi đang viết
+    ['touchstart', 'touchmove'].forEach(t => cv.addEventListener(t, ev => { if (ev.cancelable) ev.preventDefault(); }, { passive: false }));
+    cv.addEventListener('contextmenu', ev => ev.preventDefault());
+    const ro = window.ResizeObserver ? new ResizeObserver(() => { if (!cur) fit(); }) : null; if (ro) ro.observe(box);
+    fit();
+    return {
+      cv, fit, get drawing() { return !!cur; },
+      clear() { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); },
+      paint(strokes) { this.clear(); pen(); strokes.forEach(s => { if (s.length === 1) return seg(null, s[0]); for (let i = 1; i < s.length; i++) seg(s[i - 2], s[i - 1], s[i]); seg(s[s.length - 2], s[s.length - 1]); }); }
+    };
+  };
+
+  // màn hình thấp: cuộn để cả ô viết nằm gọn trong phần nhìn thấy (vì chạm vào ô là viết chứ không cuộn)
+  A.showPad = el => { if (!el) return; const t = $('.tabs'), r = el.getBoundingClientRect(); if (r.bottom > innerHeight - (t ? t.offsetHeight : 0)) el.scrollIntoView({ block: 'start' }); };
+
+  /* ---------- Chấm một nét ---------- hệ tọa độ của dữ liệu nét: 1024 đơn vị, trục y hướng lên */
+  function sample(p, n) {
+    if (p.length < 2) return Array.from({ length: n }, () => p[0]);
+    const d = [0]; for (let i = 1; i < p.length; i++) d.push(d[i - 1] + hyp(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]));
+    const L = d[d.length - 1]; if (!L) return Array.from({ length: n }, () => p[0]);
+    const o = []; let j = 1; for (let k = 0; k < n; k++) { const t = L * k / (n - 1); while (j < d.length - 1 && d[j] < t) j++; const u = Math.min(1, (t - d[j - 1]) / ((d[j] - d[j - 1]) || 1)); o.push([p[j - 1][0] + (p[j][0] - p[j - 1][0]) * u, p[j - 1][1] + (p[j][1] - p[j - 1][1]) * u]); } return o;
+  }
+  const length = p => { let s = 0; for (let i = 1; i < p.length; i++) s += hyp(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); return s; };
+  const N = 16;
+  // t: độ rộng tay; dir: cùng chiều tối thiểu; lo/hi: tỉ lệ độ dài cho phép
+  const LEVELS = { de: { t: 1.7, dir: .2, lo: .35, hi: 2.4 }, vua: { t: 1.25, dir: .45, lo: .45, hi: 1.9 }, ky: { t: .72, dir: .7, lo: .6, hi: 1.5 } };
+  function compare(U, u, m, L, drift) {
+    const M = sample(m, N), lu = length(U), lm = length(m);
+    const ox = sum(u.map((p, i) => p[0] - M[i][0])) / N, oy = sum(u.map((p, i) => p[1] - M[i][1])) / N;
+    const raw = sum(u.map((p, i) => hyp(p[0] - M[i][0], p[1] - M[i][1]))) / N;
+    const fixed = drift ? sum(u.map((p, i) => hyp(p[0] - M[i][0] - drift[0], p[1] - M[i][1] - drift[1]))) / N : raw;
+    const shape = sum(u.map((p, i) => hyp(p[0] - ox - M[i][0], p[1] - oy - M[i][1]))) / N;
+    let dir = 0, w = 0; for (let i = 1; i < N; i++) { const ax = u[i][0] - u[i - 1][0], ay = u[i][1] - u[i - 1][1], bx = M[i][0] - M[i - 1][0], by = M[i][1] - M[i - 1][1], la = hyp(ax, ay), lb = hyp(bx, by); if (la && lb) { dir += (ax * bx + ay * by) / la / lb; w++; } } dir = w ? dir / w : 0;
+    const pos = Math.min(raw, fixed), tap = lu < 45; // chạm nhẹ một cái
+    const ratio = (lu + 60) / (lm + 60), okLen = tap ? lm < 260 : ratio >= L.lo && ratio <= L.hi;
+    const okPos = pos <= (95 + lm * .06) * L.t, okShape = tap || shape <= (34 + lm * .11) * L.t, okDir = tap || dir >= L.dir - (lu < 130 ? .25 : 0);
+    return { ok: okPos && okShape && okDir && okLen, okPos, okShape, okDir, okLen, ratio, dir, cost: pos + shape * 1.4 + (tap ? 0 : (1 - dir) * 70), off: [ox, oy] };
+  }
+  const join = (meds, i, n) => [].concat(...meds.slice(i, i + n));
+  /* U: nét vừa viết; meds: đường giữa các nét mẫu; i: nét đang chờ. Trả về { ok, n: số nét được tính, why, at } */
+  A.judgeStroke = (U, meds, i, level, drift) => {
+    const L = LEVELS[level] || LEVELS.de, u = sample(U, N), a = compare(U, u, meds[i], L, drift); let best = a, n = 1;
+    if (level !== 'ky') for (let q = 2; q <= 3 && i + q <= meds.length; q++) { // viết liền hai, ba nét
+      const c = compare(U, u, join(meds, i, q), L, drift); if (c.ok && c.ratio > .7 && hyp(U[0][0] - meds[i][0][0] - (drift ? drift[0] : 0), U[0][1] - meds[i][0][1] - (drift ? drift[1] : 0)) < 130 * L.t && (!best.ok || (a.ratio > 1.3 && c.cost < best.cost * .7))) { best = c; n = q; }
+    }
+    // có nét khác khớp rõ hơn hẳn: người viết đang nhảy cóc
+    let other = null; for (let j = i + 1; j < meds.length; j++) { const c = compare(U, u, meds[j], L, drift); if (c.ok && (!other || c.cost < other.cost)) { other = c; other.at = j; } }
+    if (best.ok && (!other || (n > 1 && other.cost > best.cost) || other.cost > best.cost * .75 || best.cost < 60)) return { ok: true, n, off: best.off, ratio: best.ratio, cost: best.cost };
+    if (!best.ok && length(U) >= 45) {
+      const r = compare(U, u.slice().reverse(), meds[i], L, drift); // đúng nét nhưng ngược chiều
+      if (r.ok && !(other && other.cost < r.cost * .6)) return { ok: level === 'de', n: 1, why: 'nguoc', off: r.off, ratio: r.ratio, cost: r.cost };
+    }
+    if (other) return { ok: false, why: 'thutu', at: other.at };
+    return { ok: false, why: !a.okPos ? 'vitri' : !a.okLen ? (a.ratio < 1 ? 'ngan' : 'dai') : !a.okDir ? 'chieu' : 'dang' };
+  };
+  const WHY = { nguoc: 'Đúng nét nhưng ngược chiều. Bắt đầu từ chấm tròn.', vitri: 'Lệch chỗ. Nét này nằm ở chỗ khác.', ngan: 'Nét hơi ngắn, kéo dài thêm.', dai: 'Nét hơi dài.', chieu: 'Sai hướng. Bắt đầu từ chấm tròn.', dang: 'Hình nét chưa đúng, xem lại chỗ gập hoặc móc.' };
+
+  /* ---------- Ô luyện viết một chữ ---------- */
+  const KEY = 'hn-viet'; let pref = { lv: 'de', guide: true }; try { pref = Object.assign(pref, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* bỏ qua */ }
+  if (!LEVELS[pref.lv]) pref.lv = 'de';
+  const keepPref = () => { try { localStorage.setItem(KEY, JSON.stringify(pref)); } catch (e) { /* bỏ qua */ } };
+  A.writePad = (host, { ch, onDone, onMode, onStart, extra }) => {
+    host.innerHTML = `<div class="wp"><div class="wp-box" role="img" aria-label="Ô luyện viết chữ ${esc(ch)}"><canvas class="wp-base"></canvas></div>
+      <p class="wp-msg" role="status" aria-live="polite">Đang tải nét chữ…</p>
+      <div class="row gap wrap center"><button class="btn sm" data-wp="anim">Xem viết</button><button class="btn sm" data-wp="loop">Lặp lại</button><button class="btn sm" data-wp="hint">Gợi ý nét</button><button class="btn sm" data-wp="again">Viết lại</button>${extra || ''}</div>
+      <div class="wp-opts"><div class="segc" role="group" aria-label="Cách luyện"><button data-wg="1">Tô theo mẫu</button><button data-wg="0">Viết từ trí nhớ</button></div>
+        <label class="small">Chấm nét <select data-wl><option value="de">Dễ (nên dùng)</option><option value="vua">Vừa</option><option value="ky">Kỹ</option></select></label></div></div>`;
+    const box = $('.wp-box', host), base = $('.wp-base', host), bx = base.getContext('2d'), msg = $('.wp-msg', host);
+    let d = null, paths = [], i = 0, miss = 0, total = 0, drift = null, done = false, seen = false, anim = 0, ghost = null, frag = null, last = null, gone = false, colors = {}, flash = null;
+    const PAD = 40, SZ = 1024 + PAD * 2; // tọa độ mặt giấy: x = X + PAD, y = 900 - Y + PAD
+    const theme = () => { const css = getComputedStyle(box); ['ink', 'line', 'accent', 'seal'].forEach(n => { colors[n] = css.getPropertyValue('--' + n).trim() || '#555'; }); };
+    theme();
+    const live = A.ink(box, { size: SZ, width: 46, color: () => colors.accent, onStart: () => { if (onStart) onStart(); stopAnim(); if (done) reset(); }, onStroke: s => stroke(s.map(p => [p[0] - PAD, 900 + PAD - p[1]])), onResize: px => { if (base.width !== px) base.width = base.height = px; draw(); } });
+    const say = (t, c) => { msg.textContent = t; msg.className = 'wp-msg' + (c ? ' ' + c : ''); };
+    function view1() { const k = base.width / SZ; bx.setTransform(k, 0, 0, -k, PAD * k, (900 + PAD) * k); }
+    function part(j, f, col) { // vẽ nét j đến phần f (0–1) theo đúng hướng viết
+      const m = d.medians[j], L = length(m) + 120; bx.save(); bx.clip(paths[j]); bx.strokeStyle = col; bx.lineWidth = 230; bx.lineCap = 'round'; bx.lineJoin = 'round'; bx.setLineDash([L * f, L * 2]); bx.beginPath(); m.forEach((p, n) => n ? bx.lineTo(p[0], p[1]) : bx.moveTo(p[0], p[1])); bx.stroke(); bx.restore();
+    }
+    function draw(o) {
+      if (!base.width) return; bx.setTransform(1, 0, 0, 1, 0, 0); bx.clearRect(0, 0, base.width, base.height); if (!d) return; view1(); o = o || {};
+      if (pref.guide || o.all !== undefined) { bx.fillStyle = colors.line; paths.forEach((p, j) => { if (o.all !== undefined || j >= i) bx.fill(p); }); }
+      if (o.all !== undefined) { bx.fillStyle = colors.ink; for (let j = 0; j < o.all; j++) bx.fill(paths[j]); if (o.all < paths.length) part(o.all, o.f, colors.accent); return; }
+      paths.forEach((p, j) => { if (j < i) { bx.fillStyle = flash && j >= flash.from ? colors.accent : colors.ink; bx.fill(p); } });
+      if (o.hint !== undefined && i < paths.length) part(i, o.hint, colors.seal);
+      if (i < paths.length && (o.hint !== undefined || miss || (pref.guide && pref.lv !== 'ky'))) { const p = d.medians[i][0]; bx.fillStyle = colors.seal; bx.beginPath(); bx.arc(p[0], p[1], 26, 0, 7); bx.fill(); } // chỗ đặt bút
+      if (ghost) { bx.strokeStyle = colors.seal; bx.globalAlpha = .55; bx.lineWidth = 34; bx.lineCap = bx.lineJoin = 'round'; bx.beginPath(); ghost.forEach((p, n) => n ? bx.lineTo(p[0], p[1]) : bx.moveTo(p[0], p[1])); if (ghost.length === 1) bx.lineTo(ghost[0][0] + 1, ghost[0][1]); bx.stroke(); bx.globalAlpha = 1; }
+    }
+    function stopAnim() { if (anim) { cancelAnimationFrame(anim); anim = 0; draw(); } }
+    const still = () => { if (!gone && !box.isConnected) gone = true; return !gone; };
+    function play(loop) { // xem viết cả chữ
+      stopAnim(); live.clear(); let j = 0, t0 = performance.now(), end = 0; say(loop ? 'Đang lặp lại. Chạm vào ô để tự viết.' : 'Xem thứ tự nét. Chạm vào ô để tự viết.');
+      (function step(t) {
+        if (!still()) return;
+        if (end) { // giữ chữ hoàn chỉnh một lúc
+          if (t - end > 800) { if (!loop) { anim = 0; draw(); if (!done) ready(); return; } end = 0; j = 0; t0 = t; }
+        } else {
+          const ms = 180 + length(d.medians[j]) * .55; draw({ all: j, f: Math.max(0, Math.min(1, (t - t0) / ms)) });
+          if (t - t0 > ms + 130) { j++; t0 = t; if (j >= paths.length) { draw({ all: j }); end = t; } }
+        }
+        anim = requestAnimationFrame(step);
+      })(t0);
+    }
+    function hint(auto) { // chạy mẫu nét đang chờ
+      if (!d || i >= paths.length) return; stopAnim(); seen = seen || !auto; const t0 = performance.now(), ms = 260 + length(d.medians[i]) * .5;
+      (function step(t) { if (!still()) return; draw({ hint: Math.max(0, Math.min(1, (t - t0) / ms)) }); if (t - t0 < ms + 350) anim = requestAnimationFrame(step); else { anim = 0; draw(); } })(t0);
+    }
+    function ready() { say(pref.guide ? `Đặt bút ở chấm tròn. Nét ${i + 1}/${paths.length}.` : `Viết nét ${i + 1}/${paths.length} theo trí nhớ.`); }
+    function reset() { stopAnim(); i = miss = total = 0; drift = ghost = frag = last = flash = null; done = seen = false; live.clear(); draw(); if (d) ready(); }
+    let gt = 0, ft = 0;
+    function accept(r, note) {
+      const from = i; i = Math.min(paths.length, i + r.n); miss = 0; ghost = null; frag = null;
+      if (r.off) drift = drift ? [drift[0] * .5 + r.off[0] * .5, drift[1] * .5 + r.off[1] * .5] : [r.off[0] * .7, r.off[1] * .7]; // cả chữ viết lệch về một phía cũng không sao
+      flash = { from }; live.clear(); draw(); clearTimeout(ft); ft = setTimeout(() => { flash = null; if (still() && !anim) draw(); }, 160);
+      if (i >= paths.length) { done = true; const s = { ch, total, seen, guide: pref.guide }; say(total ? `Xong! ${total} nét cần viết lại.` : 'Rất tốt, đúng hết các nét!', 'ok'); if (onDone) onDone(s); } else if (note) say(note, 'ok'); else ready();
+    }
+    function stroke(U) {
+      if (!d) { live.clear(); return; }
+      stopAnim(); const med = d.medians, now = Date.now(); let r = A.judgeStroke(U, med, i, pref.lv, drift);
+      const near = (a, b) => hyp(a[0] - b[0], a[1] - b[1]) < 170;
+      if (!r.ok && pref.lv !== 'ky' && frag && now - frag.t < 2500 && near(frag.U[frag.U.length - 1], U[0])) { // một nét gập viết thành hai lần
+        const q = A.judgeStroke(frag.U.concat(U), med, i, pref.lv, drift); if (q.ok) { r = q; total = Math.max(0, total - 1); }
+      }
+      if (!r.ok && pref.lv !== 'ky' && last && now - last.t < 2500 && last.i === i && last.ratio < .85 && near(last.U[last.U.length - 1], U[0])) { // viết nốt đuôi của nét vừa được nhận
+        const q = compare(last.U.concat(U), sample(last.U.concat(U), N), med[last.k], LEVELS[pref.lv], drift); if (q.ok) { last = null; live.clear(); ready(); return; }
+      }
+      if (r.ok) { const k = i; accept(r, r.why === 'nguoc' ? 'Được, nhưng nét này viết theo chiều ngược lại.' : ''); last = { U, t: now, i, k, ratio: r.ratio }; return; }
+      miss++; total++; frag = { U, t: now }; last = null; ghost = U; live.clear(); draw();
+      clearTimeout(gt); gt = setTimeout(() => { ghost = null; if (still() && !anim) draw(); }, 550);
+      if (miss >= 4 && pref.lv === 'de') { accept({ n: 1 }, 'Mình viết giúp nét này rồi. Bạn viết tiếp nét sau nhé.'); return; } // không để kẹt ở một nét
+      say(r.why === 'thutu' ? `Đó là nét thứ ${r.at + 1}. Giờ cần nét thứ ${i + 1}.` : WHY[r.why], 'bad');
+      if (miss >= 2) hint(true);
+    }
+    const paintOpts = () => { $$('[data-wg]', host).forEach(b => { const on = (b.dataset.wg === '1') === pref.guide; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); $('[data-wl]', host).value = pref.lv; if (onMode) onMode(pref.guide); };
+    paintOpts();
+    $('.wp', host).addEventListener('click', ev => {
+      const g = ev.target.closest('[data-wg]'); if (g) { pref.guide = g.dataset.wg === '1'; keepPref(); paintOpts(); reset(); return; }
+      const b = ev.target.closest('[data-wp]'); if (!b || !d) return;
+      if (b.dataset.wp === 'anim') play(); if (b.dataset.wp === 'loop') play(true); if (b.dataset.wp === 'again') reset();
+      if (b.dataset.wp === 'hint') { if (done) reset(); hint(); }
+    });
+    $('[data-wl]', host).onchange = ev => { pref.lv = ev.target.value; keepPref(); reset(); };
+    D.strokeData(ch).then(x => { if (!still()) return; d = x; paths = x.strokes.map(s => new Path2D(s)); live.clear(); draw(); ready(); }, e => { if (still()) say(e.message || 'Không có dữ liệu nét cho chữ này.', 'bad'); });
+    return { play: () => d && play(), reset, repaint: () => { theme(); draw(); } };
+  };
+})();
 
 </script>
 <script>
@@ -6722,7 +6959,7 @@ window.findRadical = (r, decomp) => {
     };
     inp.addEventListener('input', () => { clearTimeout(tmr); tmr = setTimeout(() => run(false), 90); });
     $('#dform').addEventListener('submit', ev => { ev.preventDefault(); run(true); });
-    $('#hwBtn').onclick = () => { const p = $('#hwPad'); p.hidden = !p.hidden; if (!p.hidden) mountHandwriting(p, ch => { inp.value += ch; run(true); }); };
+    $('#hwBtn').onclick = () => { const p = $('#hwPad'); p.hidden = !p.hidden; $('#dform').classList.toggle('flow', !p.hidden); if (!p.hidden) mountHandwriting(p, ch => { inp.value += ch; run(true); }); };
     D.onEn = () => { const q = inp.value.trim(); if (inp.isConnected && q && !D.isHanQuery(q) && scrollY < 80) run(false); }; // nghĩa tiếng Anh vừa sẵn sàng
     run(false);
     if (!('ontouchstart' in window)) inp.focus();
@@ -6784,35 +7021,24 @@ window.findRadical = (r, decomp) => {
 
   /* ---------- Bảng viết tay ---------- */
   function mountHandwriting(box, onPick) {
-    box.innerHTML = `<div class="hw"><div class="hw-canvas-wrap"><canvas id="hwCv" width="300" height="300" aria-label="Viết chữ Hán vào đây"></canvas><span class="hw-hint">Viết chữ vào ô, đúng thứ tự nét sẽ nhận diện tốt hơn</span></div>
+    box.innerHTML = `<div class="hw"><div class="hw-canvas-wrap"><div id="hwBox" role="img" aria-label="Viết chữ Hán vào đây"></div><span class="hw-hint">Viết tự nhiên, viết dính nét cũng được</span></div>
       <div class="hw-side"><div class="hw-cands" id="hwC"><span class="muted small">Đang tải dữ liệu nhận dạng…</span></div><div class="row gap wrap"><button class="btn sm" id="hwUndo">Xóa nét cuối</button><button class="btn sm ghost" id="hwClr">Xóa hết</button></div><p class="muted small">Nhận dạng chạy ngay trên máy với khoảng 5.400 chữ phồn thể thông dụng.</p></div></div>`;
-    const cv = $('#hwCv', box); const ctx = cv.getContext('2d'); const strokes = []; let cur = null;
-    const dpr = window.devicePixelRatio || 1; cv.width = 300 * dpr; cv.height = 300 * dpr; ctx.scale(dpr, dpr);
-    const css = getComputedStyle(document.documentElement);
-    function draw() {
-      ctx.clearRect(0, 0, 300, 300);
-      ctx.strokeStyle = css.getPropertyValue('--line').trim() || '#ccc'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
-      ctx.beginPath(); ctx.moveTo(150, 0); ctx.lineTo(150, 300); ctx.moveTo(0, 150); ctx.lineTo(300, 150); ctx.stroke(); ctx.setLineDash([]);
-      ctx.strokeStyle = css.getPropertyValue('--ink').trim() || '#000'; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      strokes.concat(cur ? [cur] : []).forEach(s => { ctx.beginPath(); s.forEach(([x, y], k) => k ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); if (s.length === 1) ctx.lineTo(s[0][0] + .1, s[0][1]); ctx.stroke(); });
-    }
-    const pos = ev => { const r = cv.getBoundingClientRect(); return [(ev.clientX - r.left) * 300 / r.width, (ev.clientY - r.top) * 300 / r.height]; };
-    cv.addEventListener('pointerdown', ev => { ev.preventDefault(); cv.setPointerCapture(ev.pointerId); cur = [pos(ev)]; draw(); });
-    cv.addEventListener('pointermove', ev => { if (!cur) return; cur.push(pos(ev)); draw(); });
-    const end = () => { if (!cur) return; strokes.push(cur); cur = null; draw(); rec(); };
-    cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+    const css = getComputedStyle(document.documentElement), strokes = []; let tmr = 0, pad = null;
+    pad = A.ink($('#hwBox', box), { size: 300, width: 7, color: () => css.getPropertyValue('--ink').trim() || '#000', onStart: () => clearTimeout(tmr), onStroke: s => { strokes.push(s); later(); }, onResize: () => { if (pad) pad.paint(strokes); } });
+    // đợi tay nghỉ một chút rồi mới nhận dạng, để không làm khựng nét đang viết
+    const later = () => { clearTimeout(tmr); tmr = setTimeout(() => { if (pad.drawing || !box.isConnected) return; rec(); }, 60); };
     function rec() {
-      const c = $('#hwC', box); if (!D.hwData) return;
+      const c = $('#hwC', box); if (!D.hwData || !c) return;
       const res = strokes.length ? D.recognize(strokes, 12) : [];
       c.innerHTML = res.length ? res.map(ch => `<button class="hw-c" data-ch="${esc(ch)}" lang="zh-Hant-TW">${esc(ch)}</button>`).join('') : '<span class="muted small">Chữ gợi ý sẽ hiện ở đây.</span>';
     }
     box.onclick = ev => {
-      const b = ev.target.closest('[data-ch]'); if (b) { onPick(b.dataset.ch); strokes.length = 0; draw(); rec(); return; }
-      if (ev.target.id === 'hwUndo') { strokes.pop(); draw(); rec(); }
-      if (ev.target.id === 'hwClr') { strokes.length = 0; draw(); rec(); }
+      const b = ev.target.closest('[data-ch]'); if (b) { onPick(b.dataset.ch); strokes.length = 0; pad.clear(); rec(); return; }
+      if (ev.target.id === 'hwUndo') { strokes.pop(); pad.paint(strokes); rec(); }
+      if (ev.target.id === 'hwClr') { strokes.length = 0; pad.clear(); rec(); }
     };
-    draw();
-    D.loadHW().then(() => { if (cv.isConnected) rec(); }, () => { if (cv.isConnected) $('#hwC', box).innerHTML = `<span class="muted small">${esc(D.error || 'Không tải được dữ liệu nhận dạng.')}</span>`; });
+    A.showPad($('#hwBox', box));
+    D.loadHW().then(() => { if (pad.cv.isConnected) rec(); }, () => { if (pad.cv.isConnected) $('#hwC', box).innerHTML = `<span class="muted small">${esc(D.error || 'Không tải được dữ liệu nhận dạng.')}</span>`; });
   }
 
   /* ---------- Sổ tay ---------- */
@@ -6823,6 +7049,7 @@ window.findRadical = (r, decomp) => {
     return (S.state.wordInfo || {})[w] || { py: '', vi: '' };
   }
   function saveInfo(w) { const inf = wordInfo(w); if (!C.LEX.has(w) && inf.py) { S.state.wordInfo = S.state.wordInfo || {}; S.state.wordInfo[w] = inf; } return inf; }
+  A.wordInfo = wordInfo; A.decW = decW; A.withDict = withDict;
   A.addToNotebook = (w, nbId) => {
     const nb = (S.state.notebooks || []).find(n => n.id === nbId) || S.state.notebooks[0];
     if (!nb.words.some(x => x.w === w)) nb.words.unshift({ w, t: Date.now() });
@@ -6892,7 +7119,7 @@ window.findRadical = (r, decomp) => {
       ${core ? `<section class="panel flat"><h4>Trong khóa học</h4><p><span class="d-py big">${esc(core[0].py)}</span> <span class="zy">${esc(C.toZhuyin(core[0].py))}</span></p><p>${esc(core.map(e => e.vi).join('; '))}</p>${A.en(w)}${vocabNote && vocabNote.v[3] ? `<p class="v-note">${esc(vocabNote.v[3])}</p>` : ''}${lessons.length ? `<p class="small">Bài: ${lessons.map(l => `<a href="#lesson-${l.id}">${esc(l.level + ' · ' + l.title)}</a>`).join(', ')}</p>` : ''}</section>` : ''}
       ${mainland ? `<div class="notice">${mainland[1].split(' / ').includes(w) ? `Ở Đài Loan dùng <b lang="zh-Hant-TW">${esc(w)}</b>; đại lục thường nói <span lang="zh-Hant-TW">${esc(mainland[0])}</span> (${esc(mainland[2])}).` : `<b lang="zh-Hant-TW">${esc(w)}</b> là cách nói thường gặp ở đại lục. Ở Đài Loan thường dùng <a lang="zh-Hant-TW" href="${A.wordHref(mainland[1].split(' / ')[0])}">${esc(mainland[1])}</a> (${esc(mainland[2])}).`}</div>` : ''}
       ${Array.from(groups.values()).map((g, gi) => readingBlock(w, g, gi)).join('')}
-      <section class="panel"><h2>Chữ Hán trong từ</h2><div class="charcards">${chars.map(c => `<a class="charcard" href="${A.charHref(c)}"><span class="cc-c" lang="zh-Hant-TW">${esc(c)}</span><span class="cc-hv">${esc((D.hv[c] ? D.hvChar(c, '') : '').split(',')[0].toUpperCase())}</span><span class="small muted">Thứ tự nét, bộ thủ →</span></a>`).join('')}</div>${chars.length === 1 ? '<div id="inlineStroke"></div>' : ''}</section>
+      <section class="panel"><h2>Chữ Hán trong từ</h2><div class="charcards">${chars.map(c => `<a class="charcard" href="${A.charHref(c)}"><span class="cc-c" lang="zh-Hant-TW">${esc(c)}</span><span class="cc-hv">${esc((D.hv[c] ? D.hvChar(c, '') : '').split(',')[0].toUpperCase())}</span><span class="small muted">Thứ tự nét, bộ thủ →</span></a>`).join('')}</div>${chars.length ? `<p><a class="btn sm" href="#viet-${enc(w)}">${icon('pen')} Luyện viết ${chars.length > 1 ? 'cả từ' : 'chữ này'}</a></p>` : ''}${chars.length === 1 ? '<div id="inlineStroke"></div>' : ''}</section>
       <section class="panel"><h2>Ví dụ</h2>${ex.length ? `<div class="ex-list">${ex.map(e => `<div class="ex-row"><div class="ex-main">${A.zh(e.zh)}${e.vi ? A.tr(e.vi) : ''}<p class="muted small">${esc(e.src)}</p></div><div class="ex-act">${A.say(e.zh)}</div></div>`).join('')}</div>` : '<p class="muted">Chưa có câu ví dụ trong khóa học.</p>'}
         <div class="ai-only" ${Gr.AI.mode() ? '' : 'hidden'}><button class="btn sm" id="aiEx">Đặt câu ví dụ kiểu Đài Loan bằng Claude</button><div id="aiExOut"></div></div></section>
       ${comps.length ? `<section class="panel"><h2>Từ ghép và cụm từ</h2><div class="dlist">${groupRows(comps).slice(0, 24).map(rowHTML).join('')}</div></section>` : ''}`;
@@ -6942,15 +7169,6 @@ window.findRadical = (r, decomp) => {
       el.innerHTML = `<h4>Thứ tự nét (${d.strokes.length} nét)</h4><div class="strip">${d.strokes.map((_, k) => `<span class="strip-i">${strokeSVG(d, k, 64)}<small>${k + 1}</small></span>`).join('')}</div>`;
     }, e => { el.innerHTML = `<p class="muted small">${esc(e.message || 'Không có dữ liệu nét')}</p>`; });
   }
-  let hwLib = null;
-  function loadWriter() {
-    if (window.HanziWriter) return Promise.resolve(window.HanziWriter);
-    if (hwLib) return hwLib;
-    const add = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = () => window.HanziWriter ? res(window.HanziWriter) : rej(new Error('no lib')); s.onerror = () => rej(new Error('load')); document.head.appendChild(s); });
-    // Ưu tiên bản đi kèm (nhanh, dùng được khi mất mạng); bị chặn thì lấy từ CDN
-    hwLib = add('vendor/hanzi-writer.min.js').catch(() => add('https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js')).catch(() => { hwLib = null; throw new Error('Không tải được thư viện vẽ nét'); });
-    return hwLib;
-  }
 
   /* ---------- Trang chữ Hán ---------- */
   A.routes['c-x'] = hex => {
@@ -6966,9 +7184,7 @@ window.findRadical = (r, decomp) => {
     const parts = Array.from(info.decomp || '').filter(c => /[㐀-鿿豈-﫿⺀-⿟]/.test(c) && c !== '？');
     $('#cbody').innerHTML = `
       <div class="char-top">
-        <div class="writer-box"><div id="writer" class="writer" aria-label="Hoạt hình thứ tự nét chữ ${esc(ch)}"></div>
-          <div class="row gap wrap center"><button class="btn sm primary" id="wAnim">Xem viết</button><button class="btn sm" id="wLoop">Lặp lại</button><button class="btn sm" id="wQuiz">Luyện viết</button><button class="btn sm ghost" id="wOut">Ẩn/hiện viền</button></div>
-          <p class="muted small center-t" id="wMsg"></p></div>
+        <div class="writer-box" id="wPad"></div>
         <div class="char-info"><div class="w-big sm" lang="zh-Hant-TW">${esc(ch)}</div>
           <table class="kv"><tbody>
             <tr><th>Hán Việt</th><td class="d-hv">${esc(info.hv.join(', ').toUpperCase() || '—')}</td></tr>
@@ -6984,35 +7200,88 @@ window.findRadical = (r, decomp) => {
       ${comps.length ? `<section class="panel"><h2>Từ thông dụng có chữ <span lang="zh-Hant-TW">${esc(ch)}</span></h2><div class="dlist">${groupRows(comps).slice(0, 30).map(rowHTML).join('')}</div></section>` : ''}
       <p class="muted small">Thứ tự nét theo dữ liệu Make Me a Hanzi / hanzi-writer-data. Dạng chữ chuẩn ở Đài Loan (theo Bộ Giáo dục) có thể khác đôi chút ở một số nét.</p>`;
     strokeStrip(ch, $('#strip'));
-    let writer = null, outline = true;
-    const css = getComputedStyle(document.documentElement);
-    const size = Math.min(280, $('#writer').clientWidth || 280);
-    const here = $('#writer'); loadWriter().then(HW => {
-      if (!here.isConnected) return;
-      writer = HW.create('writer', ch, {
-        width: size, height: size, padding: 12, showOutline: true, strokeAnimationSpeed: 1, delayBetweenStrokes: 250,
-        strokeColor: css.getPropertyValue('--ink').trim(), outlineColor: css.getPropertyValue('--line').trim(), radicalColor: css.getPropertyValue('--seal').trim(), highlightColor: css.getPropertyValue('--accent').trim(), drawingColor: css.getPropertyValue('--accent').trim(),
-        charDataLoader: (c, ok, bad) => { D.strokeData(c).then(ok, bad); },
-        onLoadCharDataError: () => { if (here.isConnected) $('#wMsg').textContent = 'Không có dữ liệu nét cho chữ này.'; }
-      });
-    }, e => { if (here.isConnected) $('#wMsg').textContent = e.message + '. Các bước nét bên dưới vẫn xem được.'; });
-    $('#cbody').onclick = ev => {
-      if (!writer) return;
-      const id = ev.target.id;
-      if (id === 'wAnim') { writer.cancelQuiz(); writer.animateCharacter(); $('#wMsg').textContent = ''; }
-      if (id === 'wLoop') { writer.cancelQuiz(); writer.loopCharacterAnimation(); }
-      if (id === 'wOut') { outline = !outline; outline ? writer.showOutline() : writer.hideOutline(); }
-      if (id === 'wQuiz') {
-        let miss = 0; $('#wMsg').textContent = 'Viết từng nét vào ô theo đúng thứ tự. Sai 2 lần sẽ có gợi ý.';
-        writer.quiz({ showHintAfterMisses: 2, onMistake: () => { miss++; }, onComplete: s => { $('#wMsg').textContent = `Xong! Sai ${s.totalMistakes} lần.`; C.SRS.card(ch); saveInfo(ch); S.save(); } });
-      }
-    };
+    A.writePad($('#wPad'), { ch, onDone: r => { C.SRS.card(ch); saveInfo(ch); A.logWrite(r); S.save(); } });
+    if (innerHeight < 520) A.showPad($('.wp-box'));
   }
 
   /* ---------- Ô tìm kiếm trên thanh trên cùng ---------- */
   A.topSearch = q => { A.dictQuery = q; try { localStorage.setItem('tocfl-tw-dq', q); } catch (e) { /* bỏ qua */ } addHistory(q); A.go('dict'); };
 })();
 
+
+</script>
+<script>
+/* Luyện viết chữ: chọn bộ từ, viết lần lượt từng chữ của mỗi từ, xem lại chữ còn sai */
+(function () {
+  'use strict';
+  const C = window.Core, S = C.Store, esc = C.esc, A = window.App, D = window.Dict, { $ } = A, view = () => $('#view'), icon = A.icon;
+  const han = w => Array.from(w).filter(c => /[㐀-鿿豈-﫿]/.test(c)), PER = 10;
+  const enc = w => Array.from(w).map(c => c.codePointAt(0).toString(16)).join('-');
+  const info = w => { const i = A.wordInfo(w); return { py: i.py || '', vi: (i.vi || '').split(';').slice(0, 2).join(';') }; };
+  const fit = w => { const h = han(w); return h.length && h.length <= 6; };
+  const uniq = a => Array.from(new Set(a)).filter(fit);
+
+  // kết quả từng chữ: n lần viết, miss: số nét sai lần gần nhất
+  A.logWrite = r => { const h = S.state.hanzi = S.state.hanzi || {}, o = h[r.ch] || { n: 0 }; h[r.ch] = { n: o.n + 1, miss: r.total, mem: !r.guide && !r.seen && !r.total ? (o.mem || 0) + 1 : o.mem || 0, t: Date.now() }; S.save(); };
+  const weak = () => { const h = S.state.hanzi || {}; return Object.keys(h).filter(c => h[c].miss >= 2).sort((a, b) => h[b].miss - h[a].miss); };
+  function sets() {
+    const v = S.state.vocab || {}, l = [], add = (id, t, ws) => { ws = uniq(ws); if (ws.length) l.push({ id, t, ws }); };
+    add('hoc', 'Từ đang học', Object.keys(v).filter(w => !v[w].mastered).sort((a, b) => v[a].due - v[b].due));
+    add('sai', 'Chữ hay sai', weak());
+    (S.state.notebooks || []).forEach(n => add('so-' + n.id, 'Sổ: ' + n.name, n.words.map(x => x.w)));
+    window.LESSONS.slice(0, 60).forEach(x => add('bai-' + x.id, x.level + ' · ' + x.title, x.vocab.map(y => y[0])));
+    return l;
+  }
+  let picked = '';
+  A.routes.viet = () => {
+    const all = sets(), quick = all.filter(s => !s.id.startsWith('bai-')), les = all.filter(s => s.id.startsWith('bai-'));
+    if (!all.some(s => s.id === picked)) picked = all[0].id;
+    const draw = () => {
+      const s = all.find(x => x.id === picked), h = S.state.hanzi || {}, n = Object.keys(h).length, mem = Object.keys(h).filter(c => h[c].mem).length;
+      view().innerHTML = `<h1>Luyện viết chữ</h1><p class="lead">Viết từng nét bằng ngón tay, bút cảm ứng hoặc chuột. Mỗi lượt ${PER} từ.</p>
+        ${quick.length ? `<div class="chips">${quick.map(x => `<button class="chip-btn ${x.id === picked ? 'on' : ''}" data-set="${esc(x.id)}">${esc(x.t)} · ${x.ws.length}</button>`).join('')}</div>` : ''}
+        <label class="field" for="vBai">Hoặc theo bài học<select id="vBai"><option value="">Chọn bài…</option>${les.map(x => `<option value="${esc(x.id)}" ${x.id === picked ? 'selected' : ''}>${esc(x.t)} (${x.ws.length} từ)</option>`).join('')}</select></label>
+        <section class="panel"><p class="v-prev" lang="zh-Hant-TW">${s.ws.slice(0, PER).map(esc).join('　')}${s.ws.length > PER ? ' …' : ''}</p><button class="btn primary" id="vGo">${icon('pen')} Bắt đầu viết</button></section>
+        <form class="dsearch" id="vForm"><label class="sr" for="vIn">Từ muốn viết</label><input id="vIn" type="text" lang="zh-Hant-TW" autocomplete="off" placeholder="Hoặc dán chữ muốn luyện, vd: 變壓器"><button class="btn">Viết</button></form>
+        ${n ? `<p class="muted small">Bạn đã luyện ${n} chữ, trong đó ${mem} chữ viết đúng từ trí nhớ.</p>` : ''}`;
+      $('#vBai').onchange = ev => { if (ev.target.value) { picked = ev.target.value; draw(); } };
+      $('#vGo').onclick = () => { let ws = s.ws; if (s.id.startsWith('so-')) ws = C.shuffle(ws.slice()); if (s.id.startsWith('bai-')) { const seen = w => han(w).reduce((m, c) => Math.min(m, (h[c] || { n: 0 }).n), 99); ws = ws.slice().sort((a, b) => seen(a) - seen(b)); } session(ws.slice(0, PER)); };
+      $('#vForm').onsubmit = ev => { ev.preventDefault(); const t = $('#vIn').value.trim(); const ws = uniq(t.split(/[^㐀-鿿豈-﫿]+/).flatMap(x => han(x).length > 6 ? han(x) : [x])); if (!ws.length) return A.toast('Hãy nhập chữ Hán, ví dụ 變壓器.'); view().innerHTML = '<div id="vw"></div>'; A.withDict($('#vw'), () => session(ws.slice(0, 30))); };
+    };
+    view().onclick = ev => { const b = ev.target.closest('[data-set]'); if (b) { picked = b.dataset.set; draw(); } };
+    draw();
+  };
+  A.routes['viet-x'] = hex => { const w = A.decW(hex); if (!w || !han(w).length) return A.go('viet'); view().innerHTML = '<div id="vw"></div>'; A.withDict($('#vw'), () => session([w], A.wordHref(w))); };
+
+  function session(ws, backTo) {
+    const res = new Map(); let i = 0, at = 0, tmr = 0; const box = view(), total = ws.length; box.onclick = null;
+    const leave = () => { clearTimeout(tmr); if (backTo) location.hash = backTo; else A.rerender(); };
+    function finish() {
+      const all = Array.from(res.values()), bad = all.filter(r => r.total), chars = bad.map(r => r.ch); if (all.length && A.markDaily) A.markDaily('review'); if (all.length && A.addXP) A.addXP(all.length * 2);
+      box.innerHTML = `<h1>Xong lượt viết</h1><div class="stats"><div class="stat"><b>${all.length}</b><span>chữ đã viết</span></div><div class="stat"><b>${all.length - bad.length}</b><span>đúng ngay mọi nét</span></div></div>
+        ${bad.length ? `<p>Nên viết lại:</p><div class="chips">${bad.map(r => `<a class="chip-btn" href="${A.charHref(r.ch)}" lang="zh-Hant-TW">${esc(r.ch)}</a>`).join('')}</div>` : all.length ? '<p>Không có chữ nào phải viết lại.</p>' : ''}
+        <div class="row gap wrap">${bad.length ? '<button class="btn primary" id="vBad">Viết lại các chữ này</button>' : ''}<button class="btn ${bad.length ? '' : 'primary'}" id="vEnd">${backTo ? 'Về trang từ' : 'Chọn bộ khác'}</button></div>`;
+      if (bad.length) $('#vBad').onclick = () => session(chars, backTo); $('#vEnd').onclick = leave; window.scrollTo(0, 0);
+    }
+    function word() {
+      if (i >= total) return finish();
+      const w = ws[i], cs = han(w), x = info(w); at = 0;
+      box.innerHTML = `<div class="lesson-head"><button class="back linkish" data-quit>${icon('back')} Thoát</button><div>Từ ${i + 1}/${total}</div></div><span class="meter"><i style="width:${i / total * 100}%"></i></span>
+        <div class="vw"><div class="vw-q"><div class="vw-w" lang="zh-Hant-TW" id="vSlots"></div><p><span class="d-py">${esc(x.py)}</span> ${A.say(w)}</p><p class="vw-vi">${esc(x.vi)}</p>${A.en(w)}</div><div class="writer-box" id="vPad"></div></div>`;
+      $('[data-quit]').onclick = leave;
+      const slots = guide => { $('#vSlots').innerHTML = cs.map((c, k) => `<span class="${k === at ? 'on' : ''}">${k < at || guide ? esc(c) : '□'}</span>`).join(''); };
+      const one = () => {
+        const mine = $('#vPad'); clearTimeout(tmr);
+        A.writePad(mine, { ch: cs[at], extra: '<button class="btn sm ghost" data-skip>Bỏ qua</button>', onMode: slots, onStart: () => clearTimeout(tmr), onDone: r => { A.logWrite(r); const o = res.get(r.ch); if (!o || r.total > o.total) res.set(r.ch, r); tmr = setTimeout(go, r.total ? 1100 : 700); } });
+        $('[data-skip]', mine).onclick = go;
+      };
+      const go = () => { clearTimeout(tmr); if (!$('#vPad')) return; at++; if (at < cs.length) one(); else { if (cs.length > 1 && C.Speech.available()) C.Speech.speak(w); i++; word(); } };
+      one(); show();
+    }
+    const show = () => { window.scrollTo(0, 0); A.showPad($('.wp-box')); };
+    word();
+  }
+})();
 
 </script>
 <script>

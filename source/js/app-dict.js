@@ -53,7 +53,7 @@
     };
     inp.addEventListener('input', () => { clearTimeout(tmr); tmr = setTimeout(() => run(false), 90); });
     $('#dform').addEventListener('submit', ev => { ev.preventDefault(); run(true); });
-    $('#hwBtn').onclick = () => { const p = $('#hwPad'); p.hidden = !p.hidden; if (!p.hidden) mountHandwriting(p, ch => { inp.value += ch; run(true); }); };
+    $('#hwBtn').onclick = () => { const p = $('#hwPad'); p.hidden = !p.hidden; $('#dform').classList.toggle('flow', !p.hidden); if (!p.hidden) mountHandwriting(p, ch => { inp.value += ch; run(true); }); };
     D.onEn = () => { const q = inp.value.trim(); if (inp.isConnected && q && !D.isHanQuery(q) && scrollY < 80) run(false); }; // nghĩa tiếng Anh vừa sẵn sàng
     run(false);
     if (!('ontouchstart' in window)) inp.focus();
@@ -115,35 +115,24 @@
 
   /* ---------- Bảng viết tay ---------- */
   function mountHandwriting(box, onPick) {
-    box.innerHTML = `<div class="hw"><div class="hw-canvas-wrap"><canvas id="hwCv" width="300" height="300" aria-label="Viết chữ Hán vào đây"></canvas><span class="hw-hint">Viết chữ vào ô, đúng thứ tự nét sẽ nhận diện tốt hơn</span></div>
+    box.innerHTML = `<div class="hw"><div class="hw-canvas-wrap"><div id="hwBox" role="img" aria-label="Viết chữ Hán vào đây"></div><span class="hw-hint">Viết tự nhiên, viết dính nét cũng được</span></div>
       <div class="hw-side"><div class="hw-cands" id="hwC"><span class="muted small">Đang tải dữ liệu nhận dạng…</span></div><div class="row gap wrap"><button class="btn sm" id="hwUndo">Xóa nét cuối</button><button class="btn sm ghost" id="hwClr">Xóa hết</button></div><p class="muted small">Nhận dạng chạy ngay trên máy với khoảng 5.400 chữ phồn thể thông dụng.</p></div></div>`;
-    const cv = $('#hwCv', box); const ctx = cv.getContext('2d'); const strokes = []; let cur = null;
-    const dpr = window.devicePixelRatio || 1; cv.width = 300 * dpr; cv.height = 300 * dpr; ctx.scale(dpr, dpr);
-    const css = getComputedStyle(document.documentElement);
-    function draw() {
-      ctx.clearRect(0, 0, 300, 300);
-      ctx.strokeStyle = css.getPropertyValue('--line').trim() || '#ccc'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
-      ctx.beginPath(); ctx.moveTo(150, 0); ctx.lineTo(150, 300); ctx.moveTo(0, 150); ctx.lineTo(300, 150); ctx.stroke(); ctx.setLineDash([]);
-      ctx.strokeStyle = css.getPropertyValue('--ink').trim() || '#000'; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      strokes.concat(cur ? [cur] : []).forEach(s => { ctx.beginPath(); s.forEach(([x, y], k) => k ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); if (s.length === 1) ctx.lineTo(s[0][0] + .1, s[0][1]); ctx.stroke(); });
-    }
-    const pos = ev => { const r = cv.getBoundingClientRect(); return [(ev.clientX - r.left) * 300 / r.width, (ev.clientY - r.top) * 300 / r.height]; };
-    cv.addEventListener('pointerdown', ev => { ev.preventDefault(); cv.setPointerCapture(ev.pointerId); cur = [pos(ev)]; draw(); });
-    cv.addEventListener('pointermove', ev => { if (!cur) return; cur.push(pos(ev)); draw(); });
-    const end = () => { if (!cur) return; strokes.push(cur); cur = null; draw(); rec(); };
-    cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+    const css = getComputedStyle(document.documentElement), strokes = []; let tmr = 0, pad = null;
+    pad = A.ink($('#hwBox', box), { size: 300, width: 7, color: () => css.getPropertyValue('--ink').trim() || '#000', onStart: () => clearTimeout(tmr), onStroke: s => { strokes.push(s); later(); }, onResize: () => { if (pad) pad.paint(strokes); } });
+    // đợi tay nghỉ một chút rồi mới nhận dạng, để không làm khựng nét đang viết
+    const later = () => { clearTimeout(tmr); tmr = setTimeout(() => { if (pad.drawing || !box.isConnected) return; rec(); }, 60); };
     function rec() {
-      const c = $('#hwC', box); if (!D.hwData) return;
+      const c = $('#hwC', box); if (!D.hwData || !c) return;
       const res = strokes.length ? D.recognize(strokes, 12) : [];
       c.innerHTML = res.length ? res.map(ch => `<button class="hw-c" data-ch="${esc(ch)}" lang="zh-Hant-TW">${esc(ch)}</button>`).join('') : '<span class="muted small">Chữ gợi ý sẽ hiện ở đây.</span>';
     }
     box.onclick = ev => {
-      const b = ev.target.closest('[data-ch]'); if (b) { onPick(b.dataset.ch); strokes.length = 0; draw(); rec(); return; }
-      if (ev.target.id === 'hwUndo') { strokes.pop(); draw(); rec(); }
-      if (ev.target.id === 'hwClr') { strokes.length = 0; draw(); rec(); }
+      const b = ev.target.closest('[data-ch]'); if (b) { onPick(b.dataset.ch); strokes.length = 0; pad.clear(); rec(); return; }
+      if (ev.target.id === 'hwUndo') { strokes.pop(); pad.paint(strokes); rec(); }
+      if (ev.target.id === 'hwClr') { strokes.length = 0; pad.clear(); rec(); }
     };
-    draw();
-    D.loadHW().then(() => { if (cv.isConnected) rec(); }, () => { if (cv.isConnected) $('#hwC', box).innerHTML = `<span class="muted small">${esc(D.error || 'Không tải được dữ liệu nhận dạng.')}</span>`; });
+    A.showPad($('#hwBox', box));
+    D.loadHW().then(() => { if (pad.cv.isConnected) rec(); }, () => { if (pad.cv.isConnected) $('#hwC', box).innerHTML = `<span class="muted small">${esc(D.error || 'Không tải được dữ liệu nhận dạng.')}</span>`; });
   }
 
   /* ---------- Sổ tay ---------- */
@@ -154,6 +143,7 @@
     return (S.state.wordInfo || {})[w] || { py: '', vi: '' };
   }
   function saveInfo(w) { const inf = wordInfo(w); if (!C.LEX.has(w) && inf.py) { S.state.wordInfo = S.state.wordInfo || {}; S.state.wordInfo[w] = inf; } return inf; }
+  A.wordInfo = wordInfo; A.decW = decW; A.withDict = withDict;
   A.addToNotebook = (w, nbId) => {
     const nb = (S.state.notebooks || []).find(n => n.id === nbId) || S.state.notebooks[0];
     if (!nb.words.some(x => x.w === w)) nb.words.unshift({ w, t: Date.now() });
@@ -223,7 +213,7 @@
       ${core ? `<section class="panel flat"><h4>Trong khóa học</h4><p><span class="d-py big">${esc(core[0].py)}</span> <span class="zy">${esc(C.toZhuyin(core[0].py))}</span></p><p>${esc(core.map(e => e.vi).join('; '))}</p>${A.en(w)}${vocabNote && vocabNote.v[3] ? `<p class="v-note">${esc(vocabNote.v[3])}</p>` : ''}${lessons.length ? `<p class="small">Bài: ${lessons.map(l => `<a href="#lesson-${l.id}">${esc(l.level + ' · ' + l.title)}</a>`).join(', ')}</p>` : ''}</section>` : ''}
       ${mainland ? `<div class="notice">${mainland[1].split(' / ').includes(w) ? `Ở Đài Loan dùng <b lang="zh-Hant-TW">${esc(w)}</b>; đại lục thường nói <span lang="zh-Hant-TW">${esc(mainland[0])}</span> (${esc(mainland[2])}).` : `<b lang="zh-Hant-TW">${esc(w)}</b> là cách nói thường gặp ở đại lục. Ở Đài Loan thường dùng <a lang="zh-Hant-TW" href="${A.wordHref(mainland[1].split(' / ')[0])}">${esc(mainland[1])}</a> (${esc(mainland[2])}).`}</div>` : ''}
       ${Array.from(groups.values()).map((g, gi) => readingBlock(w, g, gi)).join('')}
-      <section class="panel"><h2>Chữ Hán trong từ</h2><div class="charcards">${chars.map(c => `<a class="charcard" href="${A.charHref(c)}"><span class="cc-c" lang="zh-Hant-TW">${esc(c)}</span><span class="cc-hv">${esc((D.hv[c] ? D.hvChar(c, '') : '').split(',')[0].toUpperCase())}</span><span class="small muted">Thứ tự nét, bộ thủ →</span></a>`).join('')}</div>${chars.length === 1 ? '<div id="inlineStroke"></div>' : ''}</section>
+      <section class="panel"><h2>Chữ Hán trong từ</h2><div class="charcards">${chars.map(c => `<a class="charcard" href="${A.charHref(c)}"><span class="cc-c" lang="zh-Hant-TW">${esc(c)}</span><span class="cc-hv">${esc((D.hv[c] ? D.hvChar(c, '') : '').split(',')[0].toUpperCase())}</span><span class="small muted">Thứ tự nét, bộ thủ →</span></a>`).join('')}</div>${chars.length ? `<p><a class="btn sm" href="#viet-${enc(w)}">${icon('pen')} Luyện viết ${chars.length > 1 ? 'cả từ' : 'chữ này'}</a></p>` : ''}${chars.length === 1 ? '<div id="inlineStroke"></div>' : ''}</section>
       <section class="panel"><h2>Ví dụ</h2>${ex.length ? `<div class="ex-list">${ex.map(e => `<div class="ex-row"><div class="ex-main">${A.zh(e.zh)}${e.vi ? A.tr(e.vi) : ''}<p class="muted small">${esc(e.src)}</p></div><div class="ex-act">${A.say(e.zh)}</div></div>`).join('')}</div>` : '<p class="muted">Chưa có câu ví dụ trong khóa học.</p>'}
         <div class="ai-only" ${Gr.AI.mode() ? '' : 'hidden'}><button class="btn sm" id="aiEx">Đặt câu ví dụ kiểu Đài Loan bằng Claude</button><div id="aiExOut"></div></div></section>
       ${comps.length ? `<section class="panel"><h2>Từ ghép và cụm từ</h2><div class="dlist">${groupRows(comps).slice(0, 24).map(rowHTML).join('')}</div></section>` : ''}`;
@@ -273,15 +263,6 @@
       el.innerHTML = `<h4>Thứ tự nét (${d.strokes.length} nét)</h4><div class="strip">${d.strokes.map((_, k) => `<span class="strip-i">${strokeSVG(d, k, 64)}<small>${k + 1}</small></span>`).join('')}</div>`;
     }, e => { el.innerHTML = `<p class="muted small">${esc(e.message || 'Không có dữ liệu nét')}</p>`; });
   }
-  let hwLib = null;
-  function loadWriter() {
-    if (window.HanziWriter) return Promise.resolve(window.HanziWriter);
-    if (hwLib) return hwLib;
-    const add = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = () => window.HanziWriter ? res(window.HanziWriter) : rej(new Error('no lib')); s.onerror = () => rej(new Error('load')); document.head.appendChild(s); });
-    // Ưu tiên bản đi kèm (nhanh, dùng được khi mất mạng); bị chặn thì lấy từ CDN
-    hwLib = add('vendor/hanzi-writer.min.js').catch(() => add('https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js')).catch(() => { hwLib = null; throw new Error('Không tải được thư viện vẽ nét'); });
-    return hwLib;
-  }
 
   /* ---------- Trang chữ Hán ---------- */
   A.routes['c-x'] = hex => {
@@ -297,9 +278,7 @@
     const parts = Array.from(info.decomp || '').filter(c => /[㐀-鿿豈-﫿⺀-⿟]/.test(c) && c !== '？');
     $('#cbody').innerHTML = `
       <div class="char-top">
-        <div class="writer-box"><div id="writer" class="writer" aria-label="Hoạt hình thứ tự nét chữ ${esc(ch)}"></div>
-          <div class="row gap wrap center"><button class="btn sm primary" id="wAnim">Xem viết</button><button class="btn sm" id="wLoop">Lặp lại</button><button class="btn sm" id="wQuiz">Luyện viết</button><button class="btn sm ghost" id="wOut">Ẩn/hiện viền</button></div>
-          <p class="muted small center-t" id="wMsg"></p></div>
+        <div class="writer-box" id="wPad"></div>
         <div class="char-info"><div class="w-big sm" lang="zh-Hant-TW">${esc(ch)}</div>
           <table class="kv"><tbody>
             <tr><th>Hán Việt</th><td class="d-hv">${esc(info.hv.join(', ').toUpperCase() || '—')}</td></tr>
@@ -315,29 +294,8 @@
       ${comps.length ? `<section class="panel"><h2>Từ thông dụng có chữ <span lang="zh-Hant-TW">${esc(ch)}</span></h2><div class="dlist">${groupRows(comps).slice(0, 30).map(rowHTML).join('')}</div></section>` : ''}
       <p class="muted small">Thứ tự nét theo dữ liệu Make Me a Hanzi / hanzi-writer-data. Dạng chữ chuẩn ở Đài Loan (theo Bộ Giáo dục) có thể khác đôi chút ở một số nét.</p>`;
     strokeStrip(ch, $('#strip'));
-    let writer = null, outline = true;
-    const css = getComputedStyle(document.documentElement);
-    const size = Math.min(280, $('#writer').clientWidth || 280);
-    const here = $('#writer'); loadWriter().then(HW => {
-      if (!here.isConnected) return;
-      writer = HW.create('writer', ch, {
-        width: size, height: size, padding: 12, showOutline: true, strokeAnimationSpeed: 1, delayBetweenStrokes: 250,
-        strokeColor: css.getPropertyValue('--ink').trim(), outlineColor: css.getPropertyValue('--line').trim(), radicalColor: css.getPropertyValue('--seal').trim(), highlightColor: css.getPropertyValue('--accent').trim(), drawingColor: css.getPropertyValue('--accent').trim(),
-        charDataLoader: (c, ok, bad) => { D.strokeData(c).then(ok, bad); },
-        onLoadCharDataError: () => { if (here.isConnected) $('#wMsg').textContent = 'Không có dữ liệu nét cho chữ này.'; }
-      });
-    }, e => { if (here.isConnected) $('#wMsg').textContent = e.message + '. Các bước nét bên dưới vẫn xem được.'; });
-    $('#cbody').onclick = ev => {
-      if (!writer) return;
-      const id = ev.target.id;
-      if (id === 'wAnim') { writer.cancelQuiz(); writer.animateCharacter(); $('#wMsg').textContent = ''; }
-      if (id === 'wLoop') { writer.cancelQuiz(); writer.loopCharacterAnimation(); }
-      if (id === 'wOut') { outline = !outline; outline ? writer.showOutline() : writer.hideOutline(); }
-      if (id === 'wQuiz') {
-        let miss = 0; $('#wMsg').textContent = 'Viết từng nét vào ô theo đúng thứ tự. Sai 2 lần sẽ có gợi ý.';
-        writer.quiz({ showHintAfterMisses: 2, onMistake: () => { miss++; }, onComplete: s => { $('#wMsg').textContent = `Xong! Sai ${s.totalMistakes} lần.`; C.SRS.card(ch); saveInfo(ch); S.save(); } });
-      }
-    };
+    A.writePad($('#wPad'), { ch, onDone: r => { C.SRS.card(ch); saveInfo(ch); A.logWrite(r); S.save(); } });
+    if (innerHeight < 520) A.showPad($('.wp-box'));
   }
 
   /* ---------- Ô tìm kiếm trên thanh trên cùng ---------- */

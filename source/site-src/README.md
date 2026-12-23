@@ -30,7 +30,7 @@ rồi mở `http://localhost:8000`.
 
 ## Nguồn dữ liệu
 
-Xem `data/ATTRIBUTION.md` (CVDICT, Make Me a Hanzi, hanzi-writer-data, Hanzi Writer) và giấy phép đi kèm.
+Xem `data/ATTRIBUTION.md` (CVDICT, Make Me a Hanzi, hanzi-writer-data) và giấy phép đi kèm.
 
 ## Mã nguồn
 

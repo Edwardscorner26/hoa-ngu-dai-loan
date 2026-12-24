@@ -62,7 +62,7 @@
         return;
       }
       const it = q[i];
-      box.innerHTML = `<div class="lesson-head"><button class="back linkish" data-quit>${icon('back')} Thoát</button><div>Ôn tập · ${i + 1}/${q.length}</div></div><span class="meter"><i style="width:${i / q.length * 100}%"></i></span><p class="muted small">${esc(it.why || '')}</p><section class="step" id="sb"></section><div class="step-nav${it.t === 'card' ? ' auto' : ''}"><span></span><button class="btn primary" id="nx" disabled>Tiếp ${icon('next')}</button></div>`;
+      box.innerHTML = `<div class="lesson-head"><button class="back linkish" data-quit>${icon('back')} Thoát</button><div>Ôn tập · ${i + 1}/${q.length}</div></div><span class="meter"><i class="grow" style="width:${i / q.length * 100}%;--from:${Math.max(0, i - 1) / q.length * 100}%"></i></span><p class="muted small">${esc(it.why || '')}</p><section class="step" id="sb"></section><div class="step-nav${it.t === 'card' ? ' auto' : ''}"><span></span><button class="btn primary" id="nx" disabled>Tiếp ${icon('next')}</button></div>`;
       const sb = $('#sb'); const nx = $('#nx');
       const done = ok => { if (ok) okN++; nx.disabled = false; };
       if (it.t === 'card') flashcard(sb, it.w, g => { done(g >= 2); autoNext(nx); });
@@ -77,7 +77,7 @@
         const onReveal = () => { if (first) { first = false; if (it.ref) A.reviewResult(it.ref, false); } done(false); };
         if (ex.kind === 'order') A.mountOrder(sb, ex.data, { hint, onResult, onReveal }); else A.mountTyping(sb, ex.data, { hint, onResult, onReveal });
       }
-      nx.onclick = () => { i++; next(); window.scrollTo(0, 0); };
+      nx.onclick = () => { i++; next(); window.scrollTo(0, 0); }; A.enter(sb, i ? 1 : 0);
       $('[data-quit]').onclick = () => A.rerender();
     }
     box.onclick = null; next();
@@ -95,7 +95,7 @@
       <div class="grades" hidden><button class="btn g0" data-g="0">Quên</button><button class="btn g1" data-g="1">Khó</button><button class="btn g2" data-g="2">Nhớ</button><button class="btn g3" data-g="3">Dễ</button></div>
       <p class="grades-m center-t" hidden><button class="linkish small" data-g="m">Tôi đã thuộc từ này, không cần ôn lại nữa</button></p><p class="muted small center-t keys">Phím tắt: cách để xem đáp án, 1–4 để chấm, S để nghe</p></div>`;
     el.onclick = ev => {
-      if (ev.target.closest('[data-flip]')) { $('.f-back', el).hidden = false; $('.f-front', el).hidden = true; $('[data-flip]', el).hidden = true; const sk = $('[data-flip] + [data-g="m"]', el); if (sk) sk.hidden = true; $('.grades', el).hidden = false; $('.grades-m', el).hidden = false; if (reverse) C.Speech.speak(w); }
+      if (ev.target.closest('[data-flip]')) { A.hold(); $('.f-back', el).hidden = false; $('.f-front', el).hidden = true; $('[data-flip]', el).hidden = true; const sk = $('[data-flip] + [data-g="m"]', el); if (sk) sk.hidden = true; $('.grades', el).hidden = false; $('.grades-m', el).hidden = false; if (reverse) C.Speech.speak(w); }
       const g = ev.target.closest('[data-g]'); if (!g || g.disabled) return;
       $$('[data-g]', el).forEach(b => b.disabled = true);
       if (g.dataset.g === 'm') { C.SRS.master(w, true); S.save(); $('.f-back', el).hidden = false; $('.grades-m', el).innerHTML = '<span class="small ok-t">Đã đánh dấu thuộc. Từ này sẽ không vào ôn tập nữa (bỏ đánh dấu ở trang Từ vựng).</span>'; $('.grades-m', el).hidden = false; onGrade(3); return; }
@@ -154,7 +154,7 @@
     $('#revBtn').onclick = () => {
       const pool = Object.keys(S.state.vocab).filter(w => !C.SRS.isMastered(w)); if (!pool.length) return A.toast('Chưa có từ nào cần ôn. Hãy học bước Từ vựng của một bài, hoặc bỏ đánh dấu “đã thuộc” ở một số từ.');
       const q = C.shuffle(pool).slice(0, 12); let i = 0; const box = view();
-      const step = () => { if (i >= q.length) return A.rerender(); box.innerHTML = `<div class="lesson-head"><button class="back linkish" data-quit>${icon('back')} Thoát</button><div>Ôn ngược · ${i + 1}/${q.length}</div></div><section class="step" id="sb"></section><div class="step-nav auto"><span></span><button class="btn primary" id="nx" disabled>Tiếp ${icon('next')}</button></div>`; flashcard($('#sb'), q[i], () => { $('#nx').disabled = false; autoNext($('#nx')); }, true); $('#nx').onclick = () => { i++; step(); }; $('[data-quit]').onclick = () => A.rerender(); };
+      const step = () => { if (i >= q.length) return A.rerender(); box.innerHTML = `<div class="lesson-head"><button class="back linkish" data-quit>${icon('back')} Thoát</button><div>Ôn ngược · ${i + 1}/${q.length}</div></div><section class="step" id="sb"></section><div class="step-nav auto"><span></span><button class="btn primary" id="nx" disabled>Tiếp ${icon('next')}</button></div>`; flashcard($('#sb'), q[i], () => { $('#nx').disabled = false; autoNext($('#nx')); }, true); $('#nx').onclick = () => { i++; step(); }; $('[data-quit]').onclick = () => A.rerender(); A.enter($('#sb'), i ? 1 : 0); };
       step();
     };
   };

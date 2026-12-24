@@ -53,7 +53,7 @@
     function word() {
       if (i >= total) return finish();
       const w = ws[i], cs = han(w), x = info(w); at = 0;
-      box.innerHTML = `<div class="lesson-head"><button class="back linkish" data-quit>${icon('back')} Thoát</button><div>Từ ${i + 1}/${total}</div></div><span class="meter"><i style="width:${i / total * 100}%"></i></span>
+      box.innerHTML = `<div class="lesson-head"><button class="back linkish" data-quit>${icon('back')} Thoát</button><div>Từ ${i + 1}/${total}</div></div><span class="meter"><i class="grow" style="width:${i / total * 100}%;--from:${Math.max(0, i - 1) / total * 100}%"></i></span>
         <div class="vw"><div class="vw-q"><div class="vw-w" lang="zh-Hant-TW" id="vSlots"></div><p><span class="d-py">${esc(x.py)}</span> ${A.say(w)}</p><p class="vw-vi">${esc(x.vi)}</p>${A.en(w)}</div><div class="writer-box" id="vPad"></div></div>`;
       $('[data-quit]').onclick = leave;
       const slots = guide => { $('#vSlots').innerHTML = cs.map((c, k) => `<span class="${k === at ? 'on' : ''}">${k < at || guide ? esc(c) : '□'}</span>`).join(''); };
@@ -63,7 +63,7 @@
         $('[data-skip]', mine).onclick = go;
       };
       const go = () => { clearTimeout(tmr); if (!$('#vPad')) return; at++; if (at < cs.length) one(); else { if (cs.length > 1 && C.Speech.available()) C.Speech.speak(w); i++; word(); } };
-      one(); show();
+      one(); show(); A.enter($('.vw-q'), i ? 1 : 0);
     }
     const show = () => { window.scrollTo(0, 0); A.showPad($('.wp-box')); };
     word();

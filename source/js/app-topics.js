@@ -102,7 +102,7 @@
         ${x[6] ? `<p class="v-note">${esc(x[6])}</p>` : ''}</div>
         <div class="step-nav"><button class="btn ghost" data-l="-1" ${i ? '' : 'disabled'}>${icon('back')} Trước</button><span class="muted small">${i + 1}/${ws.length}</span>${i < ws.length - 1 ? `<button class="btn primary" data-l="1">Tiếp ${icon('next')}</button>` : '<button class="btn primary" data-l="quiz">Chơi trò chơi kiểm tra</button>'}</div>`;
     }
-    box.onclick = ev => { const b = ev.target.closest('[data-l]'); if (!b) return; if (b.dataset.l === 'quiz') return quiz(t); i += +b.dataset.l; draw(); if (C.Speech.available()) C.Speech.speak(ws[i][0]); };
+    box.onclick = ev => { const b = ev.target.closest('[data-l]'); if (!b) return; if (b.dataset.l === 'quiz') return quiz(t); i += +b.dataset.l; draw(); A.enter($('.learn-card', box), +b.dataset.l); if (C.Speech.available()) C.Speech.speak(ws[i][0]); };
     box.onkeydown = null; draw();
   }
 
@@ -123,8 +123,8 @@
       else if (type === 'listen') { prompt = `<p class="q-t">Nghe và chọn hình đúng</p><button class="btn primary big-play" data-say="${esc(w)}">${icon('play')} Nghe lại</button>`; optHTML = opts.map(o => `<button class="opt-btn pic-opt" data-o="${esc(o)}" aria-label="Lựa chọn">${A.pic(o, 'lg')}</button>`).join(''); setTimeout(() => { if (box.isConnected && qs[k] === w) C.Speech.speak(w); }, 250); }
       else if (type === 'mean') { prompt = `<p class="q-t">Từ này nghĩa là gì?</p><div class="q-zh" lang="zh-Hant-TW">${esc(w)}</div>${A.say(w)}`; optHTML = opts.map(o => `<button class="opt-btn" data-o="${esc(o)}">${esc(info(o).vi)}</button>`).join(''); }
       else { prompt = `<p class="q-t">Chọn chữ Hán cho nghĩa:</p><p class="q-vi">${esc(info(w).vi)}</p>`; optHTML = opts.map(o => `<button class="opt-btn" data-o="${esc(o)}"><span class="ob-zh" lang="zh-Hant-TW">${esc(o)}</span></button>`).join(''); }
-      box.innerHTML = `<div class="g-top"><span class="meter"><i style="width:${k / qs.length * 100}%"></i></span><span class="small">${k + 1}/${qs.length} · đúng ${score}${combo > 1 ? ` · <b class="combo">chuỗi ${combo}</b>` : ''}</span></div>
-        <div class="q-box">${prompt}</div><div class="opts ${type === 'listen' ? 'pics' : ''}">${optHTML}</div><div class="g-fb" aria-live="polite"></div>`;
+      box.innerHTML = `<div class="g-top"><span class="meter"><i class="grow" style="width:${k / qs.length * 100}%;--from:${Math.max(0, k - 1) / qs.length * 100}%"></i></span><span class="small">${k + 1}/${qs.length} · đúng ${score}${combo > 1 ? ` · <b class="combo">chuỗi ${combo}</b>` : ''}</span></div>
+        <div class="q-box">${prompt}</div><div class="opts ${type === 'listen' ? 'pics' : ''}">${optHTML}</div><div class="g-fb" aria-live="polite"></div>`; A.enter([$('.q-box', box), $('.opts', box)], k ? 1 : 0);
       box.onclick = ev => {
         const b = ev.target.closest('[data-o]'); if (!b || box.dataset.lock) return;
         box.dataset.lock = '1';

@@ -95,18 +95,40 @@
     if (App.onMasterChange) App.onMasterChange();
   };
 
+  /* ---------- Chuyển cảnh ----------
+     Nội dung mới luôn được vẽ xong ngay; hiệu ứng chỉ chạy đè lên, không ai phải chờ. Bấm dồn dập thì bỏ hiệu ứng, không xếp hàng. */
+  const calm = matchMedia('(prefers-reduced-motion: reduce)'); let lastIn = -1e9, held = -1e9;
+  // els: phần vừa vẽ lại; dx: 1 = sang bước sau (từ phải vào), -1 = lùi lại (từ trái vào), 0 = hiện dần
+  App.enter = (els, dx) => {
+    const t = performance.now(), fast = t - lastIn < 240; lastIn = held = t;
+    [].concat(els).forEach(el => {
+      if (!el) return; if (el._in) el._in.cancel(); el._in = null;
+      if (fast || calm.matches || document.hidden || !el.animate) return;
+      el._in = el.animate([{ opacity: .3, transform: dx ? `translateX(${dx}rem)` : 'translateY(.4rem)' }, { opacity: 1, transform: 'none' }], { duration: 200, easing: 'cubic-bezier(.2, .7, .3, 1)' });
+      el._in.onfinish = () => { el._in = null; };
+    });
+  };
+  // Chạm đúp: lần chạm thứ hai rơi vào đáp án vừa hiện ra dưới ngón tay thì không tính (chưa ai kịp đọc trong 0,25 giây)
+  App.hold = () => { held = performance.now(); };
+  document.addEventListener('click', ev => { if (ev.isTrusted && ev.detail && performance.now() - held < 250 && ev.target.closest('[data-o],[data-g]')) { ev.preventDefault(); ev.stopImmediatePropagation(); } }, true);
+
   /* ---------- Hộp thoại ---------- */
+  const drop = w => { if (w.className !== 'modal-wrap') return; w.className = 'modal-out'; w.setAttribute('aria-hidden', 'true'); setTimeout(() => w.remove(), 150); };
+  let backT = 0;
   App.modal = (html, opts) => {
     opts = opts || {};
     const wrap = document.createElement('div'); wrap.className = 'modal-wrap';
     wrap.innerHTML = `<div class="modal${opts.wide ? ' wide' : ''}" role="dialog" aria-modal="true" aria-label="${esc(opts.title || 'Chi tiết')}"><div class="modal-head"><h3>${esc(opts.title || '')}</h3><button class="icon-btn" data-close aria-label="Đóng">${icon('x')}</button></div><div class="modal-body">${html}</div></div>`;
     document.body.appendChild(wrap);
-    const close = () => { if (!wrap.isConnected) return; wrap.remove(); document.removeEventListener('keydown', onKey); if (opts.onClose) opts.onClose(); if (touch) try { if (history.state && history.state.box === boxId) history.back(); } catch (e) { /* bỏ qua */ } };
+    const from = document.activeElement, born = performance.now();
+    const close = () => { document.removeEventListener('keydown', onKey); if (wrap.className !== 'modal-wrap') return; drop(wrap); if (from && from.isConnected && from !== document.body) from.focus({ preventScroll: true }); if (opts.onClose) opts.onClose(); if (!touch || !history.state || history.state.box !== boxId) return;
+      // Bỏ mục lịch sử của hộp thoại. Chờ một nhịp: nếu người dùng mở ngay hộp khác thì dùng lại mục đó, vì lùi lịch sử chạy trễ sẽ đóng nhầm hộp vừa mở
+      if ($('.modal-wrap')) return history.back(); clearTimeout(backT); backT = setTimeout(() => { if (!$('.modal-wrap') && history.state && history.state.box) history.back(); }, 220); };
     // Trên điện thoại, nút Quay lại đóng hộp thoại chứ không rời trang
-    const touch = matchMedia('(pointer: coarse)').matches, boxId = C.uid(); if (touch) try { history.pushState(Object.assign({}, history.state, { box: boxId }), ''); } catch (e) { /* bỏ qua */ }
+    const touch = matchMedia('(pointer: coarse)').matches, boxId = wrap.dataset.box = C.uid(); if (touch) try { clearTimeout(backT); const st = Object.assign({}, history.state, { box: boxId }); if (history.state && history.state.box && $$('.modal-wrap').length < 2) history.replaceState(st, ''); else history.pushState(st, ''); } catch (e) { /* bỏ qua */ }
     const onKey = ev => { if (ev.key === 'Escape') close(); };
     document.addEventListener('keydown', onKey);
-    wrap.addEventListener('click', ev => { if (ev.target === wrap || ev.target.closest('[data-close]')) close(); });
+    wrap.addEventListener('click', ev => { if (ev.target.closest('[data-close]') || (ev.target === wrap && performance.now() - born > 350)) close(); }); // chạm đúp vào từ: lần thứ hai không đóng ngay hộp thoại vừa mở
     setTimeout(() => { const f = wrap.querySelector('[data-close]'); if (f) f.focus(); }, 30);
     return { el: wrap.querySelector('.modal-body'), close };
   };
@@ -413,7 +435,7 @@
     const m = h.match(/^(lesson|grammar|listen|read|write|pro|w|c|topic|exam|rec|viet)-(.+)$/); if (m) { name = m[1] + '-x'; arg = m[2]; }
     const fn = App.routes[name] || App.routes.home;
     C.Speech.stop();
-    $$('.modal-wrap').forEach(x => x.remove());
+    $$('.modal-wrap').forEach(drop); const first = !key; let isBack = false;
     App.repaint = null; const v = view(); v.innerHTML = ''; v.onclick = v.onchange = v.oninput = v.onsubmit = v.onkeydown = null;
     document.body.classList.toggle('wide', name === 'rec-x');
     fn(arg);
@@ -423,10 +445,10 @@
     $$('.tabs a').forEach(a => a.classList.toggle('active', a.dataset.r === tabOf));
     if (how === 'keep') goTo(y0);
     else {
-      let back = 0; try { const s = history.state; if (s && s.hn) { key = s.hn; back = how ? 0 : pos[key] || 0; } else { key = C.uid(); history.replaceState({ hn: key }, ''); } } catch (e) { /* bỏ qua */ }
+      let back = 0; try { const s = history.state; if (s && s.hn) { isBack = !how; key = s.hn; back = how ? 0 : pos[key] || 0; } else { key = C.uid(); history.replaceState({ hn: key }, ''); } } catch (e) { /* bỏ qua */ }
       if (name === 'rec-x' && !how) { /* trang ghi âm tự về câu đang nghe */ window.scrollTo(0, 0); } else goTo(back);
     }
-    view().focus({ preventScroll: true });
+    view().focus({ preventScroll: true }); if (how !== 'keep' && !first) App.enter(v, how ? 0 : isBack ? -1 : arg ? 1 : 0);
   }
   App.go = r => { if (location.hash === '#' + r) route('top'); else location.hash = r; };
   App.rerender = () => route('top');
@@ -467,10 +489,10 @@
   }
   App.paintToggles = paintToggles;
 
-  addEventListener('popstate', () => $$('.modal-wrap').forEach(x => x.remove()));
+  addEventListener('popstate', () => { const id = (history.state || {}).box; $$('.modal-wrap').forEach(x => { if (x.dataset.box !== id) drop(x); }); });
   document.addEventListener('click', ev => { // liên kết trong hộp thoại: thay chỗ hộp thoại trong lịch sử, bấm Quay lại về đúng trang trước
     const a = ev.target.closest('.modal-wrap a[href^="#"]'); if (!a || !(history.state && history.state.box) || ev.ctrlKey || ev.metaKey) return;
-    ev.preventDefault(); ev.stopPropagation(); const h = a.getAttribute('href'); $$('.modal-wrap').forEach(x => x.remove()); if (h === location.hash) history.back(); else location.replace(h);
+    ev.preventDefault(); ev.stopPropagation(); const h = a.getAttribute('href'); $$('.modal-wrap').forEach(drop); if (h === location.hash) history.back(); else location.replace(h);
   }, true);
   // Sự kiện toàn cục
   document.addEventListener('click', ev => {
@@ -590,14 +612,14 @@
     }
     function unlockNext() { const s = steps[cur]; s.unlocked = true; const nb = $('[data-nav="next"]'); if (nb) nb.disabled = false; }
     function move(i) {
-      if (i < 0 || i >= steps.length) return;
+      if (i < 0 || i >= steps.length) return; const dir = i < cur ? -1 : 1;
       const s = steps[cur];
       if (i > cur) {
         if (['intro', 'breakdown', 'vocab'].includes(s.t)) s.unlocked = true;
         if (s.t === 'examples') App.markIntroduced(s.s);
         if (s.t === 'vocab') l.vocab.forEach(v => C.SRS.card(v[0]));
       }
-      cur = i; p.step = i; p.max = Math.max(p.max || 0, i); if (App.markDaily) App.markDaily('lesson'); S.save(); render(); window.scrollTo(0, 0);
+      cur = i; p.step = i; p.max = Math.max(p.max || 0, i); if (App.markDaily) App.markDaily('lesson'); S.save(); render(); window.scrollTo(0, 0); App.enter($('#stepBody'), dir);
     }
     view().onclick = ev => {
       const n = ev.target.closest('[data-nav]'); if (n) { move(cur + (n.dataset.nav === 'next' ? 1 : -1)); return; }
@@ -795,7 +817,9 @@
     });
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && old) { old = false; if (!App.busy()) route('keep'); } });
     S.connectRemote().then(() => { if (App.startSync) App.startSync(); });
-    window.addEventListener('hashchange', () => route());
+    // Bấm nhiều mục liên tiếp trong một khung hình: chỉ vẽ trang cuối cùng
+    // (máy đang bận vẽ thì tín hiệu khung hình có thể đến trễ, nên chờ tối đa 20 ms)
+    let due = 0, dueT = 0; const go = () => { cancelAnimationFrame(due); clearTimeout(dueT); due = dueT = 0; route(); }; window.addEventListener('hashchange', () => { if (dueT) return; due = requestAnimationFrame(go); dueT = setTimeout(go, 20); });
     // Phím “/” hoặc Ctrl+K: tra từ từ bất kỳ trang nào
     document.addEventListener('keydown', ev => {
       if (!(ev.key === '/' && !ev.target.closest('input,textarea,select')) && !((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k')) return;

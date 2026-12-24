@@ -150,9 +150,9 @@
       if (st.done) return;
       if (ev.target.closest('#play')) return play();
       const o = ev.target.closest('[data-o]'); if (o && !o.disabled) { st.ans[st.i] = +o.dataset.o; draw(); if (mode === 'practice') A.reveal($('.exam-q > .fb', box)); return; }
-      const g = ev.target.closest('[data-go]'); if (g) { st.playing = false; C.Speech.stop(); st.i = +g.dataset.go; draw(); return; }
+      const g = ev.target.closest('[data-go]'); if (g) { st.playing = false; C.Speech.stop(); const d = Math.sign(+g.dataset.go - st.i); st.i = +g.dataset.go; draw(); if (d) A.enter($('.exam-q', box), d); return; }
       const sp = ev.target.closest('[data-step]');
-      if (sp) { const d = +sp.dataset.step; if (st.i + d >= qs.length) return askSubmit(); st.playing = false; C.Speech.stop(); st.i = Math.max(0, st.i + d); draw(); window.scrollTo(0, 0); return; }
+      if (sp) { const d = +sp.dataset.step; if (st.i + d >= qs.length) return askSubmit(); st.playing = false; C.Speech.stop(); st.i = Math.max(0, st.i + d); draw(); window.scrollTo(0, 0); A.enter($('.exam-q', box), d); return; }
       if (ev.target.closest('#submit')) return askSubmit();
       if (ev.target.closest('#subYes')) return finish();
       if (ev.target.closest('#subNo')) { $('#confirm').innerHTML = ''; }

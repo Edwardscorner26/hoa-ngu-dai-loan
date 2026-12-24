@@ -16,7 +16,7 @@
       ans[i] = j; const ok = j === qs[i].a;
       $$('input', fs).forEach(x => x.disabled = true);
       $$('.opt', fs).forEach((o, k) => { if (k === qs[i].a) o.classList.add('right'); else if (k === j) o.classList.add('wrongopt'); });
-      $('.q-fb', fs).innerHTML = `<p class="small ${ok ? 'ok-t' : 'bad-t'}"><b>${ok ? 'Đúng.' : 'Chưa đúng.'}</b> ${esc(qs[i].why || '')}</p>`;
+      $('.q-fb', fs).innerHTML = `<p class="small ${ok ? 'ok-t' : 'bad-t'}"><b>${ok ? 'Đúng.' : 'Chưa đúng.'}</b> ${esc(qs[i].why || '')}</p>`; A.reveal(fs);
       if (Object.keys(ans).length === qs.length) onDone(qs.filter((q, k) => ans[k] === q.a).length, qs.length);
     };
   }
@@ -30,10 +30,11 @@
       <div id="voiceNote">${A.speechNote()}</div>
       <div class="item-list">${items.map(it => { const r = S.state.listening[it.id]; return `<a class="item" href="#listen-${it.id}"><span class="lvl">${it.level}</span><div><b>${esc(it.title)}</b><small class="muted">${esc(it.kind)} · ${it.lines.length} câu · ${it.questions.length} câu hỏi</small></div>${it.pro ? '<span class="tag pro">Chuyên ngành</span>' : ''}${r ? `<span class="tag ok">${r.score}/${r.total}</span>` : ''}</a>`; }).join('')}</div>`;
   };
+  let lastRate = 0; // tốc độ vừa chọn ở bài nghe, giữ cho các bài sau trong lần mở trang này
   A.routes['listen-x'] = id => {
     const it = window.LISTENING.find(x => x.id === id); if (!it) return A.go('listen');
     A.setLast('listen-' + id, 'Nghe: ' + it.title);
-    const st = { zh: false, py: false, tr: false, rate: S.state.settings.rate || 0.9, tab: 'q', playing: false };
+    const st = { zh: false, py: false, tr: false, rate: lastRate || S.state.settings.rate || 0.9, tab: 'q', run: null }; const here = location.hash;
     const noVoice = () => !C.Speech.available();
     function lineText(x) {
       if (noVoice() && !st.zh) return `<span class="py-only">${esc(C.pinyinOf(x[1]))}</span>`;
@@ -46,27 +47,32 @@
         <div id="voiceNote">${A.speechNote()}</div>
         ${noVoice() ? '<div class="notice">Chế độ dự phòng: không có âm thanh nên mỗi câu hiện bằng pinyin. Hãy đọc pinyin, đoán chữ Hán và ý nghĩa, rồi mở chữ để kiểm tra.</div>' : ''}
         <div class="player">
-          <div class="row gap wrap"><button class="btn primary" id="playAll" ${noVoice() ? 'disabled' : ''}>${st.playing ? 'Dừng' : 'Nghe cả bài'}</button>
-          <label class="inline">Tốc độ <select id="rate"><option value="0.6">Chậm (0.6)</option><option value="0.8">Hơi chậm (0.8)</option><option value="0.9">Vừa (0.9)</option><option value="1">Bình thường (1.0)</option></select></label></div>
-          <div class="row gap wrap toggles"><label class="check"><input type="checkbox" id="tZh" ${st.zh ? 'checked' : ''}> Hiện chữ Hán</label><label class="check"><input type="checkbox" id="tPy" ${st.py ? 'checked' : ''} ${st.zh ? '' : 'disabled'}> Hiện phiên âm</label><label class="check"><input type="checkbox" id="tTr" ${st.tr ? 'checked' : ''}> Hiện bản dịch</label></div>
+          <div class="row gap wrap"><button class="btn primary" id="playAll" ${noVoice() ? 'disabled' : ''}>Nghe cả bài</button>
+          <label class="inline">Tốc độ <select id="rate">${A.rateOpts(st.rate)}</select></label></div>
+          <div class="row gap wrap toggles"><label class="check"><input type="checkbox" id="tZh" ${st.zh ? 'checked' : ''}> Hiện chữ Hán</label><label class="check"><input type="checkbox" id="tPy" ${st.py ? 'checked' : ''}> Hiện phiên âm</label><label class="check"><input type="checkbox" id="tTr" ${st.tr ? 'checked' : ''}> Hiện bản dịch</label></div>
         </div>
-        <ol class="lines">${it.lines.map((x, i) => `<li class="line" data-i="${i}"><span class="spk">${esc(x[0])}</span><div class="l-body">${lineText(x)}${st.tr ? `<p class="small muted">${esc(x[2])}</p>` : ''}</div><div class="l-act"><button class="icon-btn" data-play="${i}" aria-label="Nghe câu ${i + 1}" ${noVoice() ? 'disabled' : ''}>${icon('play')}</button><button class="icon-btn" data-rep="${i}" aria-label="Lặp câu ${i + 1} ba lần" title="Lặp 3 lần" ${noVoice() ? 'disabled' : ''}>${icon('review')}</button></div></li>`).join('')}</ol>
+        <ol class="lines"></ol>
         <p class="muted small">Nhân vật: ${Object.entries(it.speakers).map(([k, v]) => `<span lang="zh-Hant-TW">${esc(k)}</span> = ${esc(v)}`).join('; ')}</p>
-        <div class="tabs-inline" role="tablist"><button role="tab" class="${st.tab === 'q' ? 'on' : ''}" data-tab="q">Câu hỏi</button><button role="tab" class="${st.tab === 'd' ? 'on' : ''}" data-tab="d">Chép chính tả</button></div>
-        <div id="tabBody"></div>`;
-      $('#rate').value = String(st.rate);
-      if (st.tab === 'q') { const qb = document.createElement('div'); qb.id = 'quiz-' + id; $('#tabBody').appendChild(qb); quiz(qb, shuffleQs(it.questions), (s, t) => { S.state.listening[id] = { score: s, total: t, t: Date.now() }; S.save(); A.toast(`Bạn đúng ${s}/${t} câu.`); }); }
-      else dictation($('#tabBody'));
+        <div class="tabs-inline" role="tablist"><button role="tab" data-tab="q">Câu hỏi</button><button role="tab" data-tab="d">Chép chính tả</button></div>
+        <div id="tab-q"></div><div id="tab-d" hidden></div>`;
+      const qb = document.createElement('div'); qb.id = 'quiz-' + id; $('#tab-q').appendChild(qb); quiz(qb, shuffleQs(it.questions), (s, t) => { S.state.listening[id] = { score: s, total: t, t: Date.now() }; S.save(); A.toast(`Bạn đúng ${s}/${t} câu.`); });
+      dictation($('#tab-d')); drawLines(); tabs();
     }
-    async function playAll() {
-      if (st.playing) { st.playing = false; C.Speech.stop(); draw(); return; }
-      st.playing = true; draw();
-      for (let i = 0; i < it.lines.length && st.playing; i++) {
-        $$('.line').forEach(l => l.classList.toggle('cur', +l.dataset.i === i));
-        await C.Speech.speak(it.lines[i][1], st.rate);
-        await new Promise(r => setTimeout(r, 350));
+    // Đổi chữ/phiên âm/bản dịch hay thẻ chỉ vẽ lại đúng phần đó, không làm mất đáp án và bài chép đang làm
+    const tabs = () => { $$('[data-tab]').forEach(b => { const on = b.dataset.tab === st.tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); $('#tab-' + b.dataset.tab).hidden = !on; }); };
+    function drawLines() {
+      $('.lines').innerHTML = it.lines.map((x, i) => `<li class="line" data-i="${i}"><span class="spk">${esc(x[0])}</span><div class="l-body">${lineText(x)}${st.tr ? `<p class="small muted">${esc(x[2])}</p>` : ''}</div><div class="l-act"><button class="icon-btn" data-play="${i}" aria-label="Nghe câu ${i + 1}" ${noVoice() ? 'disabled' : ''}>${icon('play')}</button><button class="icon-btn" data-rep="${i}" aria-label="Lặp câu ${i + 1} ba lần" title="Lặp 3 lần" ${noVoice() ? 'disabled' : ''}>${icon('review')}</button></div></li>`).join(''); mark();
+    }
+    const mark = () => { const r = st.run; $$('.line').forEach(l => l.classList.toggle('cur', !!r && +l.dataset.i === r.i)); const b = $('#playAll'); if (b) b.textContent = r && r.all ? 'Dừng' : 'Nghe cả bài'; };
+    // Mỗi lượt nghe có thẻ riêng: bấm câu khác, bấm dừng hay rời trang thì lượt cũ dừng hẳn
+    async function run(list, all) {
+      C.Speech.stop(); const me = st.run = { i: -1, all }; const mine = () => st.run === me && location.hash === here;
+      for (let k = 0; k < list.length; k++) {
+        me.i = list[k]; mark(); let ok;
+        do { me.again = false; ok = await C.Speech.speak(it.lines[me.i][1], st.rate); } while (me.again && mine());
+        if (!mine()) return; if (!ok) break; if (k < list.length - 1) { await new Promise(r => setTimeout(r, 350)); if (!mine()) return; }
       }
-      st.playing = false; draw();
+      st.run = null; mark();
     }
     function dictation(el) {
       el.innerHTML = `<p class="muted">Nghe từng câu rồi viết lại bằng chữ phồn thể. Có thể dùng bộ gõ pinyin (hiện khi bấm vào ô) hoặc bộ gõ của máy. Dấu câu không tính điểm.</p>
@@ -89,16 +95,16 @@
     }
     draw();
     view().onclick = async ev => {
-      if (ev.target.closest('#playAll')) return playAll();
-      const p = ev.target.closest('[data-play]'); if (p) { const ln = p.closest('.line'); if (ln) ln.classList.add('cur'); await C.Speech.speak(it.lines[+p.dataset.play][1], st.rate); if (ln) ln.classList.remove('cur'); return; }
-      const r = ev.target.closest('[data-rep]'); if (r) { for (let k = 0; k < 3; k++) { await C.Speech.speak(it.lines[+r.dataset.rep][1], st.rate); await new Promise(x => setTimeout(x, 400)); } return; }
-      const t = ev.target.closest('[data-tab]'); if (t) { st.tab = t.dataset.tab; draw(); }
+      if (ev.target.closest('#playAll')) { if (st.run && st.run.all) { st.run = null; C.Speech.stop(); mark(); return; } return run(it.lines.map((_, i) => i), true); }
+      const p = ev.target.closest('[data-play]'); if (p) return run([+p.dataset.play]);
+      const r = ev.target.closest('[data-rep]'); if (r) return run([0, 1, 2].map(() => +r.dataset.rep));
+      const t = ev.target.closest('[data-tab]'); if (t) { st.tab = t.dataset.tab; tabs(); }
     };
     view().onchange = ev => {
-      if (ev.target.id === 'rate') st.rate = +ev.target.value;
-      if (ev.target.id === 'tZh') { st.zh = ev.target.checked; if (!st.zh) st.py = false; draw(); }
-      if (ev.target.id === 'tPy') { st.py = ev.target.checked; draw(); }
-      if (ev.target.id === 'tTr') { st.tr = ev.target.checked; draw(); }
+      if (ev.target.id === 'rate') { st.rate = lastRate = +ev.target.value; if (st.run) { st.run.again = true; C.Speech.stop(); } } // đang nghe: đọc lại câu này theo tốc độ mới
+      if (ev.target.id === 'tZh') { st.zh = ev.target.checked; if (!st.zh) st.py = $('#tPy').checked = false; drawLines(); }
+      if (ev.target.id === 'tPy') { st.py = ev.target.checked; if (st.py) st.zh = $('#tZh').checked = true; drawLines(); }
+      if (ev.target.id === 'tTr') { st.tr = ev.target.checked; drawLines(); }
     };
   };
 
@@ -162,7 +168,7 @@
       $('#cnt').textContent = hanCount(t) + ' chữ Hán';
       rec.draft = t;
     }
-    let saveT; ta.addEventListener('input', () => { reqs(); clearTimeout(saveT); saveT = setTimeout(() => S.save(), 800); });
+    let saveT; ta.addEventListener('input', () => { reqs(); clearTimeout(saveT); saveT = setTimeout(() => { rec.draft = ta.value; S.save(); }, 800); });
     reqs();
     function hist() {
       const v = rec.versions;
@@ -170,7 +176,7 @@
     }
     hist();
     function ruleCheck() {
-      const t = ta.value.trim(); if (!t) { $('#wFb').innerHTML = '<div class="fb info">Hãy viết bài trước.</div>'; return null; }
+      const t = ta.value.trim(); if (!t) { $('#wFb').innerHTML = '<div class="fb info">Hãy viết bài trước.</div>'; A.reveal($('#wFb')); return null; }
       const issues = Gr.check(t).sort((a, b) => a.start - b.start);
       const reqRes = w.req.map(r => ({ r, ok: r.min ? hanCount(t) >= r.min : new RegExp(r.re).test(t) }));
       // đánh dấu trên bài gốc
@@ -191,12 +197,12 @@
       rec.versions.push({ text: t, t: Date.now(), issues: marks.length + reqRes.filter(x => !x.ok).length });
       if (rec.versions.length > 20) rec.versions.shift();
       if (marks.length) A.logError({ kind: 'write', ref: 'write:' + id, sid: w.structures[0], lesson: '', user: t.slice(0, 120), correct: '', cats: Array.from(new Set(marks.map(m => m.cat))), msgs: marks.map(m => m.msg) });
-      S.save(); hist(); $('#wModel').disabled = false;
+      S.save(); hist(); $('#wModel').disabled = false; A.reveal($('#wFb'));
       return t;
     }
     $('#wCheck').onclick = ruleCheck;
     $('#wAI').onclick = () => { const t = ruleCheck(); if (!t) return; A.aiReview($('#wFb'), { text: t, task: w.prompt, level: w.level, kind: w.kind, structures: w.structures.map(s => A.G(s).zh).join(', ') }, () => { rec.versions[rec.versions.length - 1].ai = true; S.save(); hist(); }); };
-    $('#wModel').onclick = () => { $('#wModelBox').hidden = !$('#wModelBox').hidden; };
+    $('#wModel').onclick = () => { $('#wModelBox').hidden = !$('#wModelBox').hidden; if (!$('#wModelBox').hidden) A.reveal($('#wModelBox')); };
     $('#imeBtn').onclick = ev => { A.mountIME(ta, {}); ev.target.remove(); };
     view().onclick = ev => {
       const ins = ev.target.closest('[data-ins]'); if (ins) { ta.focus(); const s = ta.selectionStart ?? ta.value.length; ta.setRangeText(ins.dataset.ins, s, ta.selectionEnd ?? s, 'end'); reqs(); return; }
@@ -263,7 +269,7 @@
         <p class="muted small">Giọng đọc dùng bộ tổng hợp giọng nói có sẵn trong trình duyệt và hệ điều hành; chất lượng phụ thuộc thiết bị của bạn. Khi mở trang trên claude.ai mà máy không có giọng tiếng Hoa, bạn có thể bật giọng đọc của Claude ở ô bên dưới. Không có giọng nào thì phần nghe chuyển sang chế độ đọc pinyin.</p>
         <div id="voiceNote">${A.speechNote()}</div>
         ${voices.length ? `<label class="field">Chọn giọng<select id="pVoice">${voices.map(v => `<option value="${esc(v.voiceURI)}">${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select></label>` : ''}
-        <label class="field">Tốc độ mặc định<select id="pRate"><option value="0.6">0.6</option><option value="0.8">0.8</option><option value="0.9">0.9</option><option value="1">1.0</option></select></label>
+        <label class="field">Tốc độ đọc mặc định<select id="pRate">${A.rateOpts(s.rate)}</select></label><p class="muted small">Áp dụng cho nút nghe ở mọi trang. Mới học nên để 0.75× đến 1×; luyện nghe nhanh thì chọn 1.25× trở lên. Nút “Chậm” luôn đọc 0.6×.${C.Speech.mode === 'claude' ? ' Giọng đọc của Claude nhanh nhất là 1.5×.' : ''}</p>
         ${W_CLAUDE ? `<label class="check"><input type="checkbox" id="pCV" ${s.claudeVoice ? 'checked' : ''}> Khi máy không có giọng tiếng Hoa, dùng giọng đọc của Claude (có thể tính vào lượt dùng Claude)</label>` : ''}
         <button class="btn" data-say="你好，歡迎來到台灣！今天天氣很好。">${icon('play')} Nghe thử</button></section>
       <section class="panel"><h2>Chữa bài bằng AI (tùy chọn)</h2>
@@ -281,7 +287,7 @@
         <li><b>Nhận dạng giọng nói:</b> không dùng. Website tập trung vào nghe, đọc, viết; luyện nói có thể làm bằng cách đọc to theo câu mẫu và nghe lại.</li>
         <li><b>Chữa bài bằng AI:</b> tùy chọn. Dự phòng: bộ chấm theo quy tắc (chữ giản thể, từ đại lục, trật tự từ, trợ từ, cấu trúc) và so sánh với câu mẫu.</li>
         <li><b>Bộ gõ:</b> bộ gõ pinyin tích hợp chạy hoàn toàn trên máy, gồm ${C.LEX_LIST.length} mục từ của khóa học. Khi viết tự do, bạn có thể dùng bộ gõ tiếng Hoa phồn thể của hệ điều hành.</li></ul></section>`;
-    $('#pAnn').value = s.ann; $('#pHint').value = s.hints; $('#pRate').value = String(s.rate);
+    $('#pAnn').value = s.ann; $('#pHint').value = s.hints;
     if ($('#pVoice') && C.Speech.voice) $('#pVoice').value = C.Speech.voice.voiceURI;
     view().onchange = ev => {
       const id = ev.target.id;
@@ -303,9 +309,9 @@
       if (id === 'cpy') { const t = $('#bkTxt'); navigator.clipboard && navigator.clipboard.writeText(t.value).then(() => A.toast('Đã sao chép.'), () => { t.select(); A.toast('Hãy nhấn Ctrl+C để sao chép.'); }); if (!navigator.clipboard) { t.select(); } }
       if (id === 'imp') { $('#bk').innerHTML = `<label class="field">Dán nội dung sao lưu<textarea id="impTxt" rows="6"></textarea></label><button class="btn sm primary" id="doImp">Khôi phục</button>`; }
       if (id === 'doImp') { try { S.importJSON($('#impTxt').value); A.toast('Đã khôi phục tiến độ.'); A.go('home'); } catch (e) { $('#bk').insertAdjacentHTML('beforeend', `<p class="bad-t small">Không đọc được bản sao lưu: ${esc(e.message)}</p>`); } }
-      if (id === 'rst') { $('#bk').innerHTML = `<div class="fb bad"><div><b>Xóa toàn bộ tiến độ?</b> Bài đã học, thẻ từ, sổ lỗi và bài viết sẽ mất. Không thể hoàn tác.<div class="row gap"><button class="btn danger sm" id="rstYes">Xóa hết</button><button class="btn sm ghost" id="rstNo">Giữ lại</button></div></div></div>`; }
-      if (id === 'rstYes') { S.reset(); A.toast('Đã xóa tiến độ.'); A.go('home'); }
-      if (id === 'rstNo') $('#bk').innerHTML = '';
+      if (id === 'rst') { $('#bk').innerHTML = `<div class="fb bad"><div><b>Xóa toàn bộ tiến độ?</b> Bài đã học, thẻ từ, sổ lỗi và bài viết sẽ mất. Không thể hoàn tác.${window.Sync && window.Sync.has() ? ' Máy này cũng sẽ ngắt mã đồng bộ, để tiến độ cũ từ máy khác không chép trở lại; các máy khác giữ nguyên tiến độ của chúng.' : ''}<div class="row gap"><button class="btn danger sm" id="rstYes">Xóa hết</button><button class="btn sm ghost" id="rstNo">Giữ lại</button></div></div></div>`; }
+      if (id === 'rstYes') { if (window.Sync && window.Sync.has()) window.Sync.unlink(); try { localStorage.removeItem('hn-thi'); } catch (e) { /* bỏ qua */ } S.reset(); A.toast('Đã xóa tiến độ.'); A.go('home'); }
+      if (id === 'rstNo') $('#bk').innerHTML = ''; if (['exp', 'imp', 'rst'].includes(id)) A.reveal($('#bk'));
     };
   };
 })();

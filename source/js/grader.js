@@ -220,17 +220,17 @@
 
   /* ---------- Kiểm tra câu tự tạo ---------- */
   function checkFree(sentence, structureIds, models) {
-    const s = sentence.trim(); const out = { issues: [], passed: [], unknown: [] };
+    const s = sentence.trim(); const out = { issues: [], passed: [], unknown: [], miss: [] }; // miss: chỗ còn thiếu so với cấu trúc gần đúng nhất
     if (Array.from(norm(s)).length < 4) { out.issues.push({ cat: 'struct', msg: 'Câu quá ngắn. Hãy viết một câu hoàn chỉnh có chủ ngữ và vị ngữ.' }); return out; }
     if (!/[一-鿿]/.test(s)) { out.issues.push({ cat: 'hanzi', msg: 'Hãy viết bằng chữ Hán phồn thể (dùng bộ gõ pinyin bên dưới hoặc bộ gõ của máy).' }); return out; }
     structureIds.forEach(id => {
       const g = G(id); if (!g) return;
       const t = norm(s.replace(/[，,]/g, '，'));
       const raw = s;
-      let all = true;
-      (g.check || []).forEach(c => { const ok = new RegExp(c.re).test(raw) || new RegExp(c.re).test(t); if (!ok) { all = false; out.issues.push({ cat: 'struct', msg: c.msg }); } });
-      if (all) out.passed.push(g);
+      const lack = (g.check || []).filter(c => !(new RegExp(c.re).test(raw) || new RegExp(c.re).test(t))).map(c => ({ cat: 'struct', msg: c.msg }));
+      if (!lack.length) out.passed.push(g); else if (!out.miss.length || lack.length / g.check.length < out.near) { out.miss = lack; out.near = lack.length / g.check.length; }
     });
+    if (out.passed.length) out.miss = []; // bài có hai cấu trúc: một câu chỉ cần dùng đúng một cấu trúc
     check(s).forEach(x => out.issues.push(x));
     if ((models || []).some(m => norm(m) === norm(s))) out.issues.push({ cat: 'note', msg: 'Câu này giống hệt câu mẫu. Hãy thay chủ ngữ, tân ngữ hoặc tình huống để tự tạo câu mới.' });
     const exs = structureIds.flatMap(id => (G(id) || {}).examples || []);

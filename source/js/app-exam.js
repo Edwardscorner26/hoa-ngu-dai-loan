@@ -16,6 +16,10 @@
     return qs;
   }
   const rec = id => { const e = S.state.exams = S.state.exams || {}; return e[id] = e[id] || { best: null, attempts: [] }; };
+  // Bài thi đang làm dở: lưu ngay trên máy này, lỡ tải lại trang hay điện thoại tự đóng trang vẫn làm tiếp được
+  const DR = 'hn-thi'; const drafts = () => { try { return JSON.parse(localStorage.getItem(DR) || '{}') || {}; } catch (e) { return {}; } };
+  const putDraft = (id, d) => { const a = drafts(); if (d) a[id] = d; else delete a[id]; Object.keys(a).sort((x, y) => a[y].t - a[x].t).slice(5).forEach(k => delete a[k]); try { localStorage.setItem(DR, JSON.stringify(a)); } catch (e) { /* bỏ qua */ } };
+  const draftOf = (id, n) => { const d = drafts()[id]; return d && Array.isArray(d.ans) && d.ans.length === n && Date.now() - d.t < 7 * C.DAY && d.ans.some(x => x !== null) ? d : null; };
   A.examDaysLeft = () => { const d = (S.state.plan || {}).examDate; if (!d) return null; const ms = new Date(d + 'T00:00:00') - new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()); return Math.round(ms / C.DAY); };
 
   /* ---------- Trang tổng quan ---------- */
@@ -51,28 +55,31 @@
   A.routes['exam-x'] = id => {
     const ex = window.EXAMS.find(e => e.id === id); if (!ex) return A.go('exam');
     A.setLast('exam-' + id, 'Luyện thi: ' + ex.title);
-    const qs = flatten(ex);
+    const qs = flatten(ex), dr = draftOf(id, qs.length);
     const noVoice = ex.skill === 'listen' && !C.Speech.available();
     view().innerHTML = `<a class="back" href="#exam">${icon('back')} Luyện thi TOCFL</a>
       <h1>${esc(ex.title)}</h1><p class="muted">${qs.length} câu · ${ex.parts.length} phần · ${ex.minutes} phút</p>
       ${noVoice ? '<div class="notice warn">Trình duyệt này chưa có giọng đọc tiếng Hoa: phần nghe sẽ hiện lời thoại bằng pinyin để bạn vẫn luyện được. Xem cách cài giọng Đài Loan ở trang Cài đặt.</div>' : ''}
-      <div class="mode-grid">
+      <div class="mode-grid">${dr ? `
+        <button class="mode" data-start="resume"><b>Làm tiếp bài đang dở</b><span>${dr.mode === 'exam' ? 'Thi thử' : 'Luyện tập'}: đã trả lời ${dr.ans.filter(x => x !== null).length}/${qs.length} câu${dr.mode === 'exam' ? (dr.end > Date.now() ? `, còn ${Math.ceil((dr.end - Date.now()) / 60000)} phút` : ', đã hết giờ: bấm để nộp và xem kết quả') : ''}.</span></button>` : ''}
         <button class="mode" data-start="exam"><b>Thi thử</b><span>Tính giờ ${ex.minutes} phút${ex.skill === 'listen' ? ', mỗi bài nghe tối đa 2 lần' : ''}, không phiên âm, nộp bài mới xem đáp án.</span></button>
         <button class="mode" data-start="practice"><b>Luyện tập</b><span>Không tính giờ, nghe lại thoải mái, có phiên âm và giải thích ngay sau mỗi câu.</span></button>
       </div>
       <ol class="small muted">${ex.parts.map(p => `<li>${esc(p.name)}</li>`).join('')}</ol>`;
-    view().onclick = ev => { const b = ev.target.closest('[data-start]'); if (b) run(ex, qs, b.dataset.start); };
+    view().onclick = ev => { const b = ev.target.closest('[data-start]'); if (b) { if (b.dataset.start === 'resume') run(ex, qs, dr.mode, dr); else run(ex, qs, b.dataset.start); } };
   };
 
-  function run(ex, qs, mode) {
+  function run(ex, qs, mode, dr) {
     const st = { i: 0, ans: qs.map(() => null), plays: {}, mode, end: mode === 'exam' ? Date.now() + ex.minutes * 60000 : 0, done: false, playing: false };
+    if (dr) Object.assign(st, { i: Math.min(dr.i || 0, qs.length - 1), ans: dr.ans.slice(), plays: dr.plays || {}, end: dr.end || 0 }); else putDraft(ex.id, null);
+    const keep = () => { if (!st.done) putDraft(ex.id, { mode, i: st.i, ans: st.ans, plays: st.plays, end: st.end, t: Date.now() }); };
     const ann = mode === 'exam' ? 'none' : (S.state.settings.ann || 'pinyin');
     let timer = null; const token = A._examRun = (A._examRun || 0) + 1; const live = () => A._examRun === token && location.hash === '#exam-' + ex.id;
     const key = q => q.pi + ':' + q.ii;
     const box = view();
     function audioLines(it, q) { const lines = Array.isArray(it.audio) ? it.audio.slice() : it.audio ? [['', it.audio]] : []; if (q && q.q && it.type === 'dlg') lines.push(['問', q.q]); return lines; }
     function draw() {
-      const q = qs[st.i]; const it = q.it; const part = ex.parts[q.pi];
+      if (st.ans.some(x => x !== null)) keep(); const q = qs[st.i]; const it = q.it; const part = ex.parts[q.pi];
       const answered = st.ans[st.i] !== null; const reveal = mode === 'practice' && answered;
       const isListen = ['pic', 'dlg', 'psg'].includes(it.type);
       let stim = '';
@@ -114,12 +121,12 @@
     }
     if (mode === 'exam') timer = setInterval(tick, 1000);
     async function play() {
-      const q = qs[st.i]; const k = key(q); st.plays[k] = (st.plays[k] || 0) + 1; st.playing = true; draw();
-      for (const [sp, t] of audioLines(q.it, q)) { if (!live() || !st.playing) break; await C.Speech.speak(t, mode === 'exam' ? 0.9 : S.state.settings.rate); await new Promise(r => setTimeout(r, sp ? 450 : 250)); }
-      st.playing = false; if (!st.done && live() && $('#play')) draw();
+      const q = qs[st.i]; const k = key(q); st.plays[k] = (st.plays[k] || 0) + 1; const me = st.playing = {}; draw();
+      for (const [sp, t] of audioLines(q.it, q)) { const ok = await C.Speech.speak(t, mode === 'exam' ? 0.9 : S.state.settings.rate); if (!ok || !live() || st.playing !== me) break; await new Promise(r => setTimeout(r, sp ? 450 : 250)); if (!live() || st.playing !== me) break; }
+      if (st.playing !== me) return; st.playing = false; if (!st.done && live() && $('#play')) draw();
     }
     function finish() {
-      st.done = true; clearInterval(timer); C.Speech.stop(); st.playing = false;
+      st.done = true; putDraft(ex.id, null); clearInterval(timer); C.Speech.stop(); st.playing = false;
       const score = qs.filter((q, k) => st.ans[k] === q.a).length;
       const r = rec(ex.id); r.attempts.push({ t: Date.now(), score, total: qs.length, mode }); if (r.attempts.length > 10) r.attempts.shift();
       if (r.best === null || score > r.best) r.best = score;
@@ -142,7 +149,7 @@
     box.onclick = ev => {
       if (st.done) return;
       if (ev.target.closest('#play')) return play();
-      const o = ev.target.closest('[data-o]'); if (o && !o.disabled) { st.ans[st.i] = +o.dataset.o; draw(); return; }
+      const o = ev.target.closest('[data-o]'); if (o && !o.disabled) { st.ans[st.i] = +o.dataset.o; draw(); if (mode === 'practice') A.reveal($('.exam-q > .fb', box)); return; }
       const g = ev.target.closest('[data-go]'); if (g) { st.playing = false; C.Speech.stop(); st.i = +g.dataset.go; draw(); return; }
       const sp = ev.target.closest('[data-step]');
       if (sp) { const d = +sp.dataset.step; if (st.i + d >= qs.length) return askSubmit(); st.playing = false; C.Speech.stop(); st.i = Math.max(0, st.i + d); draw(); window.scrollTo(0, 0); return; }
@@ -150,7 +157,7 @@
       if (ev.target.closest('#subYes')) return finish();
       if (ev.target.closest('#subNo')) { $('#confirm').innerHTML = ''; }
     };
-    function askSubmit() { const left = st.ans.filter(a => a === null).length; $('#confirm').innerHTML = `<div class="fb info"><div><b>${left ? `Còn ${left} câu chưa trả lời.` : 'Bạn đã trả lời hết các câu.'}</b> Nộp bài bây giờ?<div class="row gap"><button class="btn primary sm" id="subYes">Nộp bài</button><button class="btn sm ghost" id="subNo">Làm tiếp</button></div></div></div>`; $('#confirm').scrollIntoView({ block: 'nearest' }); }
-    draw(); window.scrollTo(0, 0);
+    function askSubmit() { const left = st.ans.filter(a => a === null).length; $('#confirm').innerHTML = `<div class="fb info"><div><b>${left ? `Còn ${left} câu chưa trả lời.` : 'Bạn đã trả lời hết các câu.'}</b> Nộp bài bây giờ?<div class="row gap"><button class="btn primary sm" id="subYes">Nộp bài</button><button class="btn sm ghost" id="subNo">Làm tiếp</button></div></div></div>`; A.reveal($('#confirm')); }
+    draw(); if (!st.done) window.scrollTo(0, 0);
   }
 })();

@@ -248,19 +248,33 @@
     ['listening', 'reading'].forEach(k => each(b[k], (id, r) => { const l = (o[k] = o[k] || {})[id]; if (!l || tm(r.t) > tm(l.t)) o[k][id] = r; }));
     each(b.writing, (id, r) => { const l = (o.writing = o.writing || {})[id]; if (!l) { o.writing[id] = r; return; } const vs = new Map(); (l.versions || []).concat(r.versions || []).forEach(v => vs.set(v.t, v)); l.versions = Array.from(vs.values()).sort((x, y) => x.t - y.t).slice(-20); if (!l.draft) l.draft = r.draft; });
     const cr = new Map(); (o.created || []).concat(b.created || []).forEach(c => cr.set(c.t + '|' + c.text, c)); o.created = Array.from(cr.values()).sort((x, y) => x.t - y.t).slice(-200);
+    // những thứ người học đã xóa (từ trong sổ, cả sổ, lịch sử tra): nhớ giờ xóa để máy khác không chép ngược trở lại
+    const gone = o.gone = Object.assign({}, o.gone); each(b.gone, (k, t) => { gone[k] = Math.max(tm(gone[k]), t); });
     const nbs = new Map(); (o.notebooks || []).forEach(n => nbs.set(n.id, n));
-    (b.notebooks || []).forEach(n => { const l = nbs.get(n.id); if (!l) { nbs.set(n.id, n); return; } const have = new Set(l.words.map(x => x.w)); n.words.forEach(x => { if (!have.has(x.w)) l.words.push(x); }); });
-    o.notebooks = Array.from(nbs.values());
+    (b.notebooks || []).forEach(n => { const l = nbs.get(n.id); if (!l) { nbs.set(n.id, JSON.parse(JSON.stringify(n))); return; } if (tm(n.mod) > tm(l.mod)) { l.name = n.name; l.mod = n.mod; } const have = new Map(l.words.map(x => [x.w, x])); n.words.forEach(x => { const h = have.get(x.w); if (!h) l.words.push(x); else if (tm(x.t) > tm(h.t)) h.t = x.t; }); });
+    const kept = Array.from(nbs.values()).filter(n => !gone['n|' + n.id]); kept.forEach(n => { n.words = n.words.filter(x => !(gone['w|' + n.id + '|' + x.w] >= tm(x.t))); });
+    o.notebooks = kept.length ? kept : [{ id: 'nb-main', name: 'Sổ tay của tôi', words: [] }];
     const hs = new Map(); (o.history || []).concat(b.history || []).forEach(h => { const l = hs.get(h.q); if (!l || h.t > l.t) hs.set(h.q, h); });
-    o.history = Array.from(hs.values()).sort((x, y) => y.t - x.t).slice(0, 60);
+    o.history = Array.from(hs.values()).filter(h => tm(h.t) > tm(gone.h)).sort((x, y) => y.t - x.t).slice(0, 60);
     o.wordInfo = Object.assign({}, b.wordInfo, o.wordInfo);
     each(b.days, (d, n) => { o.days[d] = Math.max(tm(o.days[d]), tm(n)); });
     if (b.xp) { const x = o.xp = o.xp || { total: 0, days: {} }; each(b.xp.days, (d, n) => { x.days[d] = Math.max(tm(x.days[d]), tm(n)); }); x.total = Math.max(tm(x.total), tm(b.xp.total), Object.values(x.days).reduce((s, n) => s + n, 0)); }
     each(b.topicBest, (id, r) => { const l = (o.topicBest = o.topicBest || {})[id]; if (!l) { o.topicBest[id] = r; return; } if (r.quiz !== undefined) l.quiz = Math.max(l.quiz ?? 0, r.quiz); if (r.match) l.match = l.match ? Math.min(l.match, r.match) : r.match; });
     each(b.hanzi, (c, r) => { const l = (o.hanzi = o.hanzi || {})[c]; if (!l || tm(r.t) > tm(l.t)) o.hanzi[c] = r; });
+    each(b.exams, (id, r) => { const l = (o.exams = o.exams || {})[id]; if (!l) { o.exams[id] = r; return; } const at = new Map(); (r.attempts || []).concat(l.attempts || []).forEach(x => at.set(x.t, x)); l.attempts = Array.from(at.values()).sort((x, y) => x.t - y.t).slice(-10); const best = [l.best, r.best].filter(x => typeof x === 'number'); l.best = best.length ? Math.max(...best) : null; });
+    each(b.daily, (d, r) => { o.daily = o.daily || {}; o.daily[d] = Object.assign({}, r, o.daily[d]); });
+    if (b.plan && (!o.plan || tm(b.plan.savedAt) > tm(o.plan.savedAt))) o.plan = b.plan;
     if (b.last && (!o.last || tm(b.last.t) > tm(o.last.t))) o.last = b.last;
     o.updatedAt = Math.max(tm(a.updatedAt), tm(b.updatedAt));
     return o;
+  }
+
+  // Cập nhật tiến độ tại chỗ: trang đang mở (bài học, bài viết, cài đặt) vẫn giữ đúng đối tượng nó đang dùng, nên việc đang làm không bị lạc
+  function graft(t, s) {
+    const obj = x => x && typeof x === 'object';
+    const one = (a, b) => { if (a === b || !obj(a) || !obj(b) || Array.isArray(a) !== Array.isArray(b)) return b; graft(a, b); return a; };
+    if (Array.isArray(t)) { const by = new Map(); t.forEach(x => { if (obj(x) && x.id) by.set(x.id, x); }); const n = s.map(x => obj(x) && x.id && by.has(x.id) ? one(by.get(x.id), x) : x); t.length = 0; n.forEach(x => t.push(x)); return t; }
+    Object.keys(t).forEach(k => { if (!(k in s)) delete t[k]; }); Object.keys(s).forEach(k => { t[k] = one(t[k], s[k]); }); return t;
   }
 
   /* ---------- Nén + mã hóa base64 (dùng cho lưu đám mây và đồng bộ) ---------- */
@@ -272,15 +286,28 @@
 
   const Store = {
     state: freshState(), docRef: null, saving: false, pending: false, timer: null, status: 'local', canWrite: null, account: '',
-    listeners: [], onSave: [],
+    listeners: [], onSave: [], raw: null, full: false, // raw: bản cuối mà tab này đã đọc hoặc ghi
     load() {
       const raw = ls.get(LS_KEY);
-      if (raw) { try { this.state = this.normalize(JSON.parse(raw)); } catch (e) { /* hỏng thì dùng mới */ } }
+      if (raw) { try { this.state = this.normalize(JSON.parse(raw)); } catch (e) { ls.set(LS_KEY + '-hong', raw); /* hỏng thì dùng mới, giữ lại bản cũ */ } }
+      this.raw = raw;
+      // Tab khác vừa lưu: nhận ngay tiến độ của tab đó
+      W.addEventListener('storage', ev => { if (ev.key === LS_KEY && ev.newValue && ev.newValue !== this.raw) this.fromTab(ev.newValue); });
       return this.state;
     },
     normalize(s) { const st = Object.assign(freshState(), s); st.settings = Object.assign(freshState().settings, s.settings); return st; },
+    fromTab(raw) { try { graft(this.state, this.normalize(JSON.parse(raw))); this.raw = raw; this.listeners.forEach(f => f('tab')); } catch (e) { /* bỏ qua */ } },
+    // Ghi xuống trình duyệt. Tab khác đã ghi mà tab này chưa biết (bị tạm dừng ở nền) thì gộp trước, không ghi đè
+    write() {
+      const disk = ls.get(LS_KEY);
+      if (disk && disk !== this.raw) try { const o = this.normalize(JSON.parse(disk)); graft(this.state, tm(o.resetAt) > tm(this.state.resetAt) ? o : this.normalize(mergeState(this.state, o))); } catch (e) { /* bỏ qua */ }
+      let s = JSON.stringify(this.state), ok = ls.set(LS_KEY, s);
+      if (!ok && Object.keys(this.state.aiCache || {}).length) { this.state.aiCache = {}; s = JSON.stringify(this.state); ok = ls.set(LS_KEY, s); } // hết chỗ: bỏ bộ nhớ tạm trước
+      if (ok) this.raw = s; const was = this.full; this.full = !ok; if (was !== this.full) this.listeners.forEach(f => f('full'));
+    },
+    forget(k) { const g = this.state.gone = this.state.gone || {}; g[k] = Date.now(); const ks = Object.keys(g); if (ks.length > 600) ks.sort((a, b) => g[a] - g[b]).slice(0, ks.length - 600).forEach(x => delete g[x]); },
     // Gộp dữ liệu từ nơi khác vào máy này
-    mergeIn(other) { const before = JSON.stringify(portable(this.state)); this.state = this.normalize(mergeState(this.state, this.normalize(other))); const changed = before !== JSON.stringify(portable(this.state)); ls.set(LS_KEY, JSON.stringify(this.state)); if (changed) this.listeners.forEach(f => f('remote')); return changed; },
+    mergeIn(other) { const before = JSON.stringify(portable(this.state)); graft(this.state, this.normalize(mergeState(this.state, this.normalize(other)))); const changed = before !== JSON.stringify(portable(this.state)); this.write(); if (changed) this.listeners.forEach(f => f('remote')); return changed; },
     async connectRemote() {
       if (!W.claude || typeof W.claude.use !== 'function') return;
       try {
@@ -310,7 +337,7 @@
       // giới hạn kích thước
       if (this.state.errors.length > 400) this.state.errors = this.state.errors.filter(e => !e.resolved).slice(-400);
       const ac = this.state.aiCache || {}; const ak = Object.keys(ac); if (ak.length > 120) ak.slice(0, ak.length - 120).forEach(k => delete ac[k]);
-      ls.set(LS_KEY, JSON.stringify(this.state));
+      this.write();
       if (this.docRef) { clearTimeout(this.timer); this.timer = setTimeout(() => this.flush(), 1500); }
       this.onSave.forEach(f => f());
     },
@@ -324,12 +351,12 @@
       this.listeners.forEach(f => f('status'));
       if (this.pending) { this.pending = false; this.flush(); }
     },
-    reset() { this.state = freshState(); this.save(); },
+    reset() { graft(this.state, freshState()); this.state.resetAt = Date.now(); this.raw = ls.get(LS_KEY); this.save(); },
     exportJSON() { return JSON.stringify(Object.assign({ app: 'hoa-ngu-dai-loan', exportedAt: Date.now() }, portable(this.state))); },
     // mode 'merge' (mặc định) gộp với tiến độ hiện có, 'replace' thay thế
     importJSON(txt, mode) {
       const s = JSON.parse(txt); if (!s || s.v !== 1) throw new Error('Tệp không đúng định dạng');
-      if (mode === 'replace') { const ai = this.state.aiCache; this.state = this.normalize(s); this.state.aiCache = ai; } else this.mergeIn(s);
+      if (mode === 'replace') { const ai = this.state.aiCache; graft(this.state, this.normalize(s)); this.state.aiCache = ai; this.state.resetAt = Date.now(); this.raw = ls.get(LS_KEY); } else this.mergeIn(s);
       this.save();
     }
   };
@@ -386,26 +413,35 @@
       setTimeout(() => { this.ready = true; if (W.App) App.onSpeechChange(); }, 1500);
     },
     available() { return this.mode !== 'none'; },
-    stop() { try { W.speechSynthesis && W.speechSynthesis.cancel(); } catch (e) { } try { this.claudeTTS && this.claudeTTS.stop(); } catch (e) { } },
-    // trả về Promise kết thúc khi đọc xong
+    RATES: [0.6, 0.75, 0.9, 1, 1.25, 1.5, 1.75, 2],
+    job: null,
+    stop() { const j = this.job; this.job = null; if (j) j.end(false); try { W.speechSynthesis && W.speechSynthesis.cancel(); } catch (e) { } if (this.mode === 'claude') try { this.claudeTTS.stop(); } catch (e) { } },
+    // Đoạn dài: đọc theo từng cụm câu, vì vài trình duyệt tự ngắt giọng sau khoảng 15 giây
+    parts(t) { if (t.length <= 80) return [t]; const o = []; (t.match(/[^。！？；!?;\n]+[。！？；!?;\n」』”）]*|[。！？；!?;\n]+/g) || [t]).forEach(s => { if (o.length && o[o.length - 1].length + s.length <= 80) o[o.length - 1] += s; else o.push(s); }); return o.filter(s => s.trim()); },
+    // trả về Promise kết thúc khi đọc xong: true nếu đọc hết, false nếu bị ngắt (bấm dừng, đọc câu khác, rời trang) hoặc lỗi
     speak(text, rate) {
       rate = rate || Store.state.settings.rate || 0.9;
       const clean = text.replace(/[A-Za-z]+:/g, '');
-      if (this.mode === 'web' && this.voice) {
-        return new Promise(res => {
+      const synth = W.speechSynthesis, was = this.mode === 'web' && synth && (synth.speaking || synth.pending);
+      this.stop();
+      if (!(this.mode === 'web' && this.voice) && !(this.mode === 'claude' && this.claudeTTS)) return Promise.resolve(false);
+      return new Promise(res => {
+        let over = false, wd = 0; const job = this.job = { end: ok => { if (over) return; over = true; clearInterval(wd); if (this.job === job) this.job = null; res(ok); } };
+        if (this.mode === 'claude') { this.claudeTTS.speak(clean, { language: 'zh-TW', rate: Math.max(0.7, Math.min(1.5, rate)) }).then(() => job.end(true), () => job.end(false)); return; }
+        const ps = this.parts(clean); let k = 0, since = 0, idle = 0, max = 0;
+        const next = () => {
+          if (over) return; if (k >= ps.length) return job.end(true);
           try {
-            W.speechSynthesis.cancel();
-            const u = new SpeechSynthesisUtterance(clean);
-            u.voice = this.voice; u.lang = this.voice.lang; u.rate = rate;
-            u.onend = () => res(true); u.onerror = () => res(false);
-            W.speechSynthesis.speak(u);
-          } catch (e) { res(false); }
-        });
-      }
-      if (this.mode === 'claude' && this.claudeTTS) {
-        return this.claudeTTS.speak(clean, { language: 'zh-TW', rate: Math.max(0.7, Math.min(1.5, rate)) }).then(() => true).catch(() => false);
-      }
-      return Promise.resolve(false);
+            const t = ps[k++], u = job.u = new SpeechSynthesisUtterance(t); // giữ tham chiếu, nếu không Chrome có thể quên báo “đọc xong”
+            u.voice = this.voice; u.lang = this.voice.lang; u.rate = rate; since = Date.now(); idle = 0; max = 8000 + t.length * 900 / rate;
+            u.onend = () => { if (job.u === u) next(); }; u.onerror = () => { if (job.u === u) job.end(false); };
+            synth.speak(u);
+          } catch (e) { job.end(false); }
+        };
+        // Trình duyệt quên báo hoặc bị treo: không để trang chờ mãi
+        wd = setInterval(() => { if (!since) return; idle = synth.speaking || synth.pending ? 0 : idle + 1; if (idle >= 4) next(); else if (Date.now() - since > max) { job.u = null; synth.cancel(); next(); } }, 500);
+        if (was) setTimeout(next, 60); else next(); // vừa hủy câu trước: chờ một nhịp, vài trình duyệt bỏ mất câu mới nếu đọc ngay
+      });
     }
   };
 

@@ -49,6 +49,8 @@
     return '';
   }
   App.speechNote = speechNote;
+  const RATE_VI = { 0.6: 'rất chậm', 0.75: 'chậm', 0.8: 'hơi chậm', 0.9: 'vừa', 1: 'bình thường', 1.25: 'hơi nhanh', 1.5: 'nhanh', 1.75: 'khá nhanh', 2: 'rất nhanh' };
+  App.rateOpts = (cur, short) => Array.from(new Set(C.Speech.RATES.concat(+cur || []))).sort((a, b) => a - b).map(x => `<option value="${x}" ${x === +cur ? 'selected' : ''}>${x}×${!short && RATE_VI[x] ? ` (${RATE_VI[x]})` : ''}</option>`).join('');
 
   /* ---------- Tiến độ, lỗi, độ thành thạo ---------- */
   App.mastery = sid => (S.state.structures[sid] || {}).mastery || 0;
@@ -107,6 +109,15 @@
     wrap.addEventListener('click', ev => { if (ev.target === wrap || ev.target.closest('[data-close]')) close(); });
     setTimeout(() => { const f = wrap.querySelector('[data-close]'); if (f) f.focus(); }, 30);
     return { el: wrap.querySelector('.modal-body'), close };
+  };
+  // Vừa bấm một nút và kết quả hiện bên dưới: cuộn vừa đủ để thấy, không để nằm khuất dưới màn hình
+  App.reveal = el => {
+    if (!el) return; requestAnimationFrame(() => {
+      if (!el.isConnected) return; const r = el.getBoundingClientRect(), stuck = s => $$(s).filter(x => { const c = getComputedStyle(x); return c.display !== 'none' && (c.position === 'sticky' || c.position === 'fixed'); });
+      const top = stuck('.topbar,.exam-top,.rec-bar').reduce((h, x) => h + x.offsetHeight, 8), bot = innerHeight - stuck('.tabs,.step-nav').reduce((h, x) => h + x.offsetHeight, 8);
+      const d = r.top < top ? r.top - top : r.bottom > bot ? Math.min(r.bottom - bot, r.top - top) : 0;
+      if (Math.abs(d) > 2) window.scrollBy({ top: d, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
   };
   App.toast = msg => { $$('.toast').forEach(x => x.remove()); const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.classList.add('out'), 2200); setTimeout(() => t.remove(), 2700); };
 
@@ -243,7 +254,7 @@
       if (!res.ok) { const zone = $('[data-zone="ans"]', el); $$('.tile', zone).forEach((b, i) => b.classList.toggle('wrong', res.wrong.includes(i))); }
       feedback(res);
       if (res.ok) { st.done = true; $$('.tile', el).forEach(b => b.disabled = true); $('[data-act="check"]', el).disabled = true; }
-      opts.onResult && opts.onResult(res.ok, res, st.hintUsed || st.hint >= 2, st.tries, seq.join(''));
+      opts.onResult && opts.onResult(res.ok, res, st.hintUsed || st.hint >= 2, st.tries, seq.join('')); App.reveal($('.feedback', el));
     }
     render();
     el.addEventListener('click', ev => {
@@ -266,7 +277,7 @@
         st.ans = []; const used = new Set(); parts.forEach(p => { const tl = tiles.find(x => x.t === p.t && !used.has(x.id)); used.add(tl.id); st.ans.push(tl.id); });
         void parts2; render();
         $('.feedback', el).innerHTML = `<div class="fb info"><div><b>Đáp án:</b> ${App.zh(parts.map(p => p.t).join('') + '。')} ${App.say(parts.map(p => p.t).join(''))}${App.tr(ex.vi)}${ex.why ? `<p class="small">${esc(ex.why)}</p>` : ''}</div></div>`;
-        opts.onReveal && opts.onReveal();
+        opts.onReveal && opts.onReveal(); App.reveal($('.feedback', el));
       }
     });
     // Kéo thả bằng con trỏ (chuột, cảm ứng)
@@ -334,7 +345,7 @@
     function check() {
       if (st.done) return;
       const res = Gr.gradeTyping(ex, input.value, ime.commits());
-      if (res.empty) { $('.feedback', el).innerHTML = `<div class="fb info">Hãy gõ câu trả lời trước.</div>`; return; }
+      if (res.empty) { $('.feedback', el).innerHTML = `<div class="fb info">Hãy gõ câu trả lời trước.</div>`; App.reveal($('.feedback', el)); return; }
       st.tries++;
       const fb = $('.feedback', el);
       if (res.ok) {
@@ -351,7 +362,7 @@
           ${g ? `<p class="memo small"><b>Mẹo nhớ:</b> ${esc(g.memo)}</p>` : ''}
           <div class="row gap wrap"><button class="btn" data-act="retry">Sửa và thử lại</button><button class="btn ghost" data-act="reveal">Xem đáp án</button></div></div></div>`;
       }
-      opts.onResult && opts.onResult(res.ok, res, st.hintUsed || st.hint >= 2, st.tries, input.value);
+      opts.onResult && opts.onResult(res.ok, res, st.hintUsed || st.hint >= 2, st.tries, input.value); App.reveal(fb);
     }
     el.addEventListener('click', ev => {
       const a = ev.target.closest('[data-act]'); if (!a) return;
@@ -364,7 +375,7 @@
       else if (act === 'reveal') {
         st.done = true;
         $('.feedback', el).innerHTML = `<div class="fb info"><div><b>Đáp án tự nhiên nhất:</b> ${App.zh(ex.a[0])} ${App.say(ex.a[0])}${(ex.alts || []).length ? `<p class="small">Cũng chấp nhận: ${(ex.alts || []).map(a => `<span lang="zh-Hant-TW">${esc(a.a)}</span>`).join(' · ')}</p>` : ''}${ex.why ? `<p class="small">${esc(ex.why)}</p>` : ''}</div></div>`;
-        opts.onReveal && opts.onReveal();
+        opts.onReveal && opts.onReveal(); App.reveal($('.feedback', el));
       }
     });
     return st;
@@ -393,7 +404,7 @@
     const at = location.hash; (function again() { if (stop || location.hash !== at || Date.now() - t0 > 2000) return; if (Math.abs(scrollY - y) > 4) window.scrollTo(0, y); else if (Date.now() - t0 > 600) return; requestAnimationFrame(again); })();
   }
   // Đang làm bài, ôn thẻ, chơi hoặc gõ dở thì không được vẽ lại trang
-  App.busy = () => { const v = view(), f = document.activeElement; return !!v && (!!$('[data-quit],.exam-top,.g-top,.ex-box,.rl-e,.wp', v) || !!(f && v.contains(f) && f.matches('input,textarea') && f.value) || !!$('.modal-wrap') || !!$$('textarea', v).some(t => t.value)); };
+  App.busy = () => { const v = view(), f = document.activeElement; return !!v && (!!C.Speech.job || !!$('[data-quit],.exam-top,.g-top,.ex-box,.rl-e,.wp', v) || !!(f && v.contains(f) && f.matches('input,textarea') && f.value) || !!$('.modal-wrap') || !!$$('textarea', v).some(t => t.value)); };
   App.routes = {};
   function route(how) {
     how = typeof how === 'string' ? how : ''; const y0 = scrollY; if (!how) keep();
@@ -437,6 +448,7 @@
       <main id="view" tabindex="-1"></main>
       <nav class="tabs" aria-label="Điều hướng nhanh">${TABS.map(([r, t, i]) => `<a href="#${r}" data-r="${r}">${icon(i)}<span>${t}</span></a>`).join('')}</nav>`;
     paintToggles();
+    $('.skip').addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); view().focus(); });
     $('#annBtn').addEventListener('click', () => {
       const order = ['pinyin', 'zhuyin', 'both', 'none']; const s = S.state.settings;
       s.ann = order[(order.indexOf(s.ann) + 1) % order.length]; S.save(); paintToggles(); if (App.busy()) App.toast('Kiểu phiên âm mới áp dụng từ câu sau, để không mất bài đang làm.'); else if (App.repaint) App.repaint(); else route('keep');
@@ -451,7 +463,7 @@
     $('#trBtn').innerHTML = `Dịch: ${s.showTrans ? 'hiện' : 'ẩn'}`;
     document.body.classList.toggle('hide-tr', !s.showTrans);
     document.body.classList.toggle('hide-rt', s.ann === 'none'); document.body.classList.toggle('hide-en', s.en === false);
-    const st = $('#syncSt'); if (st) st.textContent = App.syncLabel ? App.syncLabel() : 'Lưu trên trình duyệt này';
+    const st = $('#syncSt'); if (st) { st.textContent = S.full ? 'Chưa lưu được!' : App.syncLabel ? App.syncLabel() : 'Lưu trên trình duyệt này'; st.classList.toggle('bad-t', S.full); }
   }
   App.paintToggles = paintToggles;
 
@@ -696,22 +708,24 @@
         const a = ev.target.closest('[data-act]'); if (!a) return;
         if (a.dataset.act === 'structure') return App.showStructure(l.structures[0]);
         const text = ta.value.trim(); const fb = $('.feedback', body);
-        if (!text) { fb.innerHTML = '<div class="fb info">Hãy viết ít nhất một câu.</div>'; return; }
+        if (!text) { fb.innerHTML = '<div class="fb info">Hãy viết ít nhất một câu.</div>'; App.reveal(fb); return; }
         if (a.dataset.act === 'check') {
           const sentences = text.split(/(?<=[。！？!?])/).map(x => x.trim()).filter(Boolean);
           const results = sentences.map(se => ({ se, r: Gr.checkFree(se, l.structures, l.create.models) }));
+          const used = new Set(results.flatMap(x => x.r.passed.map(g => g.id))), rest = l.structures.filter(id => !used.has(id));
+          if (!used.size) results.forEach(x => { x.r.issues = x.r.miss.concat(x.r.issues); });
           fb.innerHTML = results.map(({ se, r }) => {
             const errs = r.issues.filter(i => i.cat !== 'note');
             return `<div class="fb ${errs.length ? 'bad' : 'ok'}">${icon(errs.length ? 'x' : 'check')}<div>${App.zh(se)}
               ${r.passed.length ? `<p class="small">Đã dùng đúng khung: ${r.passed.map(g => `<b lang="zh-Hant-TW">${esc(g.zh)}</b>`).join(', ')}.</p>` : ''}
               ${r.issues.length ? `<ul class="issues">${r.issues.map(i => `<li><span class="cat cat-${i.cat}">${esc(Gr.CAT[i.cat])}</span> ${esc(i.msg)}</li>`).join('')}</ul>` : '<p class="small">Không phát hiện lỗi theo các quy tắc tự động.</p>'}
               ${r.unknown.length ? `<p class="small muted">Có từ ngoài từ điển khóa học (${r.unknown.map(esc).join('、')}), nên phần chấm tự động chỉ kiểm tra cấu trúc và các lỗi thường gặp. ${Gr.AI.mode() ? 'Bấm “Nhờ Claude chữa” để được chấm kỹ hơn.' : ''}</p>` : ''}</div></div>`;
-          }).join('') + `<p class="muted small">Bộ chấm tự động kiểm tra khung cấu trúc và các lỗi phổ biến của người Việt; nó không thay được giáo viên. ${Gr.AI.mode() ? '' : 'Muốn chấm kỹ về độ tự nhiên, hãy bật chức năng AI trong Cài đặt.'}</p>`;
+          }).join('') + (used.size && rest.length ? `<div class="fb info"><div>Bài này còn cấu trúc ${rest.map(id => `<b lang="zh-Hant-TW">${esc(G(id).zh)}</b>`).join(', ')}. Hãy thử viết thêm một câu với cấu trúc đó.</div></div>` : '') + `<p class="muted small">Bộ chấm tự động kiểm tra khung cấu trúc và các lỗi phổ biến của người Việt; nó không thay được giáo viên. ${Gr.AI.mode() ? '' : 'Muốn chấm kỹ về độ tự nhiên, hãy bật chức năng AI trong Cài đặt.'}</p>`;
           const anyErr = results.some(x => x.r.issues.some(i => i.cat !== 'note'));
-          l.structures.forEach(sid => App.recordAttempt(sid, !anyErr, false));
+          (used.size ? l.structures.filter(id => used.has(id)) : l.structures).forEach(sid => App.recordAttempt(sid, !anyErr, false));
           if (anyErr) App.logError({ kind: 'free', ref: 'free:' + l.id + ':' + C.uid(), sid: l.structures[0], lesson: l.id, user: text, correct: '', cats: Array.from(new Set(results.flatMap(x => x.r.issues.map(i => i.cat)).filter(c => c !== 'note'))), msgs: results.flatMap(x => x.r.issues.map(i => i.msg)) });
           S.state.created = (S.state.created || []).concat({ lesson: l.id, s: l.structures, text, t: Date.now(), ok: !anyErr }).slice(-200);
-          S.save(); $('.models', body).hidden = false; s.unlocked = true; unlock();
+          S.save(); $('.models', body).hidden = false; s.unlocked = true; unlock(); App.reveal(fb);
         } else if (a.dataset.act === 'ai') {
           App.aiReview(fb, { text, task: l.create.prompt, level: l.level, kind: 'câu', structures: l.structures.map(id => G(id).zh).join(', ') });
           $('.models', body).hidden = false; s.unlocked = true; unlock();
@@ -744,10 +758,10 @@
   /* ---------- AI chữa bài ---------- */
   App.aiReview = async (fb, o, onDone) => {
     const holder = document.createElement('div'); holder.className = 'ai-box'; holder.innerHTML = `<p class="muted">Claude đang chữa bài…</p>`;
-    fb.appendChild(holder);
+    fb.appendChild(holder); App.reveal(holder);
     try {
       const r = await Gr.AI.review(o);
-      holder.innerHTML = App.renderAI(o.text, r);
+      holder.innerHTML = App.renderAI(o.text, r); App.reveal(holder);
       if (r.edits.length) App.logError({ kind: 'ai', ref: 'ai:' + C.uid(), sid: '', lesson: '', user: o.text, correct: r.corrected, cats: Array.from(new Set(r.edits.map(e => e.category))), msgs: r.edits.map(e => `${e.original} → ${e.corrected}: ${e.explain}`) });
       onDone && onDone(r);
     } catch (e) {
@@ -774,7 +788,12 @@
     shell();
     C.Speech.init();
     Gr.AI.init();
-    S.listeners.push(kind => { paintToggles(); if (kind === 'remote' && !App.busy()) route('keep'); });
+    let old = false; // tab khác vừa học: khi quay lại tab này thì vẽ lại trang cho đúng tiến độ
+    S.listeners.push(kind => {
+      paintToggles(); if (kind === 'remote' && !App.busy()) route('keep'); if (kind === 'tab') old = true;
+      if (kind === 'full' && S.full) App.modal('<p>Bộ nhớ của trình duyệt đã đầy, hoặc bạn đang mở ở chế độ ẩn danh, nên <b>tiến độ từ lúc này chưa lưu được</b>.</p><ol><li>Đừng đóng trang này vội.</li><li>Mở <a href="#sync">Đồng bộ và sao lưu</a>, tải tệp sao lưu về máy.</li><li>Xóa bớt bản ghi âm cũ ở mục Học từ ghi âm, hoặc dữ liệu trang web khác trong trình duyệt. Trang tự lưu lại ngay khi có chỗ.</li></ol>', { title: 'Chưa lưu được tiến độ' });
+    });
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && old) { old = false; if (!App.busy()) route('keep'); } });
     S.connectRemote().then(() => { if (App.startSync) App.startSync(); });
     window.addEventListener('hashchange', () => route());
     // Phím “/” hoặc Ctrl+K: tra từ từ bất kỳ trang nào

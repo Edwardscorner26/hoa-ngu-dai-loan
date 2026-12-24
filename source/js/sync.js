@@ -10,6 +10,7 @@
   const Sync = window.Sync = {
     cfg: ls.get() || null, db: null, busy: false, msg: '', lastOk: 0, canPush: null, timer: null,
     has() { return !!(this.cfg && this.cfg.code); },
+    unlink() { clearTimeout(this.timer); this.cfg = null; ls.set(null); this.lastOk = 0; },
     newCode() { const r = crypto.getRandomValues(new Uint8Array(20)); let c = ''; r.forEach(b => { c += ALPHA[b % ALPHA.length]; }); return c; },
     fmt(code) { return (code || '').match(/.{1,5}/g).join('-'); },
     clean(code) { return (code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1'); },
@@ -126,7 +127,7 @@
       if (id === 'mkCode') { Sync.cfg = { code: Sync.newCode() }; ls.set(Sync.cfg); Sync.msg = ''; A.rerender(); Sync.run(); }
       if (id === 'cpCode') copy(Sync.fmt(Sync.cfg.code), 'Đã sao chép mã đồng bộ.');
       if (id === 'syncNow') Sync.run();
-      if (id === 'unlink') { Sync.cfg = null; ls.set(null); Sync.msg = 'Đã ngắt đồng bộ trên máy này. Tiến độ trên máy vẫn giữ nguyên.'; Sync.lastOk = 0; A.rerender(); }
+      if (id === 'unlink') { Sync.unlink(); Sync.msg = 'Đã ngắt đồng bộ trên máy này. Tiến độ trên máy vẫn giữ nguyên.'; A.rerender(); }
       if (id === 'dlFile') {
         const data = S.exportJSON(); const name = 'tien-do-hoa-ngu-' + new Date().toISOString().slice(0, 10) + '.json';
         let done = false;

@@ -156,7 +156,7 @@
   /* ---------- Lưu từ vào sổ tay và thẻ ôn ---------- */
   function saveWord(rec, w, line) {
     const m = meaning(rec, w), l = rec.lines[line]; const id = 'nb-' + rec.id;
-    if (!S.state.notebooks.some(n => n.id === id)) S.state.notebooks.push({ id, name: ('Ghi âm: ' + rec.title).slice(0, 40), words: [] });
+    if (!S.state.notebooks.some(n => n.id === id)) delete (S.state.gone || {})['n|' + id], S.state.notebooks.push({ id, name: ('Ghi âm: ' + rec.title).slice(0, 40), words: [] });
     A.addToNotebook(w, id);
     S.state.wordInfo = S.state.wordInfo || {};
     S.state.wordInfo[w] = { py: m.py, vi: [m.vi, m.note && '(' + m.note + ')'].filter(Boolean).join(' '), ex: l ? { zh: l.zh.slice(0, 80), vi: (l.vi || '').slice(0, 160) } : undefined };
@@ -324,7 +324,7 @@
     const partOf = i => parts.findIndex(p => i >= p.a && i < p.b);
     let cur = -1, part = 0, loop = false, stopAt = null, url = null, timer = null, only = false, q = '', dead = false, tts = null;
     const audio = new Audio(); audio.preload = 'auto';
-    const setBlob = b => { if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(b); audio.src = url; audio.playbackRate = o.rate; };
+    const setBlob = b => { if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(b); audio.src = url; audio.defaultPlaybackRate = audio.playbackRate = o.rate; };
     if (blob) setBlob(blob);
     const save = () => { clearTimeout(timer); timer = setTimeout(() => store(rec), 600); };
     const optSave = () => lsSet('hn-rec-opt', JSON.stringify(o));
@@ -353,7 +353,7 @@
     function drawBar() {
       $('#rBar').innerHTML = `<button class="icon-btn big" id="bPlay" aria-label="Phát hoặc dừng">${audio.paused && !tts ? icon('play') : '<b aria-hidden="true">❚❚</b>'}</button><button class="icon-btn" id="bPrev" aria-label="Câu trước">${icon('back')}</button><button class="icon-btn" id="bNext" aria-label="Câu sau">${icon('next')}</button>
         <span class="rec-time"><span id="bT">${fmt(audio.currentTime)}</span>${timed ? ' / ' + fmt(rec.duration) : ''}</span>${timed ? `<input type="range" id="bR" min="0" max="${Math.ceil(rec.duration)}" step="1" value="${audio.currentTime}" aria-label="Vị trí nghe">` : ''}
-        <button class="chip-btn ${loop ? 'on' : ''}" id="bLoop" aria-pressed="${loop}">Lặp câu</button><button class="chip-btn ${o.pause ? 'on' : ''}" id="bPause" aria-pressed="${o.pause}">Dừng sau mỗi câu</button><label class="sr" for="bS">Tốc độ</label><select id="bS">${[0.6, 0.75, 0.9, 1, 1.25, 1.5].map(x => `<option value="${x}" ${x === o.rate ? 'selected' : ''}>${x}×</option>`).join('')}</select>`;
+        <button class="chip-btn ${loop ? 'on' : ''}" id="bLoop" aria-pressed="${loop}">Lặp câu</button><button class="chip-btn ${o.pause ? 'on' : ''}" id="bPause" aria-pressed="${o.pause}">Dừng sau mỗi câu</button><label class="sr" for="bS">Tốc độ</label><select id="bS">${A.rateOpts(o.rate, true)}</select>`;
     }
     function drawOpts() {
       $('#rOpts').innerHTML = [['zh', 'Chữ Hán'], ['py', A.annMode() === 'zhuyin' ? 'Chú âm' : 'Pinyin'], ['vi', 'Tiếng Việt'], ['en', 'Tiếng Anh'], ['words', 'Từ mới dưới câu'], ['follow', 'Cuộn theo']].map(([k, t]) => `<button class="chip-btn ${o[k] ? 'on' : ''}" data-opt="${k}" aria-pressed="${!!o[k]}">${t}</button>`).join('') + `<button class="chip-btn ${only ? 'on' : ''}" data-only aria-pressed="${only}">Câu đánh dấu, có ghi chú</button><label class="sr" for="rQ">Tìm trong bài</label><input id="rQ" type="search" placeholder="Tìm trong cả bài" value="${esc(q)}">`;
@@ -407,7 +407,7 @@
     function playLine(i, solo) {
       const l = rec.lines[i]; if (A.markDaily) A.markDaily('rec');
       if (!audio.src || !timed) { mark(i, true); if (!C.Speech.available()) return A.toast('Chưa có âm thanh cho bài này, và máy không có giọng đọc tiếng Hoa.');
-        const me = tts = {}; drawBar(); C.Speech.speak(l.zh, o.rate * 0.9).then(ok => { if (tts !== me || gone()) return; const nx = loop ? i : i + 1; if (ok && !solo && !o.pause && nx < rec.lines.length) setTimeout(() => { if (tts === me && !gone()) playLine(nx); }, 250); else { tts = null; drawBar(); } }); return; }
+        const me = tts = { solo }; drawBar(); C.Speech.speak(l.zh, o.rate > 1 ? o.rate : o.rate * 0.9).then(ok => { if (tts !== me || gone()) return; const nx = loop ? i : i + 1; if (ok && !solo && !o.pause && nx < rec.lines.length) setTimeout(() => { if (tts === me && !gone()) playLine(nx); }, 250); else { tts = null; drawBar(); } }); return; }
       stopAt = solo || o.pause ? l.e : null; audio.currentTime = l.s; mark(i, true); audio.play().catch(() => A.toast('Trình duyệt không phát được định dạng này. Hãy đổi tệp sang MP3 hoặc M4A.'));
     }
     audio.ontimeupdate = () => {
@@ -524,7 +524,7 @@ ${rec.lines.slice(a, b).map((l, k) => `${a + k} | ${l.zh} | ${l.vi || ''}`).join
       if (id === 'rSrt') { const ts = x => { const ms = Math.round(x * 1000); return new Date(ms).toISOString().slice(11, 23).replace('.', ','); }; download(rec.title.replace(/[\\/:*?"<>|]+/g, '_') + '.srt', rec.lines.map((l, i) => `${i + 1}\n${ts(l.s)} --> ${ts(l.e)}\n${[l.zh, l.vi, l.en].filter(Boolean).join('\n')}`).join('\n\n') + '\n', 'text/plain'); }
       if (id === 'rRen') { $('#rRenBox').innerHTML = `<form class="row gap wrap" id="rRenF"><label class="sr" for="rRenI">Tên bài</label><input id="rRenI" type="text" maxlength="80" value="${esc(rec.title)}"><button class="btn sm primary">Lưu tên</button></form>`; $('#rRenI').focus(); $('#rRenF').onsubmit = x => { x.preventDefault(); const n = $('#rRenI').value.trim(); if (n) { rec.title = n; $('#rT').textContent = n; const nb = S.state.notebooks.find(z => z.id === 'nb-' + rec.id); if (nb) { nb.name = ('Ghi âm: ' + n).slice(0, 40); S.save(); } save(); } $('#rRenBox').innerHTML = ''; }; }
     };
-    box.onchange = ev => { if (ev.target.id === 'bS') { o.rate = +ev.target.value; audio.playbackRate = o.rate; optSave(); } if (ev.target.id === 'wBasic') { lsSet('hn-rec-bo', ev.target.value); refresh(); } };
+    box.onchange = ev => { if (ev.target.id === 'bS') { o.rate = +ev.target.value; audio.defaultPlaybackRate = audio.playbackRate = o.rate; optSave(); if (tts) playLine(cur, tts.solo); } if (ev.target.id === 'wBasic') { lsSet('hn-rec-bo', ev.target.value); refresh(); } };
     let qt; box.oninput = ev => { if (ev.target.id === 'bR') { stopAt = null; audio.currentTime = +ev.target.value; mark(lineAt(+ev.target.value), true); } if (ev.target.id === 'rQ') { clearTimeout(qt); qt = setTimeout(() => { if (gone()) return; q = ev.target.value.trim(); drawLines(); }, 200); } };
     box.onkeydown = ev => { if (ev.key === 'Enter' && !ev.target.closest('input,textarea,select,button')) { const w = ev.target.closest('[data-w]'); if (w) wordBox(w.dataset.w); } };
     // Phím tắt như Language Reactor: A/← câu trước, D/→ câu sau, S nghe lại, Q dừng sau mỗi câu, phím cách phát/dừng

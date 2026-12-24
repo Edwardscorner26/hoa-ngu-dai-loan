@@ -94,7 +94,7 @@
       <p class="muted small">Dữ liệu: CVDICT của Phong Phan (CC BY-SA 4.0, dịch từ CC-CEDICT), âm Hán Việt từ hanviet-pinyin-words (MIT), bộ thủ và cấu tạo chữ từ Make Me a Hanzi, thứ tự nét từ hanzi-writer-data (Arphic Public License), thứ tự tần suất theo SUBTLEX-CH. Nghĩa trong CVDICT được dịch máy rồi rà soát, nên có thể còn sai sót. Cách đọc Đài Loan lấy từ ghi chú của từ điển và từ điển khóa học; các từ khác hiển thị pinyin chuẩn chung.</p>`;
     box.onclick = ev => {
       const b = ev.target.closest('[data-q]'); if (b) { $('#dq').value = b.dataset.q; A.dictQuery = b.dataset.q; renderResults(b.dataset.q); addHistory(b.dataset.q); return; }
-      if (ev.target.id === 'clrH') { S.state.history = []; S.save(); renderHome(box); }
+      if (ev.target.id === 'clrH') { S.forget('h'); S.state.history = []; S.save(); renderHome(box); }
     };
   }
   async function aiTranslate(text, dir, out) {
@@ -160,15 +160,15 @@
         <div class="dlist nb-list">${nb.words.length ? nb.words.map(x => { const inf = wordInfo(x.w); return `<div class="drow nbrow"><a class="d-w" href="${A.wordHref(x.w)}" lang="zh-Hant-TW">${esc(x.w)}</a><span class="d-mid"><span class="d-py">${esc(inf.py)}</span></span><span class="d-vi">${esc(inf.vi)}${A.en(x.w, true)}</span>${A.masterBtn(x.w, true)}<button class="icon-btn" data-rm="${esc(x.w)}" aria-label="Bỏ khỏi sổ">${icon('x')}</button></div>`; }).join('') : '<p class="muted">Sổ này chưa có từ nào. Mở <a href="#dict">Tra từ</a>, tra một từ rồi bấm “Lưu vào sổ tay”.</p>'}</div>`;
       view().onclick = ev => {
         const t = ev.target.closest('[data-nb]'); if (t) { cur = t.dataset.nb; draw(); return; }
-        const rm = ev.target.closest('[data-rm]'); if (rm) { nb.words = nb.words.filter(x => x.w !== rm.dataset.rm); S.save(); draw(); return; }
+        const rm = ev.target.closest('[data-rm]'); if (rm) { S.forget('w|' + nb.id + '|' + rm.dataset.rm); nb.words = nb.words.filter(x => x.w !== rm.dataset.rm); S.save(); draw(); return; }
         const id = ev.target.id;
         if (id === 'nbNew' || id === 'nbRen') {
           $('#nbForm').innerHTML = `<form class="row gap wrap" id="nbF"><label class="sr" for="nbName">Tên sổ</label><input id="nbName" type="text" maxlength="40" placeholder="Tên sổ, vd: Linh kiện" value="${id === 'nbRen' ? esc(nb.name) : ''}"><button class="btn primary sm">${id === 'nbNew' ? 'Tạo sổ' : 'Lưu tên'}</button></form>`;
           $('#nbName').focus();
-          $('#nbF').onsubmit = e => { e.preventDefault(); const name = $('#nbName').value.trim(); if (!name) return; if (id === 'nbNew') { const n = { id: 'nb-' + C.uid(), name, words: [] }; S.state.notebooks.push(n); cur = n.id; } else nb.name = name; S.save(); draw(); };
+          $('#nbF').onsubmit = e => { e.preventDefault(); const name = $('#nbName').value.trim(); if (!name) return; if (id === 'nbNew') { const n = { id: 'nb-' + C.uid(), name, words: [] }; S.state.notebooks.push(n); cur = n.id; } else { nb.name = name; nb.mod = Date.now(); } S.save(); draw(); };
         }
         if (id === 'nbDel') { $('#nbForm').innerHTML = `<div class="fb bad"><div>Xóa sổ “${esc(nb.name)}”? Các từ vẫn còn trong thẻ ôn tập.<div class="row gap"><button class="btn sm danger" id="nbDelY">Xóa sổ</button><button class="btn sm ghost" id="nbDelN">Giữ lại</button></div></div></div>`; }
-        if (id === 'nbDelY') { S.state.notebooks = S.state.notebooks.filter(n => n.id !== nb.id); cur = S.state.notebooks[0].id; S.save(); draw(); }
+        if (id === 'nbDelY') { S.forget('n|' + nb.id); S.state.notebooks = S.state.notebooks.filter(n => n.id !== nb.id); cur = S.state.notebooks[0].id; S.save(); draw(); }
         if (id === 'nbDelN') $('#nbForm').innerHTML = '';
         if (id === 'nbStudy') { const ws = nb.words.filter(x => !C.SRS.isMastered(x.w)); if (!ws.length) return A.toast('Bạn đã thuộc mọi từ trong sổ này.'); A.runSession(C.shuffle(ws.map(x => ({ t: 'card', w: x.w }))).slice(0, 30)); }
       };

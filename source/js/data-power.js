@@ -18,7 +18,7 @@ window.POWER_TERMS_TEXT = `
 順向式|shùn xiàng shì|kiểu forward|forward converter
 半橋|bàn qiáo|nửa cầu|half bridge
 全橋|quán qiáo|toàn cầu (cầu H)|full bridge
-相移全橋|xiāng yí quán qiáo|toàn cầu dịch pha|phase-shifted full bridge
+相移全橋|xiàng yí quán qiáo|toàn cầu dịch pha|phase-shifted full bridge
 雙主動橋|shuāng zhǔ dòng qiáo|cầu chủ động kép (DAB)|dual active bridge
 圖騰柱|tú téng zhù|totem-pole|totem pole
 無橋|wú qiáo|không cầu (bridgeless)|bridgeless

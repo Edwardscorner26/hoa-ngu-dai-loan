@@ -82,20 +82,22 @@
   };
 
   /* ---------- Lịch nhắc cho điện thoại ---------- */
+  // Buổi đầu phải rơi đúng ngày học (lịch luôn tính ngày bắt đầu là một buổi)
+  const firstDay = p => { const d = new Date(); for (let i = 0; i < 7 && p.days.length && !p.days.includes(isoDow(d)); i++) d.setDate(d.getDate() + 1); return d; };
   function ics(p) {
     const [hh, mm] = (p.time || '20:00').split(':');
-    const d = new Date(); const ymd = localDate(d).replace(/-/g, '');
+    const ymd = localDate(firstDay(p)).replace(/-/g, '');
     const by = DAYS.filter(x => p.days.includes(x[0])).map(x => x[2]).join(',') || 'MO,TU,WE,TH,FR';
     const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
     return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Hoa Ngu Dai Loan//VI', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
-      'UID:hoa-ngu-' + C.uid() + '@hoa-ngu', 'DTSTAMP:' + stamp, `DTSTART;TZID=${p.tz}:${ymd}T${hh}${mm}00`, `DURATION:PT${p.minutes}M`, `RRULE:FREQ=WEEKLY;BYDAY=${by}`,
+      'UID:nhac-hoc@hoa-ngu-dai-loan', 'SEQUENCE:' + Math.floor(Date.now() / 60000 - 29e6), 'DTSTAMP:' + stamp, `DTSTART;TZID=${p.tz}:${ymd}T${hh}${mm}00`, `DURATION:PT${p.minutes}M`, `RRULE:FREQ=WEEKLY;BYDAY=${by}`,
       'SUMMARY:Học tiếng Hoa ' + p.minutes + ' phút (Hoa Ngữ Đài Loan)', 'DESCRIPTION:Mở trang Hoa Ngữ Đài Loan và làm các việc trong mục Hôm nay.',
       'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Đến giờ học tiếng Hoa', 'TRIGGER:-PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   }
   function gcalLink(p) {
     const [hh, mm] = (p.time || '20:00').split(':').map(Number);
-    const d = localDate().replace(/-/g, ''); const endM = hh * 60 + mm + p.minutes;
-    const t1 = `${d}T${String(hh).padStart(2, '0')}${String(mm).padStart(2, '0')}00`, t2 = `${d}T${String(Math.floor(endM / 60) % 24).padStart(2, '0')}${String(endM % 60).padStart(2, '0')}00`;
+    const d0 = firstDay(p), d = localDate(d0).replace(/-/g, ''), endM = hh * 60 + mm + p.minutes; if (endM >= 1440) d0.setDate(d0.getDate() + 1); const dEnd = localDate(d0).replace(/-/g, ''); // học qua nửa đêm: kết thúc vào hôm sau
+    const t1 = `${d}T${String(hh).padStart(2, '0')}${String(mm).padStart(2, '0')}00`, t2 = `${dEnd}T${String(Math.floor(endM / 60) % 24).padStart(2, '0')}${String(endM % 60).padStart(2, '0')}00`;
     const by = DAYS.filter(x => p.days.includes(x[0])).map(x => x[2]).join(',');
     const q = new URLSearchParams({ action: 'TEMPLATE', text: 'Học tiếng Hoa ' + p.minutes + ' phút', details: 'Mở trang Hoa Ngữ Đài Loan và làm các việc trong mục Hôm nay.', dates: t1 + '/' + t2, ctz: p.tz, recur: 'RRULE:FREQ=WEEKLY;BYDAY=' + by });
     return 'https://calendar.google.com/calendar/render?' + q.toString();
@@ -140,7 +142,7 @@
       <section class="panel"><h2>Nhắc học trên điện thoại</h2>
         <p class="small">Cách chắc chắn nhất, ai dùng trang cũng làm được: thêm lịch học lặp lại vào ứng dụng lịch, điện thoại sẽ báo đúng giờ (${esc(p.time)}, ${DAYS.filter(x => p.days.includes(x[0])).map(x => x[1]).join(', ')}).</p>
         <div class="row gap wrap"><button class="btn primary" id="icsBtn">Tải tệp lịch (.ics) cho điện thoại</button><a class="btn" href="${esc(gcalLink(p))}" target="_blank" rel="noopener">Thêm vào Google Calendar</a></div>
-        <p class="small muted">iPhone: mở tệp .ics vừa tải rồi bấm “Thêm tất cả”. Android: mở bằng Google Lịch, hoặc dùng nút Google Calendar. Ngoài ra, khi đến giờ mà bạn chưa học, trang Tổng quan sẽ hiện lời nhắc.</p>
+        <p class="small muted">iPhone: mở tệp .ics vừa tải rồi bấm “Thêm tất cả”. Android: mở bằng Google Lịch, hoặc dùng nút Google Calendar. Khi đổi giờ học, tải lại tệp lịch để cập nhật; nếu đã thêm bằng nút Google Calendar thì xóa lịch cũ trước. Ngoài ra, khi đến giờ mà bạn chưa học, trang Tổng quan sẽ hiện lời nhắc.</p>
         <p id="icsMsg" class="small" aria-live="polite"></p></section>
       <section class="panel"><h2>Lộ trình ${b.weeks.length} tuần ${b.daysLeft !== null && b.daysLeft > 0 ? `(còn ${b.daysLeft} ngày đến kỳ thi)` : '(chưa có ngày thi: lộ trình mặc định 8 tuần)'}</h2>
         <p class="small muted">Còn ${b.lessonsLeft}/${b.lessonsAll} bài cho Band ${esc(p.target)}. ${p.minutes} phút mỗi ngày, ${p.days.length} ngày mỗi tuần. ${b.weeks.length >= 4 ? 'Tuần cuối dành để ôn tổng hợp và làm đề.' : ''} Lộ trình tự cập nhật theo tiến độ mỗi lần bạn mở trang.</p>

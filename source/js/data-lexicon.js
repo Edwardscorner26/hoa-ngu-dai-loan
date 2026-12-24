@@ -526,6 +526,7 @@ window.LEXICON_TEXT = `
 原物料|yuán wù liào|nguyên vật liệu
 上漲|shàng zhǎng|tăng (giá)
 調整|tiáo zhěng|điều chỉnh
+調職|diào zhí|thuyên chuyển công tác
 本公司|běn gōng sī|công ty chúng tôi
 貴公司|guì gōng sī|quý công ty
 麻煩|má fán|phiền; làm phiền

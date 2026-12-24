@@ -29,8 +29,9 @@
     const b = $('#xpBadge'); if (b) b.innerHTML = xpBadge();
   };
   A.streak = () => {
-    const days = Object.assign({}, S.state.days || {}); let n = 0;
-    for (let i = 0; i < 400; i++) { const d = C.day(i); if (days[d]) n++; else if (i > 0) break; }
+    const days = Object.assign({}, S.state.days || {}), p = S.state.plan; let n = 0;
+    const rest = d => !!(p && p.days && p.days.length && !p.days.includes((new Date(d + 'T12:00:00').getDay() + 6) % 7 + 1)); // ngày nghỉ theo kế hoạch không làm đứt chuỗi
+    for (let i = 0; i < 400; i++) { const d = C.day(i); if (days[d]) n++; else if (i > 0 && !rest(d)) break; }
     return n;
   };
   A.xpToday = () => ((S.state.xp || {}).days || {})[today()] || 0;

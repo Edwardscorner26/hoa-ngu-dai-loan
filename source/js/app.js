@@ -710,7 +710,7 @@
         const text = ta.value.trim(); const fb = $('.feedback', body);
         if (!text) { fb.innerHTML = '<div class="fb info">Hãy viết ít nhất một câu.</div>'; App.reveal(fb); return; }
         if (a.dataset.act === 'check') {
-          const sentences = text.split(/(?<=[。！？!?])/).map(x => x.trim()).filter(Boolean);
+          const sentences = C.cut(text);
           const results = sentences.map(se => ({ se, r: Gr.checkFree(se, l.structures, l.create.models) }));
           const used = new Set(results.flatMap(x => x.r.passed.map(g => g.id))), rest = l.structures.filter(id => !used.has(id));
           if (!used.size) results.forEach(x => { x.r.issues = x.r.miss.concat(x.r.issues); });

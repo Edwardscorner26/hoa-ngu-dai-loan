@@ -46,6 +46,7 @@
     const inp = $('#dq'); let tmr;
     const run = (save) => {
       const q = inp.value.trim(); A.dictQuery = q; try { localStorage.setItem('tocfl-tw-dq', q); } catch (e) { /* bỏ qua */ }
+      const lead = $('.dict-head p'); if (lead) lead.hidden = !!q && innerWidth < 700; // điện thoại: đang tra thì nhường chỗ cho kết quả
       withDict($('#dres'), () => {
         if (q && !D.idx && !D.isHanQuery(q)) { $('#dres').innerHTML = loadingBox('Đang chuẩn bị tra cứu lần đầu…'); D.prepare(true).then(() => { if (inp.isConnected && inp.value.trim() === q) run(save); }); return; }
         renderResults(q); if (save) addHistory(q);
@@ -85,7 +86,7 @@
   }
   function renderHome(box) {
     const hist = (S.state.history || []).slice(0, 20);
-    const pool = []; for (let i = 0; i < 4000 && i < D.T.length; i++) if (D.T[i].length === 2 && D.R[i]) pool.push(i);
+    const pool = []; for (let i = 0; i < 4000 && i < D.T.length; i++) if (D.T[i].length === 2 && D.R[i] && D.byW.get(D.T[i])[0] === i && !/^[A-Z]/.test(D.P[i]) && !/tục|chửi|khốn|ngu |mẹ kiếp|tình dục|điếm|cứt|đĩ|giết|xác |chết|ma túy|biến thể|xem |hậu tố|trợ từ/.test(D.M[i])) pool.push(i);
     const day = Math.floor(Date.now() / C.DAY); const wd = pool.length ? pool[(day * 7919) % pool.length] : null;
     const nbs = S.state.notebooks || [];
     box.innerHTML = `${wd !== null ? `<section class="panel wotd"><p class="eyebrow">Từ của ngày</p><a class="wotd-w" href="${A.wordHref(D.T[wd])}" lang="zh-Hant-TW">${esc(D.T[wd])}</a><p><span class="d-py">${esc(D.twPy(wd).py)}</span> · <span class="d-hv">${esc(D.hvWord(D.T[wd], D.P[wd]).toUpperCase())}</span></p><p>${esc(D.short(wd))}</p></section>` : ''}
@@ -182,7 +183,7 @@
     window.GRAMMAR.forEach(g => g.examples.forEach(e => add(e.zh, e.vi, 'Cấu trúc ' + g.zh)));
     window.LESSONS.forEach(l => { l.vocab.forEach(v => v[1] && add(v[1], v[2], l.title)); l.type.forEach(t => add(t.a[0], t.vi, l.title)); });
     window.LISTENING.forEach(l => l.lines.forEach(x => add(x[1], x[2], 'Nghe: ' + l.title)));
-    window.READING.forEach(r => r.paras.forEach(p => p.split(/(?<=[。！？])/).forEach(s => add(s.trim(), '', 'Đọc: ' + r.title))));
+    window.READING.forEach(r => r.paras.forEach(p => C.cut(p).forEach(s => add(s, '', 'Đọc: ' + r.title))));
     return out;
   }
   A.routes['w-x'] = hex => {

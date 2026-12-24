@@ -172,7 +172,7 @@
     clauses.forEach(({ s, i }) => {
       let r;
       // 3. 是 + (很) + tính từ
-      if ((r = new RegExp(`(?<![但可還就要於或只總倒凡也都不])是(很|非常|太|真|比較|有點)?(${adj})$`).exec(s)) && !/是不是/.test(s)) add('struct', i + r.index, r[0].length, 'Tính từ làm vị ngữ không cần 是. Ví dụ: ✗ 我是很忙 → ✓ 我很忙.', r[0].slice(1));
+      if ((r = new RegExp(`(^|[^但可還就要於或只總倒凡也都不])是(很|非常|太|真|比較|有點)?(${adj})$`).exec(s)) && !/是不是/.test(s)) add('struct', i + r.index + r[1].length, r[0].length - r[1].length, 'Tính từ làm vị ngữ không cần 是. Ví dụ: ✗ 我是很忙 → ✓ 我很忙.', r[0].slice(r[1].length + 1));
       // 4. Thời gian đứng cuối câu
       for (const t of CK.TIME) {
         if (t === '以前' || t === '以後') continue;
@@ -187,7 +187,7 @@
       // 6. 沒 … 了
       if ((r = /沒有?(去|來|吃|看|買|做|說|寫|到|聽|喝|學|寄|回|走|用|找|拿|帶|打)(過)?(了)/.exec(s))) add('particle', i + r.index, r[0].length, 'Phủ định với 沒 / 沒有 thì không dùng 了 sau động từ: ✗ 我沒去了 → ✓ 我沒去.', r[0].replace(/了$/, ''));
       // 7. Hai phó từ mức độ chồng nhau
-      if ((r = /(很非常|非常很|很太(?!太)|(?<!太)太很|很最|非常太)/.exec(s))) add('natural', i + r.index, r[0].length, 'Không dùng hai phó từ mức độ liền nhau (很 / 非常 / 太). Chỉ giữ một.');
+      if ((r = /很非常|非常很|很太(?!太)|(^|[^太])太很|很最|非常太/.exec(s))) add('natural', i + r.index + (r[1] || '').length, r[0].length - (r[1] || '').length, 'Không dùng hai phó từ mức độ liền nhau (很 / 非常 / 太). Chỉ giữ một.');
       // 8. V的 + mức độ (nên dùng 得)
       if ((r = /(說|寫|跑|做|唸|讀|走|來|吃|睡|開|學|唱|講|打|考|準備|處理|設計|跳|游)的(很|非常|太|不|真|比較|特別|相當|好)/.exec(s))) add('particle', i + r.index + r[1].length, 1, `Bổ ngữ trình độ dùng 得, không dùng 的: ${r[1]}得${r[2]}…`, '得');
       // 9. Từ để hỏi + 嗎
@@ -204,7 +204,7 @@
       // 14. 很 + tính từ + danh từ thiếu 的
       if ((r = /很(漂亮|好|大|小|貴|便宜|重要|有名|新|高|好吃)(人|東西|地方|女孩|公司|電腦|問題|書|工程師|老師|餐廳|元件)/.exec(s)) && !/很好(吃|看|聽|玩|用|喝)/.test(r[0].slice(0, 3))) add('struct', i + r.index, r[0].length, `Khi “很 + tính từ” bổ nghĩa cho danh từ thì cần 的: 很${r[1]}的${r[2]}.`, `很${r[1]}的${r[2]}`);
       // 15. 把 + động từ không dùng với 把
-      if ((r = /把[^，。]{0,8}?(知道|喜歡|(?<![現所具擁持沒還])有|覺得|認識)/.exec(s))) add('struct', i + r.index, r[0].length, `「${r[1]}」 không dùng trong câu 把 (động từ không có tác động lên đối tượng).`);
+      if ((r = /把(?:[^，。]{0,8}?(知道|喜歡|覺得|認識)|有|[^，。]{0,7}?[^現所具擁持沒還，。]有)/.exec(s))) add('struct', i + r.index, r[0].length, `「${r[1] || '有'}」 không dùng trong câu 把 (động từ không có tác động lên đối tượng).`);
       // 16. 有 + động từ (khẩu ngữ Đài Loan)
       if ((r = /(^|[^沒])有(去|吃|看|做|買|說|寫|聽|來|到)/.exec(s)) && !/有(去過|看過|吃過)/.test(s) && !/有(說|看)法/.test(s)) add('note', i + r.index + r[1].length, 2, 'Khẩu ngữ Đài Loan hay nói 有 + động từ (我有去 = tôi có đi). Trong văn viết trang trọng hoặc bài thi, nên dùng 了 / 過: 我去了 / 我去過.');
     });

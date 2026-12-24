@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="hn-version" content="5a4c42196f">
+<meta name="hn-version" content="177ffe8a76">
 <meta name="description" content="Tự học tiếng Hoa phồn thể theo cách dùng tại Đài Loan cho người Việt: cấu trúc trước, luyện sau, hướng tới TOCFL.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1070,7 +1070,9 @@ button, a, label, select, summary { touch-action: manipulation; -webkit-tap-high
         this.ready = true;
         if (W.App) App.onSpeechChange();
       };
-      if (synth) { pick(); synth.onvoiceschanged = pick; }
+      if (synth) { // iPhone và vài máy Android trả danh sách giọng chậm mà không báo: hỏi lại vài lần
+        pick(); synth.onvoiceschanged = pick; let n = 0; const again = setInterval(() => { if (this.voice || ++n > 12) return clearInterval(again); if (synth.getVoices().length) pick(); }, 700);
+      }
       // phương án dự phòng: giọng Claude trên claude.ai
       if (W.claude && W.claude.use) {
         W.claude.use('tts').then(t => { this.claudeTTS = t; if (this.mode === 'none' && t && Store.state.settings.claudeVoice) { this.mode = 'claude'; this.note = 'Đang dùng giọng đọc của Claude (không phải giọng bản xứ Đài Loan).'; if (W.App) App.onSpeechChange(); } }).catch(() => { });
@@ -1119,10 +1121,12 @@ button, a, label, select, summary { touch-action: manipulation; -webkit-tap-high
     return pairs;
   }
   const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  // Tách đoạn thành câu, dấu câu ở lại cuối câu. Không dùng (?<=…): iPhone/iPad trước iOS 16.4 không hiểu, cả trang sẽ trắng
+  const cut = t => ((t || '').match(/[^。！？!?\n]*[。！？!?]+[」』”）]*|[^。！？!?\n]+/g) || []).map(x => x.trim()).filter(Boolean);
   const stripPunct = s => (s || '').replace(/[\s，。！？、；：「」『』（）,.!?;:"'()…—\-]/g, '');
   const uid = () => Math.random().toString(36).slice(2, 10);
 
-  W.Core = { sandhi, segmentShow, parseSyl, sylls, mark, numToMarked, toneless, tonesOf, sylToZhuyin, toZhuyin, loadLexicon, addEntry, lookup, LEX, LEX_LIST, segment, pinyinOf, esc, ruby, isHan, imeCandidates, imeConsume, typedTones, Store, SRS, Speech, mergeState, gz, gunz, b64, portable, lcs, shuffle, stripPunct, uid, DAY, day };
+  W.Core = { sandhi, segmentShow, parseSyl, sylls, mark, numToMarked, toneless, tonesOf, sylToZhuyin, toZhuyin, loadLexicon, addEntry, lookup, LEX, LEX_LIST, segment, pinyinOf, esc, ruby, isHan, imeCandidates, imeConsume, typedTones, Store, SRS, Speech, mergeState, gz, gunz, b64, portable, lcs, shuffle, cut, stripPunct, uid, DAY, day };
 })();
 
 
@@ -1656,6 +1660,7 @@ window.LEXICON_TEXT = `
 原物料|yuán wù liào|nguyên vật liệu
 上漲|shàng zhǎng|tăng (giá)
 調整|tiáo zhěng|điều chỉnh
+調職|diào zhí|thuyên chuyển công tác
 本公司|běn gōng sī|công ty chúng tôi
 貴公司|guì gōng sī|quý công ty
 麻煩|má fán|phiền; làm phiền
@@ -4695,7 +4700,7 @@ window.WRITING = [
     clauses.forEach(({ s, i }) => {
       let r;
       // 3. 是 + (很) + tính từ
-      if ((r = new RegExp(`(?<![但可還就要於或只總倒凡也都不])是(很|非常|太|真|比較|有點)?(${adj})$`).exec(s)) && !/是不是/.test(s)) add('struct', i + r.index, r[0].length, 'Tính từ làm vị ngữ không cần 是. Ví dụ: ✗ 我是很忙 → ✓ 我很忙.', r[0].slice(1));
+      if ((r = new RegExp(`(^|[^但可還就要於或只總倒凡也都不])是(很|非常|太|真|比較|有點)?(${adj})$`).exec(s)) && !/是不是/.test(s)) add('struct', i + r.index + r[1].length, r[0].length - r[1].length, 'Tính từ làm vị ngữ không cần 是. Ví dụ: ✗ 我是很忙 → ✓ 我很忙.', r[0].slice(r[1].length + 1));
       // 4. Thời gian đứng cuối câu
       for (const t of CK.TIME) {
         if (t === '以前' || t === '以後') continue;
@@ -4710,7 +4715,7 @@ window.WRITING = [
       // 6. 沒 … 了
       if ((r = /沒有?(去|來|吃|看|買|做|說|寫|到|聽|喝|學|寄|回|走|用|找|拿|帶|打)(過)?(了)/.exec(s))) add('particle', i + r.index, r[0].length, 'Phủ định với 沒 / 沒有 thì không dùng 了 sau động từ: ✗ 我沒去了 → ✓ 我沒去.', r[0].replace(/了$/, ''));
       // 7. Hai phó từ mức độ chồng nhau
-      if ((r = /(很非常|非常很|很太(?!太)|(?<!太)太很|很最|非常太)/.exec(s))) add('natural', i + r.index, r[0].length, 'Không dùng hai phó từ mức độ liền nhau (很 / 非常 / 太). Chỉ giữ một.');
+      if ((r = /很非常|非常很|很太(?!太)|(^|[^太])太很|很最|非常太/.exec(s))) add('natural', i + r.index + (r[1] || '').length, r[0].length - (r[1] || '').length, 'Không dùng hai phó từ mức độ liền nhau (很 / 非常 / 太). Chỉ giữ một.');
       // 8. V的 + mức độ (nên dùng 得)
       if ((r = /(說|寫|跑|做|唸|讀|走|來|吃|睡|開|學|唱|講|打|考|準備|處理|設計|跳|游)的(很|非常|太|不|真|比較|特別|相當|好)/.exec(s))) add('particle', i + r.index + r[1].length, 1, `Bổ ngữ trình độ dùng 得, không dùng 的: ${r[1]}得${r[2]}…`, '得');
       // 9. Từ để hỏi + 嗎
@@ -4727,7 +4732,7 @@ window.WRITING = [
       // 14. 很 + tính từ + danh từ thiếu 的
       if ((r = /很(漂亮|好|大|小|貴|便宜|重要|有名|新|高|好吃)(人|東西|地方|女孩|公司|電腦|問題|書|工程師|老師|餐廳|元件)/.exec(s)) && !/很好(吃|看|聽|玩|用|喝)/.test(r[0].slice(0, 3))) add('struct', i + r.index, r[0].length, `Khi “很 + tính từ” bổ nghĩa cho danh từ thì cần 的: 很${r[1]}的${r[2]}.`, `很${r[1]}的${r[2]}`);
       // 15. 把 + động từ không dùng với 把
-      if ((r = /把[^，。]{0,8}?(知道|喜歡|(?<![現所具擁持沒還])有|覺得|認識)/.exec(s))) add('struct', i + r.index, r[0].length, `「${r[1]}」 không dùng trong câu 把 (động từ không có tác động lên đối tượng).`);
+      if ((r = /把(?:[^，。]{0,8}?(知道|喜歡|覺得|認識)|有|[^，。]{0,7}?[^現所具擁持沒還，。]有)/.exec(s))) add('struct', i + r.index, r[0].length, `「${r[1] || '有'}」 không dùng trong câu 把 (động từ không có tác động lên đối tượng).`);
       // 16. 有 + động từ (khẩu ngữ Đài Loan)
       if ((r = /(^|[^沒])有(去|吃|看|做|買|說|寫|聽|來|到)/.exec(s)) && !/有(去過|看過|吃過)/.test(s) && !/有(說|看)法/.test(s)) add('note', i + r.index + r[1].length, 2, 'Khẩu ngữ Đài Loan hay nói 有 + động từ (我有去 = tôi có đi). Trong văn viết trang trọng hoặc bài thi, nên dùng 了 / 過: 我去了 / 我去過.');
     });
@@ -5541,7 +5546,7 @@ Nếu bài không có lỗi, trả "edits": []. Giải thích phù hợp trình 
         const text = ta.value.trim(); const fb = $('.feedback', body);
         if (!text) { fb.innerHTML = '<div class="fb info">Hãy viết ít nhất một câu.</div>'; App.reveal(fb); return; }
         if (a.dataset.act === 'check') {
-          const sentences = text.split(/(?<=[。！？!?])/).map(x => x.trim()).filter(Boolean);
+          const sentences = C.cut(text);
           const results = sentences.map(se => ({ se, r: Gr.checkFree(se, l.structures, l.create.models) }));
           const used = new Set(results.flatMap(x => x.r.passed.map(g => g.id))), rest = l.structures.filter(id => !used.has(id));
           if (!used.size) results.forEach(x => { x.r.issues = x.r.miss.concat(x.r.issues); });
@@ -6477,12 +6482,18 @@ window.findRadical = (r, decomp) => {
         }
         p = e + 1;
       }
+      arrange(D.byW); await tick(); arrange(D.byS);
       D.ready = true;
       if (en) await Promise.race([en, new Promise(r => setTimeout(r, 300))]); // nghĩa tiếng Anh đến sau cũng được
       setTimeout(() => D.prepare(), 400);
     }).catch(e => { D.error = location.protocol === 'file:' ? 'Từ điển cần được mở qua máy chủ web (xem README) hoặc trên claude.ai.' : navigator.onLine === false ? 'Đang không có mạng và từ điển chưa được tải về máy này. Khi có mạng, hãy vào “Học không cần mạng” để tải sẵn.' : 'Không tải được dữ liệu từ điển (' + e.message + ').'; D.loading = null; D.T.length = D.S.length = D.P.length = D.M.length = D.R.length = 0; D.byW.clear(); D.byS.clear(); throw e; });
     return D.loading;
   };
+  // Từ có nhiều cách đọc: tệp từ điển xếp theo chữ cái, nên phải đưa cách đọc thông dụng lên đầu (還 hái trước họ Huán, 結果 jié guǒ trước jiē guǒ)
+  const FIRST = new Map(('嗎ma5 要yao4 說shuo1 吧ba5 啊a5 看kan4 著zhe5 祇zhi3 衹zhi3 哦o2 為wei4 爲wei4 麼me5 更geng4 打da3 行xing2 幾ji3 正zheng4 弄nong4 啦la5 跑pao3 號hao4 場chang3 塲chang3 結果jie2guo3 令ling4 待dai4 倒dao4 處chu4 重zhong4 強qiang2 彊qiang2 讀du2 片pian4 作zuo4 剋ke4 底di3 混hun4 嚇xia4 藉jie4 差cha4 追zhui1 約yue1 數shu4 累lei4 圈quan1 背bei4 落luo4 炸zha4 結jie2 趟tang4 刺ci4 合he2 閤he2 奇qi2 稱cheng1 騎qi2 匹pi3 疋pi3 露lu4 闆ban3 胖pang4 重點zhong4dian3 扇shan4 覺jue2 氓mang2 頁ye4 泡pao4 繫xi4 湯tang1 載zai4 惏lan2 便宜pian2yi5 劃hua4 占zhan4 掙zheng1 矇meng2 蒙meng2 石shi2 答da2 校xiao4 散san4 熬ao2 檔dang4 仔zai3 縫feng4 紥zha1 紮zha1 足zu2 尺chi3 柜gui4 裳shang5 翹qiao4 抹mo3 隆long2 伯bo2 禁jin4 芫yan2 拽zhuai1 單子dan1zi5 折zhe2 忪song1 創chuang4 楂zha1 悶men4 槑mei2 唄bei5 肚du4 哄hong3 剝bo1 玢bin1 趄ju1 淺qian3 苕shao2 炮pao4 看好kan4hao3 咳ke2 上頭shang4tou5 調頭diao4tou2 拾shi2 涌yong3 削xue1 行頭xing2tou5 扛kang2 空地kong4di4 摟lou3 崗gang3 漸jian4 攢zan3 絡luo4 盛sheng4 喪sang4 熨yun4 唫yin2 憎惡zeng1wu4 失調shi1tiao2 啞ya3 倒車dao4che1 陸lu4 銾gong3 予yu3 繆mou2 蛤ha2 雀que4 屏ping2 落空luo4kong1 軋ya4 剎sha1 剳zha2 劄zha2 委wei3 供養gong4yang3 刨pao2 桔ju2 倔jue2 褶zhe3 散落san4luo4 蘋ping2 所長suo3zhang3 吭keng1 蝦子xia1zi5 鐺dang1 拓tuo4 造化zao4hua4 糜mi2 渦wo1 枸gou3 禁用jin4yong4 準頭zhun3tou5 麵糊mian4hu4 悄qiao1 綽chuo4 朝陽zhao1yang2 脯pu2 粘連zhan1lian2 瀑pu4 玟wen2 喇la3 螫shi4 馱tuo2 襢tan3 豁huo1 暠hao4 伺ci4 桁heng2 嘬chuai4 潵sa3 綜zong1 剿jiao3 勦jiao3 蕃fan1 下調xia4tiao2 埔pu3 檻kan3 篹zuan3 殷yin1 嘅kai3 琢zuo2 孱can4 杓biao1 難兄難弟nan4xiong1nan4di4 嶃zhan3 厚薄hou4bo2 盡數jin4shu4 齦ken3 搵wen4 薺ji4 厶si1 峙zhi4 謚shi4 硐dong4 楷kai3 螞ma3 好學hao4xue2 保長bao3zhang3 長牙zhang3ya2 樘tang2 莞guan3 鋪面pu4mian4 懟dui4 測度ce4duo2 菸yan1 渠qu2 告訴gao4su5 東西dong1xi5 地方di4fang5 故事gu4shi5 妻子qi1zi5 多少duo1shao5 好處hao3chu5 生意sheng1yi5 人家ren2jia5 大夫dai4fu5 說法shuo1fa5 本事ben3shi5 下場xia4chang5 差事chai1shi5 得罪de2zui5 大方da4fang5 結實jie1shi5 琢磨zuo2mo5 得de5 調tiao2 相xiang4 正當zheng4dang4 摻chan1 靚liang4 喔o5 咯lo5 嗯en5').split(' ').map(x => { const m = x.match(/^([^a-z]+)(.+)$/); return [m[1], m[2]]; }));
+  const RARE = /^\(?(biến thể|xem |dùng trong|cách phát âm|họ \[|tên cũ|\(cũ\)|\(cổ\)|\(văn học\)|\(tiếng địa phương\))/;
+  const prio = i => FIRST.get(D.T[i]) === D.P[i].replace(/ /g, '') ? -1 : (/^[A-Z]/.test(D.P[i]) ? 2 : 0) + (RARE.test(D.M[i]) ? 1 : 0);
+  const arrange = map => { for (const a of map.values()) if (a.length > 1) { const k = new Map(a.map((i, n) => [i, prio(i) * 100 + n])); a.sort((x, y) => k.get(x) - k.get(y)); } };
   function push(map, k, v) { const a = map.get(k); if (a) a.push(v); else map.set(k, [v]); }
   // Nghĩa tiếng Anh (CC-CEDICT), mỗi dòng ứng với một mục từ của dict.txt
   D.E = null; D.enLoading = null;
@@ -6661,7 +6672,7 @@ window.findRadical = (r, decomp) => {
   };
 
   /* ---------- Thông tin mục từ ---------- */
-  D.entries = w => uniq((D.byW.get(w) || []).concat(D.byS.get(w) || [])).sort((a, b) => a - b);
+  D.entries = w => uniq((D.byW.get(w) || []).concat(D.byS.get(w) || []));
   D.parseMeaning = i => {
     const senses = [], measure = [], variants = [], notes = []; let twOnly = false;
     D.M[i].split('/').forEach(s => {
@@ -7021,6 +7032,7 @@ window.findRadical = (r, decomp) => {
     const inp = $('#dq'); let tmr;
     const run = (save) => {
       const q = inp.value.trim(); A.dictQuery = q; try { localStorage.setItem('tocfl-tw-dq', q); } catch (e) { /* bỏ qua */ }
+      const lead = $('.dict-head p'); if (lead) lead.hidden = !!q && innerWidth < 700; // điện thoại: đang tra thì nhường chỗ cho kết quả
       withDict($('#dres'), () => {
         if (q && !D.idx && !D.isHanQuery(q)) { $('#dres').innerHTML = loadingBox('Đang chuẩn bị tra cứu lần đầu…'); D.prepare(true).then(() => { if (inp.isConnected && inp.value.trim() === q) run(save); }); return; }
         renderResults(q); if (save) addHistory(q);
@@ -7060,7 +7072,7 @@ window.findRadical = (r, decomp) => {
   }
   function renderHome(box) {
     const hist = (S.state.history || []).slice(0, 20);
-    const pool = []; for (let i = 0; i < 4000 && i < D.T.length; i++) if (D.T[i].length === 2 && D.R[i]) pool.push(i);
+    const pool = []; for (let i = 0; i < 4000 && i < D.T.length; i++) if (D.T[i].length === 2 && D.R[i] && D.byW.get(D.T[i])[0] === i && !/^[A-Z]/.test(D.P[i]) && !/tục|chửi|khốn|ngu |mẹ kiếp|tình dục|điếm|cứt|đĩ|giết|xác |chết|ma túy|biến thể|xem |hậu tố|trợ từ/.test(D.M[i])) pool.push(i);
     const day = Math.floor(Date.now() / C.DAY); const wd = pool.length ? pool[(day * 7919) % pool.length] : null;
     const nbs = S.state.notebooks || [];
     box.innerHTML = `${wd !== null ? `<section class="panel wotd"><p class="eyebrow">Từ của ngày</p><a class="wotd-w" href="${A.wordHref(D.T[wd])}" lang="zh-Hant-TW">${esc(D.T[wd])}</a><p><span class="d-py">${esc(D.twPy(wd).py)}</span> · <span class="d-hv">${esc(D.hvWord(D.T[wd], D.P[wd]).toUpperCase())}</span></p><p>${esc(D.short(wd))}</p></section>` : ''}
@@ -7157,7 +7169,7 @@ window.findRadical = (r, decomp) => {
     window.GRAMMAR.forEach(g => g.examples.forEach(e => add(e.zh, e.vi, 'Cấu trúc ' + g.zh)));
     window.LESSONS.forEach(l => { l.vocab.forEach(v => v[1] && add(v[1], v[2], l.title)); l.type.forEach(t => add(t.a[0], t.vi, l.title)); });
     window.LISTENING.forEach(l => l.lines.forEach(x => add(x[1], x[2], 'Nghe: ' + l.title)));
-    window.READING.forEach(r => r.paras.forEach(p => p.split(/(?<=[。！？])/).forEach(s => add(s.trim(), '', 'Đọc: ' + r.title))));
+    window.READING.forEach(r => r.paras.forEach(p => C.cut(p).forEach(s => add(s, '', 'Đọc: ' + r.title))));
     return out;
   }
   A.routes['w-x'] = hex => {
@@ -7695,8 +7707,9 @@ window.PICS = {"🧋":"<svg viewBox=\"0 0 72 72\" xmlns=\"http://www.w3.org/2000
     const b = $('#xpBadge'); if (b) b.innerHTML = xpBadge();
   };
   A.streak = () => {
-    const days = Object.assign({}, S.state.days || {}); let n = 0;
-    for (let i = 0; i < 400; i++) { const d = C.day(i); if (days[d]) n++; else if (i > 0) break; }
+    const days = Object.assign({}, S.state.days || {}), p = S.state.plan; let n = 0;
+    const rest = d => !!(p && p.days && p.days.length && !p.days.includes((new Date(d + 'T12:00:00').getDay() + 6) % 7 + 1)); // ngày nghỉ theo kế hoạch không làm đứt chuỗi
+    for (let i = 0; i < 400; i++) { const d = C.day(i); if (days[d]) n++; else if (i > 0 && !rest(d)) break; }
     return n;
   };
   A.xpToday = () => ((S.state.xp || {}).days || {})[today()] || 0;
@@ -8009,7 +8022,7 @@ window.EXAMS = [
       { name: 'Phần 1 · Hội thoại', items: [
         { type: 'dlg', audio: [['女', '這次客戶抱怨的問題，你查出原因了嗎？'], ['男', '初步看起來是散熱設計不夠，高溫的情況下元件會降額，效率就掉下來了。'], ['女', '那就先別急著換料，把散熱改善以後再測一次。']], q: '女的建議怎麼做？', vi: 'Nữ: Vấn đề khách hàng phàn nàn lần này anh tìm ra nguyên nhân chưa? Nam: Sơ bộ thì là thiết kế tản nhiệt chưa đủ, ở nhiệt độ cao linh kiện bị giảm định mức nên hiệu suất tụt. Nữ: Vậy đừng vội đổi linh kiện, cải thiện tản nhiệt rồi đo lại. Hỏi: Người nữ đề nghị làm gì?', opts: ['馬上更換元件', '先改善散熱再測試', '直接向客戶道歉', '取消這個專案'], a: 1, why: '先別急著換料，把散熱改善以後再測一次.' },
         { type: 'dlg', audio: [['男', '老實說，這個價格我們很難接受。'], ['女', '我理解您的立場。不過考慮到交期和品質，我們已經是業界最低的報價了。如果數量能增加到一萬個，我們可以再談。']], q: '女的意思是什麼？', vi: 'Nam: Thật lòng mà nói, giá này chúng tôi khó chấp nhận. Nữ: Tôi hiểu lập trường của anh. Nhưng xét đến thời gian giao hàng và chất lượng, đây đã là báo giá thấp nhất trong ngành. Nếu số lượng tăng lên 10.000 cái, chúng ta có thể bàn lại. Hỏi: Ý của người nữ là gì?', opts: ['價格完全不能改', '數量增加的話價格可以再談', '品質不好所以便宜', '交期可以縮短一半'], a: 1, why: 'Câu điều kiện 如果…可以再談: tăng số lượng thì có thể thương lượng.' },
-        { type: 'dlg', audio: [['女', '聽說你要調到台北總公司？'], ['男', '還在考慮。薪水固然比較高，但是我家人都在新竹，通勤也是個問題。']], q: '男的為什麼還在考慮？', vi: 'Nữ: Nghe nói anh sắp chuyển lên trụ sở chính ở Đài Bắc? Nam: Vẫn đang cân nhắc. Lương đúng là cao hơn, nhưng gia đình tôi đều ở Tân Trúc, đi lại cũng là vấn đề. Hỏi: Vì sao người nam vẫn đang cân nhắc?', opts: ['薪水比較低', '家人在新竹、通勤不便', '總公司不缺人', '他不喜歡台北'], a: 1, why: '固然 … 但是 …: lương cao là điểm được thừa nhận; lý do chính nằm sau 但是.' },
+        { type: 'dlg', audio: [['女', '聽說你要調職到台北總公司？'], ['男', '還在考慮。薪水固然比較高，但是我家人都在新竹，通勤也是個問題。']], q: '男的為什麼還在考慮？', vi: 'Nữ: Nghe nói anh sắp chuyển lên trụ sở chính ở Đài Bắc? Nam: Vẫn đang cân nhắc. Lương đúng là cao hơn, nhưng gia đình tôi đều ở Tân Trúc, đi lại cũng là vấn đề. Hỏi: Vì sao người nam vẫn đang cân nhắc?', opts: ['薪水比較低', '家人在新竹、通勤不便', '總公司不缺人', '他不喜歡台北'], a: 1, why: '固然 … 但是 …: lương cao là điểm được thừa nhận; lý do chính nằm sau 但是.' },
         { type: 'dlg', audio: [['男', '會議的結論是什麼？'], ['女', '與其現在就決定，不如等下週測試結果出來再說。大家都同意了。']], q: '會議的結論是什麼？', vi: 'Nam: Kết luận cuộc họp là gì? Nữ: Thay vì quyết định ngay bây giờ, chi bằng đợi kết quả thử nghiệm tuần sau rồi hãy tính. Mọi người đều đồng ý. Hỏi: Kết luận cuộc họp là gì?', opts: ['馬上做決定', '等測試結果出來再決定', '取消測試', '下週不開會'], a: 1, why: '與其 A，不如 B: chọn B.' }
       ] },
       { name: 'Phần 2 · Bài nói (diễn giảng)', items: [
@@ -8394,20 +8407,22 @@ window.EXAM_FOCUS = {
   };
 
   /* ---------- Lịch nhắc cho điện thoại ---------- */
+  // Buổi đầu phải rơi đúng ngày học (lịch luôn tính ngày bắt đầu là một buổi)
+  const firstDay = p => { const d = new Date(); for (let i = 0; i < 7 && p.days.length && !p.days.includes(isoDow(d)); i++) d.setDate(d.getDate() + 1); return d; };
   function ics(p) {
     const [hh, mm] = (p.time || '20:00').split(':');
-    const d = new Date(); const ymd = localDate(d).replace(/-/g, '');
+    const ymd = localDate(firstDay(p)).replace(/-/g, '');
     const by = DAYS.filter(x => p.days.includes(x[0])).map(x => x[2]).join(',') || 'MO,TU,WE,TH,FR';
     const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
     return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Hoa Ngu Dai Loan//VI', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
-      'UID:hoa-ngu-' + C.uid() + '@hoa-ngu', 'DTSTAMP:' + stamp, `DTSTART;TZID=${p.tz}:${ymd}T${hh}${mm}00`, `DURATION:PT${p.minutes}M`, `RRULE:FREQ=WEEKLY;BYDAY=${by}`,
+      'UID:nhac-hoc@hoa-ngu-dai-loan', 'SEQUENCE:' + Math.floor(Date.now() / 60000 - 29e6), 'DTSTAMP:' + stamp, `DTSTART;TZID=${p.tz}:${ymd}T${hh}${mm}00`, `DURATION:PT${p.minutes}M`, `RRULE:FREQ=WEEKLY;BYDAY=${by}`,
       'SUMMARY:Học tiếng Hoa ' + p.minutes + ' phút (Hoa Ngữ Đài Loan)', 'DESCRIPTION:Mở trang Hoa Ngữ Đài Loan và làm các việc trong mục Hôm nay.',
       'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Đến giờ học tiếng Hoa', 'TRIGGER:-PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   }
   function gcalLink(p) {
     const [hh, mm] = (p.time || '20:00').split(':').map(Number);
-    const d = localDate().replace(/-/g, ''); const endM = hh * 60 + mm + p.minutes;
-    const t1 = `${d}T${String(hh).padStart(2, '0')}${String(mm).padStart(2, '0')}00`, t2 = `${d}T${String(Math.floor(endM / 60) % 24).padStart(2, '0')}${String(endM % 60).padStart(2, '0')}00`;
+    const d0 = firstDay(p), d = localDate(d0).replace(/-/g, ''), endM = hh * 60 + mm + p.minutes; if (endM >= 1440) d0.setDate(d0.getDate() + 1); const dEnd = localDate(d0).replace(/-/g, ''); // học qua nửa đêm: kết thúc vào hôm sau
+    const t1 = `${d}T${String(hh).padStart(2, '0')}${String(mm).padStart(2, '0')}00`, t2 = `${dEnd}T${String(Math.floor(endM / 60) % 24).padStart(2, '0')}${String(endM % 60).padStart(2, '0')}00`;
     const by = DAYS.filter(x => p.days.includes(x[0])).map(x => x[2]).join(',');
     const q = new URLSearchParams({ action: 'TEMPLATE', text: 'Học tiếng Hoa ' + p.minutes + ' phút', details: 'Mở trang Hoa Ngữ Đài Loan và làm các việc trong mục Hôm nay.', dates: t1 + '/' + t2, ctz: p.tz, recur: 'RRULE:FREQ=WEEKLY;BYDAY=' + by });
     return 'https://calendar.google.com/calendar/render?' + q.toString();
@@ -8452,7 +8467,7 @@ window.EXAM_FOCUS = {
       <section class="panel"><h2>Nhắc học trên điện thoại</h2>
         <p class="small">Cách chắc chắn nhất, ai dùng trang cũng làm được: thêm lịch học lặp lại vào ứng dụng lịch, điện thoại sẽ báo đúng giờ (${esc(p.time)}, ${DAYS.filter(x => p.days.includes(x[0])).map(x => x[1]).join(', ')}).</p>
         <div class="row gap wrap"><button class="btn primary" id="icsBtn">Tải tệp lịch (.ics) cho điện thoại</button><a class="btn" href="${esc(gcalLink(p))}" target="_blank" rel="noopener">Thêm vào Google Calendar</a></div>
-        <p class="small muted">iPhone: mở tệp .ics vừa tải rồi bấm “Thêm tất cả”. Android: mở bằng Google Lịch, hoặc dùng nút Google Calendar. Ngoài ra, khi đến giờ mà bạn chưa học, trang Tổng quan sẽ hiện lời nhắc.</p>
+        <p class="small muted">iPhone: mở tệp .ics vừa tải rồi bấm “Thêm tất cả”. Android: mở bằng Google Lịch, hoặc dùng nút Google Calendar. Khi đổi giờ học, tải lại tệp lịch để cập nhật; nếu đã thêm bằng nút Google Calendar thì xóa lịch cũ trước. Ngoài ra, khi đến giờ mà bạn chưa học, trang Tổng quan sẽ hiện lời nhắc.</p>
         <p id="icsMsg" class="small" aria-live="polite"></p></section>
       <section class="panel"><h2>Lộ trình ${b.weeks.length} tuần ${b.daysLeft !== null && b.daysLeft > 0 ? `(còn ${b.daysLeft} ngày đến kỳ thi)` : '(chưa có ngày thi: lộ trình mặc định 8 tuần)'}</h2>
         <p class="small muted">Còn ${b.lessonsLeft}/${b.lessonsAll} bài cho Band ${esc(p.target)}. ${p.minutes} phút mỗi ngày, ${p.days.length} ngày mỗi tuần. ${b.weeks.length >= 4 ? 'Tuần cuối dành để ôn tổng hợp và làm đề.' : ''} Lộ trình tự cập nhật theo tiến độ mỗi lần bạn mở trang.</p>
@@ -8489,7 +8504,7 @@ window.POWER_TERMS_TEXT = `
 順向式|shùn xiàng shì|kiểu forward|forward converter
 半橋|bàn qiáo|nửa cầu|half bridge
 全橋|quán qiáo|toàn cầu (cầu H)|full bridge
-相移全橋|xiāng yí quán qiáo|toàn cầu dịch pha|phase-shifted full bridge
+相移全橋|xiàng yí quán qiáo|toàn cầu dịch pha|phase-shifted full bridge
 雙主動橋|shuāng zhǔ dòng qiáo|cầu chủ động kép (DAB)|dual active bridge
 圖騰柱|tú téng zhù|totem-pole|totem pole
 無橋|wú qiáo|không cầu (bridgeless)|bridgeless
@@ -8820,6 +8835,35 @@ UPS|bộ lưu điện
   window.POWER_TERMS_TEXT.split('\n').forEach(l => { const p = l.split('|'); if (p.length === 4) POWER.set(p[0], { py: p[1], vi: p[2], en: p[3] }); });
   window.POWER_EN_TEXT.split('\n').forEach(l => { const p = l.split('|'); if (p.length === 2) POWER_EN.set(p[0].toLowerCase(), { w: p[0], vi: p[1] }); });
   A.powerTerm = w => POWER.get(w) || null;
+  // Thêm cách đọc và nghĩa cho từ hay nói ở lab. Để riêng, không đưa vào data-power.js: máy nghe dùng tệp đó để sửa chữ đồng âm (三相 dễ bị nhầm với 三項)
+  `三相|sān xiàng|ba pha|three-phase
+單相|dān xiàng|một pha|single-phase
+兩相|liǎng xiàng|hai pha|two-phase
+同相|tóng xiàng|cùng pha|in phase
+反相|fǎn xiàng|ngược pha, đảo pha|inverted, antiphase
+相電流|xiàng diàn liú|dòng điện pha|phase current
+相電壓|xiàng diàn yā|điện áp pha|phase voltage
+相移|xiàng yí|dịch pha|phase shift
+差模|chā mó|chế độ vi sai|differential mode
+共模|gòng mó|chế độ chung|common mode
+圈數比|quān shù bǐ|tỉ số vòng dây|turns ratio
+銅箔|tóng bó|lá đồng|copper foil
+佈線|bù xiàn|đi dây (mạch in)|routing, layout
+降載|jiàng zài|giảm tải|derating, load reduction
+溫升|wēn shēng|độ tăng nhiệt|temperature rise
+千赫|qiān hè|kHz|kilohertz
+兆赫|zhào hè|MHz|megahertz
+尖峰|jiān fēng|đỉnh nhọn, gai|spike
+跳頻|tiào pín|bỏ xung, nhảy tần|pulse skipping, frequency hopping
+繞線|rào xiàn|dây quấn; quấn dây|winding
+重畫|chóng huà|vẽ lại|to redraw
+重測|chóng cè|đo lại, thử lại|to re-test
+重做|chóng zuò|làm lại|to redo
+重跑|chóng pǎo|chạy lại|to re-run
+重設|chóng shè|đặt lại|to reset
+重焊|chóng hàn|hàn lại|to re-solder
+重繞|chóng rào|quấn lại|to rewind
+重接|chóng jiē|nối lại|to reconnect`.split('\n').forEach(l => { const p = l.split('|'); if (!POWER.has(p[0])) POWER.set(p[0], { py: p[1], vi: p[2], en: p[3], soft: p[0][0] === '重' }); });
   const enOf0 = A.enOf; A.enOf = w => (POWER.get(w) || {}).en || enOf0(w);
 
   /* ---------- Kho trên trình duyệt ---------- */
@@ -8860,10 +8904,27 @@ UPS|bộ lưu điện
   /* ---------- Tách từ theo từ điển lớn (chọn cách tách hợp lý nhất theo tần suất) ---------- */
   const EN_RE = /^[A-Za-z][A-Za-z0-9\-]*/;
   const wcache = new Map();
+  // Số viết bằng chữ Hán: 九十八 = 98, 零點五 = 0.5, 一百二十五 = 125. Không phải số thì trả về null (兩三, 千萬, 一點…)
+  const DIG = { 零: 0, 〇: 0, 一: 1, 二: 2, 兩: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 }, UNIT = { 十: 10, 百: 100, 千: 1000 }, BIG = { 萬: 1e4, 億: 1e8 };
+  const NPY = { 零: 'líng', 〇: 'líng', 一: 'yī', 二: 'èr', 兩: 'liǎng', 三: 'sān', 四: 'sì', 五: 'wǔ', 六: 'liù', 七: 'qī', 八: 'bā', 九: 'jiǔ', 十: 'shí', 百: 'bǎi', 千: 'qiān', 萬: 'wàn', 億: 'yì', 點: 'diǎn' };
+  function hanNum(w) {
+    const m = w.match(/^([零〇一二兩三四五六七八九十百千萬億]+)(?:點([零〇一二三四五六七八九]+))?$/); if (!m || w.length < 2) return null;
+    const dec = m[2] ? '.' + Array.from(m[2], c => DIG[c]).join('') : '', s = m[1];
+    if (!/[十百千萬億]/.test(s)) return s.length === 1 && dec || s.length > 3 ? Array.from(s, c => DIG[c]).join('') + dec : null; // 二零二六 đọc từng chữ số
+    let tot = 0, sec = 0, d = null, last = Infinity, big = Infinity;
+    for (const c of s) {
+      if (c in DIG) { if (d !== null && d !== 0) return null; d = DIG[c]; }
+      else if (c in UNIT) { if (d === null && (c !== '十' || sec % 100)) return null; if (UNIT[c] >= last || d === 0) return null; sec += (d === null ? 1 : d) * UNIT[c]; last = UNIT[c]; d = null; }
+      else { sec += d || 0; if (!sec || BIG[c] >= big) return null; tot += sec * BIG[c]; big = BIG[c]; sec = 0; d = null; last = Infinity; }
+    }
+    if (d && last !== Infinity && last > 10 && !/[零〇]/.test(s.slice(-2, -1))) return null; // 一百五 (= 150) nói tắt: để nguyên
+    return String(tot + sec + (d || 0)) + dec;
+  }
   function info(w) {
     if (wcache.has(w)) return wcache.get(w);
+    const num = hanNum(w); if (num !== null) { const x = { py: Array.from(w, c => NPY[c]).join(' '), vi: num.replace(/^(\d{1,3})((?:\d{3})+)(\.|$)/, (m, a, b, c) => num.length > 4 ? a + b.replace(/(\d{3})/g, ' $1') + c : m), rank: 0, num: true }; wcache.set(w, x); return x; }
     let r = null; const p = POWER.get(w), l = C.LEX.get(w), ids = D.byW.get(w);
-    if (p) r = { py: p.py, vi: p.vi, rank: 0, term: true };
+    if (p) r = { py: p.py, vi: p.vi, rank: 0, term: !p.soft, soft: p.soft };
     else if (ids) { let best = ids[0]; if (l) { const m = ids.find(i => D.twPy(i).core); if (m !== undefined) best = m; } r = { py: l ? l[0].py : D.twPy(best).py.toLowerCase(), vi: l ? l[0].vi : D.short(best), rank: D.R[ids[0]] || 1e5 }; }
     else if (l) r = { py: l[0].py, vi: l[0].vi, rank: 1e5, lexOnly: true };
     wcache.set(w, r); return r;
@@ -8876,11 +8937,11 @@ UPS|bộ lưu điện
         const s = text.slice(i, j), L = s.length, cost = new Array(L + 1).fill(1e9), from = new Array(L + 1).fill(0); cost[0] = 0;
         for (let a = 0; a < L; a++) for (let k = 1; k <= 9 && a + k <= L; k++) {
           const w = s.slice(a, a + k), f = info(w); if (!f && k > 1) continue;
-          const c = cost[a] + (!f ? 18 : f.term ? 6 : f.lexOnly ? 15 : Math.log(f.rank + 5) + 2.5);
+          const c = cost[a] + (!f ? 18 : f.term || f.soft || f.num ? 6 : f.lexOnly ? 15 : Math.log(f.rank + 5) + 2.5);
           if (c < cost[a + k]) { cost[a + k] = c; from[a + k] = a; }
         }
         const part = []; for (let e = L; e > 0; e = from[e]) part.unshift(s.slice(from[e], e));
-        part.forEach(w => { const f = info(w) || { py: '', vi: '' }; out.push({ w, py: f.py, han: true, term: !!f.term }); });
+        part.forEach(w => { const f = info(w) || { py: '', vi: '' }; out.push({ w, py: f.py, han: true, term: !!f.term, num: !!f.num }); });
         i = j; continue;
       }
       const m = text.slice(i).match(EN_RE);
@@ -8890,17 +8951,38 @@ UPS|bộ lưu điện
       }
       out.push({ w: text[i], punct: true }); i++;
     }
-    return out;
+    return inContext(out);
+  }
+  // Chữ đứng một mình có nhiều cách đọc: chọn theo từ bên cạnh
+  const AGAIN = /^(新|做|畫|測|量|跑|設|開|接|焊|繞|寫|來|算|試|驗|啟|組|裝|改|選|整|調|拉|佈|看|講|說)/;
+  function inContext(ts) {
+    ts.forEach((t, i) => {
+      if (!t.han || t.w.length > 1) return; const a = (ts[i - 1] || {}), b = (ts[i + 1] || {}), p = a.punct ? '' : a.w || '', n = b.punct ? '' : b.w || '';
+      if (t.w === '量') t.py = !/^(的|了|過|到|出|起來|完|看|測|一下|一次|一遍|好)/.test(n) && (/(的|這個|那個|個|些|總|份|大|小)$/.test(p) || /^(很|太|大|小|多|少|不夠|不足|比較|會|變)/.test(n)) ? 'liàng' : 'liáng';
+      else if (t.w === '相') t.py = 'xiàng';
+      else if (t.w === '重') t.py = AGAIN.test(n) ? 'chóng' : 'zhòng';
+      else if (t.w === '差' && /^(分|動|模)/.test(n)) t.py = 'chā';
+      else if (t.w === '數' && /^(一下|一數|看|完|到)/.test(n)) t.py = 'shǔ';
+      else if (t.w === '得' && /^(我|你|他|她|我們|你們|他們|大家|就|還|都|也|又|才|總)$/.test(p)) t.py = 'děi';
+    });
+    return ts;
   }
   const word = (t, inner) => `<span class="${t.en ? 'lat ' : ''}w${t.term ? ' r-term' : ''}" data-w="${esc(t.w)}"${t.en ? '' : ' tabindex="0"'}>${inner}</span>`;
   const zhOf = toks => toks.map(t => t.punct ? esc(t.w) : word(t, esc(t.w))).join('');
   // Dòng pinyin riêng dưới câu, viết liền theo từ như sách học; dấu câu giữ nguyên để thấy chỗ ngắt
   const DOT = { '，': ',', '。': '.', '？': '?', '！': '!', '、': ',', '；': ';', '：': ':' };
+  // Thuật ngữ dài thì tách theo từ nhỏ bên trong: gōnglǜ yīnshù jiàozhèng, không viết dính thành một chuỗi khó đọc
+  function glue(w, sy) {
+    const cs = Array.from(w); if (sy.length < 4 || sy.length !== cs.length || hanNum(w) !== null) return hanNum(w) !== null ? sy.join(' ') : sy.join('');
+    const has = (i, k) => { const x = info(cs.slice(i, i + k).join('')); return !!x; }, o = []; let i = 0;
+    while (i < cs.length) { const left = cs.length - i, k = left <= 3 && has(i, left) ? left : left >= 2 && has(i, 2) ? 2 : left >= 3 && has(i, 3) ? 3 : 1; o.push(sy.slice(i, i + k).join('')); i += k; }
+    return o.join(' ');
+  }
   function pyOf(toks) {
     const zy = A.annMode() === 'zhuyin'; let out = '';
     C.sandhi(toks.map(t => Object.assign({}, t))).forEach(t => {
       if (t.punct) { out += DOT[t.w] || esc(t.w); return; }
-      const sy = t.en ? [t.w] : C.sylls(t.py); const tx = t.en ? t.w : zy ? sy.map(x => C.sylToZhuyin(x)).join(' ') : t.py.replace(/\s+/g, '');
+      const sy = t.en ? [t.w] : C.sylls(t.py); const tx = t.en ? t.w : zy ? sy.map(x => C.sylToZhuyin(x)).join(' ') : glue(t.w, sy);
       if (tx) out += (out && !/[\s(]$/.test(out) ? ' ' : '') + `<span data-w="${esc(t.w)}">${esc(tx)}</span>`;
     });
     return out;
@@ -8929,7 +9011,7 @@ UPS|bộ lưu điện
           add(N, s, i, { parts: g.map(t => t.w) });
         } run = [];
       };
-      toks.forEach((t, q) => { if (t.punct) { if (t.w !== ' ') flush(); return; }
+      toks.forEach((t, q) => { if (t.punct || t.num) { if (t.w !== ' ') flush(); return; }
         if (/\d/.test(toks[q - 1] ? toks[q - 1].w : '') && t.en && t.w.length <= 2) { flush(); return; } // đơn vị: 65 kHz, 3 dB, 3000 W
         run.push(t);
         if (t.en) { if (t.w.length > 1) add(W, t.term ? POWER_EN.get(t.w.toLowerCase()).w : t.w, i, { en: true, term: t.term }); }
@@ -8977,7 +9059,7 @@ UPS|bộ lưu điện
     }
     const lines = [];
     if (/-->/.test(txt)) txt.split(/\n\s*\n/).forEach(b => { const m = b.match(/([\d:.,]+)\s*-->\s*([\d:.,]+)[^\n]*\n([\s\S]+)/); if (!m) return; const ls = m[3].split('\n').map(x => x.replace(/<[^>]+>/g, '').trim()).filter(Boolean); const zh = ls.filter(x => HAN.test(x)).join('，'); if (zh) lines.push({ s: toSec(m[1]), e: toSec(m[2]), zh, vi: ls.filter(x => !HAN.test(x)).join(' ') }); });
-    else txt.split(/\n|(?<=[。！？])/).map(x => x.trim()).filter(x => HAN.test(x)).forEach(zh => lines.push({ s: 0, e: 0, zh, vi: '' }));
+    else C.cut(txt).filter(x => HAN.test(x)).forEach(zh => lines.push({ s: 0, e: 0, zh, vi: '' }));
     if (!lines.length) throw new Error('Không thấy câu tiếng Hoa nào trong tệp.');
     return cleanRec({ title: name.replace(/\.[^.]+$/, ''), lines, duration: lines[lines.length - 1].e });
   }

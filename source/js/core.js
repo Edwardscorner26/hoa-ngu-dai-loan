@@ -405,7 +405,9 @@
         this.ready = true;
         if (W.App) App.onSpeechChange();
       };
-      if (synth) { pick(); synth.onvoiceschanged = pick; }
+      if (synth) { // iPhone và vài máy Android trả danh sách giọng chậm mà không báo: hỏi lại vài lần
+        pick(); synth.onvoiceschanged = pick; let n = 0; const again = setInterval(() => { if (this.voice || ++n > 12) return clearInterval(again); if (synth.getVoices().length) pick(); }, 700);
+      }
       // phương án dự phòng: giọng Claude trên claude.ai
       if (W.claude && W.claude.use) {
         W.claude.use('tts').then(t => { this.claudeTTS = t; if (this.mode === 'none' && t && Store.state.settings.claudeVoice) { this.mode = 'claude'; this.note = 'Đang dùng giọng đọc của Claude (không phải giọng bản xứ Đài Loan).'; if (W.App) App.onSpeechChange(); } }).catch(() => { });
@@ -454,9 +456,11 @@
     return pairs;
   }
   const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  // Tách đoạn thành câu, dấu câu ở lại cuối câu. Không dùng (?<=…): iPhone/iPad trước iOS 16.4 không hiểu, cả trang sẽ trắng
+  const cut = t => ((t || '').match(/[^。！？!?\n]*[。！？!?]+[」』”）]*|[^。！？!?\n]+/g) || []).map(x => x.trim()).filter(Boolean);
   const stripPunct = s => (s || '').replace(/[\s，。！？、；：「」『』（）,.!?;:"'()…—\-]/g, '');
   const uid = () => Math.random().toString(36).slice(2, 10);
 
-  W.Core = { sandhi, segmentShow, parseSyl, sylls, mark, numToMarked, toneless, tonesOf, sylToZhuyin, toZhuyin, loadLexicon, addEntry, lookup, LEX, LEX_LIST, segment, pinyinOf, esc, ruby, isHan, imeCandidates, imeConsume, typedTones, Store, SRS, Speech, mergeState, gz, gunz, b64, portable, lcs, shuffle, stripPunct, uid, DAY, day };
+  W.Core = { sandhi, segmentShow, parseSyl, sylls, mark, numToMarked, toneless, tonesOf, sylToZhuyin, toZhuyin, loadLexicon, addEntry, lookup, LEX, LEX_LIST, segment, pinyinOf, esc, ruby, isHan, imeCandidates, imeConsume, typedTones, Store, SRS, Speech, mergeState, gz, gunz, b64, portable, lcs, shuffle, cut, stripPunct, uid, DAY, day };
 })();
 

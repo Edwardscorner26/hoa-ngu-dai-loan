@@ -16,6 +16,35 @@
   window.POWER_TERMS_TEXT.split('\n').forEach(l => { const p = l.split('|'); if (p.length === 4) POWER.set(p[0], { py: p[1], vi: p[2], en: p[3] }); });
   window.POWER_EN_TEXT.split('\n').forEach(l => { const p = l.split('|'); if (p.length === 2) POWER_EN.set(p[0].toLowerCase(), { w: p[0], vi: p[1] }); });
   A.powerTerm = w => POWER.get(w) || null;
+  // Thêm cách đọc và nghĩa cho từ hay nói ở lab. Để riêng, không đưa vào data-power.js: máy nghe dùng tệp đó để sửa chữ đồng âm (三相 dễ bị nhầm với 三項)
+  `三相|sān xiàng|ba pha|three-phase
+單相|dān xiàng|một pha|single-phase
+兩相|liǎng xiàng|hai pha|two-phase
+同相|tóng xiàng|cùng pha|in phase
+反相|fǎn xiàng|ngược pha, đảo pha|inverted, antiphase
+相電流|xiàng diàn liú|dòng điện pha|phase current
+相電壓|xiàng diàn yā|điện áp pha|phase voltage
+相移|xiàng yí|dịch pha|phase shift
+差模|chā mó|chế độ vi sai|differential mode
+共模|gòng mó|chế độ chung|common mode
+圈數比|quān shù bǐ|tỉ số vòng dây|turns ratio
+銅箔|tóng bó|lá đồng|copper foil
+佈線|bù xiàn|đi dây (mạch in)|routing, layout
+降載|jiàng zài|giảm tải|derating, load reduction
+溫升|wēn shēng|độ tăng nhiệt|temperature rise
+千赫|qiān hè|kHz|kilohertz
+兆赫|zhào hè|MHz|megahertz
+尖峰|jiān fēng|đỉnh nhọn, gai|spike
+跳頻|tiào pín|bỏ xung, nhảy tần|pulse skipping, frequency hopping
+繞線|rào xiàn|dây quấn; quấn dây|winding
+重畫|chóng huà|vẽ lại|to redraw
+重測|chóng cè|đo lại, thử lại|to re-test
+重做|chóng zuò|làm lại|to redo
+重跑|chóng pǎo|chạy lại|to re-run
+重設|chóng shè|đặt lại|to reset
+重焊|chóng hàn|hàn lại|to re-solder
+重繞|chóng rào|quấn lại|to rewind
+重接|chóng jiē|nối lại|to reconnect`.split('\n').forEach(l => { const p = l.split('|'); if (!POWER.has(p[0])) POWER.set(p[0], { py: p[1], vi: p[2], en: p[3], soft: p[0][0] === '重' }); });
   const enOf0 = A.enOf; A.enOf = w => (POWER.get(w) || {}).en || enOf0(w);
 
   /* ---------- Kho trên trình duyệt ---------- */
@@ -56,10 +85,27 @@
   /* ---------- Tách từ theo từ điển lớn (chọn cách tách hợp lý nhất theo tần suất) ---------- */
   const EN_RE = /^[A-Za-z][A-Za-z0-9\-]*/;
   const wcache = new Map();
+  // Số viết bằng chữ Hán: 九十八 = 98, 零點五 = 0.5, 一百二十五 = 125. Không phải số thì trả về null (兩三, 千萬, 一點…)
+  const DIG = { 零: 0, 〇: 0, 一: 1, 二: 2, 兩: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 }, UNIT = { 十: 10, 百: 100, 千: 1000 }, BIG = { 萬: 1e4, 億: 1e8 };
+  const NPY = { 零: 'líng', 〇: 'líng', 一: 'yī', 二: 'èr', 兩: 'liǎng', 三: 'sān', 四: 'sì', 五: 'wǔ', 六: 'liù', 七: 'qī', 八: 'bā', 九: 'jiǔ', 十: 'shí', 百: 'bǎi', 千: 'qiān', 萬: 'wàn', 億: 'yì', 點: 'diǎn' };
+  function hanNum(w) {
+    const m = w.match(/^([零〇一二兩三四五六七八九十百千萬億]+)(?:點([零〇一二三四五六七八九]+))?$/); if (!m || w.length < 2) return null;
+    const dec = m[2] ? '.' + Array.from(m[2], c => DIG[c]).join('') : '', s = m[1];
+    if (!/[十百千萬億]/.test(s)) return s.length === 1 && dec || s.length > 3 ? Array.from(s, c => DIG[c]).join('') + dec : null; // 二零二六 đọc từng chữ số
+    let tot = 0, sec = 0, d = null, last = Infinity, big = Infinity;
+    for (const c of s) {
+      if (c in DIG) { if (d !== null && d !== 0) return null; d = DIG[c]; }
+      else if (c in UNIT) { if (d === null && (c !== '十' || sec % 100)) return null; if (UNIT[c] >= last || d === 0) return null; sec += (d === null ? 1 : d) * UNIT[c]; last = UNIT[c]; d = null; }
+      else { sec += d || 0; if (!sec || BIG[c] >= big) return null; tot += sec * BIG[c]; big = BIG[c]; sec = 0; d = null; last = Infinity; }
+    }
+    if (d && last !== Infinity && last > 10 && !/[零〇]/.test(s.slice(-2, -1))) return null; // 一百五 (= 150) nói tắt: để nguyên
+    return String(tot + sec + (d || 0)) + dec;
+  }
   function info(w) {
     if (wcache.has(w)) return wcache.get(w);
+    const num = hanNum(w); if (num !== null) { const x = { py: Array.from(w, c => NPY[c]).join(' '), vi: num.replace(/^(\d{1,3})((?:\d{3})+)(\.|$)/, (m, a, b, c) => num.length > 4 ? a + b.replace(/(\d{3})/g, ' $1') + c : m), rank: 0, num: true }; wcache.set(w, x); return x; }
     let r = null; const p = POWER.get(w), l = C.LEX.get(w), ids = D.byW.get(w);
-    if (p) r = { py: p.py, vi: p.vi, rank: 0, term: true };
+    if (p) r = { py: p.py, vi: p.vi, rank: 0, term: !p.soft, soft: p.soft };
     else if (ids) { let best = ids[0]; if (l) { const m = ids.find(i => D.twPy(i).core); if (m !== undefined) best = m; } r = { py: l ? l[0].py : D.twPy(best).py.toLowerCase(), vi: l ? l[0].vi : D.short(best), rank: D.R[ids[0]] || 1e5 }; }
     else if (l) r = { py: l[0].py, vi: l[0].vi, rank: 1e5, lexOnly: true };
     wcache.set(w, r); return r;
@@ -72,11 +118,11 @@
         const s = text.slice(i, j), L = s.length, cost = new Array(L + 1).fill(1e9), from = new Array(L + 1).fill(0); cost[0] = 0;
         for (let a = 0; a < L; a++) for (let k = 1; k <= 9 && a + k <= L; k++) {
           const w = s.slice(a, a + k), f = info(w); if (!f && k > 1) continue;
-          const c = cost[a] + (!f ? 18 : f.term ? 6 : f.lexOnly ? 15 : Math.log(f.rank + 5) + 2.5);
+          const c = cost[a] + (!f ? 18 : f.term || f.soft || f.num ? 6 : f.lexOnly ? 15 : Math.log(f.rank + 5) + 2.5);
           if (c < cost[a + k]) { cost[a + k] = c; from[a + k] = a; }
         }
         const part = []; for (let e = L; e > 0; e = from[e]) part.unshift(s.slice(from[e], e));
-        part.forEach(w => { const f = info(w) || { py: '', vi: '' }; out.push({ w, py: f.py, han: true, term: !!f.term }); });
+        part.forEach(w => { const f = info(w) || { py: '', vi: '' }; out.push({ w, py: f.py, han: true, term: !!f.term, num: !!f.num }); });
         i = j; continue;
       }
       const m = text.slice(i).match(EN_RE);
@@ -86,17 +132,38 @@
       }
       out.push({ w: text[i], punct: true }); i++;
     }
-    return out;
+    return inContext(out);
+  }
+  // Chữ đứng một mình có nhiều cách đọc: chọn theo từ bên cạnh
+  const AGAIN = /^(新|做|畫|測|量|跑|設|開|接|焊|繞|寫|來|算|試|驗|啟|組|裝|改|選|整|調|拉|佈|看|講|說)/;
+  function inContext(ts) {
+    ts.forEach((t, i) => {
+      if (!t.han || t.w.length > 1) return; const a = (ts[i - 1] || {}), b = (ts[i + 1] || {}), p = a.punct ? '' : a.w || '', n = b.punct ? '' : b.w || '';
+      if (t.w === '量') t.py = !/^(的|了|過|到|出|起來|完|看|測|一下|一次|一遍|好)/.test(n) && (/(的|這個|那個|個|些|總|份|大|小)$/.test(p) || /^(很|太|大|小|多|少|不夠|不足|比較|會|變)/.test(n)) ? 'liàng' : 'liáng';
+      else if (t.w === '相') t.py = 'xiàng';
+      else if (t.w === '重') t.py = AGAIN.test(n) ? 'chóng' : 'zhòng';
+      else if (t.w === '差' && /^(分|動|模)/.test(n)) t.py = 'chā';
+      else if (t.w === '數' && /^(一下|一數|看|完|到)/.test(n)) t.py = 'shǔ';
+      else if (t.w === '得' && /^(我|你|他|她|我們|你們|他們|大家|就|還|都|也|又|才|總)$/.test(p)) t.py = 'děi';
+    });
+    return ts;
   }
   const word = (t, inner) => `<span class="${t.en ? 'lat ' : ''}w${t.term ? ' r-term' : ''}" data-w="${esc(t.w)}"${t.en ? '' : ' tabindex="0"'}>${inner}</span>`;
   const zhOf = toks => toks.map(t => t.punct ? esc(t.w) : word(t, esc(t.w))).join('');
   // Dòng pinyin riêng dưới câu, viết liền theo từ như sách học; dấu câu giữ nguyên để thấy chỗ ngắt
   const DOT = { '，': ',', '。': '.', '？': '?', '！': '!', '、': ',', '；': ';', '：': ':' };
+  // Thuật ngữ dài thì tách theo từ nhỏ bên trong: gōnglǜ yīnshù jiàozhèng, không viết dính thành một chuỗi khó đọc
+  function glue(w, sy) {
+    const cs = Array.from(w); if (sy.length < 4 || sy.length !== cs.length || hanNum(w) !== null) return hanNum(w) !== null ? sy.join(' ') : sy.join('');
+    const has = (i, k) => { const x = info(cs.slice(i, i + k).join('')); return !!x; }, o = []; let i = 0;
+    while (i < cs.length) { const left = cs.length - i, k = left <= 3 && has(i, left) ? left : left >= 2 && has(i, 2) ? 2 : left >= 3 && has(i, 3) ? 3 : 1; o.push(sy.slice(i, i + k).join('')); i += k; }
+    return o.join(' ');
+  }
   function pyOf(toks) {
     const zy = A.annMode() === 'zhuyin'; let out = '';
     C.sandhi(toks.map(t => Object.assign({}, t))).forEach(t => {
       if (t.punct) { out += DOT[t.w] || esc(t.w); return; }
-      const sy = t.en ? [t.w] : C.sylls(t.py); const tx = t.en ? t.w : zy ? sy.map(x => C.sylToZhuyin(x)).join(' ') : t.py.replace(/\s+/g, '');
+      const sy = t.en ? [t.w] : C.sylls(t.py); const tx = t.en ? t.w : zy ? sy.map(x => C.sylToZhuyin(x)).join(' ') : glue(t.w, sy);
       if (tx) out += (out && !/[\s(]$/.test(out) ? ' ' : '') + `<span data-w="${esc(t.w)}">${esc(tx)}</span>`;
     });
     return out;
@@ -125,7 +192,7 @@
           add(N, s, i, { parts: g.map(t => t.w) });
         } run = [];
       };
-      toks.forEach((t, q) => { if (t.punct) { if (t.w !== ' ') flush(); return; }
+      toks.forEach((t, q) => { if (t.punct || t.num) { if (t.w !== ' ') flush(); return; }
         if (/\d/.test(toks[q - 1] ? toks[q - 1].w : '') && t.en && t.w.length <= 2) { flush(); return; } // đơn vị: 65 kHz, 3 dB, 3000 W
         run.push(t);
         if (t.en) { if (t.w.length > 1) add(W, t.term ? POWER_EN.get(t.w.toLowerCase()).w : t.w, i, { en: true, term: t.term }); }
@@ -173,7 +240,7 @@
     }
     const lines = [];
     if (/-->/.test(txt)) txt.split(/\n\s*\n/).forEach(b => { const m = b.match(/([\d:.,]+)\s*-->\s*([\d:.,]+)[^\n]*\n([\s\S]+)/); if (!m) return; const ls = m[3].split('\n').map(x => x.replace(/<[^>]+>/g, '').trim()).filter(Boolean); const zh = ls.filter(x => HAN.test(x)).join('，'); if (zh) lines.push({ s: toSec(m[1]), e: toSec(m[2]), zh, vi: ls.filter(x => !HAN.test(x)).join(' ') }); });
-    else txt.split(/\n|(?<=[。！？])/).map(x => x.trim()).filter(x => HAN.test(x)).forEach(zh => lines.push({ s: 0, e: 0, zh, vi: '' }));
+    else C.cut(txt).filter(x => HAN.test(x)).forEach(zh => lines.push({ s: 0, e: 0, zh, vi: '' }));
     if (!lines.length) throw new Error('Không thấy câu tiếng Hoa nào trong tệp.');
     return cleanRec({ title: name.replace(/\.[^.]+$/, ''), lines, duration: lines[lines.length - 1].e });
   }

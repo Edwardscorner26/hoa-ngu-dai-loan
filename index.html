@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="hn-version" content="00f18287e6">
+<meta name="hn-version" content="da59a5d55a">
 <meta name="description" content="Tự học tiếng Hoa phồn thể theo cách dùng tại Đài Loan cho người Việt: cấu trúc trước, luyện sau, hướng tới TOCFL.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -425,7 +425,7 @@ details summary { cursor: pointer; }
 .wp-msg { margin: 0; min-height: 1.5em; text-align: center; font-size: .92rem; color: var(--muted); } .wp-msg.ok { color: var(--accent); font-weight: 600; } .wp-msg.bad { color: var(--seal); font-weight: 600; }
 .wp-opts { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: center; } .wp-opts select { width: auto; min-height: 36px; }
 .segc { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; } .segc button { font: inherit; font-size: .84rem; min-height: 38px; padding: 5px 13px; border: 0; background: var(--surface); color: var(--ink); cursor: pointer; } .segc button.on { background: var(--accent); color: var(--accent-ink); }
-.vw { display: grid; gap: 12px; margin-top: 12px; } .vw-q { text-align: center; } .vw-q p { margin: 2px 0; } .vw-w { font-family: var(--f-zh); font-size: 2.1rem; line-height: 1.3; } .vw-w span { color: var(--muted); padding: 0 3px; border-bottom: 3px solid transparent; } .vw-w span.on { color: var(--ink); border-color: var(--accent); } .vw-vi { font-weight: 600; } .v-prev { font-family: var(--f-zh); font-size: 1.3rem; }
+.vw { display: grid; gap: 12px; margin-top: 12px; } .vw-q { text-align: center; } .vw-q p { margin: 7px 0; } .vw-w { font-family: var(--f-zh); font-size: 2.1rem; line-height: 1.3; } .vw-w span { color: var(--muted); padding: 0 3px; border-bottom: 3px solid transparent; } .vw-w span.on { color: var(--ink); border-color: var(--accent); } .vw-vi { font-weight: 600; } .v-prev { font-family: var(--f-zh); font-size: 1.3rem; }
 @media (min-width: 820px), (orientation: landscape) and (max-height: 520px) { .vw { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; } }
 .wp-box, #hwBox { scroll-margin: 62px 0 0; } .hw, .wp { overflow-anchor: none; } .dsearch.flow { position: static; } /* đang viết tay: thanh tìm kiếm không đè lên bảng viết */
 @media (min-width: 641px) { .hw-cands { min-height: 168px; } }
@@ -6728,7 +6728,7 @@ window.findRadical = (r, decomp) => {
      box: phần tử chứa; size: cạnh của hệ tọa độ trả về. Mực được vẽ ngay khi tay chạm, vẽ nối tiếp chứ không vẽ lại cả hình. */
   A.ink = (box, { size, width, color, onStart, onStroke, onResize }) => {
     const cv = document.createElement('canvas'); cv.className = 'ink'; box.appendChild(cv);
-    const ctx = cv.getContext('2d', { desynchronized: true }) || cv.getContext('2d');
+    const ctx = cv.getContext('2d'); // không dùng desynchronized: trên một số card màn hình lớp mực trong suốt bị vẽ thành đen đặc, che hết chữ mẫu
     let k = 1, cur = null, id = null, penAt = 0, rect = null;
     function fit() {
       const w = box.clientWidth; if (!w) return; const r = Math.min(3, window.devicePixelRatio || 1), px = Math.round(w * r);
@@ -6769,7 +6769,7 @@ window.findRadical = (r, decomp) => {
   };
 
   // màn hình thấp: cuộn để cả ô viết nằm gọn trong phần nhìn thấy (vì chạm vào ô là viết chứ không cuộn)
-  A.showPad = el => { if (!el) return; const t = $('.tabs'), r = el.getBoundingClientRect(); if (r.bottom > innerHeight - (t ? t.offsetHeight : 0)) el.scrollIntoView({ block: 'start' }); };
+  A.showPad = el => { if (!el) return; const t = $('.tabs'), h = $('.topbar'), r = el.getBoundingClientRect(); if (r.bottom > innerHeight - (t ? t.offsetHeight : 0) || r.top < (h ? h.offsetHeight : 0)) el.scrollIntoView({ block: 'start' }); };
 
   /* ---------- Chấm một nét ---------- hệ tọa độ của dữ liệu nét: 1024 đơn vị, trục y hướng lên */
   function sample(p, n) {
@@ -6826,8 +6826,10 @@ window.findRadical = (r, decomp) => {
     const box = $('.wp-box', host), base = $('.wp-base', host), bx = base.getContext('2d'), msg = $('.wp-msg', host);
     let d = null, paths = [], i = 0, miss = 0, total = 0, drift = null, done = false, seen = false, anim = 0, ghost = null, frag = null, last = null, gone = false, colors = {}, flash = null;
     const PAD = 40, SZ = 1024 + PAD * 2; // tọa độ mặt giấy: x = X + PAD, y = 900 - Y + PAD
-    const theme = () => { const css = getComputedStyle(box); ['ink', 'line', 'accent', 'seal'].forEach(n => { colors[n] = css.getPropertyValue('--' + n).trim() || '#555'; }); };
+    const theme = () => { const css = getComputedStyle(box); ['ink', 'accent', 'seal'].forEach(n => { colors[n] = css.getPropertyValue('--' + n).trim() || '#555'; }); };
     theme();
+    const dark = matchMedia('(prefers-color-scheme: dark)'), re = () => { if (gone || !box.isConnected) { dark.removeEventListener('change', re); return; } theme(); draw(); };
+    if (dark.addEventListener) dark.addEventListener('change', re); base.addEventListener('contextrestored', re); // đổi nền sáng/tối, hoặc card màn hình vừa khởi động lại: vẽ lại
     const live = A.ink(box, { size: SZ, width: 46, color: () => colors.accent, onStart: () => { if (onStart) onStart(); stopAnim(); if (done) reset(); }, onStroke: s => stroke(s.map(p => [p[0] - PAD, 900 + PAD - p[1]])), onResize: px => { if (base.width !== px) base.width = base.height = px; draw(); } });
     const say = (t, c) => { msg.textContent = t; msg.className = 'wp-msg' + (c ? ' ' + c : ''); };
     function view1() { const k = base.width / SZ; bx.setTransform(k, 0, 0, -k, PAD * k, (900 + PAD) * k); }
@@ -6836,7 +6838,10 @@ window.findRadical = (r, decomp) => {
     }
     function draw(o) {
       if (!base.width) return; bx.setTransform(1, 0, 0, 1, 0, 0); bx.clearRect(0, 0, base.width, base.height); if (!d) return; view1(); o = o || {};
-      if (pref.guide || o.all !== undefined) { bx.fillStyle = colors.line; paths.forEach((p, j) => { if (o.all !== undefined || j >= i) bx.fill(p); }); }
+      if (pref.guide || o.all !== undefined) { // chữ mẫu mờ; nét đang cần viết được tô màu để biết viết nét nào
+        bx.fillStyle = colors.ink; bx.globalAlpha = .24; paths.forEach((p, j) => { if (o.all !== undefined || j > i || (j === i && (pref.lv === 'ky' || o.hint !== undefined))) bx.fill(p); });
+        if (o.all === undefined && o.hint === undefined && pref.lv !== 'ky' && i < paths.length) { bx.fillStyle = colors.seal; bx.globalAlpha = .4; bx.fill(paths[i]); } bx.globalAlpha = 1;
+      }
       if (o.all !== undefined) { bx.fillStyle = colors.ink; for (let j = 0; j < o.all; j++) bx.fill(paths[j]); if (o.all < paths.length) part(o.all, o.f, colors.accent); return; }
       paths.forEach((p, j) => { if (j < i) { bx.fillStyle = flash && j >= flash.from ? colors.accent : colors.ink; bx.fill(p); } });
       if (o.hint !== undefined && i < paths.length) part(i, o.hint, colors.seal);
@@ -6884,7 +6889,7 @@ window.findRadical = (r, decomp) => {
       if (r.ok) { const k = i; accept(r, r.why === 'nguoc' ? 'Được, nhưng nét này viết theo chiều ngược lại.' : ''); last = { U, t: now, i, k, ratio: r.ratio }; return; }
       miss++; total++; frag = { U, t: now }; last = null; ghost = U; live.clear(); draw();
       clearTimeout(gt); gt = setTimeout(() => { ghost = null; if (still() && !anim) draw(); }, 550);
-      if (miss >= 4 && pref.lv === 'de') { accept({ n: 1 }, 'Mình viết giúp nét này rồi. Bạn viết tiếp nét sau nhé.'); return; } // không để kẹt ở một nét
+      if (miss >= ({ de: 4, vua: 6 }[pref.lv] || 99)) { accept({ n: 1 }, 'Mình viết giúp nét này rồi. Bạn viết tiếp nét sau nhé.'); return; } // không để kẹt ở một nét
       say(r.why === 'thutu' ? `Đó là nét thứ ${r.at + 1}. Giờ cần nét thứ ${i + 1}.` : WHY[r.why], 'bad');
       if (miss >= 2) hint(true);
     }
@@ -6892,7 +6897,7 @@ window.findRadical = (r, decomp) => {
     paintOpts();
     $('.wp', host).addEventListener('click', ev => {
       const g = ev.target.closest('[data-wg]'); if (g) { pref.guide = g.dataset.wg === '1'; keepPref(); paintOpts(); reset(); return; }
-      const b = ev.target.closest('[data-wp]'); if (!b || !d) return;
+      const b = ev.target.closest('[data-wp]'); if (!b || !d) return; A.showPad(box);
       if (b.dataset.wp === 'anim') play(); if (b.dataset.wp === 'loop') play(true); if (b.dataset.wp === 'again') reset();
       if (b.dataset.wp === 'hint') { if (done) reset(); hint(); }
     });

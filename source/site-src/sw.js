@@ -13,7 +13,7 @@ self.addEventListener('install', e => {
     await self.skipWaiting();
   })());
 });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('hn-core-') && k !== CORE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('hn-core-') && k !== CORE).map(k => caches.delete(k)))).then(() => caches.open(DATA)).then(c => c.delete('data/en.txt')).then(() => self.clients.claim())); }); // en.txt: tệp cũ, đã thay bằng en-2.txt
 const keep = (req, opts) => caches.open(DATA).then(c => c.match(req).then(hit => hit || fetch(req).then(r => { if (r.ok || (opts && r.type === 'opaque')) c.put(req, r.clone()); return r; })));
 async function share(req) {
   try {

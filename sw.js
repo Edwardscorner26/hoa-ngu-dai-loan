@@ -1,5 +1,5 @@
 /* Bộ nhớ đệm ngoại tuyến cho bản web riêng: mở trang từ máy ngay lập tức, bản mới tải ngầm; dữ liệu từ điển lưu lại sau lần tải đầu */
-const VERSION = '4753000c23';
+const VERSION = 'dd9a651537';
 const CORE = 'hn-core-' + VERSION, DATA = 'hn-data-v1', SHARE = 'hn-chia-se';
 const PRECACHE = ['manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
@@ -13,7 +13,7 @@ self.addEventListener('install', e => {
     await self.skipWaiting();
   })());
 });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('hn-core-') && k !== CORE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('hn-core-') && k !== CORE).map(k => caches.delete(k)))).then(() => caches.open(DATA)).then(c => c.delete('data/en.txt')).then(() => self.clients.claim())); }); // en.txt: tệp cũ, đã thay bằng en-2.txt
 const keep = (req, opts) => caches.open(DATA).then(c => c.match(req).then(hit => hit || fetch(req).then(r => { if (r.ok || (opts && r.type === 'opaque')) c.put(req, r.clone()); return r; })));
 async function share(req) {
   try {

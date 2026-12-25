@@ -85,21 +85,21 @@
   const N = 8;
   A.routes['noi-x'] = id => {
     const all = sentences(id); if (!all.length) return A.go('noi'); A.setLast('noi-' + id, 'Luyện nói: ' + nameOf(id));
-    const isDoi = id.startsWith('doi-'), model = zh => isDoi ? A.clip.play(A.clip.key('y', zh), zh, { real: true }) : C.Speech.speak(zh); if (isDoi) A.clip.load(id.slice(4));
-    const pick = new Set(C.shuffle(all.map((x, i) => i)).slice(0, N)), L = all.filter((x, i) => pick.has(i)), marks = []; let i = 0, url = '', busy = false, player = null, ai = false; try { ai = !!SR() && C.local.get('hn-noi-may') === '1'; } catch (e) { /* bỏ qua */ }
+    const isDoi = id.startsWith('doi-'), role = isDoi ? 'y' : 'v:y', taped = isDoi || all.every(x => A.tape('y', x[0])), model = zh => taped ? A.clip.play(A.clip.key(role, zh), zh, { real: isDoi }) : C.Speech.speak(zh); A.clip.load(isDoi ? id.slice(4) : id.startsWith('trip-') ? 'tr-' + id.slice(5) : id);
+    const pick = new Set(C.shuffle(all.map((x, i) => i)).slice(0, N)), L = all.filter((x, i) => pick.has(i)), marks = []; let i = 0, url = '', busy = false, ai = false; try { ai = !!SR() && C.local.get('hn-noi-may') === '1'; } catch (e) { /* bỏ qua */ }
     view().innerHTML = `<div class="lesson-head"><a class="back" href="#noi">${icon('back')} Luyện nói</a><div><b>${esc(nameOf(id))}</b></div></div><section class="step bs noi-s" id="spk"></section>${SR() ? `<details class="small muted spk-ai"><summary>Chấm bằng máy: <b id="spS">${ai ? 'đang bật' : 'đang tắt'}</b></summary><label class="check"><input type="checkbox" id="spM" ${ai ? 'checked' : ''}> Để trình duyệt nghe và chỉ ra chữ nào chưa rõ</label><p>Miễn phí, cần mạng. Khi bật, trình duyệt gửi tiếng bạn nói tới máy chủ của hãng làm ra nó (Chrome: Google, Safari: Apple) để đổi thành chữ. Khi tắt, giọng của bạn không rời khỏi máy.</p></details>` : ''}`;
-    const box = $('#spk'), hx = h => { const e = $('.hx', box); if (e) { e.innerHTML = h; A.reveal(e); } }, drop = () => { if (player) player.pause(); if (url) URL.revokeObjectURL(url); url = ''; };
+    const box = $('#spk'), hx = h => { const e = $('.hx', box); if (e) { e.innerHTML = h; A.reveal(e); } }, drop = () => { if (url) { A.clip.halt(); URL.revokeObjectURL(url); } url = ''; };
     const mic = $('#spM'); if (mic) mic.onchange = () => { ai = mic.checked; C.local.set('hn-noi-may', ai ? '1' : ''); $('#spS').textContent = ai ? 'đang bật' : 'đang tắt'; draw(); };
-    const play = () => new Promise(res => { if (!url) return res(); C.Speech.stop(); player = new Audio(url); player.onended = player.onerror = () => res(); player.play().catch(() => res()); });
+    const play = () => url ? A.clip.url(url) : Promise.resolve();
     const rate = () => `<p class="ask center-t">Nghe giống chưa?</p><div class="picks f3">${[['😢', 'Chưa giống'], ['😌', 'Gần giống'], ['😄', 'Giống rồi']].map((f, n) => `<button type="button" class="pk" data-r="${n}">${A.picHTML(f[0])}<b>${f[1]}</b></button>`).join('')}</div>`;
     const meter = v => { if (!box.isConnected) return false; const m = $('.spk-m i', box); if (m) m.style.transform = `scaleX(${Math.max(.04, v)})`; };
     const state = on => { busy = on; const b = $('#spR', box); if (b) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); $('span', b).textContent = on ? 'Đang nghe… bấm để dừng' : 'Bấm rồi nói'; } const m = $('.spk-m', box); if (m) m.hidden = !on; };
     function draw() {
       quit(); drop(); const [zh, vi] = L[i]; busy = false;
       box.innerHTML = `<div class="q-top"><p class="ask">Câu ${i + 1}/${L.length}</p><span class="dots">${L.map((x, n) => `<i class="${n < marks.length ? ['no', 'mid', 'ok'][marks[n]] : n === i ? 'cur' : ''}"></i>`).join('')}</span></div>
-        <div class="spk-z">${A.zh(zh, { gloss: true, big: true })}${A.tr(vi)}</div><div class="row gap wrap center">${isDoi ? A.sayClip('y', zh, 'Nghe mẫu', { real: 1 }) + ' ' + A.sayClip('y', zh, 'Chậm', { slow: 1 }) : A.say(zh, 'Nghe mẫu') + ' ' + A.saySlow(zh)}</div>
+        <div class="spk-z">${A.zh(zh, { gloss: true, big: true })}${A.tr(vi)}</div><div class="row gap wrap center">${taped ? A.sayClip(role, zh, 'Nghe mẫu', isDoi ? { real: 1 } : {}) + ' ' + A.sayClip(role, zh, 'Chậm', { slow: 1 }) : A.say(zh, 'Nghe mẫu') + ' ' + A.saySlow(zh)}</div>
         <div class="spk-c">${canRec() || ai ? `<button type="button" class="rec-b" id="spR" aria-pressed="false">${icon('mic')}<span>Bấm rồi nói</span></button><div class="spk-m" hidden><i></i></div>` : ''}</div><div class="hx" aria-live="polite">${canRec() || ai ? '' : rate()}</div><div class="stg-x"><button type="button" class="btn ghost" id="spN">Bỏ qua câu này</button></div>`;
-      A.enter([$('.spk-z', box)], i ? 1 : 0); if (isDoi || C.Speech.available()) setTimeout(() => { if (box.isConnected && L[i] && L[i][0] === zh && !busy) model(zh); }, 300);
+      A.enter([$('.spk-z', box)], i ? 1 : 0); if (taped || C.Speech.available()) setTimeout(() => { if (box.isConnected && L[i] && L[i][0] === zh && !busy) model(zh); }, 300);
     }
     async function talk() {
       if (busy) { if (live) live(); return; } hx(''); state(true); const at = i, [zh] = L[i];

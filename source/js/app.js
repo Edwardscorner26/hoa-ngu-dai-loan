@@ -832,7 +832,8 @@
         <div class="stats"><div class="stat"><b>${okFirst}<small>/${ids.length}</small></b><span>Đúng ngay lần đầu</span></div>${l.structures.map(id => `<div class="stat"><b>${App.mastery(id)}%</b><span lang="zh-Hant-TW">${esc(G(id).zh)}</span></div>`).join('')}</div>
         ${Object.keys(cats).length ? `<h4>Lỗi trong bài này</h4><div class="chips">${Object.entries(cats).map(([c, n]) => `<span class="cat cat-${c}">${Gr.CAT[c]}: ${n}</span>`).join('')}</div><p class="muted small">Các câu sai đã được lưu vào Sổ lỗi và sẽ xuất hiện trong buổi ôn tập.</p>` : '<p>Bạn không mắc lỗi nào ở lần làm đầu tiên. Rất tốt!</p>'}
         ${App.askHow(l, p)}
-        <div class="row gap wrap">${errs.length ? `<a class="btn primary" href="#review">Ôn lại lỗi của bài (${errs.length})</a>` : ''}${nxt ? `<a class="btn ${errs.length ? '' : 'primary'}" href="#lesson-${nxt.id}">Bài tiếp theo: ${esc(nxt.title)}</a>` : ''}<a class="btn" href="#noi-lesson-${l.id}">${icon('mic')} Luyện nói câu của bài</a><a class="btn ghost" href="#path">Về lộ trình</a></div>`;
+        <div class="row gap wrap">${errs.length ? `<a class="btn primary" href="#review">Ôn lại lỗi của bài (${errs.length})</a>` : ''}${nxt ? `<a class="btn ${errs.length ? '' : 'primary'}" href="#lesson-${nxt.id}">Bài tiếp theo: ${esc(nxt.title)}</a>` : ''}<a class="btn" href="#noi-lesson-${l.id}">${icon('mic')} Luyện nói câu của bài</a><a class="btn ghost" href="#path">Về lộ trình</a></div>
+        ${App.doiAfter ? App.doiAfter(l.id) : ''}`;
       if (fresh) { App.party(); App.checkStamps(1200); }
     }
   };

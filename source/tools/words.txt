@@ -4,11 +4,11 @@
 他|tā
 她|tā
 它|tā
-我們|wǒ mén
-你們|nǐ mén
-他們|tā mén
-她們|tā mén
-們|mén
+我們|wǒ men
+你們|nǐ men
+他們|tā men
+她們|tā men
+們|men
 是|shì
 不|bù
 不是|bú shì
@@ -293,7 +293,7 @@
 安靜|ān jìng
 特別|tè bié
 有名|yǒu míng
-有意思|yǒu yì sī
+有意思|yǒu yì si
 重要|zhòng yào
 容易|róng yì
 難|nán
@@ -514,6 +514,7 @@
 原物料|yuán wù liào
 上漲|shàng zhǎng
 調整|tiáo zhěng
+調職|diào zhí
 本公司|běn gōng sī
 貴公司|guì gōng sī
 麻煩|má fán
@@ -715,7 +716,7 @@
 用電量|yòng diàn liàng
 電網|diàn wǎng
 調度|diào dù
-儲能系統|chǔ néng xì tǒng
+儲能系統|chú néng xì tǒng
 電網支援|diàn wǎng zhī yuán
 屋頂型|wū dǐng xíng
 降壓|jiàng yā
@@ -1154,7 +1155,6 @@ N通道|N tōng dào
 旁|páng
 邊|biān
 量|liàng
-量|liáng
 測|cè
 前|qián
 容|róng
@@ -1182,7 +1182,6 @@ N通道|N tōng dào
 遲|chí
 病|bìng
 假|jiǎ
-假|jià
 加|jiā
 班|bān
 零|líng
@@ -1234,7 +1233,6 @@ N通道|N tōng dào
 安|ān
 靜|jìng
 地|dì
-地|de
 科|kē
 技|jì
 發|fā
@@ -1254,7 +1252,6 @@ N通道|N tōng dào
 於|yú
 供|gōng
 應|yīng
-應|yìng
 商|shāng
 此|cǐ
 無|wú
@@ -1281,7 +1278,6 @@ N通道|N tōng dào
 係|xì
 自|zì
 調|tiáo
-調|diào
 整|zhěng
 滿|mǎn
 載|zài
@@ -1292,7 +1288,6 @@ N通道|N tōng dào
 分|fēn
 之|zhī
 重|zhòng
-重|chóng
 希|xī
 望|wàng
 降|jiàng
@@ -1309,7 +1304,6 @@ N通道|N tōng dào
 慮|lǜ
 距|jù
 便|biàn
-便|pián
 易|yì
 讓|ràng
 感|gǎn
@@ -1339,7 +1333,6 @@ N通道|N tōng dào
 己|jǐ
 睡|shuì
 覺|jué
-覺|jiào
 備|bèi
 現|xiàn
 維|wéi
@@ -1395,7 +1388,6 @@ N通道|N tōng dào
 誤|wù
 判|pàn
 校|xiào
-校|jiào
 正|zhèng
 輕|qīng
 宜|yí
@@ -1433,7 +1425,6 @@ N通道|N tōng dào
 干|gān
 擾|rǎo
 相|xiāng
-相|xiàng
 故|gù
 障|zhàng
 緣|yuán
@@ -1568,7 +1559,7 @@ N通道|N tōng dào
 內|nèi
 力|lì
 指|zhǐ
-儲|chǔ
+儲|chú
 系|xì
 援|yuán
 例|lì
@@ -1627,7 +1618,6 @@ N通道|N tōng dào
 駕|jià
 馭|yù
 處|chù
-處|chǔ
 處理|chǔ lǐ
 繁|fán
 瑣|suǒ
@@ -1646,7 +1636,6 @@ N通道|N tōng dào
 夾|jiá
 側|cè
 差|chà
-差|chā
 檢|jiǎn
 查|chá
 碰|pèng
@@ -1691,11 +1680,6 @@ N通道|N tōng dào
 訝|yà
 答|dá
 競|jìng
-長|zhǎng
-了|liǎo
-得|dé
-為|wèi
-還|huán
 缺少|quē shǎo
 不少|bù shǎo
 量一次|liáng yí cì
@@ -2218,6 +2202,554 @@ N通道|N tōng dào
 募|mù
 招募|zhāo mù
 移|yí
+咦|yí
+你好|nǐ hǎo
+淡水|dàn shuǐ
+喔|ō
+哈哈|hā hā
+加值|jiā zhí
+月台|yuè tái
+請問|qǐng wèn
+不可以|bù kě yǐ
+指標|zhǐ biāo
+魚丸湯|yú wán tāng
+湯|tāng
+冬粉|dōng fěn
+碗|wǎn
+肚子|dù zi
+耶|ye
+辣|là
+加辣|jiā là
+大辣|dà là
+嘴巴|zuǐ bā
+噴火|pēn huǒ
+夕陽|xì yáng
+拍照|pāi zhào
+拍|pāi
+笑|xiào
+笑一個|xiào yí ge
+內用|nèi yòng
+外帶|wài dài
+一共|yí gòng
+豆腐|dòu fǔ
+阿給|ā gěi
+哎呀|āi yā
+阿嬤|ā mà
+阿伯|ā bó
+阿熊|ā xióng
+小美|xiǎo měi
+燙|tàng
+壺|hú
+呵呵|hē hē
+啦|la
+多少錢|duō shǎo qián
+顏色|yán sè
+紅色|hóng sè
+黃色|huáng sè
+黑色|hēi sè
+賺大錢|zhuàn dà qián
+賺|zhuàn
+祝|zhù
+身體|shēn tǐ
+好巧|hǎo qiǎo
+天燈|tiān dēng
+願望|yuàn wàng
+平安|píng ān
+成真|chéng zhēn
+全家|quán jiā
+放手|fàng shǒu
+密碼|mì mǎ
+帥|shuài
+呃|è
+訂房|dìng fáng
+護照|hù zhào
+馬上|mǎ shàng
+哇|wā
+風景|fēng jǐng
+做夢|zuò mèng
+餓|è
+熱氣球|rè qì qiú
+小心|xiǎo xīn
+好玩|hǎo wán
+船|chuán
+坐船|zuò chuán
+船長|chuán zhǎng
+船上|chuán shàng
+游泳|yóu yǒng
+湖|hú
+湖裡|hú lǐ
+塔|tǎ
+慈恩塔|cí ēn tǎ
+辛苦|xīn kǔ
+恭喜|gōng xǐ
+恭喜發財|gōng xǐ fā cái
+日出|rì chū
+來回票|lái huí piào
+單程票|dān chéng piào
+推薦|tuī jiàn
+新鮮|xīn xiān
+牛肉湯|niú ròu tāng
+糖|táng
+全糖|quán táng
+半糖|bàn táng
+微糖|wéi táng
+去冰|qù bīng
+少冰|shǎo bīng
+牙齒|yá chǐ
+欸|èi
+買單|mǎi dān
+付錢|fù qián
+糟糕|zāo gāo
+熊|xióng
+撿到|jiǎn dào
+不見了|bú jiàn le
+剛剛|gāng gāng
+警察|jǐng chá
+打電話|dǎ diàn huà
+曬傷|shài shāng
+曬太陽|shài tài yáng
+皮膚|pí fū
+過敏|guò mǐn
+擦|cā
+不舒服|bù shū fú
+厲害|lì hài
+煙火|yān huǒ
+親切|qīn qiè
+聯絡|lián luò
+店員|diàn yuán
+九份|jiǔ fèn
+平溪|píng xī
+台東|tái dōng
+日月潭|rì yuè tán
+阿里山|ā lǐ shān
+澎湖|péng hú
+快樂|kuài lè
+生日快樂|shēng rì kuài lè
+碼頭|mǎ tóu
+山上種的|shān shàng zhòng de
+躺|tǎng
+田|tián
+飽|bǎo
+兔|tù
+兔子|tù zi
+肚|dù
+古|gǔ
+魚|yú
+木|mù
+椅|yǐ
+椅子|yǐ zi
+煮|zhǔ
+黑|hēi
+食|shí
+餅|bǐng
+草|cǎo
+樹|shù
+英文|yīng wén
+救命|jiù mìng
+統一發票|tǒng yī fā piào
+乖乖|guāi guāi
+送鐘|sòng zhōng
+民國|mín guó
+小費|xiǎo fèi
+玉山|yù shān
+台灣黑熊|tái wān hēi xióng
+兩段式左轉|liǎng duàn shì zuǒ zhuǎn
+擲筊|zhí jiǎo
+颱風假|tái fēng jià
+博愛座|bó ài zuò
+鬼月|guǐ yuè
+紅包|hóng bāo
+溫泉|wēn quán
+注音|zhù yīn
+繁體字|fán tǐ zì
+吃飽|chī bǎo
+鹹酥雞|xián sū jī
+半導體|bàn dǎo tǐ
+插座|chā zuò
+環島|huán dǎo
+飲水機|yǐn shuǐ jī
+端午節|duān wǔ jié
+粽子|zòng zi
+加油|jiā yóu
+死|sǐ
+鹿|lù
+野|yě
+鹿野|lù yě
+潭|tán
+診所|zhěn suǒ
+觀察|guān chá
+毛|máo
+葉子|yè zi
+喂|wéi
+聲音|shēng yīn
+火鍋|huǒ guō
+歌|gē
+唱|chàng
+唱歌|chàng gē
+跳舞|tiào wǔ
+嗯|ēn
+吹|chuī
+吹走|chuī zǒu
+呼|hū
+冰箱|bīng xiāng
+蛋糕|dàn gāo
+胖|pàng
+藉口|jiè kǒu
+妹妹|mèi mei
+有空|yǒu kòng
+禮拜|lǐ bài
+高雄|gāo xióng
+畢業|bì yè
+鑰匙|yào shi
+紅茶|hóng chá
+這裡|zhè lǐ
+幾點|jǐ diǎn
+生日|shēng rì
+正在|zhèng zài
+看書|kàn shū
+看電視|kàn diàn shì
+等一下|děng yí xià
+客廳|kè tīng
+外面|wài miàn
+好不好|hǎo bù hǎo
+要不要|yào bú yào
+晚餐|wǎn cān
+下次|xià cì
+有事|yǒu shì
+一樣|yí yàng
+多久|duō jiǔ
+走路|zǒu lù
+大概|dà gài
+快要|kuài yào
+就要|jiù yào
+來不及|lái bù jí
+回家|huí jiā
+快一點|kuài yì diǎn
+聊天|liáo tiān
+聽不懂|tīng bù dǒng
+找不到|zhǎo bú dào
+看到|kàn dào
+買到|mǎi dào
+功課|gōng kè
+準備好|zhǔn bèi hǎo
+再說一次|zài shuō yí cì
+的話|de huà
+早點|zǎo diǎn
+桌子|zhuō zi
+茶葉蛋|chá yè dàn
+茶葉|chá yè
+牠|tā
+兇|xiōng
+咳嗽|ké sòu
+咳|ké
+搭乘|dā chéng
+左營|zuǒ yíng
+嘉義|jiā yì
+開往|kāi wǎng
+車廂|chē xiāng
+自由座|zì yóu zuò
+小聲|xiǎo shēng
+剩下|shèng xià
+保留|bǎo liú
+壽星|shòu xīng
+誠懇|chéng kěn
+撞到|zhuàng dào
+檸檬|níng méng
+檸檬綠茶|níng méng lǜ chá
+號碼|hào mǎ
+電話號碼|diàn huà hào mǎ
+空|kōng
+阿蘭|ā lán
+阿俊|ā jùn
+軟|ruǎn
+強|qiáng
+傍晚|bàng wǎn
+貝多芬|bèi duō fēn
+給愛麗絲|gěi ài lì sī
+冰淇淋|bīng qí lín
+巷口|xiàng kǒu
+乾淨|gān jìng
+城市|chéng shì
+親手|qīn shǒu
+家庭|jiā tíng
+有趣|yǒu qù
+推行|tuī xíng
+資源回收|zī yuán huí shōu
+倒垃圾|dào lè sè
+居民|jū mín
+街道|jiē dào
+分類|fēn lèi
+處理費|chǔ lǐ fèi
+專用|zhuān yòng
+落地|luò dì
+蛋餅|dàn bǐng
+慢走|màn zǒu
+水費|shuǐ fèi
+客滿|kè mǎn
+位子|wèi zi
+分開|fēn kāi
+老地方|lǎo dì fāng
+火鍋店|huǒ guō diàn
+借過|jiè guò
+服務生|fú wù shēng
+引起|yǐn qǐ
+損失|sǔn shī
+字面|zì miàn
+例子|lì zi
+來賓|lái bīn
+老闆娘|lǎo bǎn niáng
+司機|sī jī
+病人|bìng rén
+房東|fáng dōng
+廣播|guǎng bò
+甜度|tián dù
+無糖|wú táng
+冰塊|bīng kuài
+買一送一|mǎi yī sòng yī
+大杯|dà bēi
+中杯|zhōng bēi
+停車|tíng chē
+證件|zhèng jiàn
+退回去|tuì huí qù
+賣家|mài jiā
+數字|shù zì
+北部|běi bù
+中部|zhōng bù
+南部|nán bù
+整天|zhěng tiān
+適合|shì hé
+布丁|bù dīng
+小菜|xiǎo cài
+中山店|zhōng shān diàn
+全友|quán yǒu
+睡不好|shuì bù hǎo
+溫水|wēn shuǐ
+路邊|lù biān
+意思|yì si
+不好意思|bù hǎo yì si
+它們|tā men
+牠們|tā men
+咱們|zán men
+人們|rén men
+杯子|bēi zi
+袋子|dài zi
+盤子|pán zi
+瓶子|píng zi
+箱子|xiāng zi
+褲子|kù zi
+裙子|qún zi
+帽子|mào zi
+房子|fáng zi
+車子|chē zi
+孩子|hái zi
+兒子|ér zi
+鼻子|bí zi
+筷子|kuài zi
+本子|běn zi
+句子|jù zi
+日子|rì zi
+樣子|yàng zi
+影子|yǐng zi
+院子|yuàn zi
+鏡子|jìng zi
+被子|bèi zi
+窗子|chuāng zi
+包子|bāo zi
+餃子|jiǎo zi
+橘子|jú zi
+猴子|hóu zi
+獅子|shī zi
+萬一|wàn yī
+優先席|yōu xiān xí
+統編|tǒng biān
+統一編號|tǒng yī biān hào
+唸|niàn
+椰果|yé guǒ
+號碼牌|hào mǎ pái
+叫號|jiào hào
+蘿蔔糕|luó bo gāo
+蘿蔔|luó bo
+辣椒醬|là jiāo jiàng
+辣椒|là jiāo
+醬|jiàng
+一會兒|yī huǐ er
+稍等|shāo děng
+結帳|jié zhàng
+櫃檯|guì tái
+畫單|huà dān
+畫記|huà jì
+乾|gān
+細麵|xì miàn
+寬麵|kuān miàn
+寬|kuān
+細|xì
+看診|kàn zhěn
+初診|chū zhěn
+初診單|chū zhěn dān
+初診資料表|chū zhěn zī liào biǎo
+填|tián
+填寫|tián xiě
+喉嚨|hóu lóng
+喉嚨痛|hóu lóng tòng
+肚子痛|dù zi tòng
+地址|dì zhǐ
+高架|gāo jià
+高架道路|gāo jià dào lù
+平面|píng miàn
+繞|rào
+宅配|zhái pèi
+宅配來電|zhái pèi lái diàn
+領取|lǐng qǔ
+掰掰|bāi bāi
+焊|hàn
+怪怪的|guài guài de
+怪|guài
+雜訊|zá xùn
+掛|guà
+掛了|guà le
+蛤|há
+簡報|jiǎn bào
+熬夜|áo yè
+宵夜|xiāo yè
+悶|mēn
+煩惱|fán nǎo
+開伙|kāi huǒ
+電鍋|diàn guō
+齁|hòu
+居留證|jū liú zhèng
+欄|lán
+漏寫|lòu xiě
+補寫|bǔ xiě
+符合|fú hé
+剪|jiǎn
+剪頭髮|jiǎn tóu fǎ
+頭髮|tóu fǎ
+髮型|fǎ xíng
+電剪|diàn jiǎn
+推短|tuī duǎn
+組|zǔ
+囉|lo
+阿姨|ā yí
+揪|jiū
+揪團|jiū tuán
+乘客|chéng kè
+稱呼|chēng hū
+幹嘛|gàn má
+嘛|ma
+讚|zàn
+慘了|cǎn le
+傻眼|shǎ yǎn
+吃土|chī tǔ
+盡快|jìn kuài
+塞爆|sāi bào
+爆|bào
+吼|hǒu
+咧|lie
+複雜|fù zá
+扯|chě
+歹勢|pāi sè
+鬧|nào
+手搖飲|shǒu yáo yǐn
+餘額不足|yú é bù zú
+餘額|yú é
+投現|tóu xiàn
+付現|fù xiàn
+載具|zài jù
+裝袋|zhuāng dài
+加料|jiā liào
+配料|pèi liào
+固定|gù dìng
+珍奶|zhēn nǎi
+大冰奶|dà bīng nǎi
+原味|yuán wèi
+起司|qǐ sī
+帥哥|shuài gē
+貨到付款|huò dào fù kuǎn
+管理室|guǎn lǐ shì
+超商|chāo shāng
+板子|bǎn zi
+送電|sòng diàn
+訂金|dìng jīn
+另計|lìng jì
+水電|shuǐ diàn
+在學證明|zài xué zhèng míng
+影本|yǐng běn
+簡訊|jiǎn xùn
+工作天|gōng zuò tiān
+本人|běn rén
+預約|yù yuē
+洗頭|xǐ tóu
+水溫|shuǐ wēn
+低消|dī xiāo
+最低消費|zuì dī xiāo fèi
+適應|shì yìng
+集合|jí hé
+火車站|huǒ chē zhàn
+真的假的|zhēn de jiǎ de
+沒差|méi chā
+幾位|jǐ wèi
+叫你|jiào nǐ
+在用|zài yòng
+好好玩|hǎo hǎo wán
+老地方火鍋|lǎo dì fāng huǒ guō
+計程車上|jì chéng chē shàng
+夜市攤位|yè shì tān wèi
+看房子|kàn fáng zi
+櫃子|guì zi
+加辣椒醬|jiā là jiāo jiàng
+念書|niàn shū
+群組|qún zǔ
+燒掉|shāo diào
+列車|liè chē
+即將|jí jiāng
+進站|jìn zhàn
+黃線|huáng xiàn
+後方|hòu fāng
+退到|tuì dào
+轉乘|zhuǎn chéng
+本站|běn zhàn
+右側|yòu cè
+左側|zuǒ cè
+間隙|jiàn xì
+飲食|yǐn shí
+誤點|wù diǎn
+師大|shī dà
+按鈴|àn líng
+生鮮|shēng xiān
+生鮮食品|shēng xiān shí pǐn
+七折|qī zhé
+選購|xuǎn gòu
+本店|běn diàn
+營業|yíng yè
+結束營業|jié shù yíng yè
+把握|bǎ wò
+背包|bēi bāo
+失主|shī zhǔ
+服務台|fú wù tái
+車牌|chē pái
+車主|chē zhǔ
+移車|yí chē
+前往|qián wǎng
+河內|hé nèi
+登機門|dēng jī mén
+登機|dēng jī
+接近|jiē jìn
+上班上課|shàng bān shàng kè
+地震|dì zhèn
+趴下|pā xià
+掩護|yǎn hù
+穩住|wěn zhù
+樓梯|lóu tī
+電扶梯|diàn fú tī
+改走|gǎi zǒu
+撥|bō
+回應|huí yìng
+稍後|shāo hòu
+停靠|tíng kào
+晚到|wǎn dào
+三號|sān hào
+一樓|yī lóu
+右側開門|yòu cè kāi mén
 珍珠奶茶|zhēn zhū nǎi chá
 滷肉飯|lǔ ròu fàn
 小籠包|xiǎo lóng bāo
@@ -2322,214 +2854,7 @@ N通道|N tōng dào
 電梯|diàn tī
 發光二極體|fā guāng èr jí tǐ
 保險絲|bǎo xiǎn sī
-插座|chā zuò
 燈泡|dēng pào
 馬達|mǎ dá
 波形|bō xíng
 風扇|fēng shàn
-我|
-你|
-他|
-她|
-是|
-不|
-嗎|
-叫|
-越南人|
-台灣人|
-工程師|
-學生|
-老師|
-同事|
-很|
-忙|
-累|
-熱|
-冷|
-貴|
-便宜|
-好吃|
-天氣|
-今天|
-太|
-咖啡|
-每天|
-早上|
-晚上|
-下午|
-明天|
-在|
-公司|
-家|
-咖啡店|
-工作|
-吃飯|
-喝|
-開會|
-上班|
-了|
-過|
-沒有|
-還沒|
-已經|
-買|
-去|
-看|
-電影|
-夜市|
-電腦|
-台|
-次|
-手機|
-得|
-說|
-寫|
-中文|
-字|
-開車|
-跑|
-快|
-慢|
-流利|
-清楚|
-漂亮|
-講|
-把|
-檔案|
-寄|
-給|
-放|
-關|
-打開|
-電源|
-整理|
-報告|
-資料|
-傳|
-探棒|
-雖然|
-但是|
-可是|
-因為|
-所以|
-塞車|
-遲到|
-請假|
-生病|
-加班|
-開心|
-速度|
-還是|
-被|
-受到|
-影響|
-取消|
-延後|
-偷|
-罵|
-燒壞|
-損壞|
-颱風|
-出貨|
-主管|
-弄壞|
-隨著|
-發展|
-科技|
-越來越|
-增加|
-減少|
-需求|
-市場|
-成長|
-升高|
-跟著|
-電動車|
-方便|
-由於|
-因此|
-無法|
-本週|
-供應商|
-延遲|
-情況|
-滿載|
-效率|
-達到|
-降低|
-成本|
-輸入電壓|
-不足|
-固然|
-然而|
-與其|
-不如|
-可靠度|
-值得|
-考慮|
-妥協|
-追求|
-平衡|
-實測|
-一味|
-維護|
-抱怨|
-逆變器|
-轉換器|
-變壓器|
-電源供應器|
-直流電|
-交流電|
-電壓|
-電流|
-功率|
-電容|
-電感|
-二極體|
-電晶體|
-伏特|
-降壓|
-升壓|
-損耗|
-切換頻率|
-切換損耗|
-導通損耗|
-溫度|
-散熱片|
-量測|
-示波器|
-負載|
-漣波|
-熱阻|
-電阻|
-一旦|
-短路|
-保護電路|
-切斷|
-立刻|
-觸電|
-危險|
-放電|
-電磁干擾|
-電磁相容|
-接地|
-過電流|
-故障|
-超過|
-絕緣|
-根據|
-規格書|
-測試結果|
-為了|
-建議|
-耐壓|
-交期|
-報價|
-樣品|
-承認書|
-料號|
-替代料|
-降額|
-驗證|
-量產|
-良率|

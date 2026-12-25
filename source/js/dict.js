@@ -47,10 +47,10 @@
   function push(map, k, v) { const a = map.get(k); if (a) a.push(v); else map.set(k, [v]); }
   // Nghĩa tiếng Anh (CC-CEDICT), mỗi dòng ứng với một mục từ của dict.txt
   D.E = null; D.enLoading = null;
-  D.loadEn = () => D.E ? Promise.resolve(D.E) : (D.enLoading = D.enLoading || getText('en.txt').then(t => { D.E = t.split('\n'); if (D.idx) buildEn(); return D.E; }).catch(() => { D.enLoading = null; return null; }));
-  D.enSenses = i => !D.E || !D.E[i] ? [] : D.E[i].split('/').map(s => s.trim()).filter(s => s && !/^CL:/.test(s));
-  D.enShort = i => { const s = D.enSenses(i).filter(x => !/^(variant of|old variant of|see |also pr\.|also written)/.test(x)); let t = s.slice(0, 2).join('; '); return t.length > 80 ? t.slice(0, 77).replace(/\s+\S*$/, '') + '…' : t; };
-  D.enFor = w => { if (!D.E) return ''; const ix = (D.byW.get(w) || []); return ix.length ? D.enShort(ix[0]) : ''; };
+  D.loadEn = () => D.E ? Promise.resolve(D.E) : (D.enLoading = D.enLoading || getText('en-2.txt').then(t => { D.E = t.split('\n'); if (D.idx) buildEn(); return D.E; }).catch(() => { D.enLoading = null; return null; }));
+  D.enSenses = i => !D.E || !D.E[i] ? [] : D.E[i].split('/').map(s => D.plain(s.replace(/\s*\(CL:[^)]*\)/g, '').trim())).filter(s => s && !/^CL:/.test(s));
+  D.enShort = i => { const s = D.enSenses(i).filter(x => !/^(variant of|old variant of|erhua variant|Japanese variant|used in|see |also pr\.|also written|abbr\. for|surname |Taiwan pr\.)/.test(x)); let t = s.slice(0, 2).join('; '); return t.length > 80 ? t.slice(0, 77).replace(/\s+\S*$/, '') + '…' : t; };
+  D.enFor = w => { if (!D.E) return ''; for (const i of D.byW.get(w) || []) { const s = D.enShort(i); if (s) return s; } return ''; };
   D.loadChars = () => D.chars ? Promise.resolve(D.chars) : getText('chars.json').then(t => (D.chars = JSON.parse(t)));
   D.strokeData = ch => {
     const n = 's' + String(ch.codePointAt(0) % 64).padStart(2, '0');
@@ -60,20 +60,47 @@
 
   /* ---------- Pinyin ---------- */
   // "zhong1 guo2" -> "zhōng guó" (giữ chữ hoa của tên riêng)
-  D.mark = py => (py || '').split(' ').map(s => {
+  D.mark = py => (py || '').replace(/u:/g, 'v').split(' ').map(s => {
     const m = s.match(/^([A-Za-züÜvV:]+)([1-5])$/); if (!m) return s;
     const up = /^[A-Z]/.test(m[1]); const r = C.mark(m[1].toLowerCase().replace(/ü/g, 'v'), (+m[2]) % 5);
     return up ? r[0].toUpperCase() + r.slice(1) : r;
   }).join(' ');
   const keyOf = py => (py || '').toLowerCase().replace(/[^a-zv]/g, '');
   const numKey = py => (py || '').toLowerCase().replace(/[^a-zv1-5]/g, '');
-  // cách đọc ở Đài Loan: ghi chú trong CVDICT, rồi từ điển khóa học
+  // Cách đọc ở Đài Loan: từ điển khóa học (đã soát tay) trước, rồi ghi chú trong CVDICT.
+  // Chỉ nhận ghi chú đứng thành một mục riêng, kiểu “/cách phát âm ở Đài Loan [xu4]/”. Ghi chú kẹp trong một nghĩa (會: “một lúc” đọc hui3) chỉ đúng cho nghĩa đó.
+  const TWN = /^\(?(?:(?:cách|lối|được|người|ở|tại|âm|tiếng|phiên|phát|đọc|nói|là|địa phương|ấn phẩm|trung hoa)[\s:]*)*đài loan(?:[\s:]*(?:phát|âm|đọc|là))*[\s:]*\[([a-zü:]+[1-5](?: [a-zü:]+[1-5])*)\]\)?$/i;
+  // Chữ đơn đọc khác ở Đài Loan (液 yè → yì, 期 qī → qí, 質 zhì → zhí) thì từ ghép có chữ đó cũng đọc theo. CVDICT chỉ ghi ở chữ đơn nên phải áp sang.
+  // Thanh nhẹ: người Đài Loan thường đọc đủ thanh (朋友 péng yǒu, 太陽 tài yáng), trừ trợ từ và chữ lặp.
+  // Bỏ qua: 應, 播, 蠕 (ngoài đời vẫn đọc như thường); 法 chỉ đổi khi là nước Pháp.
+  const LIGHT = new Set('子們的了著麼嗎呢吧啊個得地嘛啦喔囉過頭兒'), SAME_TW = new Set('應播蠕喔'), FR = /法[國文語式系屬蘭郎新裔]|[中英德美駐留]法/;
+  let TWC = null, FULL = null, TWCH = null; /* các chữ có mặt trong TWC, để bỏ qua nhanh */ const HAND = { '血xue4': 'xie3', '誼yi4': 'yi2', '攜xie2': 'xi1' };
+  const ownNote = i => { const h = HAND[D.T[i] + D.P[i]]; if (h) return h; const n = D.P[i].split(' ').length; if (D.M[i].includes('Đài Loan')) for (const s of D.M[i].split('/')) { const m = TWN.exec(s.trim()); if (m && m[1].split(' ').length === n) return m[1]; } return ''; };
+  function charMaps() {
+    if (TWC) return; TWC = new Map([['識shi5', 'shi4']]); FULL = new Map();
+    for (let i = 0; i < D.T.length; i++) { const w = D.T[i]; if (w.length !== 1) continue; const p = D.P[i], t = ownNote(i); if (t && !SAME_TW.has(w)) TWC.set(w + p, t); const k = w + p.slice(0, -1).toLowerCase(), v = p.slice(-1); if (v !== '5') FULL.set(k, FULL.has(k) && FULL.get(k) !== v ? '0' : v); }
+    TWCH = new Set(Array.from(TWC.keys(), k => Array.from(k)[0]).concat('法', '血', '誼', '攜'));
+  }
+  const cap = (a, b) => /^[A-Z]/.test(a) ? b[0].toUpperCase() + b.slice(1) : b;
+  function deriveNum(w, py) {
+    const c = Array.from(w), a = py.split(' '); if (c.length < 2 || a.length !== c.length) return null; charMaps(); let tw = false, full = false;
+    const out = a.map((x, k) => {
+      let y = x; if (k && x.endsWith('5') && !LIGHT.has(c[k]) && c[k] !== c[k - 1]) { const f = FULL.get(c[k] + x.slice(0, -1).toLowerCase()); if (f && f !== '0') { y = x.slice(0, -1) + f; full = true; } }
+      if (c[k] === '法' && !FR.test(w)) return y; const t = TWC.get(c[k] + y) || TWC.get(c[k] + y.toLowerCase()); if (t) { tw = true; return cap(x, t.toLowerCase()); } return y;
+    });
+    return tw || full ? { num: out.join(' '), tw, full } : null;
+  }
+  D.derive = (w, py) => { const r = deriveNum(w, py); return r && { py: D.mark(r.num), tw: r.tw, full: r.full }; };
+  // Pinyin số theo cách đọc Đài Loan, rỗng nếu không khác; để gõ “yiti” hay “guaniu” vẫn ra 液體, 蝸牛
+  const twNum = i => { charMaps(); const w = D.T[i]; let h = false; for (const c of w) if (TWCH.has(c)) { h = true; break; } if (!h && !D.M[i].includes('Đài Loan')) return ''; const o = ownNote(i); if (o) return o; const r = deriveNum(D.T[i], D.P[i]); return r && r.tw ? r.num : ''; };
   D.twPy = i => {
-    const m = D.M[i].match(/Đài Loan[^/[]{0,30}\[([A-Za-zü:]+[1-5](?: [A-Za-zü:]+[1-5])*)\]/);
-    if (m) return { py: D.mark(m[1].replace(/u:/g, 'v')), tw: true };
     const e = C.LEX.get(D.T[i]);
-    if (e) { const x = e.find(z => z.key === keyOf(D.P[i]).replace(/v/g, 'v')) || null; if (x) return { py: x.py, tw: x.py !== D.mark(D.P[i]).toLowerCase(), core: true }; }
-    return { py: D.mark(D.P[i]), tw: false };
+    if (e) { // cùng âm mà khác thanh (那 nà, nǎ; 好 hǎo, hào): mỗi mục giữ thanh của mình, chỉ lấy theo khóa học khi không có mục nào khớp hẳn
+      const cv = D.mark(D.P[i]).toLowerCase(), k = keyOf(D.P[i]), same = e.filter(z => z.key === k || z.key === k.replace(/r$/, 'er')), x = same.find(z => z.py === cv) || (same[0] && !(D.byW.get(D.T[i]) || []).some(j => j !== i && D.mark(D.P[j]).toLowerCase() === same[0].py) ? same[0] : null);
+      if (x) return { py: x.py, tw: x.py !== cv, core: true };
+    }
+    const own = ownNote(i); if (own) return { py: D.mark(own.replace(/u:/g, 'v')), tw: true };
+    return D.derive(D.T[i], D.P[i]) || { py: D.mark(D.P[i]), tw: false };
   };
 
   /* ---------- Hán Việt ---------- */
@@ -94,7 +121,7 @@
 
   /* ---------- Chỉ mục ---------- */
   // Dựng từng lát ngắn lúc máy rảnh; người dùng đang chờ thì lát dài hơn. Nghĩa được ghép thành khối lớn để dò bằng indexOf.
-  D.idx = false; let prep = null, urgent = false, enPrep = null;
+  D.idx = false; D.twN = new Map(); let prep = null, urgent = false, enPrep = null;
   const BLOCK = 3000, strip = new Map();
   const flat1 = c => { let x = strip.get(c); if (x === undefined) { const n = noTone(c); strip.set(c, x = n.length === 1 ? n : c); } return x; };
   const flatten = s => s.replace(/[\u00c0-\u1ef9]/g, flat1); // bỏ dấu, giữ nguyên độ dài
@@ -119,7 +146,7 @@
     const pause = async () => { if (now() - t0 > (urgent ? 30 : 7)) { await (urgent ? tick() : idle()); t0 = now(); } };
     const one = (c, p) => { const k = c + p; let x = hvc.get(k); if (x === undefined) hvc.set(k, x = noTone(/[\u3400-\u9fff]/.test(c) ? (D.hvChar(c, p).split(',')[0] || '_') : c)); return x; };
     for (let i = 0; i < D.T.length; i++) {
-      const p = D.P[i].toLowerCase(), ss = p.split(' '); push(py, p.replace(/[^a-zv]/g, ''), i);
+      const p = D.P[i].toLowerCase(), ss = p.split(' '), key = p.replace(/[^a-zv]/g, ''); push(py, key, i); const tn = twNum(i); if (tn) { const k2 = keyOf(tn.replace(/u:/g, 'v')); if (k2 !== key) push(py, k2, i); D.twN.set(i, numKey(tn.replace(/u:/g, 'v'))); }
       for (const s of ss) { const k = s.replace(/[1-5]/, ''); if (!D.sylls.has(k) && /^[a-zv]+$/.test(k)) D.sylls.add(k); }
       if (D.T[i].length <= 4) { let h = ''; const w = D.T[i]; let k = 0; for (const c of w) { h += (k ? ' ' : '') + one(c, ss[k] || ''); k++; } push(hv, h.replace(/\s+/g, ' '), i); }
       if (!(i & 127)) await pause();
@@ -167,7 +194,7 @@
     if (isPinyin(q)) {
       const hasNum = /[1-5]/.test(q); const k = hasNum ? numKey(q.replace(/ü/g, 'v')) : keyOf(q.replace(/ü/g, 'v'));
       const ex = [], pre = [];
-      if (hasNum) { for (let i = 0; i < D.T.length; i++) { const nk = numKey(D.P[i]); if (nk === k) ex.push(i); else if (pre.length < 40 && nk.startsWith(k)) pre.push(i); } }
+      if (hasNum) { for (let i = 0; i < D.T.length; i++) { const nk = numKey(D.P[i]); if (nk === k || D.twN.get(i) === k) ex.push(i); else if (pre.length < 40 && nk.startsWith(k)) pre.push(i); } }
       else { (D.pyIdx.get(k) || []).forEach(i => ex.push(i)); if (k.length >= 2) for (const [kk, arr] of D.pyIdx) { if (kk !== k && kk.startsWith(k)) arr.forEach(i => pre.push(i)); if (pre.length > 400) break; } }
       ex.sort(byRank); pre.sort(byRank);
       if (ex.length || pre.length) secs.push({ title: 'Theo pinyin', items: ex.slice(0, 80).concat(pre.slice(0, 40)), kind: 'py' });
@@ -223,20 +250,27 @@
 
   /* ---------- Thông tin mục từ ---------- */
   D.entries = w => uniq((D.byW.get(w) || []).concat(D.byS.get(w) || []));
+  const MEAS = /[\s;]*[(（]?\s*(?:LT|CL|lượng từ)\s*:\s*((?:[\u3400-\u9fff]+(?:\|[\u3400-\u9fff]+)?(?:\[[^\]]*\])?\s*[,，、]?\s*)+)[)）]?/i;
+  // Mục chỉ ghi cách đọc khác (“cũng đọc là [zhei4]”), không phải nghĩa
+  const READ = /^\(?[^[(]{0,30}(?:phát âm|phiên âm|đọc)[^[]{0,12}\[[a-zü:]+[1-5](?: [a-zü:]+[1-5])*\][^/]{0,45}$/i;
+  // “漢字|汉字[han4 zi4]” -> “漢字 (hàn zì)”, “[zhei4]” -> “zhèi”, dùng cho chữ thường không có liên kết
+  D.marks = p => p.replace(/u:/g, 'v').replace(/[A-Za-zü]+[1-5]/g, x => D.mark(x));
+  D.trad = s => s.replace(/([\u3400-\u9fff\uf900-\ufaff·…]+)\|[\u3400-\u9fff\uf900-\ufaff·…]+/g, '$1');
+  D.plain = s => D.trad(s).replace(/([\u3400-\u9fff\uf900-\ufaff])\s*\[([^\]]*[1-5])\]/g, (m, c, p) => c + ' (' + D.marks(p) + ')').replace(/\[([^\]]*[1-5])\]/g, (m, p) => D.marks(p));
   D.parseMeaning = i => {
     const senses = [], measure = [], variants = [], notes = []; let twOnly = false;
     D.M[i].split('/').forEach(s => {
       s = s.trim(); if (!s) return;
       let m;
-      if ((m = s.match(/^(?:LT|lượng từ):?\s*(.+)$/i))) { m[1].split(/[,，、]/).forEach(x => { const c = x.trim().split('[')[0].split('|')[0]; if (c) measure.push(c); }); return; }
-      if (/Đài Loan[^[]{0,30}\[/.test(s) && s.length < 60) { notes.push(s); return; }
+      if ((m = MEAS.exec(s))) { m[1].split(/[,，、]/).forEach(x => { const c = x.trim().split('[')[0].split('|')[0]; if (c) measure.push(c); }); s = s.replace(m[0], '').trim(); if (!s) return; }
+      if (TWN.test(s) || READ.test(s)) { notes.push(D.plain(s)); return; }
       if ((m = s.match(/^(?:biến thể của|dạng cũ của|dạng cổ của|cũng viết là)\s+([^\s[|]+)/i))) variants.push(m[1]);
       if (/^\(Đài Loan\)/.test(s)) twOnly = true;
       senses.push(s);
     });
     return { senses, measure, variants, notes, twOnly };
   };
-  D.short = i => { const p = D.parseMeaning(i); return p.senses.slice(0, 3).join('; '); };
+  D.short = i => { const p = D.parseMeaning(i); return D.plain(p.senses.slice(0, 3).join('; ') || p.notes[0] || ''); };
   // Từ ghép chứa chữ/từ
   D.compounds = (w, limit) => {
     const res = []; for (let i = 0; i < D.T.length && res.length < (limit || 40); i++) { if (D.T[i] !== w && D.T[i].includes(w) && D.T[i].length <= w.length + 3) res.push(i); }

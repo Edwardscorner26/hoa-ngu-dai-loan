@@ -28,16 +28,20 @@
     const items = window.LISTENING.slice().sort(lvSort);
     view().innerHTML = `<h1>Luyện nghe</h1><p class="lead">Nghe trước khi xem chữ, rồi mới mở chữ Hán, pinyin, bản dịch để kiểm tra. Nghe quen rồi thì tăng tốc độ và bật tiếng nền: quán ngoài đời không bao giờ im.</p>
       <a class="doi-card" href="#doi"><small>Nghe ở quầy khác nghe trong sách</small><span class="dc"><b>Ngoài đời</b></span><small>Câu hỏi thật, nói nhanh, nuốt chữ, có tiếng ồn</small>${icon('next')}</a>
-      <div id="voiceNote">${A.speechNote()}</div>
+      <div id="voiceNote">${A.clip.groups().some(g => g.startsWith('ng-')) ? '' : A.speechNote()}</div>
       <div class="item-list">${items.map(it => { const r = S.state.listening[it.id]; return `<a class="item" href="#listen-${it.id}">${A.picHTML(it.pic)}${window.App.lvl(it.level)}<div><b>${esc(it.title)}</b><small class="muted">${esc(it.kind)} · ${it.lines.length} câu · ${it.questions.length} câu hỏi</small></div>${it.pro ? '<span class="tag pro">Chuyên ngành</span>' : ''}${r ? `<span class="tag ok">${r.score}/${r.total}</span>` : ''}</a>`; }).join('')}</div>`;
   };
   let bed = ''; // tiếng nền vừa chọn
+  // Mỗi nhân vật một giọng thu sẵn (tên giọng như ở khu Ngoài đời). Thiếu tiếng thu thì đọc bằng giọng của máy.
+  const CAST = { 'l-a1': { '林': 'senior', '明': 'y' }, 'l-a2': { '美玲': 'mei', '明': 'y' }, 'l-b1': { '王經理': 'prof', '明': 'y' }, 'l-b2': { '主播': 'l' }, 'l-c1': { '主持人': 'r', '陳教授': 'prof' }, 'l-pe1': { '明': 'y', '張工程師': 'senior' }, 'l-pe2': { '採購': 'officer', '供應商': 'courier', '工程師': 'doctor' }, 'l-a1-b': { '老闆娘': 'seller', '客人': 'y' }, 'l-a1-c': { '小陳': 'waiter', '阿玲': 'mei' }, 'l-a1-d': { '司機': 'driver', '客人': 'y' }, 'l-a2-b': { '醫生': 'doctor', '病人': 't' }, 'l-a2-c': { '廣播': 'l' }, 'l-a2-d': { '房東': 'landlord', '阿明': 'y' }, 'l-b1-b': { '店員': 'clerk', '阮小姐': 'r' }, 'l-b2-b': { '主持人': 't', '來賓': 'm' } };
+  A.listenLines = () => window.LISTENING.flatMap(l => l.lines.map(x => ['ng-' + l.id, 'v:' + ((CAST[l.id] || {})[x[0]] || 'r'), x[1]]));
   let lastRate = 0; // tốc độ vừa chọn ở bài nghe, giữ cho các bài sau trong lần mở trang này
   A.routes['listen-x'] = id => {
     const it = window.LISTENING.find(x => x.id === id); if (!it) return A.go('listen');
     A.setLast('listen-' + id, 'Nghe: ' + it.title);
     const st = { zh: false, py: false, tr: false, rate: lastRate || S.state.settings.rate || 0.9, tab: 'q', run: null }; const here = location.hash;
-    const noVoice = () => !C.Speech.available();
+    const role = x => 'v:' + ((CAST[id] || {})[x[0]] || 'r'), keyOf = x => A.clip.key(role(x), x[1]), taped = it.lines.every(x => A.clip.has(keyOf(x))); if (taped) A.clip.load('ng-' + id);
+    const noVoice = () => !taped && !C.Speech.available(), loa = it.speakers['廣播'] ? { phone: true } : {};
     function lineText(x) {
       if (noVoice() && !st.zh) return `<span class="py-only">${esc(C.pinyinOf(x[1]))}</span>`;
       if (!st.zh) return '<span class="hidden-line">••• ••• •••</span>';
@@ -46,7 +50,7 @@
     function draw() {
       view().innerHTML = `<a class="back" href="#listen">${icon('back')} Luyện nghe</a>
         <h1>${esc(it.title)} ${window.App.lvl(it.level)}</h1>
-        <div id="voiceNote">${A.speechNote()}</div>
+        <div id="voiceNote">${taped ? '' : A.speechNote()}</div>
         ${noVoice() ? '<div class="notice">Chế độ dự phòng: không có âm thanh nên mỗi câu hiện bằng pinyin. Hãy đọc pinyin, đoán chữ Hán và ý nghĩa, rồi mở chữ để kiểm tra.</div>' : ''}
         <div class="player">
           <div class="row gap wrap"><button class="btn primary" id="playAll" ${noVoice() ? 'disabled' : ''}>Nghe cả bài</button>
@@ -72,7 +76,7 @@
       C.Speech.stop(); if (bed) A.noise.start(bed, .8); const me = st.run = { i: -1, all }; const mine = () => st.run === me && location.hash === here;
       for (let k = 0; k < list.length; k++) {
         me.i = list[k]; mark(); let ok;
-        do { me.again = false; ok = await C.Speech.speak(it.lines[me.i][1], st.rate, Math.max(0, cast.indexOf(it.lines[me.i][0]))); } while (me.again && mine());
+        do { me.again = false; ok = taped ? await A.clip.play(keyOf(it.lines[me.i]), it.lines[me.i][1], Object.assign({ rate: st.rate }, loa)) : await C.Speech.speak(it.lines[me.i][1], st.rate, Math.max(0, cast.indexOf(it.lines[me.i][0]))); } while (me.again && mine());
         if (!mine()) return; if (!ok) break; if (k < list.length - 1) { await new Promise(r => setTimeout(r, 350)); if (!mine()) return; }
       }
       st.run = null; mark();
@@ -289,7 +293,8 @@
         <div id="bk"></div></section>
       <section class="panel"><h2>Dịch vụ bên ngoài và phương án dự phòng</h2><ul class="small">
         <li><b>Tổng hợp giọng nói:</b> dùng giọng có sẵn của trình duyệt (ưu tiên giọng zh-TW). Dự phòng 1: giọng đọc của Claude trên claude.ai (chỉ khi bạn bật trong mục Giọng đọc). Dự phòng 2: chế độ đọc pinyin, chép chính tả từ pinyin.</li>
-        <li><b>Nhận dạng giọng nói:</b> không dùng. Website tập trung vào nghe, đọc, viết; luyện nói có thể làm bằng cách đọc to theo câu mẫu và nghe lại.</li>
+        ${A.clip.groups().length ? '<li><b>Tiếng thu sẵn ở khu Ngoài đời và bài Luyện nghe:</b> giọng tổng hợp kiểu Đài Loan, tạo bằng mô hình BreezyVoice của MediaTek Research (Apache 2.0), không phải giọng của một người thật. Mất mạng mà chưa tải về thì dùng giọng của máy.</li>' : ''}
+        <li><b>Nhận dạng giọng nói:</b> tắt sẵn. Khi luyện nói, giọng bạn chỉ ghi tạm trong trang để nghe lại rồi tự chấm. Muốn máy chấm giúp thì bật trong phần Luyện nói; lúc đó trình duyệt có thể gửi tiếng nói tới máy chủ của hãng làm trình duyệt.</li>
         <li><b>Chữa bài bằng AI:</b> tùy chọn. Dự phòng: bộ chấm theo quy tắc (chữ giản thể, từ đại lục, trật tự từ, trợ từ, cấu trúc) và so sánh với câu mẫu.</li>
         <li><b>Bộ gõ:</b> bộ gõ pinyin tích hợp chạy hoàn toàn trên máy, gồm ${C.LEX_LIST.length} mục từ của khóa học. Khi viết tự do, bạn có thể dùng bộ gõ tiếng Hoa phồn thể của hệ điều hành.</li></ul></section>`;
     $('#pAnn').value = s.ann; $('#pHint').value = s.hints;

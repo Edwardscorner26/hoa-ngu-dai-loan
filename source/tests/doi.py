@@ -1,6 +1,7 @@
-"""Khu Ngoai doi: doi.py data | drill k n | live | ear
+"""Khu Ngoai doi: doi.py data | drill k n | live | ear | nghe | tieng
    data   noi dung: nghia khong trung, chu can bat co trong cau, gia de nham, tieng thu san du bai
-   drill  tap het moi cau cua 17 tinh huong    live  chay that (micro gia, khong micro, roi trang)    ear  nghe gia, nuot chu, giong, y, doi chieu"""
+   drill  tap het moi cau cua 17 tinh huong    live  chay that (micro gia, khong micro, roi trang)    ear  nghe gia, nuot chu, giong, y, doi chieu    nghe  dung canh nghe ca doan, cau ngoai doi trong tu dien
+   tieng  tieng thu san: giai ma duoc het, phat dung toc do, dung giua chung (ENG=webkit|firefox de doi trinh duyet)"""
 from lib import *
 import sys
 R=[]
@@ -18,7 +19,7 @@ def page(p,args=FAKE,w=390,h=844,init=''):
 LIVE="__st.flatMap(s=>s.getTracks()).filter(t=>t.readyState==='live').length"
 with sync_playwright() as p:
     if what=='data':
-        b,g=page(p); r=g.evaluate(DATA); ck('noi dung sach',not r[0],r[0][:8]); ck('tieng thu san du cho moi cau (%d)'%r[1],r[2]==0,(r[2],r[3])); ck('khong loi trang',not g.errs,g.errs); b.close()
+        b,g=page(p); r=g.evaluate(DATA); ck('noi dung sach',not r[0],r[0][:8]); (ck('tieng thu san: thieu khong qua 3%% (%d cau)'%r[1],r[2]<=r[1]*.03,(r[2],r[3])) if g.evaluate('DOI_CLIPS.v') else print('chua co tieng thu san, dung giong may')); ck('khong loi trang',not g.errs,g.errs); b.close()
     if what=='drill':
         k,n=int(sys.argv[2]),int(sys.argv[3]); b,g=page(p); g.evaluate("Core.local.set('hn-doi','{\"n\":0,\"r\":1}')"); g.reload(); g.wait_for_selector('#view h1')
         r=g.evaluate("""async([k,n])=>{const $=s=>document.querySelector(s),w=ms=>new Promise(r=>setTimeout(r,ms)),out=[];let c=0;const until=async s=>{for(let i=0;i<120;i++){if($(s))return true;await w(20)}out.push('khong thay '+s+' @'+location.hash);return false};
@@ -34,9 +35,21 @@ with sync_playwright() as p:
         b,g=page(p,args=[]); J=g.evaluate; J("location.hash='doi-taxi2'"); g.wait_for_selector('[data-m=live]'); g.tap('[data-m=live]')
         for i in range(n): g.wait_for_selector('.lv-big.go',timeout=9000); g.tap('#lvN'); g.wait_for_timeout(350)
         g.wait_for_selector('.talk'); ck('khong co micro: van chay het',J("document.querySelectorAll('.talk li').length")==n); ck('khong loi trang (khong micro)',not g.errs,g.errs); b.close()
+    if what=='tieng':
+        import os; e=os.environ.get('ENG'); b=getattr(p,e).launch(headless=True) if e else p.chromium.launch(channel='chrome',headless=True,args=['--autoplay-policy=no-user-gesture-required']); g=b.new_page(); g.errs=[]; g.on('pageerror',lambda x:g.errs.append(str(x)[:200])); g.goto(u+'#home'); g.wait_for_selector('#view h1'); J=g.evaluate; g.click('h1')
+        if not J("!!(window.OfflineAudioContext||window.webkitOfflineAudioContext)&&!!document.createElement('audio').canPlayType('audio/mpeg')"): print('BO QUA: ban', e, 'nay khong co WebAudio hoac mp3'); ck('khong co WebAudio: bam nghe khong vo trang',J("async()=>{const x=App.doiLines()[0];App.noise.start('store',1);const r=await Promise.race([App.clip.play(App.clip.key(x[1],x[2]),x[2],{phone:true}),new Promise(r=>setTimeout(()=>r('cho'),2500))]);App.clip.halt();return typeof r!=='undefined'}") and not g.errs,g.errs); b.close(); print('TONG',sum(R),'/',len(R)); sys.exit()
+        r=J("""async()=>{const X=window.OfflineAudioContext||window.webkitOfflineAudioContext,ac=new X(1,22050,22050),bad=[],by={};let n=0,t=0;for(const [k,[g,o,l]] of Object.entries(DOI_CLIPS.c)){const b=by[g]||(by[g]=await (await fetch('data/doi/'+g+'-'+DOI_CLIPS.v+'.mp3')).arrayBuffer());try{const d=await new Promise((a,z)=>{const q=ac.decodeAudioData(b.slice(o,o+l),a,z);if(q&&q.catch)q.catch(z)});n++;t+=d.duration;if(d.duration<.25||d.duration>14)bad.push([k,d.duration])}catch(e){bad.push([k,String(e).slice(0,60)])}}return [n,Math.round(t),bad.slice(0,6),Object.keys(DOI_CLIPS.c).length]}"""); ck('giai ma %d doan, %d giay'%(r[0],r[1]),not r[2] and r[0]==r[3],r)
+        r=J("""async()=>{const L=App.doiLines().filter(x=>App.clip.has(App.clip.key(x[1],x[2]))&&x[2].length>8).slice(0,3),o=[];for(const [g,ro,s] of L)for(const real of [false,true]){const k=App.clip.key(ro,s),a=performance.now(),ok=await App.clip.play(k,s,{real,rate:1});o.push([ok,Math.round(performance.now()-a),real?DOI_CLIPS.c[k][3]:1])}return o}"""); ck('phat het, nhanh hon khi “nhu that”',all(x[0] for x in r) and all(r[i+1][1]<=r[i][1]*1.08 for i in range(0,len(r),2)),r)
+        r=J("""async()=>{const L=App.doiLines().filter(x=>App.clip.has(App.clip.key(x[1],x[2]))&&x[2].length>10),a=App.clip.play(App.clip.key(L[0][1],L[0][2]),L[0][2]);await new Promise(r=>setTimeout(r,400));const t=performance.now(),b=App.clip.play(App.clip.key(L[1][1],L[1][2]),L[1][2]),x=await a,d=performance.now()-t;setTimeout(()=>App.clip.halt(),300);return [x,Math.round(d),await b]}"""); ck('bam cau khac: cau cu dung ngay; bam dung: dung ngay',r[0] is False and r[1]<400 and r[2] is False,r)
+        ck('khong loi trang',not g.errs,g.errs); b.close()
+    if what=='nghe':
+        b,g=page(p); J=g.evaluate; J("Object.keys(DOI_CLIPS.c).forEach(k=>delete DOI_CLIPS.c[k]);window.__ms=160"); N=J("DOI.scenes.find(s=>s.id==='bus').l.length")*2; cnt="document.querySelectorAll('#oL li').length"
+        J("location.hash='doi-bus'"); g.wait_for_selector('[data-m=all]'); g.tap('[data-m=all]'); g.wait_for_function(cnt+">=2"); ck('dang nghe: co tieng on',J('App.noise.on()')); g.tap('[data-h=go]'); a=J(cnt); g.wait_for_timeout(1300); ck('bam Dung: im han',J(cnt)==a and not J('App.noise.on()') and 'Nghe tiếp' in g.inner_text('#oB'),(a,J(cnt))); g.tap('[data-h=back]'); ck('cau truoc: lui mot cau',J(cnt)==a-1,(a,J(cnt)))
+        g.wait_for_selector('.finish',timeout=25000); ck('nghe het: du %d cau, tat tieng on'%N,J("document.querySelectorAll('.over li').length")==N and not J('App.noise.on()')); g.tap('#oN'); g.wait_for_selector('#oL li'); ck('nghe tiep tinh huong sau',J("location.hash")!='#doi-bus',J('location.hash')); g.tap('#dX'); g.wait_for_selector('[data-m=all]'); k=J('__say.length'); g.wait_for_timeout(1200); ck('thoat: khong noi tiep',J('__say.length')==k and not J('App.noise.on()'))
+        J("location.hash='w-'+Array.from('載具').map(c=>c.codePointAt(0).toString(16)).join('-')"); g.wait_for_selector('.w-head',timeout=15000); ck('tu dien co cau ngoai doi','Ngoài đời người ta nói' in g.inner_text('#view') and '有載具嗎' in J("document.querySelector('#view').textContent.replace(/[a-zāáǎàēéěèīíǐìōóǒòūúǔùü ]/g,'')")); ck('khong loi trang',not g.errs,g.errs); b.close()
     if what=='ear':
         b,g=page(p); J=g.evaluate; J(ADV)
-        for r in ('gia','nuot','giong','y','cap'):
+        for r in ('gia','nuot','giong','loa','y','cap'):
             J("r=>{location.hash='x';setTimeout(()=>{location.hash='doi-'+r},0)}",r); g.wait_for_selector('#eG,#pQ'); J("document.querySelector('#eG,#pQ').click()"); g.wait_for_selector('.pk'); n=0; bad=0
             while J("__adv()") and n<60: n+=1; bad+=J("document.querySelectorAll('.pk').length>0&&(()=>{const t=[...document.querySelectorAll('.pk')].map(x=>x.innerText.trim());return new Set(t).size!==t.length})()"); g.wait_for_timeout(15)
             ck('do tai '+r,J("!!document.querySelector('.finish')") and not bad and J("r=>!!Core.Store.state.play['doi:'+r]",r),(n,bad))

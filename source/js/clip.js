@@ -1,5 +1,5 @@
 /* Tiếng thu sẵn cho khu Ngoài đời và tiếng ồn nền.
-   - Mỗi nhóm một tệp data/doi/<nhóm>.bin (nhiều đoạn mp3 nối nhau), mục lục ở window.DOI_CLIPS (js/data-doi-clips.js, do máy dựng tạo).
+   - Mỗi nhóm một tệp data/doi/<nhóm>-<bản>.mp3 (nhiều đoạn mp3 nối nhau), mục lục ở window.DOI_CLIPS (js/data-doi-clips.js, do máy dựng tạo).
    - Không có tệp hoặc mất mạng thì đọc bằng giọng của máy.
    - Tiếng ồn (quán, đường, xe, lab, điện thoại rè) được tạo tại chỗ bằng Web Audio, không tải gì. */
 (function () {
@@ -11,31 +11,54 @@
   // Giọng máy không biết đọc dính chữ: thay bằng chữ đồng âm
   const SAME = { 'jiàng': '醬', 'jiàng zi': '醬子', 'niàng': '釀', 'biào': '鰾', 'zào': '造', 'zè sì': '仄四', 'zè': '仄', 'sì': '四', 'cī': '疵', 'zī': '資', 'sī': '斯', 'sàng': '喪', 'suō': '縮', 'zàn': '贊', 'zōng sān': '宗三', 'sēng': '僧', 'sū': '蘇' };
   const spoken = s => String(s).replace(/\{([^|}]+)\|([^}]+)\}/g, (m, z, p) => SAME[p] || z);
-  const packs = {}; let cur = null;
+  const packs = {}; let cur = null, seq = 0;
 
-  const pack = g => packs[g] || (packs[g] = fetch(`data/doi/${g}-${IDX.v}.bin`).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).catch(e => { delete packs[g]; throw e; }));
+  /* iPhone chỉ cho phát tiếng từ thẻ audio đã từng được chạm mở. Nên cả trang dùng chung hai thẻ (thường, và qua bộ lọc điện thoại),
+     mở khóa bằng một đoạn im lặng ở lần chạm đầu tiên; về sau đổi nguồn rồi phát lúc nào cũng được. */
+  const HUSH = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
+  const box = [new Audio(), new Audio()]; let wired = false, open = false;
+  const unlock = () => { if (open) return; open = true; box.forEach(a => { if (a.src) return; a.src = HUSH; const p = a.play(); if (p) p.catch(() => { }); }); };
+  ['click', 'touchend', 'keydown'].forEach(e => document.addEventListener(e, unlock, { capture: true, passive: true }));
+  function line(phone) { // thẻ cho tiếng điện thoại đi qua bộ lọc cắt trầm, cắt cao
+    if (!phone) return box[0]; if (!wired) try { const x = ctx(), hi = x.createBiquadFilter(), lo = x.createBiquadFilter(), g = x.createGain(); hi.type = 'highpass'; hi.frequency.value = 420; lo.type = 'lowpass'; lo.frequency.value = 2900; g.gain.value = 1.5; x.createMediaElementSource(box[1]).connect(hi).connect(lo).connect(g).connect(x.destination); wired = true; } catch (e) { return box[0]; } else ctx();
+    return box[1];
+  }
+  // Phát một địa chỉ âm thanh bằng thẻ dùng chung. Trả về true nếu hết bài, false nếu bị ngắt
+  function run(url, rate, phone, free) {
+    return new Promise(res => {
+      const a = line(phone); let done = false; const end = ok => { if (done) return; done = true; if (cur === end) cur = null; a.onended = a.onerror = null; try { a.pause(); } catch (e) { /* chưa phát */ } if (free) URL.revokeObjectURL(url); res(ok); };
+      cur = end; a.src = url; a.preservesPitch = a.webkitPreservesPitch = true; a.playbackRate = rate; a.onended = () => end(true); a.onerror = () => end(false); const p = a.play(); if (p) p.catch(() => end(false));
+    });
+  }
+  const pack = g => packs[g] || (packs[g] = fetch(`data/doi/${g}-${IDX.v}.mp3`).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).catch(e => { delete packs[g]; throw e; }));
   const clip = A.clip = {
     key: (role, s) => hash(role + '|' + s), plain, spoken,
-    has: k => !!IDX.c[k], groups: () => Array.from(new Set(Object.values(IDX.c).map(x => x[0]))), file: g => `doi/${g}-${IDX.v}.bin`,
-    load(g) { return IDX.c && this.groups().includes(g) ? pack(g).catch(() => null) : Promise.resolve(null); },
-    halt() { const c = cur; cur = null; if (c) c(false); },
+    has: k => !!IDX.c[k], groups: () => Array.from(new Set(Object.values(IDX.c).map(x => x[0]))), file: g => `doi/${g}-${IDX.v}.mp3`,
+    load(g) { return this.groups().includes(g) ? pack(g).catch(() => null) : Promise.resolve(null); },
+    halt() { seq++; const c = cur; cur = null; if (c) c(false); },
+    // Phát bản ghi của người học trên cùng thẻ đã mở khóa
+    url(u) { C.Speech.stop(); return run(u, 1, false, false); },
     /* o: { rate, real: nói nhanh như ngoài đời, phone: tiếng điện thoại }. Trả về true nếu phát hết, false nếu bị ngắt */
     async play(k, text, o) {
-      o = o || {}; C.Speech.stop(); const it = IDX.c[k]; let url = '', done = false;
-      if (it) try { const b = await pack(it[0]); url = URL.createObjectURL(new Blob([b.slice(it[1], it[1] + it[2])], { type: 'audio/mpeg' })); } catch (e) { /* mất mạng: dùng giọng máy */ }
-      if (!url) return C.Speech.speak(spoken(text), (o.rate || 1) * (o.real ? 1.15 : 1));
-      return new Promise(res => {
-        const a = new Audio(); let node = null; const end = ok => { if (done) return; done = true; if (cur === end) cur = null; a.onended = a.onerror = null; a.pause(); if (node) try { node.disconnect(); } catch (e) { /* đã ngắt */ } URL.revokeObjectURL(url); res(ok); };
-        cur = end; a.src = url; a.preservesPitch = a.webkitPreservesPitch = true; a.playbackRate = Math.max(.5, Math.min(2, (o.rate || 1) * (o.real ? it[3] || 1 : 1)));
-        if (o.phone) try { const x = ctx(), hi = x.createBiquadFilter(), lo = x.createBiquadFilter(), g = x.createGain(); node = x.createMediaElementSource(a); hi.type = 'highpass'; hi.frequency.value = 420; lo.type = 'lowpass'; lo.frequency.value = 2900; g.gain.value = 1.5; node.connect(hi).connect(lo).connect(g).connect(x.destination); } catch (e) { /* trình duyệt cũ: nghe bình thường */ }
-        a.onended = () => end(true); a.onerror = () => end(false); const p = a.play(); if (p) p.catch(() => end(false));
-      });
+      o = o || {}; C.Speech.stop(); const it = IDX.c[k], me = seq; let b = null;
+      if (it) try { b = await pack(it[0]); } catch (e) { /* mất mạng: dùng giọng máy */ }
+      if (me !== seq) return false; // trong lúc tải đã rời trang hoặc bấm câu khác
+      if (!b) return C.Speech.speak(spoken(text), (o.rate || 1) * (o.real ? 1.15 : 1));
+      return run(URL.createObjectURL(new Blob([b.slice(it[1], it[1] + it[2])], { type: 'audio/mpeg' })), Math.max(.5, Math.min(2, (o.rate || 1) * (o.real ? it[3] || 1 : 1))), o.phone, true);
     }
   };
   const stop0 = C.Speech.stop; C.Speech.stop = function () { clip.halt(); return stop0.apply(this, arguments); };
   // Nút nghe: dùng tiếng thu sẵn nếu có
   A.sayClip = (role, s, label, o) => { const k = clip.key(role, s), a = Object.entries(o || {}).map(x => ` data-${x[0]}="${x[1]}"`).join(''); return `<button class="say" type="button" data-say="${C.esc(spoken(s))}" data-clip="${k}"${a} ${clip.has(k) || C.Speech.available() ? '' : 'disabled'} aria-label="Nghe">${A.icon(o && o.slow ? 'slow' : 'play')}${label ? `<span>${label}</span>` : ''}</button>`; };
   A.playEl = el => { const d = el.dataset; return d.clip && clip.has(d.clip) ? clip.play(d.clip, d.say, { rate: d.slow ? .72 : +d.rate || 1, real: d.real === '1', phone: d.phone === '1' }) : C.Speech.speak(d.say, d.slow ? .7 : d.rate ? +d.rate : undefined); };
+
+  /* ---------- Giọng nhân vật (truyện phiêu lưu, bài nghe) ---------- */
+  // Người trong truyện → giọng thu sẵn; 't' là gấu 阿熊, 'y' là người học
+  const VOICE = { clerk: 'clerk', staff: 'courier', uncle: 'uncle', granny: 'granny', seller: 'seller', host: 'nurse', pilot: 'stylist', captain: 'boss', guide: 'officer', boss: 'boss', police: 'driver', pharm: 'nurse', mei: 'mei', minh: 'waiter' };
+  A.voiceOf = (who, npc) => who === 'n' ? VOICE[npc] || 'r' : who === 'b' ? 't' : 'y';
+  A.tape = (voice, zh) => { const k = clip.key('v:' + voice, zh); return clip.has(k) ? k : ''; };
+  // Đọc một câu bằng giọng đã thu, không có thì dùng giọng của máy. rate: 0 hoặc bỏ trống là bình thường; tone: số thứ tự giọng máy
+  A.speakAs = (voice, zh, rate, tone) => { const k = A.tape(voice, zh); return k ? clip.play(k, zh, { rate: rate || 1 }) : C.Speech.available() ? C.Speech.speak(zh, rate, tone) : Promise.resolve(false); };
 
   /* ---------- Tiếng ồn nền ---------- */
   let ac = null, bed = null;

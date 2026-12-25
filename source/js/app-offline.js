@@ -6,9 +6,10 @@
   if (window.claude && window.claude.use) return; // trang trên claude.ai do claude.ai quản lý
   const BOX = 'hn-data-v1', can = 'caches' in window && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol);
   const PACKS = [
-    { id: 'dict', t: 'Từ điển', d: 'Tra từ, học từ ghi âm, nhận dạng chữ viết tay', mb: 8, f: ['dict.txt', 'hanviet.json', 'en.txt', 'chars.json', 'hw.txt'] },
+    { id: 'dict', t: 'Từ điển', d: 'Tra từ, học từ ghi âm, nhận dạng chữ viết tay', mb: 8, f: ['dict.txt', 'hanviet.json', 'en-2.txt', 'chars.json', 'hw.txt'] },
     { id: 'net', t: 'Thứ tự nét chữ', d: 'Xem và luyện viết từng chữ Hán', mb: 13, f: Array.from({ length: 64 }, (_, i) => 'strokes/s' + String(i).padStart(2, '0') + '.json') }
   ];
+  if (A.clip && A.clip.groups().length) PACKS.push({ id: 'doi', t: 'Giọng thu sẵn', d: 'Tiếng nói của khu Ngoài đời và các bài Luyện nghe', mb: window.DOI_CLIPS.mb || 5, f: A.clip.groups().map(g => A.clip.file(g)) });
   const url = f => new URL('data/' + f, location.href.split('#')[0]).href;
   const missing = async p => { const c = await caches.open(BOX); const have = new Set((await c.keys()).map(r => r.url)); return p.f.filter(f => !have.has(url(f))); };
   const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -41,7 +42,7 @@
   }
   A.routes.offline = () => {
     view().innerHTML = `<h1>Học không cần mạng</h1>
-      <p class="lead">Bài học, bài tập, thẻ ôn và đề luyện đã nằm sẵn trong máy sau lần mở đầu tiên. Tải thêm hai gói dưới đây để tra từ và luyện viết trên tàu, máy bay hay chỗ sóng yếu.</p>
+      <p class="lead">Bài học, bài tập, thẻ ôn và đề luyện đã nằm sẵn trong máy sau lần mở đầu tiên. Tải thêm các gói dưới đây để tra từ, luyện viết và luyện nghe trên tàu, máy bay hay chỗ sóng yếu.</p>
       <section class="panel"><h2>Tải về máy này</h2>${can ? '<div id="ofPacks"><p class="muted">Đang kiểm tra…</p></div>' : '<p class="muted">Trình duyệt hoặc cách mở trang này không cho lưu dữ liệu ngoại tuyến.</p>'}</section>
       <section class="panel"><h2>Mở như một ứng dụng</h2><p class="small muted">Có biểu tượng riêng, mở toàn màn hình, không có thanh địa chỉ.</p><div id="ofIns"></div></section>
       <section class="panel"><h2>Bản ghi âm</h2><p>Bài ghi âm học được cả khi mất mạng, nhưng nằm riêng trên từng máy. Trong bài trên laptop, bấm <b>Gửi sang điện thoại</b>; trên điện thoại, mở tệp nhận được trong <a href="#rec">Học từ ghi âm</a>.</p></section>

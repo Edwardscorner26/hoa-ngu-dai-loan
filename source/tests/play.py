@@ -5,7 +5,7 @@ u=serve(); what=sys.argv[1]; W,H_=(int(sys.argv[2]),int(sys.argv[3])) if len(sys
 HEAD='''const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],w=ms=>new Promise(r=>setTimeout(r,ms)),out=[];let n=0;
 const chk=l=>{const t=$('#view').innerText,m=t.match(/.{0,20}(undefined|NaN|\\[object).{0,20}/);if(m)out.push(l+' chu hong '+m[0]);if(document.documentElement.scrollWidth>innerWidth+1)out.push(l+' tran ngang')};'''
 JS={'trip':'''async()=>{'''+HEAD+'''Core.Store.state.play={};TRIPS.forEach(t=>{Core.Store.state.play['trip:'+t.id]={best:1,n:1,t:1}});
-for(const t of TRIPS){location.hash='trip-'+t.id;await w(60);if(!$('.stage')){out.push(t.id+' khong mo duoc');continue}
+for(const t of TRIPS){location.hash='trip-'+t.id;for(let k=0;k<50;k++){await w(20);const h=$('.stage'),z=$('.tr-h b');if(h&&z&&z.textContent===t.zh)break}if(!$('.stage')){out.push(t.id+' khong mo duoc');continue}
  for(let i=0;i<t.s.length;i++){const x=t.s[i],L=t.id+' doan '+(i+1)+' '+x[0];n++;chk(L);
   if(x[0]==='q'){const ps=()=>$$('.pk:not([disabled])'),sai=x.slice(2).find(p=>!p[0]);if(sai){const b=ps().find(b=>b.querySelector('small').textContent===sai[2]);if(!b){out.push(L+' thieu lua chon');break}b.click();if(!$('#sY')){out.push(L+' chon sai ma khong moi chon lai');break}chk(L+' sai');$('#sY').click()}
    const dung=x.slice(2).find(p=>p[0]),b=ps().find(b=>b.querySelector('small').textContent===dung[2]);if(!b){out.push(L+' khong thay cau dung');break}b.click()}

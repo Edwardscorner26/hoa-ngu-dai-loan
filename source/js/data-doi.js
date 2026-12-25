@@ -7,7 +7,7 @@ window.DOI = {
       { s: '要袋子嗎？', b: '請問您需要購買袋子嗎？', v: 'Lấy túi không?', w: ['Có mang túi theo không?', 'Có hâm nóng không?'], k: ['袋子'], n: 'Rơi mất 請問, 您, 需要. Túi phải trả tiền nên ngày nào cũng bị hỏi.', y: [['不用，謝謝。', 'Không cần, cảm ơn.'], ['要一個。', 'Cho tôi một cái.']] },
       { s: '有會員嗎？', b: '請問您是我們的會員嗎？', v: 'Có thẻ thành viên không?', w: ['Có đi cùng ai không?', 'Có hóa đơn không?'], k: ['會員'], y: [['沒有。', 'Không có.'], ['有，等我一下。', 'Có, đợi tôi chút.']] },
       { s: '便當要加熱嗎？', b: '請問您的便當需要加熱嗎？', v: 'Cơm hộp có hâm nóng không?', w: ['Cơm hộp ăn ở đây à?', 'Cơm hộp lấy mấy phần?'], k: ['加熱'], y: [['要，麻煩你。', 'Có, nhờ bạn.'], ['不用，我帶回去熱。', 'Không, tôi mang về hâm.']] },
-      { s: '有載具嗎？', b: '請問您要把發票存在手機裡嗎？', v: 'Có mã lưu hóa đơn điện tử không?', w: ['Có xe chờ bên ngoài không?', 'Có cần đũa thìa không?'], k: ['載具'], n: '載具 (zài jù) là mã vạch trên điện thoại để lưu hóa đơn. Sách ít dạy, nhưng lần nào trả tiền cũng gặp.', y: [['沒有，印出來就好。', 'Không có, in ra là được.'], ['有，我刷一下。', 'Có, để tôi quét.']] },
+      { s: '有載具嗎？', b: '請問您要把發票存在手機裡嗎？', v: 'Có mã lưu hóa đơn điện tử không?', w: ['Có xe chờ bên ngoài không?', 'Có cần đũa thìa không?'], k: ['載具'], n: '載具 (zài jù, cũng có người đọc zǎi jù) là mã vạch trên điện thoại để lưu hóa đơn. Sách ít dạy, nhưng lần nào trả tiền cũng gặp.', y: [['沒有，印出來就好。', 'Không có, in ra là được.'], ['有，我刷一下。', 'Có, để tôi quét.']] },
       { s: '要打統編嗎？', b: '請問發票需要打統一編號嗎？', v: 'Có ghi mã số thuế vào hóa đơn không?', w: ['Có gọi điện cho cửa hàng không?', 'Có đổi điểm lấy quà không?'], k: ['統編'], n: '統編 là mã số thuế của công ty, trường học. Mua đồ cho lab rồi xin thanh toán lại thì mới cần.', y: [['不用。', 'Không cần.'], ['要，我唸給你。', 'Có, để tôi đọc cho.']] },
       { s: '{這樣|jiàng}一百一十五。', b: '一共是一百一十五塊錢。', v: 'Vậy là 115 đồng.', w: ['Vậy là 150 đồng.', 'Vậy là 105 đồng.'], k: ['一百一十五'], n: '這樣 ở đây là “vậy là hết”, thay cho 一共. Nói nhanh dính thành một tiếng “jiàng”.', y: [['付現。', 'Trả tiền mặt.'], ['刷悠遊卡。', 'Quẹt thẻ EasyCard.']] },
       { s: '找您八十五，發票在裡面喔。', b: '這是找您的八十五塊錢，發票在袋子裡面。', v: 'Thối lại 85 đồng, hóa đơn ở bên trong nhé.', w: ['Còn thiếu 85 đồng, chưa có hóa đơn nhé.', 'Giảm 85 đồng, giữ hóa đơn nhé.'], k: ['找', '發票'], y: [['好，謝謝。', 'Vâng, cảm ơn.'], ['發票不用了。', 'Hóa đơn thì thôi ạ.']] }
@@ -275,6 +275,27 @@ window.DOI = {
     ['就{這樣|jiàng}。', 'Thế thôi.', 'jiàng', '這樣 zhè yàng'], ['{這樣|jiàng}喔？', 'Thế à?', 'jiàng', '這樣 zhè yàng'], ['不是{這樣子|jiàng zi}啦。', 'Không phải thế đâu.', 'jiàng zi', '這樣子 zhè yàng zi'], ['怎麼會{那樣|niàng}？', 'Sao lại như thế?', 'niàng', '那樣 nà yàng'],
     ['{不要|biào}鬧啦。', 'Đừng quậy nữa.', 'biào', '不要 bú yào'], ['我{不要|biào}去。', 'Tớ không đi đâu.', 'biào', '不要 bú yào'], ['你{知道|zào}嗎？', 'Cậu biết không?', 'zào', '知道 zhī dào'], ['我不{知道|zào}欸。', 'Tớ không biết.', 'zào', '知道 zhī dào']
   ],
+  // Loa thông báo (viết theo kiểu thông báo thường gặp, không phải lời thật của đơn vị nào): [câu, nghĩa, hai nghĩa sai, chữ cần bắt, ghi chú, tiếng nền]
+  loa: [
+    ['往淡水的列車即將進站，請退到黃線後方。', 'Tàu đi Đạm Thủy sắp vào ga, lùi ra sau vạch vàng.', ['Tàu đi Đạm Thủy vừa chạy, đợi chuyến sau.', 'Tàu đi Đạm Thủy đổi sang sân ga bên kia.'], ['即將進站'], '即將 (jí jiāng) là 快要 nói kiểu loa.', 'bus'],
+    ['台北車站到了，要轉乘高鐵的旅客，請在本站下車。', 'Tới ga Đài Bắc, ai đổi sang tàu cao tốc thì xuống ga này.', ['Tới ga Đài Bắc, tàu cao tốc hôm nay không chạy.', 'Ga tới là Đài Bắc, ai đi cao tốc thì ngồi yên.'], ['高鐵', '下車'], '本站: ga này. 轉乘: đổi tàu, ngoài đời nói 換車.', 'bus'],
+    ['右側開門，請小心月台間隙。', 'Cửa mở bên phải, cẩn thận khe hở sân ga.', ['Cửa mở bên trái, cẩn thận bậc thang.', 'Cửa bên phải bị hỏng, xuống cửa khác.'], ['右側', '小心'], '左側 bên trái, 右側 bên phải. Nghe được chữ này là biết đứng sẵn ở cửa nào.', 'bus'],
+    ['提醒您，車站和車廂內禁止飲食。', 'Nhắc bạn: cấm ăn uống trong ga và trên tàu.', ['Nhắc bạn: cấm hút thuốc trong ga và trên tàu.', 'Nhắc bạn: trong ga có bán đồ ăn thức uống.'], ['禁止飲食'], 'Trên tàu điện Đài Bắc, uống nước hay nhai kẹo cao su cũng có thể bị phạt.', 'bus'],
+    ['各位旅客請注意，開往花蓮的列車誤點約十五分鐘。', 'Tàu đi Hoa Liên trễ khoảng 15 phút.', ['Tàu đi Hoa Liên chạy sớm 15 phút.', 'Tàu đi Hoa Liên còn 50 phút nữa chạy.'], ['花蓮', '誤點', '十五分鐘'], '誤點 (wù diǎn): trễ giờ tàu xe. Người thì nói 遲到.', 'market'],
+    ['下一站，師大。下車的乘客請按鈴。', 'Trạm tới là Sư Đại, ai xuống thì bấm chuông.', ['Trạm tới là Sư Đại, ai lên thì quẹt thẻ.', 'Trạm này là Sư Đại, cửa sắp đóng.'], ['下一站', '按鈴'], '', 'bus'],
+    ['來賓一百三十五號，請到三號櫃檯。', 'Số 135, mời tới quầy số 3.', ['Số 153, mời tới quầy số 3.', 'Số 135, mời tới quầy số 4.'], ['一百三十五號', '三號'], 'Nghe ở bệnh viện, ngân hàng, bưu điện. 來賓: khách.', 'room'],
+    ['生鮮食品現在七折起，歡迎選購。', 'Đồ tươi sống đang giảm từ 30%.', ['Đồ tươi sống đang giảm 70%.', 'Đồ tươi sống mua bảy tặng một.'], ['七折'], '七折 là trả bảy phần, tức giảm 30%. Không phải giảm 70% đâu!', 'store'],
+    ['本店將在十點結束營業，請您把握時間結帳。', 'Cửa hàng đóng cửa lúc 10 giờ, mời tranh thủ ra trả tiền.', ['Cửa hàng mở cửa lúc 10 giờ, mời vào xem.', 'Quầy trả tiền số 10 đang trống.'], ['十點', '結帳'], '結束營業: đóng cửa trong ngày, ngoài đời nói 關門. Treo biển thì cũng có thể là dẹp tiệm.', 'store'],
+    ['黑色背包的失主，請到一樓服務台。', 'Ai mất ba lô đen, tới quầy dịch vụ tầng 1.', ['Ba lô đen đang giảm giá ở tầng 1.', 'Ai tìm thấy ba lô đen, gửi lại tầng 1.'], ['失主', '一樓'], '失主: người đánh rơi đồ.', 'store'],
+    ['車牌五六八八的車主，請盡快移車。', 'Chủ xe biển số 5688, dời xe ngay.', ['Chủ xe biển số 5688, đi rửa xe.', 'Chủ xe biển số 5688, có người đợi ở cổng.'], ['車主', '移車'], '移車: dời xe đi chỗ khác, vì đang chắn đường.', 'street'],
+    ['前往河內的旅客，請到五號登機門登機。', 'Khách đi Hà Nội, mời lên máy bay ở cửa số 5.', ['Khách đi Hà Nội, chuyến bay bị hủy.', 'Khách từ Hà Nội tới, lấy hành lý ở băng số 5.'], ['河內', '登機門'], '前往 là 去 nói kiểu loa.', 'market'],
+    ['颱風接近，台北市明天停止上班上課。', 'Bão tới gần, mai Đài Bắc nghỉ làm, nghỉ học.', ['Bão tới gần, mai Đài Bắc làm việc bình thường.', 'Bão đã qua, mai Đài Bắc đi làm lại.'], ['停止上班上課'], 'Câu được mong nhất mùa hè. Thành phố nào công bố thì chỉ thành phố đó nghỉ.', 'room'],
+    ['地震！請趴下、掩護、穩住。', 'Động đất! Nằm thấp, che đầu, giữ chắc.', ['Động đất! Chạy ngay ra thang máy.', 'Cháy! Dùng khăn ướt che mũi.'], ['地震', '趴下'], 'Ba động tác được dạy ở mọi trường học: 趴下 (pā xià), 掩護 (yǎn hù), 穩住 (wěn zhù).', 'room'],
+    ['電梯故障，請改走樓梯。', 'Thang máy hỏng, mời đi thang bộ.', ['Thang bộ đang sửa, mời đi thang máy.', 'Thang máy đầy rồi, đợi chuyến sau.'], ['電梯', '樓梯'], '電梯 thang máy, 樓梯 thang bộ, 電扶梯 thang cuốn.', 'lift'],
+    ['您撥的電話沒有回應，請稍後再撥。', 'Số bạn gọi không trả lời, lát nữa gọi lại.', ['Số bạn gọi không có thật.', 'Điện thoại của bạn hết tiền.'], ['沒有回應', '稍後'], '稍後 là 等一下 nói kiểu loa. 撥 là bấm số gọi.', 'phone']
+  ],
+  // Chữ của loa ↔ chữ hằng ngày
+  loaWords: [['即將', '快要', 'sắp'], ['請勿', '不要', 'đừng'], ['前往', '去', 'đi tới'], ['停靠', '停', 'dừng ở'], ['誤點', '晚到', 'trễ giờ'], ['稍後', '等一下', 'lát nữa'], ['結束營業', '關門', 'đóng cửa'], ['禁止', '不可以', 'cấm']],
   // Giọng Đài Loan: zh ch sh nói nhẹ thành z c s. [cả câu, nghĩa, cách nghe, nghĩa sai × 2]
   accent: [
     ['{這是|zè sì}{什|sén}麼？', 'Đây là cái gì?', 'zè sì sén me', ['Bốn cái đấy à?', 'Ai đấy?']],

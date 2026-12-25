@@ -7,6 +7,7 @@ Mở trang: <https://edwardscorner26.github.io/hoa-ngu-dai-loan/>
 ## Có gì trong trang
 
 - **Phiêu lưu:** 13 truyện tương tác vòng quanh Đài Loan cùng gấu 阿熊. Chọn câu nói, nhân vật đáp lại đúng câu bạn chọn.
+- **Ngoài đời:** 17 tình huống nói như người Đài Loan nói thật (câu rút gọn, nuốt chữ, hỏi dồn, có tiếng ồn), tập đáp lại ngay; kèm 48 cặp “sách dạy và người ta nói”, nghe giá nói tắt, giọng Đài Loan, câu nói vòng.
 - **Lộ trình:** 8 chặng nhập môn phát âm, rồi 24 bài từ A1 đến C2, thêm 4 bài chuyên ngành điện tử công suất (bật trong Cài đặt). Mỗi bài mở đầu bằng một mẩu chuyện, có kiểm nhanh ở giữa và hỏi lại khó hay dễ ở cuối.
 - **Luyện:** nghe, nói theo mẫu và nghe lại giọng mình, đọc, viết chữ bằng tay, viết bài, đề TOCFL mô phỏng.
 - **Đố vui mỗi ngày:** năm câu, ai cũng cùng một đề.
@@ -46,7 +47,7 @@ rồi mở `http://localhost:8000`.
 
 ## Nguồn dữ liệu
 
-Xem `data/ATTRIBUTION.md` (CVDICT, Make Me a Hanzi, hanzi-writer-data) và giấy phép đi kèm.
+Xem `data/ATTRIBUTION.md` (CVDICT, Make Me a Hanzi, hanzi-writer-data, giọng đọc BreezyVoice) và giấy phép đi kèm.
 
 ## Mã nguồn
 

@@ -2746,4 +2746,54 @@ N通道|N tōng dào|kênh N
 念書|niàn shū|học, đi học
 群組|qún zǔ|nhóm chat
 燒掉|shāo diào|cháy mất
+列車|liè chē|đoàn tàu
+即將|jí jiāng|sắp (trang trọng)
+進站|jìn zhàn|vào ga
+黃線|huáng xiàn|vạch vàng
+後方|hòu fāng|phía sau (trang trọng)
+退到|tuì dào|lùi ra tới
+轉乘|zhuǎn chéng|đổi tàu, đổi xe
+本站|běn zhàn|ga này, trạm này
+右側|yòu cè|bên phải
+左側|zuǒ cè|bên trái
+間隙|jiàn xì|khe hở
+飲食|yǐn shí|ăn uống
+誤點|wù diǎn|trễ giờ (tàu, máy bay)
+師大|shī dà|Đại học Sư phạm (nói tắt)
+按鈴|àn líng|bấm chuông
+生鮮|shēng xiān|đồ tươi sống
+生鮮食品|shēng xiān shí pǐn|thực phẩm tươi sống
+七折|qī zhé|giảm 30%
+選購|xuǎn gòu|chọn mua
+本店|běn diàn|cửa hàng này
+營業|yíng yè|mở cửa bán hàng
+結束營業|jié shù yíng yè|đóng cửa
+把握|bǎ wò|nắm lấy, tranh thủ
+背包|bēi bāo|ba lô
+失主|shī zhǔ|người đánh rơi đồ
+服務台|fú wù tái|quầy dịch vụ
+車牌|chē pái|biển số xe
+車主|chē zhǔ|chủ xe
+移車|yí chē|dời xe
+前往|qián wǎng|đi tới (trang trọng)
+河內|hé nèi|Hà Nội
+登機門|dēng jī mén|cửa lên máy bay
+登機|dēng jī|lên máy bay
+接近|jiē jìn|tới gần
+上班上課|shàng bān shàng kè|đi làm, đi học
+地震|dì zhèn|động đất
+趴下|pā xià|nằm rạp xuống
+掩護|yǎn hù|che chắn
+穩住|wěn zhù|giữ chắc
+樓梯|lóu tī|cầu thang bộ
+電扶梯|diàn fú tī|thang cuốn
+改走|gǎi zǒu|đi lối khác
+撥|bō|bấm số (gọi điện)
+回應|huí yìng|trả lời, phản hồi
+稍後|shāo hòu|lát nữa (trang trọng)
+停靠|tíng kào|dừng ở (tàu xe)
+晚到|wǎn dào|tới muộn
+三號|sān hào|số 3
+一樓|yī lóu|tầng 1
+右側開門|yòu cè kāi mén|mở cửa bên phải
 `;

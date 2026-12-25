@@ -2887,6 +2887,74 @@ N通道|N tōng dào
 入境|rù jìng
 出境|chū jìng
 台科大|tái kē dà
+洗板子|xǐ bǎn zi
+拉|lā
+拉線|lā xiàn
+打件|dǎ jiàn
+吃錫|chī xí
+空焊|kōng hàn
+冷焊|lěng hàn
+解焊|jiě hàn
+跳線|tiào xiàn
+鎖|suǒ
+鎖緊|suǒ jǐn
+螺絲|luó sī
+螺絲起子|luó sī qǐ zi
+三用電表|sān yòng diàn biǎo
+上電|shàng diàn
+抽載|chōu zài
+夾探棒|jiá tàn bàng
+抓|zhuā
+抓波形|zhuā bō xíng
+觸發|chù fā
+炸|zhà
+炸掉|zhà diào
+嚇死|xià sǐ
+冒煙|mào yān
+跳電|tiào diàn
+當掉|dàng diào
+跳保護|tiào bǎo hù
+跑模擬|pǎo mó nǐ
+收斂|shōu liàn
+震|zhèn
+震盪|zhèn dàng
+燒程式|shāo chéng shì
+對不起來|duì bù qǐ lái
+卡住|kǎ zhù
+往下做|wǎng xià zuò
+亮點|liàng diǎn
+補數據|bǔ shù jù
+放生|fàng shēng
+爆肝|bào gān
+篇|piān
+龜毛|guī máo
+雞婆|jī pó
+白目|bái mù
+好康|hǎo kāng
+奧客|ào kè
+古錐|gǔ zhuī
+厚工|hòu gōng
+遇到|yù dào
+鞋帶|xié dài
+秀逗|xiù dòu
+歐巴桑|ōu bā sāng
+歐吉桑|ōu jí sāng
+歐兜拜|ōu dōu bài
+馬殺雞|mǎ shā jī
+一級棒|yī jí bàng
+甜不辣|tián bú là
+運將|yùn jiàng
+末三碼|mò sān mǎ
+驗證碼|yàn zhèng mǎ
+巷|xiàng
+分機|fēn jī
+趴|pā
+奈秒|nài miǎo
+毫伏|háo fú
+溫升|wēn shēng
+先求有|xiān qiú yǒu
+錫|xí
+先量|xiān liáng
 珍珠奶茶|zhēn zhū nǎi chá
 滷肉飯|lǔ ròu fàn
 小籠包|xiǎo lóng bāo

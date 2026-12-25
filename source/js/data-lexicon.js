@@ -2933,4 +2933,72 @@ N通道|N tōng dào|kênh N
 入境|rù jìng|nhập cảnh
 出境|chū jìng|xuất cảnh
 台科大|tái kē dà|Đại học Khoa học Kỹ thuật Đài Loan (nói tắt)
+洗板子|xǐ bǎn zi|gửi làm mạch in
+拉|lā|kéo
+拉線|lā xiàn|đi dây (vẽ mạch); kéo dây
+打件|dǎ jiàn|gắn linh kiện lên bo
+吃錫|chī xí|ăn thiếc (mối hàn)
+空焊|kōng hàn|mối hàn hở
+冷焊|lěng hàn|mối hàn nguội
+解焊|jiě hàn|tháo mối hàn
+跳線|tiào xiàn|câu dây; dây nối tạm
+鎖|suǒ|khóa; vặn vít
+鎖緊|suǒ jǐn|vặn chặt
+螺絲|luó sī|ốc vít
+螺絲起子|luó sī qǐ zi|tua vít
+三用電表|sān yòng diàn biǎo|đồng hồ vạn năng
+上電|shàng diàn|cấp điện
+抽載|chōu zài|kéo tải
+夾探棒|jiá tàn bàng|kẹp que đo
+抓|zhuā|bắt, chụp lấy
+抓波形|zhuā bō xíng|bắt dạng sóng
+觸發|chù fā|kích, trigger
+炸|zhà|nổ
+炸掉|zhà diào|nổ tung
+嚇死|xià sǐ|sợ chết khiếp
+冒煙|mào yān|bốc khói
+跳電|tiào diàn|nhảy cầu dao
+當掉|dàng diào|treo máy; bị đánh trượt môn
+跳保護|tiào bǎo hù|nhảy bảo vệ
+跑模擬|pǎo mó nǐ|chạy mô phỏng
+收斂|shōu liàn|hội tụ; gom lại
+震|zhèn|rung
+震盪|zhèn dàng|dao động
+燒程式|shāo chéng shì|nạp chương trình
+對不起來|duì bù qǐ lái|không khớp nhau
+卡住|kǎ zhù|mắc kẹt
+往下做|wǎng xià zuò|làm tiếp hướng đó
+亮點|liàng diǎn|điểm nổi bật
+補數據|bǔ shù jù|đo bù số liệu
+放生|fàng shēng|phóng sinh; bỏ mặc (nói đùa)
+爆肝|bào gān|làm quá sức, thức trắng
+篇|piān|bài (lượng từ của bài viết)
+龜毛|guī máo|kỹ tính quá mức
+雞婆|jī pó|hay lo chuyện người khác
+白目|bái mù|vô duyên, không biết điều
+好康|hǎo kāng|món hời
+奧客|ào kè|khách khó chịu
+古錐|gǔ zhuī|dễ thương
+厚工|hòu gōng|tốn công
+遇到|yù dào|gặp phải
+鞋帶|xié dài|dây giày
+秀逗|xiù dòu|chập mạch, lẩn thẩn
+歐巴桑|ōu bā sāng|bà thím
+歐吉桑|ōu jí sāng|ông chú
+歐兜拜|ōu dōu bài|xe máy (gốc tiếng Nhật)
+馬殺雞|mǎ shā jī|mát-xa
+一級棒|yī jí bàng|số một, tuyệt nhất
+甜不辣|tián bú là|chả cá chiên
+運將|yùn jiàng|bác tài
+末三碼|mò sān mǎ|ba số cuối
+驗證碼|yàn zhèng mǎ|mã xác nhận
+巷|xiàng|ngõ
+分機|fēn jī|máy lẻ
+趴|pā|phần trăm (nói miệng); nằm sấp
+奈秒|nài miǎo|nano giây
+毫伏|háo fú|milivôn
+溫升|wēn shēng|độ tăng nhiệt
+先求有|xiān qiú yǒu|có đã rồi tính
+錫|xí|thiếc
+先量|xiān liáng|đo trước đã
 `;

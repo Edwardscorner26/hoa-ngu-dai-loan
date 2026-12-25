@@ -338,12 +338,12 @@ window.DOI = {
   week: [
     ['Trước khi bay', 'Bộ đồ nghề', 'Nghe không kịp là chuyện chắc chắn xảy ra. Thủ sẵn mấy câu xin nói lại đã.', ['cuu', 'nuot']],
     ['Ngày 1', 'Xuống máy bay', 'Qua cửa nhập cảnh, mua SIM, rồi nghe loa mà tìm đúng chuyến tàu vào thành phố.', ['arrive', 'sim', 'loa']],
-    ['Ngày 2', 'Có chỗ ngủ', 'Đi xem phòng, đọc tin chủ nhà nhắn, và chào bà hàng xóm trong thang máy.', ['rent', 'nhan-landlord', 'lift']],
+    ['Ngày 2', 'Có chỗ ngủ', 'Đi xem phòng, ghi đúng địa chỉ, đọc tin chủ nhà nhắn, và chào bà hàng xóm trong thang máy.', ['rent', 'so', 'nhan-landlord', 'lift']],
     ['Ngày 3', 'Có cái ăn', 'Ba quầy bạn sẽ đứng mỗi ngày, và nghe giá cho khỏi đưa nhầm tiền.', ['breakfast', 'cvs', 'boba2', 'gia']],
-    ['Ngày 4', 'Tới lab', 'Đàn anh nói tắt, thầy nhắn trong nhóm, và tin nhắn riêng đầu tiên cho thầy.', ['lab', 'nhan-lab', 'nhan-prof']],
+    ['Ngày 4', 'Tới lab', 'Đàn anh nói tắt, thầy nhắn trong nhóm, và tin nhắn riêng đầu tiên cho thầy.', ['lab', 'mach', 'nhan-lab', 'nhan-prof']],
     ['Ngày 5', 'Chạy giấy tờ', 'Thẻ cư trú, tài khoản ngân hàng, biển báo trong nhà, và mấy tin nhắn lừa đảo.', ['office', 'bank', 'bien', 'nhan-sms']],
     ['Ngày 6', 'Đi lại, lỡ ốm', 'Xe buýt đông, taxi đổi đường, rồi phòng khám khi trái gió trở trời.', ['bus', 'taxi2', 'clinic']],
-    ['Ngày 7', 'Có bạn rồi', 'Có người rủ đi ăn. Nhận lời, hẹn giờ, và ngồi vào nồi lẩu đầu tiên.', ['invite', 'nhan-mei', 'hotpot']]
+    ['Ngày 7', 'Có bạn rồi', 'Có người rủ đi ăn. Nhận lời, hẹn giờ, học vài tiếng Đài để góp vui, rồi ngồi vào nồi lẩu đầu tiên.', ['invite', 'nhan-mei', 'dai', 'hotpot']]
   ],
   // Câu cứu nguy khi nghe không kịp: [câu, nghĩa, dùng lúc nào]
   cuu: [

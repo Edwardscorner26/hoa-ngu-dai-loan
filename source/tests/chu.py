@@ -1,7 +1,7 @@
-"""Doc chu ngoai doi: chu.py data | chat | do | bien [RxC]
+"""Doc chu ngoai doi: chu.py data | chat | do | long | bien [RxC]
    data  noi dung tin nhan va bien: du nghia, dap an khong trung, chu phon the, tu nao cung co pinyin
    chat  nhan tin het moi doan (dung ngay, va chon sai truoc), sao duoc luu, roi trang giua chung khong loi
-   do    hai bai do nhanh: do am, chu tat     bien  mo tung tam, loc, do; khong tam nao tran khung (vd bien 320x640)"""
+   do    hai bai do nhanh: do am, chu tat     long  dan lab, tieng Dai va tieng Nhat, ghi lai con so     bien  mo tung tam, loc, do; khong tam nao tran khung (vd bien 320x640)"""
 from lib import *
 import sys
 R=[]
@@ -14,7 +14,7 @@ CHATS.chats.forEach(c=>{const t=c.id;c.who.forEach(w=>{if(!App.NPC[w])o.push(t+'
  if(!c.who.includes(x[0])||!x[1]||!x[2])o.push(k+' tin nhan');Z(x[1])});if(q<3)o.push(t+' it cau hoi '+q);c.words.forEach(w=>{Z(w[0]);if(!w[1])o.push(t+' tu '+w[0])})});
 CHATS.warm.forEach((w,i)=>{Z(w[0]);Z(w[2]);if(w.length!==5||![0,1,2].includes(w[3]))o.push('am '+i)});CHATS.slang.forEach(s=>{if(s.length!==5||!s[3]||!s[4])o.push('tat '+s[1])});
 const K=new Set(['paper','hang','board','no','promo','tag','door','cup','stamp','receipt','label','metro','stop','road','hazard','rent','note','bins','screen']);SIGNS.forEach((s,i)=>{const t='bien '+i+' '+s.l[0][1];if(!K.has(s.k))o.push(t+' kieu '+s.k);if(s.o.length!==3||new Set(s.o).size!==3||!s.q||!s.x||s.s.length!==2||s.l.some(l=>l.length!==3||!l[2]))o.push(t);s.l.forEach(l=>Z(l[1]));Z(s.s[0])});
-const un=new Set();zh.forEach(z=>Core.segmentShow(z).forEach(y=>{if(y.han&&(!y.known||!y.py))un.add(y.w+' < '+z)}));un.forEach(x=>o.push('thieu tu '+x));
+LABTALK.forEach((x,i)=>{if(x.length!==6||x.slice(0,5).some(z=>!z))o.push('lab '+i);Z(x[1]);Z(x[3])});LOANTALK.forEach((x,i)=>{if(x.length!==9||x.slice(0,7).some(z=>!z)||!x[5].includes(x[1]))o.push('dai '+x[1]);if(x[8])Z(x[5])});NUMTALK.forEach((x,i)=>{if(x.length!==7||x.slice(0,6).some(z=>!z||!z.length)||(!/^[yg]$/.test(x[0])&&!App.NPC[x[0]]))o.push('so '+i);if(!App.numRight(x,x[4][0])||App.numRight(x,'7'+x[4][0])||App.numRight(x,'')||!App.numRight(x,x[5]))o.push('so '+x[1]+' cham sai');Z(x[1])});const un=new Set();zh.forEach(z=>Core.segmentShow(z).forEach(y=>{if(y.han&&(!y.known||!y.py))un.add(y.w+' < '+z)}));un.forEach(x=>o.push('thieu tu '+x));
 await Dict.load();const t=new Set();JSON.stringify([CHATS,SIGNS]).replace(/[\\u3400-\\u9fff]/g,c=>{if(!Dict.byW.has(c)&&Dict.byS.has(c))t.add(c)});t.forEach(c=>o.push('chu gian the? '+c));
 return [o,CHATS.chats.length,SIGNS.length]}"""
 CHAT="""async([id,wrong])=>{const $=s=>document.querySelector(s),w=ms=>new Promise(r=>setTimeout(r,ms)),c=CHATS.chats.find(x=>x.id===id),out=[],Q=c.m.filter(x=>x[0]==='h'||x[0]==='r');let k=0;location.hash='x';await w(30);location.hash='doi-nhan-'+id;for(let i=0;i<60&&!$('#cL');i++)await w(20);
@@ -36,6 +36,19 @@ with sync_playwright() as p:
             J("r=>{location.hash='doi-'+r}",r); g.wait_for_selector('#eG'); g.tap('#eG'); g.wait_for_selector('.pk'); n=0; bad=0
             while J("__adv()") and n<60: n+=1; bad+=J("(()=>{const t=[...document.querySelectorAll('.pk')].map(x=>x.innerText.trim());return new Set(t).size!==t.length||/undefined|NaN/.test(document.querySelector('#view').textContent)})()"); g.wait_for_timeout(15)
             ck('do '+r,J("!!document.querySelector('.finish')") and not bad and J("r=>!!Core.Store.state.play['doi:'+r]",r),(n,bad))
+    if what=='long':
+        J(ADV)
+        for r in ('mach','dai'):
+            J("r=>{location.hash='doi-'+r}",r); g.wait_for_selector('#eG'); ck('du the '+r,J("document.querySelectorAll('.slg-i').length")==J("r=>({mach:LABTALK,dai:LOANTALK})[r].length",r)); g.tap('#eG'); g.wait_for_selector('.pk'); n=0; bad=0
+            while J("__adv()") and n<60: n+=1; bad+=J("(()=>{const t=[...document.querySelectorAll('.pk')].map(x=>x.innerText.trim());return new Set(t).size!==t.length||/undefined|NaN/.test(document.querySelector('#view').textContent)})()"); g.wait_for_timeout(15)
+            ck('do '+r,J("!!document.querySelector('.finish')") and not bad and J("r=>!!Core.Store.state.play['doi:'+r]",r),(n,bad))
+        J("location.hash='doi-so'"); g.wait_for_selector('#eG'); g.tap('#eG'); ok=0
+        for i in range(10):
+            g.wait_for_selector('#nI'); a=J("()=>{const q=document.querySelector('.ask').textContent,d=document.querySelector('.say').dataset.say;const x=NUMTALK.find(x=>App.clip.plain(x[1])===d)||NUMTALK.find(x=>x[3]===q);return x[4][0]}")
+            if i==0: g.fill('#nI','999'); g.tap('#nF button'); g.wait_for_selector('.hm'); ck('sai lan dau: cho nghe lai',J("!document.querySelector('#bN')")); g.fill('#nI','998'); g.tap('#nF button')
+            else: g.fill('#nI',a if i%2 else a.replace('.',',')); g.tap('#nF button')
+            g.wait_for_selector('#bN'); ok+=J("!!document.querySelector('.fb.ok')"); g.tap('#bN')
+        g.wait_for_selector('.finish'); ck('ghi so: 9/10 dung, luu 3 sao',ok==9 and '9/10' in g.inner_text('.finish') and J("Core.Store.state.play['doi:so'].best")==3,(ok,g.inner_text('.finish')))
     if what=='bien':
         J("location.hash='doi-bien'"); g.wait_for_selector('.sg-b'); J('document.fonts.ready.then(()=>1)'); n=J('SIGNS.length'); ck('du %d tam'%n,J("document.querySelectorAll('.sg-b').length")==n)
         r=J("[...document.querySelectorAll('.sg-b')].filter(b=>{const s=b.querySelector('.sg-in').getBoundingClientRect(),w=document.querySelector('.wall').getBoundingClientRect();return s.width>b.clientWidth+4||s.left<w.left-1||s.right>w.right+1}).map(b=>b.getAttribute('aria-label')+' '+Math.round(b.querySelector('.sg-in').getBoundingClientRect().width)+'>'+b.clientWidth)"); ck('khong tam nao tran o',not r,r)

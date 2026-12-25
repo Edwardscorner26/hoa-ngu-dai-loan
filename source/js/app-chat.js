@@ -78,14 +78,17 @@
   }
 
   /* ---------- Đố nhanh ---------- */
+  // Trang kết thúc chung của các bài đố: sao, điểm, nút sang phần kế tiếp
+  A.quizEnd = (id, ok, n, [bh, bt], good) => { A.focus(false); const st = ok >= n * .9 ? 3 : ok >= n * .7 ? 2 : 1; A.playSave('doi:' + id, st); A.addXP(ok * 3 + 5); if (A.markDaily) A.markDaily('game'); if (st > 1) A.party(); view().innerHTML = `<a class="back" href="#${bh}">${icon('back')} ${bt}</a><section class="step"><div class="big-stars center-t">${'★'.repeat(st)}<span class="off">${'★'.repeat(3 - st)}</span></div>${A.finish(st > 1, `Đúng ${ok}/${n}`, good)}<div class="row gap wrap">${A.weekNext(id)}<button type="button" class="btn${A.weekNext(id) ? '' : ' primary'}" id="eA">Làm lại</button><a class="btn" href="#${bh}">Về ${bt}</a></div></section>`; window.scrollTo(0, 0); A.enter(view(), 1); $('#eA').onclick = () => A.rerender(); };
   function quizPage(id, title, back, intro, make, good) {
     A.setLast('doi-' + id, title); const [bh, bt] = back;
     view().innerHTML = `<a class="back" href="#${bh}">${icon('back')} ${bt}</a><section class="step"><h2>${title}</h2>${intro}<div class="stg-x"><button type="button" class="btn primary" id="eG">Đố nhanh ${icon('next')}</button></div></section>`;
     $('#eG').onclick = () => {
       A.focus(true); view().innerHTML = `<div class="lesson-head"><a class="back" href="#doi-${id}" id="eX">${icon('back')} Thoát</a><div><b>${title}</b></div></div><section class="step bs" id="bS"></section>`; window.scrollTo(0, 0); $('#eX').onclick = ev => { ev.preventDefault(); A.rerender(); };
-      A.quickQuiz($('#bS'), make(), (ok, n) => { A.focus(false); const st = ok >= n * .9 ? 3 : ok >= n * .7 ? 2 : 1; A.playSave('doi:' + id, st); A.addXP(ok * 3 + 5); if (A.markDaily) A.markDaily('game'); if (st > 1) A.party(); view().innerHTML = `<a class="back" href="#${bh}">${icon('back')} ${bt}</a><section class="step"><div class="big-stars center-t">${'★'.repeat(st)}<span class="off">${'★'.repeat(3 - st)}</span></div>${A.finish(st > 1, `Đúng ${ok}/${n}`, good)}<div class="row gap wrap">${A.weekNext(id)}<button type="button" class="btn${A.weekNext(id) ? '' : ' primary'}" id="eA">Làm lại</button><a class="btn" href="#${bh}">Về ${bt}</a></div></section>`; window.scrollTo(0, 0); A.enter(view(), 1); $('#eA').onclick = () => A.rerender(); });
+      A.quickQuiz($('#bS'), make(), (ok, n) => A.quizEnd(id, ok, n, back, good));
     };
   }
+  A.quizPage = quizPage; A.vz = vz; A.zhT = zh;
   const mini = w => `<div class="mini"><div class="m n"><div class="m-b"><span class="m-t" lang="zh-Hant-TW">${esc(w[0])}</span><small>${vz(w[1])}</small></div></div><div class="m y"><div class="m-b"><span class="m-t" lang="zh-Hant-TW">${esc(w[2])}</span></div></div></div>`, HOT = [['🥶', 'Lạnh'], ['🌡️', 'Bình thường'], ['☀️', 'Ấm']];
   const warm = () => quizPage('lanh', 'Một chữ, mấy độ?', ['doi-nhan', 'Tin nhắn'], `<p class="lead">Nghĩa trong từ điển giống nhau, cảm giác khi đọc thì khác hẳn. Hai câu này cùng trả lời một tin:</p><div class="two">${mini(D.warm[0])}${mini(D.warm[1])}</div><p>Mẹo: thêm <span lang="zh-Hant-TW">啊, 喔, 啦</span> hoặc dấu ～ thì ấm lên; một chữ trơ trọi hoặc có dấu chấm cuối câu thì lạnh đi. Đây là cảm nhận chung, mỗi người mỗi khác.</p>`,
     () => some(D.warm, 10).map(w => ({ ask: 'Câu trả lời bên phải nghe thế nào?', cls: 'f3', keep: 1, html: mini(w), ops: HOT.map((h, n) => ({ h: `${A.picHTML(h[0])}<b>${h[1]}</b>`, ok: n === w[3] })), why: vz(w[4]) })), 'Từ giờ đọc tin nhắn, bạn nghe được cả giọng của họ.');
@@ -93,7 +96,7 @@
     () => some(D.slang, 10).map(x => ({ ask: 'Chữ này nghĩa là gì?', cls: 'one', html: `<p class="slg-q"><b lang="zh-Hant-TW">${esc(x[1])}</b></p>`, ops: [{ t: x[3], ok: 1 }].concat(some(D.slang.filter(y => y[3] !== x[3] && !(/bye/.test(x[3]) && /bye/.test(y[3])) && !(/cảm ơn/.test(x[3]) && /cảm ơn/.test(y[3])) && !(/cười/.test(x[3]) && /cười|hề/.test(y[3])) && !(/hề/.test(x[3]) && /cười/.test(y[3])) && !(/đồ (ngốc|khờ)/.test(x[3]) && /đồ (ngốc|khờ)/.test(y[3]))), 2).map(y => ({ t: y[3] }))), why: `${x[2] ? `<span class="d-py">${esc(x[2])}</span> · ` : ''}${vz(x[4])}` })), 'Gặp chữ lạ hơn nữa thì tra ở Từ điển.'); };
 
   /* ---------- Cửa vào ---------- */
-  A.doiMore = id => { if (id === 'nhan') home(); else if (id === 'lanh') warm(); else if (id === 'tat') slang(); else if (/^bien(-\d+)?$/.test(id) && G) A.signs(quizPage, vz, zh, id.slice(5)); else if (id.startsWith('nhan-')) { const c = D.chats.find(x => x.id === id.slice(5)); if (c) chat(c); else A.go('doi-nhan'); } else return false; return true; };
+  A.doiMore = id => { if (id === 'nhan') home(); else if (id === 'lanh') warm(); else if (id === 'tat') slang(); else if (A.slangPages && A.slangPages[id]) A.slangPages[id](); else if (/^bien(-\d+)?$/.test(id) && G) A.signs(quizPage, vz, zh, id.slice(5)); else if (id.startsWith('nhan-')) { const c = D.chats.find(x => x.id === id.slice(5)); if (c) chat(c); else A.go('doi-nhan'); } else return false; return true; };
   // Trang từ điển: tin nhắn, biển, nhãn có dùng từ này → [câu, nghĩa, nhãn, địa chỉ, tấm biển]
   A.readExamples = w => {
     const o = []; D.chats.forEach(c => c.m.forEach(x => { if (x[0] === 'r') { const r = x[2][0]; if (r[1].includes(w)) o.push([r[1], r[2], 'Tin nhắn: ' + c.t, 'nhan-' + c.id]); } else if (!['', 'h', 's'].includes(x[0]) && x[1].includes(w)) o.push([x[1], x[2], 'Tin nhắn: ' + c.t, 'nhan-' + c.id]); }));

@@ -1,6 +1,6 @@
 """Khu Ngoai doi: doi.py data | drill k n | live | ear | nghe | tieng
    data   noi dung: nghia khong trung, chu can bat co trong cau, gia de nham, tieng thu san du bai
-   drill  tap het moi cau cua 17 tinh huong    live  chay that (micro gia, khong micro, roi trang)    ear  nghe gia, nuot chu, giong, y, doi chieu    nghe  dung canh nghe ca doan, cau ngoai doi trong tu dien
+   drill  tap het moi cau cua moi tinh huong    live  chay that (micro gia, khong micro, roi trang)    ear  nghe gia, nuot chu, giong, y, doi chieu    nghe  dung canh nghe ca doan, cau ngoai doi trong tu dien
    tieng  tieng thu san: giai ma duoc het, phat dung toc do, dung giua chung (ENG=webkit|firefox de doi trinh duyet)"""
 from lib import *
 import sys

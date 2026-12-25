@@ -2796,4 +2796,41 @@ N通道|N tōng dào|kênh N
 三號|sān hào|số 3
 一樓|yī lóu|tầng 1
 右側開門|yòu cè kāi mén|mở cửa bên phải
+電子材料行|diàn zǐ cái liào háng|tiệm linh kiện điện tử
+大電流|dà diàn liú|dòng điện lớn
+現貨|xiàn huò|hàng có sẵn
+沒現貨|méi xiàn huò|hết hàng sẵn
+庫存|kù cún|hàng tồn kho
+代替|dài tì|thay thế
+試試看|shì shì kàn|thử xem sao
+收據|shōu jù|biên lai
+報帳|bào zhàng|nộp hóa đơn xin thanh toán lại
+品名|pǐn míng|tên hàng
+背面|bèi miàn|mặt sau
+學號|xué hào|mã số sinh viên
+款項|kuǎn xiàng|khoản tiền
+匯入|huì rù|chuyển vào
+匯到|huì dào|chuyển tới
+匯|huì|chuyển (tiền)
+帳戶|zhàng hù|tài khoản
+帳|zhàng|sổ sách, khoản tiền
+開戶|kāi hù|mở tài khoản
+印章|yìn zhāng|con dấu
+章|zhāng|con dấu; chương
+六位數|liù wèi shù|sáu chữ số
+提款卡|tí kuǎn kǎ|thẻ rút tiền
+手續費|shǒu xù fèi|phí thủ tục
+存摺|cún zhé|sổ tài khoản
+摺|zhé|gấp; sổ gấp
+影印|yǐng yìn|photocopy
+封面|fēng miàn|trang bìa
+店家|diàn jiā|cửa hàng
+重開|chóng kāi|xuất lại, mở lại
+辦理|bàn lǐ|làm (thủ tục)
+按錯|àn cuò|bấm nhầm
+按|àn|ấn, bấm
+兩次|liǎng cì|hai lần
+幾顆|jǐ kē|mấy con (linh kiện)
+那怎麼辦|nà zěn me bàn|thế làm sao bây giờ
+便宜一點|pián yí yì diǎn|rẻ hơn chút
 `;

@@ -2750,6 +2750,43 @@ N通道|N tōng dào
 三號|sān hào
 一樓|yī lóu
 右側開門|yòu cè kāi mén
+電子材料行|diàn zǐ cái liào háng
+大電流|dà diàn liú
+現貨|xiàn huò
+沒現貨|méi xiàn huò
+庫存|kù cún
+代替|dài tì
+試試看|shì shì kàn
+收據|shōu jù
+報帳|bào zhàng
+品名|pǐn míng
+背面|bèi miàn
+學號|xué hào
+款項|kuǎn xiàng
+匯入|huì rù
+匯到|huì dào
+匯|huì
+帳戶|zhàng hù
+帳|zhàng
+開戶|kāi hù
+印章|yìn zhāng
+章|zhāng
+六位數|liù wèi shù
+提款卡|tí kuǎn kǎ
+手續費|shǒu xù fèi
+存摺|cún zhé
+摺|zhé
+影印|yǐng yìn
+封面|fēng miàn
+店家|diàn jiā
+重開|chóng kāi
+辦理|bàn lǐ
+按錯|àn cuò
+按|àn
+兩次|liǎng cì
+幾顆|jǐ kē
+那怎麼辦|nà zěn me bàn
+便宜一點|pián yí yì diǎn
 珍珠奶茶|zhēn zhū nǎi chá
 滷肉飯|lǔ ròu fàn
 小籠包|xiǎo lóng bāo

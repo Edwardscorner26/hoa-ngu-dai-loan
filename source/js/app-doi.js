@@ -6,7 +6,7 @@
   const { $, $$ } = A; const view = () => $('#view'), icon = A.icon, SCN = D.scenes, wait = ms => new Promise(r => setTimeout(r, ms));
   const bestOf = id => (A.playOf('doi:' + id) || {}).best || 0, heard = () => K.groups().length > 0 || C.Speech.available();
   const CAT = [['', 'Tất cả'], ['an', 'Ăn uống'], ['viec', 'Việc cần làm'], ['truong', 'Trường, lab'], ['di', 'Đi lại, bạn bè']];
-  const catOf = { cvs: 'an', boba2: 'an', breakfast: 'an', noodle: 'an', hotpot: 'an', market: 'an', clinic: 'viec', phone: 'viec', rent: 'viec', office: 'viec', hair: 'viec', lab: 'truong', prof: 'truong', taxi2: 'di', bus: 'di', lift: 'di', invite: 'di' };
+  const catOf = { cvs: 'an', boba2: 'an', breakfast: 'an', noodle: 'an', hotpot: 'an', market: 'an', clinic: 'viec', phone: 'viec', rent: 'viec', office: 'viec', hair: 'viec', lab: 'truong', prof: 'truong', parts: 'truong', claim: 'truong', bank: 'viec', taxi2: 'di', bus: 'di', lift: 'di', invite: 'di' };
   // Tùy chọn: tiếng ồn 0 im, 1 vừa, 2 ồn; nói 0 chậm, 1 như thật
   const opt = (() => { let o = {}; try { o = JSON.parse(C.local.get('hn-doi')) || {}; } catch (e) { /* mặc định */ } return { n: o.n === undefined ? 1 : o.n, r: o.r === undefined ? 1 : o.r }; })();
   const keepOpt = () => C.local.set('hn-doi', JSON.stringify(opt)), LEVEL = [0, .5, 1.1];
@@ -214,7 +214,7 @@
   }
 
   // Học xong một bài thì mời ra đúng chỗ người ta dùng cấu trúc đó
-  const AFTER = { 'a1-1': 'lift', 'a1-2': 'clinic', 'a1-3': 'lab', 'a1-4': 'market', 'a1-5': 'cvs', 'a1-6': 'boba2', 'a1-7': 'bus', 'a1-8': 'phone', 'a1-9': 'invite', 'a1-10': 'noodle', 'a2-1': 'hotpot', 'a2-2': 'lift', 'a2-3': 'market', 'a2-4': 'taxi2', 'a2-5': 'invite', 'a2-6': 'office', 'a2-7': 'phone', 'a2-8': 'breakfast', 'b1-1': 'lab', 'b1-2': 'rent', 'b2-1': 'lab', 'b2-2': 'prof', 'c1-1': 'office', 'c2-1': 'prof', 'pe-1': 'lab', 'pe-2': 'lab', 'pe-3': 'lab', 'pe-4': 'prof' };
+  const AFTER = { 'a1-1': 'lift', 'a1-2': 'clinic', 'a1-3': 'lab', 'a1-4': 'market', 'a1-5': 'cvs', 'a1-6': 'boba2', 'a1-7': 'bus', 'a1-8': 'phone', 'a1-9': 'invite', 'a1-10': 'noodle', 'a2-1': 'hotpot', 'a2-2': 'lift', 'a2-3': 'market', 'a2-4': 'taxi2', 'a2-5': 'invite', 'a2-6': 'office', 'a2-7': 'phone', 'a2-8': 'breakfast', 'b1-1': 'lab', 'b1-2': 'rent', 'b2-1': 'lab', 'b2-2': 'prof', 'c1-1': 'office', 'c2-1': 'prof', 'pe-1': 'parts', 'pe-2': 'lab', 'pe-3': 'lab', 'pe-4': 'prof' };
   A.doiAfter = id => { const s = SCN.find(x => x.id === AFTER[id]); return s ? `<a class="tease ra" href="#doi-${s.id}"><span class="tease-p">${A.scene(s.scene, 'still')}${A.npc(s.npc)}</span><span class="tease-t"><small>Bài này ngoài đời nghe ra sao?</small><b><span lang="zh-Hant-TW">${s.zh}</span> ${esc(s.t)}</b><span>${esc(s.goal)}</span></span>${icon('next')}</a>` : ''; };
 
   // Trang từ điển: câu ngoài đời có dùng từ này

@@ -97,9 +97,9 @@
 
   /* ---------- Cửa vào ---------- */
   A.doiMore = id => { if (id === 'nhan') home(); else if (id === 'lanh') warm(); else if (id === 'tat') slang(); else if (A.slangPages && A.slangPages[id]) A.slangPages[id](); else if (/^bien(-\d+)?$/.test(id) && G) A.signs(quizPage, vz, zh, id.slice(5)); else if (id.startsWith('nhan-')) { const c = D.chats.find(x => x.id === id.slice(5)); if (c) chat(c); else A.go('doi-nhan'); } else return false; return true; };
-  // Trang từ điển: tin nhắn, biển, nhãn có dùng từ này → [câu, nghĩa, nhãn, địa chỉ, tấm biển]
+  // Trang từ điển: tin nhắn, biển, nhãn có dùng từ này → [câu, nghĩa, nhãn, địa chỉ, tấm biển, vai có tiếng thu]
   A.readExamples = w => {
-    const o = []; D.chats.forEach(c => c.m.forEach(x => { if (x[0] === 'r') { const r = x[2][0]; if (r[1].includes(w)) o.push([r[1], r[2], 'Tin nhắn: ' + c.t, 'nhan-' + c.id]); } else if (!['', 'h', 's'].includes(x[0]) && x[1].includes(w)) o.push([x[1], x[2], 'Tin nhắn: ' + c.t, 'nhan-' + c.id]); }));
+    const o = []; (window.LABTALK || []).forEach(x => { if (x[1].includes(w) || x[3].includes(w)) o.push([x[3], x[4], 'Dân lab nói gì', 'mach', null, 'n:senior']); }); (window.LOANTALK || []).forEach(x => { if (x[8] && (x[1].includes(w) || x[5].includes(w))) o.push([x[5], x[6], 'Tiếng Đài, tiếng Nhật chen vào', 'dai', null, 'r']); }); D.chats.forEach(c => c.m.forEach(x => { if (x[0] === 'r') { const r = x[2][0]; if (r[1].includes(w)) o.push([r[1], r[2], 'Tin nhắn: ' + c.t, 'nhan-' + c.id]); } else if (!['', 'h', 's'].includes(x[0]) && x[1].includes(w)) o.push([x[1], x[2], 'Tin nhắn: ' + c.t, 'nhan-' + c.id]); }));
     if (G) G.forEach(s => { const l = s.l.find(z => z[1].includes(w)); if (l) o.push([l[1], l[2], 'Biển, nhãn ngoài phố', 'bien', s]); else if (s.s[0].includes(w)) o.push([s.s[0], s.s[1], 'Biển, nhãn ngoài phố', 'bien']); }); return o;
   };
   // Hai thẻ lớn ở trang Ngoài đời: nhìn là thấy ngay bên trong có gì

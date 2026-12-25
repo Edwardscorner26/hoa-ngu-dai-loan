@@ -44,6 +44,7 @@
 
   /* ---------- Micro ---------- */
   const WHY = { NotAllowedError: 'Trang chưa được dùng micro. Bấm biểu tượng bên trái địa chỉ trang, chọn Micro, bật Cho phép, rồi thử lại.', NotFoundError: 'Máy này không có micro.', NotReadableError: 'Micro đang bị chương trình khác giữ. Đóng chương trình đó rồi thử lại.', 'not-allowed': 'Trang chưa được dùng micro, hoặc trình duyệt này không cho nhận dạng giọng nói.', 'service-not-allowed': 'Trình duyệt này không có nhận dạng giọng nói. Hãy tắt ô chấm bằng máy.', network: 'Không nối được máy chủ nhận dạng. Kiểm tra mạng, hoặc tắt ô chấm bằng máy.', 'no-speech': 'Máy chưa nghe thấy gì. Nói to hơn một chút nhé.', 'audio-capture': 'Không lấy được tiếng từ micro.', 'language-not-supported': 'Trình duyệt này chưa nhận dạng được tiếng Hoa Đài Loan.' };
+  if (window.claude && window.claude.use) WHY.NotAllowedError = WHY['not-allowed'] = 'Bản trên claude.ai không được dùng micro. Muốn nghe lại giọng mình, hãy mở trang web riêng bằng Chrome hoặc Safari.';
   let live = null; // bản ghi đang chạy
   const quit = () => { if (live) { const l = live; live = null; l(); } };
   // Ghi một câu: tự dừng khi im lặng 1,4 giây sau khi đã nói, hoặc sau 12 giây. on(mức 0–1) để vẽ vạch âm lượng

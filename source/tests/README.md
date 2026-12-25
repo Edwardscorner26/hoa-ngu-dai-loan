@@ -5,6 +5,11 @@ Chạy sau khi dựng trang (`node source/tools/build.js`). Cần Python, `pip i
 | Tệp | Kiểm gì |
 |---|---|
 | `walk.py lesson 0 1`, `walk.py exam`, `walk.py skill` | Đi hết mọi bài học, đề thi, bài nghe, đọc, viết |
+| `content.py`, `content.py doc trips` | Lỗi trong nội dung: đáp án, từ thiếu, đường dẫn; `doc` in chữ + pinyin + nghĩa để đọc soát (trips, hooks, lessons, gram, skills) |
+| `play.py trip`, `basic`, `day`, `check` | Chơi hết 13 truyện, 8 chặng nhập môn, 400 đề đố vui, bài kiểm tra trình độ |
+| `selfcheck.py` | Tự đánh giá, khó hay dễ sau bài, việc tiếp theo, chế độ tập trung, đáp án nhiễu không trùng nghĩa |
+| `speak.py` | Luyện nói: ghi âm bằng micro giả của Chrome, nghe lại, bị chặn micro, nhận dạng giả, rời trang giữa chừng |
+| `cloud.py rules`, `sync`, `ui`, `google` | Tài khoản, đồng bộ, lớp học. Cần Firebase Emulator đang chạy (cách bật ghi ở đầu tệp) |
 | `audio.py`, `rec.py 360 740` | Giọng đọc, tốc độ, trang ghi âm, trò chơi, tra từ |
 | `data.py`, `merge.py` | Không mất tiến độ: hai tab, hai máy, bộ nhớ đầy, đề thi làm dở |
 | `write.py 360 740 dark de` | Viết chữ và tra bằng viết tay |
@@ -13,7 +18,7 @@ Chạy sau khi dựng trang (`node source/tools/build.js`). Cần Python, `pip i
 | `sizes.py 280x653 360x740 820x1180@2` | Vỡ bố cục, tràn, chữ lòi khỏi nút ở mọi cỡ màn hình (`@2`: người dùng phóng chữ 200%) |
 | `motion.py` | Hiệu ứng: bấm dồn dập, chạm đúp, xoay màn hình, máy tắt hiệu ứng |
 | `smooth.py 360 740` | Độ giật trên máy chậm 4 lần; so với bản đang chạy bằng `SITE=<thư mục gốc kho>` |
-| `contrast.py 390 844 light` | Chữ có đủ rõ trên nền màu không (WCAG AA), cả chế độ tối. Còn báo: phần cố ý che, sao chưa đạt, chữ 華 ở logo |
+| `contrast.py 390 844 light` | Chữ có đủ rõ trên nền màu không (WCAG AA), cả chế độ tối. Thêm `a` hoặc `b` để chạy một nửa. Còn báo: phần cố ý che, ngôi sao, chữ 華 ở logo |
 | `other.py webkit 390 844` | Safari / Firefox (cần `playwright install webkit firefox`) |
 | `pin.py`, `lab.py` | So pinyin với `pypinyin` (cần `pip install pypinyin`) |
 | `read1.py`, `plan1.py`, `live.py PHIÊN_BẢN` | Cách đọc trong từ điển, lịch nhắc, trang trên mạng |

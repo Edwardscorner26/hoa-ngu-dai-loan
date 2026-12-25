@@ -1,6 +1,7 @@
 """Tai khoan va lop hoc, chay voi Firebase Emulator tren may (khong dung may chu that):
    cloud.py rules   luat Firestore: nguoi nay khong doc, ghi duoc du lieu nguoi kia
    cloud.py sync    hai nguoi, hai may, mat mang, hai may ghi cung luc, xoa tien do
+   cloud.py google  cua so dang nhap Google (can mang de tai thu vien cua Google)
    cloud.py ui      dang ky, dang nhap, doi nguoi hoc, dang xuat, xoa tai khoan, lop hoc
 Bat truoc: firebase emulators:start --project demo-hoa-ngu --only auth,firestore (auth 9099, firestore 8085, luat: tai-khoan/firestore.rules)"""
 from lib import *
@@ -104,4 +105,12 @@ def ui():
         ck('khong loi trang',not(g.errs or g5.errs or g0.errs),g.errs+g5.errs+g0.errs); b.close()
 def sign_in_place(g,e): # dang o ngan rieng co tien do, tai khoan moi: gop vao
     g.evaluate("location.hash='me'"); g.wait_for_selector('#aF'); g.click('[data-m=up]'); g.fill('#aE',e); g.fill('#aP','matkhau1'); g.click('#aB'); g.wait_for_selector('[data-own]'); g.click('[data-own="1"]'); g.wait_for_selector('#accOut')
-{'rules':rules,'sync':sync,'ui':ui}[sys.argv[1] if len(sys.argv)>1 else 'rules'](); print('TONG',sum(R),'/',len(R))
+def google():
+    ok=lambda s:'127.0.0.1' in s and ':8770' not in s or s.startswith(('data:','blob:','https://www.gstatic.com/firebasejs','https://apis.google.com/','https://unpkg.com/','https://fonts.g')) # thu vien dang nhap that, may chu gia
+    with sync_playwright() as p:
+        b=p.chromium.launch(channel='chrome',headless=True); c=b.new_context(viewport={'width':1280,'height':800},service_workers='block'); c.route('**/*',lambda r:r.continue_() if ok(r.request.url) else r.abort()); c.add_init_script(MOCK)
+        c.route('**/tai-khoan.json*',lambda r:r.fulfill(status=200,content_type='application/json',body=json.dumps({**CFG,'google':True}))); g=c.new_page(); g.errs=[]; g.on('pageerror',lambda e:g.errs.append(str(e)[:200])); g.goto(u+'#me'); g.wait_for_selector('#aG'); g.wait_for_timeout(2500)
+        with c.expect_page(timeout=9000) as pi: g.click('#aG')
+        q=pi.value; q.set_default_timeout(8000); q.wait_for_load_state(); q.wait_for_timeout(1500); q.click('text=Add new account'); q.wait_for_timeout(500); q.click('text=Auto-generate user information'); q.wait_for_timeout(400); q.click('#sign-in'); g.wait_for_selector('#nmIn'); g.fill('#nmIn','Lan'); g.click('#nmOk'); g.wait_for_selector('#accOut')
+        ck('dang nhap bang cua so Google',g.evaluate("[Cloud.st,Cloud.u.how]")==['ok','google'],g.evaluate('Cloud.st')); ck('khong loi trang',not g.errs,g.errs); b.close()
+{'google':google,'rules':rules,'sync':sync,'ui':ui}[sys.argv[1] if len(sys.argv)>1 else 'rules'](); print('TONG',sum(R),'/',len(R))

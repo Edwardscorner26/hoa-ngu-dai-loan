@@ -2606,4 +2606,5 @@ N通道|N tōng dào|kênh N
 猴子|hóu zi|con khỉ
 獅子|shī zi|sư tử
 萬一|wàn yī|lỡ như
+優先席|yōu xiān xí|ghế ưu tiên
 `;

@@ -2,6 +2,22 @@
 
 Trang tự học tiếng Hoa phồn thể theo cách dùng ở Đài Loan, hướng tới TOCFL. Bản này chạy hoàn toàn trên trình duyệt: không cần tài khoản Claude, không tốn lượt dùng Claude.
 
+Mở trang: <https://edwardscorner26.github.io/hoa-ngu-dai-loan/>
+
+## Có gì trong trang
+
+- **Phiêu lưu:** 13 truyện tương tác vòng quanh Đài Loan cùng gấu 阿熊. Chọn câu nói, nhân vật đáp lại đúng câu bạn chọn.
+- **Lộ trình:** 8 chặng nhập môn phát âm, rồi 24 bài từ A1 đến C2, thêm 4 bài chuyên ngành điện tử công suất (bật trong Cài đặt). Mỗi bài mở đầu bằng một mẩu chuyện, có kiểm nhanh ở giữa và hỏi lại khó hay dễ ở cuối.
+- **Luyện:** nghe, nói theo mẫu và nghe lại giọng mình, đọc, viết chữ bằng tay, viết bài, đề TOCFL mô phỏng.
+- **Đố vui mỗi ngày:** năm câu, ai cũng cùng một đề.
+- **Tự đánh giá:** mỗi tuần một phút, trang so với lần trước và gợi ý ba việc nên luyện.
+- **Từ điển** Trung – Việt – Anh, từ vựng có hình, học từ bản ghi âm.
+
+## Nhiều người cùng học
+
+- **Chung một máy:** bấm hình con gấu ở góc phải trên → **Thêm người**. Mỗi người một ngăn, tiến độ không lẫn nhau. Không cần mạng, không cần tài khoản.
+- **Mỗi người một tài khoản, học ở mọi máy, lập lớp với bạn bè:** chủ trang bật một lần theo [tai-khoan/HUONG-DAN.md](tai-khoan/HUONG-DAN.md) (Firebase, miễn phí, khoảng 10 phút).
+
 ## Đưa lên mạng miễn phí bằng GitHub Pages
 
 1. Đưa toàn bộ thư mục này lên một kho GitHub (để `index.html` ở thư mục gốc).
@@ -11,7 +27,7 @@ Trang tự học tiếng Hoa phồn thể theo cách dùng ở Đài Loan, hư�
 ## Dùng trên điện thoại
 
 - Mở địa chỉ trên bằng Chrome (Android) hoặc Safari (iPhone), chọn **Thêm vào màn hình chính**. Trang mở như một ứng dụng và vẫn dùng được khi mất mạng (từ điển cần mở một lần khi có mạng để lưu dữ liệu).
-- Tiến độ lưu trong trình duyệt của từng máy. Để chuyển tiến độ giữa laptop và điện thoại: trang **Đồng bộ → Chuyển bằng tệp**.
+- Có tài khoản thì tiến độ tự theo bạn sang máy khác. Không có tài khoản: trang **Tài khoản → Sao lưu bằng tệp**.
 - Nhắc học: trang **Kế hoạch & nhắc học → Tải tệp lịch** hoặc **Thêm vào Google Calendar**.
 
 ## Học từ ghi âm

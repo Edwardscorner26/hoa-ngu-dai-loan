@@ -9,10 +9,18 @@ with sync_playwright() as p:
     c=b.new_context(**k); c.add_init_script(MOCK); g=c.new_page(); g.set_default_timeout(12000); E=[]; g.on('pageerror',lambda e:E.append(str(e)[:200])); g.on('console',lambda m:E.append('console '+m.text[:160]) if m.type=='error' and 'fonts' not in m.text and 'Failed to load' not in m.text else None)
     g.goto(u+'#home'); g.wait_for_selector('#view h1'); ck('mo trang chu',True); go=lambda q,t=120:(g.evaluate("h=>{location.hash=h}",q),g.wait_for_timeout(t))
     ex=g.evaluate("EXAMS[0].id"); li=g.evaluate("LISTENING[0].id"); rd=g.evaluate("READING[0].id"); wr=g.evaluate("WRITING[0].id"); tp=g.evaluate("TOPICS[0].id"); bad=[]
-    for r in ['dict','notes','path','topics','review','grammar','vocab','listen','rec','read','viet','write','pro','exam','plan','errors','sync','prefs','more','offline','lesson-a1-1','grammar-shi','listen-'+li,'read-'+rd,'write-'+wr,'exam-'+ex,'topic-'+tp,'w-96fb-58d3','c-8b8a']:
+    for r in ['dict','notes','path','topics','review','grammar','vocab','listen','rec','read','viet','write','pro','exam','plan','errors','sync','prefs','more','offline','lesson-a1-1','grammar-shi','listen-'+li,'read-'+rd,'write-'+wr,'exam-'+ex,'topic-'+tp,'w-96fb-58d3','c-8b8a','trip','day','check','facts','me','lop','self','noi','noi-first','trip-boba','basic-tone','basic-zhuyin']:
         go('#'+r,500 if r[1]=='-' else 90); o=g.evaluate("[document.documentElement.scrollWidth-innerWidth,document.querySelector('#view').innerText.trim().length]")
         if o[0]>1 or o[1]<8: bad.append((r,o))
-    ck('29 trang: khong tran, khong trang',not bad,bad)
+    ck('moi trang: khong tran, khong trang',not bad,bad)
+    g.evaluate(ADV)
+    for r,k,n in PLAYS:
+        g.evaluate('([r,k])=>__go(r,k)',[r,k]); g.wait_for_timeout(260)
+        for i in range(90):
+            if not g.evaluate('__adv()'): break
+            g.wait_for_timeout(230 if r=='self' else 15)
+        ck('choi het '+n,g.evaluate("!!document.querySelector('.finish,.self-res')"))
+    go('#home'); g.click('#whoBtn'); g.wait_for_selector('.people'); g.click('[data-new]'); g.wait_for_selector('#nmIn'); g.fill('#nmIn','Lan'); g.click('#nmOk'); g.wait_for_function("window.App&&App.me().name==='Lan'"); g.wait_for_selector('#view h1'); ck('them nguoi hoc: ngan rieng, trong',g.evaluate("!Object.keys(Core.Store.state.play).length&&Core.People.list().length===2")); g.evaluate("Core.People.go('me')"); g.wait_for_timeout(700); g.wait_for_selector('#view h1'); ck('doi lai: con nguyen',g.evaluate("!!Core.Store.state.play['trip:boba']")); g.evaluate("document.querySelectorAll('.modal-wrap [data-close]').forEach(x=>x.click())"); g.wait_for_timeout(300)
     go('#dict'); g.fill('#dq','điện áp'); g.keyboard.press('Enter'); g.wait_for_selector('.d-w'); ck('tra tu',g.inner_text('.d-w')=='電壓',g.inner_text('.d-w'))
     go('#viet-6211'); g.wait_for_selector('.wp-msg:has-text("Nét 1/7")'); med=g.evaluate("Dict.strokeData('我').then(d=>d.medians)"); g.screenshot(path=OUT+eng+'-viet.png')
     def write(sel):

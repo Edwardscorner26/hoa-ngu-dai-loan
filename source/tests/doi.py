@@ -1,4 +1,4 @@
-"""Khu Ngoai doi: doi.py data | drill k n | live | ear | nghe | tieng
+"""Khu Ngoai doi: doi.py data | drill k n | live | ear | nghe | tuan | tieng
    data   noi dung: nghia khong trung, chu can bat co trong cau, gia de nham, tieng thu san du bai
    drill  tap het moi cau cua moi tinh huong    live  chay that (micro gia, khong micro, roi trang)    ear  nghe gia, nuot chu, giong, y, doi chieu    nghe  dung canh nghe ca doan, cau ngoai doi trong tu dien
    tieng  tieng thu san: giai ma duoc het, phat dung toc do, dung giua chung (ENG=webkit|firefox de doi trinh duyet)"""
@@ -43,6 +43,13 @@ with sync_playwright() as p:
         r=J("""async()=>{const L=App.doiLines().filter(x=>App.clip.has(App.clip.key(x[1],x[2]))&&x[2].length>8).slice(0,3),o=[];for(const [g,ro,s] of L)for(const real of [false,true]){const k=App.clip.key(ro,s),a=performance.now(),ok=await App.clip.play(k,s,{real,rate:1});o.push([ok,Math.round(performance.now()-a),real?DOI_CLIPS.c[k][3]:1])}return o}"""); ck('phat het, nhanh hon khi “nhu that”',all(x[0] for x in r) and all(r[i+1][1]<=r[i][1]*1.08 for i in range(0,len(r),2)),r)
         r=J("""async()=>{const L=App.doiLines().filter(x=>App.clip.has(App.clip.key(x[1],x[2]))&&x[2].length>10),a=App.clip.play(App.clip.key(L[0][1],L[0][2]),L[0][2]);await new Promise(r=>setTimeout(r,400));const t=performance.now(),b=App.clip.play(App.clip.key(L[1][1],L[1][2]),L[1][2]),x=await a,d=performance.now()-t;setTimeout(()=>App.clip.halt(),300);return [x,Math.round(d),await b]}"""); ck('bam cau khac: cau cu dung ngay; bam dung: dung ngay',r[0] is False and r[1]<400 and r[2] is False,r)
         ck('khong loi trang',not g.errs,g.errs); b.close()
+    if what=='tuan':
+        b,g=page(p); J=g.evaluate; J("location.hash='doi-tuan'"); g.wait_for_selector('.wk-i'); n=J("DOI.week.flatMap(w=>w[3]).length"); ck('du %d phan, khong trung'%n,J("document.querySelectorAll('.wk-i').length")==n and J("new Set(DOI.week.flatMap(w=>w[3])).size")==n and not J("/undefined|NaN/.test(document.querySelector('#view').textContent)")); bad=[]
+        for i in J("DOI.week.flatMap(w=>w[3])"):
+            J("i=>{location.hash='doi-'+i}",i); g.wait_for_timeout(130)
+            if not J("i=>location.hash==='#doi-'+i&&!!document.querySelector('.doi-go,.chat,#eG,.wall')",i): bad.append(i)
+        ck('phan nao cung mo dung trang',not bad,bad); J("()=>{const l=DOI.week.flatMap(w=>w[3]);App.playSave('doi:'+l[0],2);location.hash='doi-tuan'}"); g.wait_for_selector('.wk-i.ok'); ck('nho phan da xong, chi phan ke tiep',J("document.querySelectorAll('.wk-i.ok').length")==1 and J("document.querySelector('.wk-top a').getAttribute('href')==='#doi-'+DOI.week[0][3][1]")); ck('nut chang ke tiep o cuoi moi phan',J("i=>App.weekNext(i).includes('#doi-'+DOI.week[1][3][0])",J("DOI.week[0][3][1]")))
+        J("()=>{DOI.week.flatMap(w=>w[3]).forEach(i=>App.playSave('doi:'+i,1));location.hash='doi'}"); g.wait_for_selector('.tease.wk'); ck('hoc het: the bao xong','hết tuần đầu' in g.inner_text('.tease.wk')); ck('khong loi trang',not g.errs,g.errs); b.close()
     if what=='nghe':
         b,g=page(p); J=g.evaluate; J("Object.keys(DOI_CLIPS.c).forEach(k=>delete DOI_CLIPS.c[k]);window.__ms=160"); N=J("DOI.scenes.find(s=>s.id==='bus').l.length")*2; cnt="document.querySelectorAll('#oL li').length"
         J("location.hash='doi-bus'"); g.wait_for_selector('[data-m=all]'); g.tap('[data-m=all]'); g.wait_for_function(cnt+">=2"); ck('dang nghe: co tieng on',J('App.noise.on()')); g.tap('[data-h=go]'); a=J(cnt); g.wait_for_timeout(1300); ck('bam Dung: im han',J(cnt)==a and not J('App.noise.on()') and 'Nghe tiếp' in g.inner_text('#oB'),(a,J(cnt))); g.tap('[data-h=back]'); ck('cau truoc: lui mot cau',J(cnt)==a-1,(a,J(cnt)))

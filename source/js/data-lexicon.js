@@ -2905,4 +2905,32 @@ N通道|N tōng dào|kênh N
 貼圖|tiē tú|nhãn dán (trong tin nhắn)
 注音文|zhù yīn wén|kiểu nhắn tin bằng chú âm
 哈|hā|ha (tiếng cười)
+念|niàn|đọc thành tiếng; học (ở trường)
+碩士|shuò shì|thạc sĩ
+博士|bó shì|tiến sĩ
+宿舍|sù shè|ký túc xá
+鏡頭|jìng tóu|ống kính, camera
+手指|shǒu zhǐ|ngón tay
+行李|xíng lǐ|hành lý
+肉類|ròu lèi|các loại thịt
+身分證|shēn fèn zhèng|chứng minh thư, căn cước
+身分|shēn fèn|thân phận, danh tính
+綁|bǎng|buộc, trói
+綁約|bǎng yuē|ký hợp đồng ràng buộc
+雙證件|shuāng zhèng jiàn|hai loại giấy tờ tùy thân
+預付卡|yù fù kǎ|SIM trả trước
+月租|yuè zū|trả theo tháng; tiền thuê tháng
+吃到飽|chī dào bǎo|buffet; dùng không giới hạn
+門號|mén hào|số điện thoại (SIM)
+重開機|chóng kāi jī|khởi động lại máy
+合約|hé yuē|hợp đồng
+流量|liú liàng|dung lượng mạng; lưu lượng
+移民署|yí mín shǔ|Sở Di dân
+入學通知|rù xué tōng zhī|giấy báo nhập học
+通知|tōng zhī|thông báo
+指紋|zhǐ wén|dấu vân tay
+海關|hǎi guān|hải quan
+入境|rù jìng|nhập cảnh
+出境|chū jìng|xuất cảnh
+台科大|tái kē dà|Đại học Khoa học Kỹ thuật Đài Loan (nói tắt)
 `;

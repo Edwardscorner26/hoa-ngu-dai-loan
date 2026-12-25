@@ -8,7 +8,7 @@ Chạy sau khi dựng trang (`node source/tools/build.js`). Cần Python, `pip i
 | `content.py`, `content.py doc trips` | Lỗi trong nội dung: đáp án, từ thiếu, đường dẫn; `doc` in chữ + pinyin + nghĩa để đọc soát (trips, hooks, lessons, gram, skills) |
 | `play.py trip`, `basic`, `day`, `check` | Chơi hết 13 truyện, 8 chặng nhập môn, 400 đề đố vui, bài kiểm tra trình độ |
 | `chu.py data`, `chat`, `do`, `bien 320x640` | Đọc chữ ngoài đời: nhắn tin hết mọi đoạn (chọn sai trước, chọn đúng ngay), đố ấm lạnh, chữ tắt; mở từng tấm biển, không tấm nào tràn khung |
-| `doi.py data`, `drill 0 2`, `live`, `ear`, `nghe` | Khu Ngoài đời: đáp án nhiễu, tiếng thu có đủ, tập từng câu, chạy thật với micro giả, nghe giá, nuốt chữ, giọng, nói vòng, nghe cả đoạn |
+| `doi.py data`, `drill 0 2`, `live`, `ear`, `nghe`, `tuan` | Khu Ngoài đời: đáp án nhiễu, tiếng thu có đủ, tập từng câu, chạy thật với micro giả, nghe giá, nuốt chữ, giọng, nói vòng, nghe cả đoạn |
 | `selfcheck.py` | Tự đánh giá, khó hay dễ sau bài, việc tiếp theo, chế độ tập trung, đáp án nhiễu không trùng nghĩa |
 | `speak.py` | Luyện nói: ghi âm bằng micro giả của Chrome, nghe lại, bị chặn micro, nhận dạng giả, rời trang giữa chừng |
 | `cloud.py rules`, `sync`, `ui`, `google` | Tài khoản, đồng bộ, lớp học. Cần Firebase Emulator đang chạy (cách bật ghi ở đầu tệp) |

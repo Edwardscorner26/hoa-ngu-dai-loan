@@ -3,6 +3,22 @@
    {這樣|jiàng}: mấy chữ này nói dính thành một âm. Tiếng thu sẵn ở data/doi.*, thiếu thì đọc bằng giọng của máy. */
 window.DOI = {
   scenes: [
+    { id: 'arrive', zh: '入境', t: 'Nhập cảnh ở sân bay', npc: 'immig', scene: 'airport', bg: 'store', goal: 'Hộ chiếu, địa chỉ, dấu vân tay, và chuyện mang thịt', l: [
+      { s: '護照。來念書還是工作？', b: '請給我您的護照。請問您來台灣是念書還是工作？', v: 'Hộ chiếu. Sang học hay đi làm?', w: ['Hộ chiếu hết hạn rồi. Có visa không?', 'Hộ chiếu đây. Đi du lịch hay thăm bạn?'], k: ['護照', '念書', '工作'], n: 'Một chữ 護照 (hù zhào) là đủ để xin hộ chiếu. Không phải họ khó chịu, chỉ là hàng còn dài.', y: [['來念書的，念碩士。', 'Tôi sang học, học thạc sĩ.'], ['來工作的。', 'Tôi sang làm việc.']] },
+      { s: '念哪一間？', b: '請問您念哪一所大學？', v: 'Học trường nào?', w: ['Ở phòng nào?', 'Học ngành gì?'], k: ['哪一間'], n: 'Trường học cũng đếm bằng 間 khi nói miệng.', y: [['台科大。', 'Đại học Khoa học Kỹ thuật Đài Loan.'], ['這是我的入學通知。', 'Đây là giấy báo nhập học của tôi.']] },
+      { s: '住哪裡？有地址嗎？', b: '請問您在台灣住在哪裡？請告訴我您的地址。', v: 'Ở đâu? Có địa chỉ không?', w: ['Ở đâu tới? Có vé về không?', 'Ở mấy ngày? Có tiền mặt không?'], k: ['住', '地址'], y: [['住學校宿舍，地址在這裡。', 'Ở ký túc xá trường, địa chỉ đây ạ.'], ['先住朋友家。', 'Trước mắt ở nhà bạn.']] },
+      { s: '手指放上來，看鏡頭。', b: '請把您的手指放在這裡，然後看著鏡頭。', v: 'Đặt ngón tay lên, nhìn vào camera.', w: ['Bỏ mũ ra, nhìn vào màn hình.', 'Ký tên vào đây, rồi đưa tay ra.'], k: ['手指', '鏡頭'], n: 'Lấy dấu vân tay và chụp mặt. Bỏ mũ, bỏ kính râm trước cho nhanh.', y: [['這樣可以嗎？', 'Thế này được chưa ạ?'], ['兩隻手都要嗎？', 'Cả hai tay ạ?']] },
+      { s: '好了，三十天內要去辦居留證喔。', b: '可以了，請您在三十天之內去申請居留證。', v: 'Xong rồi, trong 30 ngày phải đi làm thẻ cư trú nhé.', w: ['Xong rồi, bạn được ở lại 30 ngày.', 'Đợi 30 phút rồi lấy thẻ cư trú nhé.'], k: ['三十天內', '居留證'], n: 'Tính từ hôm sau ngày nhập cảnh. Đi học bằng visa cư trú thì ai cũng phải làm.', y: [['好，在哪裡辦？', 'Vâng, làm ở đâu ạ?'], ['知道了，謝謝。', 'Tôi biết rồi, cảm ơn.']] },
+      { s: '行李裡面有肉嗎？', b: '請問您的行李裡有沒有肉類產品？', v: 'Trong hành lý có thịt không?', w: ['Trong hành lý có pin không?', 'Hành lý này của ai?'], k: ['行李', '肉'], who: 'staff', n: 'Mang thịt heo từ Việt Nam sang bị phạt 200.000 Đài tệ ngay lần đầu, không nộp được thì có thể bị từ chối nhập cảnh. Bánh mì kẹp thịt, ruốc, mì gói có gói thịt đều tính. Lỡ mang thì bỏ vào thùng trước khi qua cửa.', y: [['沒有。', 'Không có.'], ['有麵包，裡面有肉，可以丟這裡嗎？', 'Có bánh mì, bên trong có thịt, bỏ ở đây được không ạ?']] }
+    ] },
+    { id: 'sim', zh: '辦門號', t: 'Mua SIM điện thoại', npc: 'telecom', scene: 'telecom', bg: 'store', goal: 'Trả trước hay trả tháng, “ăn no” là gì', l: [
+      { s: '要辦預付卡還是月租？', b: '請問您想申請預付卡還是月租型的門號？', v: 'Làm SIM trả trước hay trả theo tháng?', w: ['Trả bằng thẻ hay tiền mặt?', 'Mua điện thoại hay mua SIM?'], k: ['預付卡', '月租'], n: '辦 (bàn) là làm thủ tục. 預付卡 (yù fù kǎ) trả trước, 月租 (yuè zū) trả mỗi tháng.', y: [['先辦預付卡好了。', 'Trước mắt làm SIM trả trước vậy.'], ['月租一個月多少？', 'Trả tháng thì bao nhiêu một tháng?']] },
+      { s: '有帶雙證件嗎？', b: '請問您有帶兩種身分證件嗎？', v: 'Có mang hai loại giấy tờ không?', w: ['Có mang hai chiếc điện thoại không?', 'Có người bảo lãnh không?'], k: ['雙證件'], n: '雙證件: hai giấy tờ tùy thân, ví dụ hộ chiếu và thẻ cư trú. Mở tài khoản, thuê nhà cũng hỏi câu này.', y: [['有，護照跟居留證。', 'Có, hộ chiếu và thẻ cư trú.'], ['我只有護照，可以嗎？', 'Tôi chỉ có hộ chiếu, được không?']] },
+      { s: '網路要吃到飽的嗎？', b: '請問您需要上網流量沒有限制的方案嗎？', v: 'Mạng có lấy gói dùng thả ga không?', w: ['Mạng dùng ở quán ăn à?', 'Muốn ăn buffet không?'], k: ['吃到飽'], n: '吃到飽 vốn là “ăn tới no” (buffet), nói về mạng thì là không giới hạn dung lượng.', y: [['對，吃到飽的。', 'Vâng, loại không giới hạn.'], ['不用，我學校有網路。', 'Không cần, trường tôi có mạng.']] },
+      { s: '要綁約嗎？綁約比較便宜。', b: '請問您願意簽兩年的合約嗎？簽約的話價格比較便宜。', v: 'Có ký hợp đồng dài hạn không? Ký thì rẻ hơn.', w: ['Có mua ốp lưng không? Mua thì tặng dây.', 'Có đổi số không? Đổi thì rẻ hơn.'], k: ['綁約', '便宜'], n: '綁約 (bǎng yuē) là bị ràng buộc theo hợp đồng, hủy giữa chừng phải đền tiền. Hỏi kỹ 綁多久 trước khi ký.', y: [['綁多久？', 'Ràng buộc bao lâu?'], ['不要綁約，謝謝。', 'Không ký dài hạn, cảm ơn.']] },
+      { s: '門號自己挑一個。', b: '請您自己選一個電話號碼。', v: 'Tự chọn một số đi.', w: ['Tự lấy số thứ tự đi.', 'Tự điền số nhà vào đi.'], k: ['門號', '挑'], n: '門號 (mén hào) là số điện thoại, không phải số nhà (門牌).', y: [['這個好了。', 'Lấy số này vậy.'], ['有沒有好記一點的？', 'Có số nào dễ nhớ hơn không?']] },
+      { s: '好了，重開機就可以用了。', b: '已經辦好了，請您把手機關掉再打開就可以使用了。', v: 'Xong rồi, khởi động lại máy là dùng được.', w: ['Xong rồi, đợi đến mai là dùng được.', 'Chưa được, mang máy đi sửa đi.'], k: ['重開機'], n: '重開機 (chóng kāi jī): tắt rồi bật lại. Trong lab, máy nào treo cũng nghe câu này.', y: [['網路還沒有出現。', 'Chưa thấy có mạng.'], ['可以了，謝謝。', 'Được rồi, cảm ơn.']] }
+    ] },
     { id: 'cvs', zh: '便利商店', t: 'Quầy cửa hàng tiện lợi', npc: 'clerk', scene: 'store', bg: 'store', goal: 'Bảy câu nhân viên hỏi liền một mạch', l: [
       { s: '要袋子嗎？', b: '請問您需要購買袋子嗎？', v: 'Lấy túi không?', w: ['Có mang túi theo không?', 'Có hâm nóng không?'], k: ['袋子'], n: 'Rơi mất 請問, 您, 需要. Túi phải trả tiền nên ngày nào cũng bị hỏi.', y: [['不用，謝謝。', 'Không cần, cảm ơn.'], ['要一個。', 'Cho tôi một cái.']] },
       { s: '有會員嗎？', b: '請問您是我們的會員嗎？', v: 'Có thẻ thành viên không?', w: ['Có đi cùng ai không?', 'Có hóa đơn không?'], k: ['會員'], y: [['沒有。', 'Không có.'], ['有，等我一下。', 'Có, đợi tôi chút.']] },
@@ -318,6 +334,17 @@ window.DOI = {
   ],
   // Chữ của loa ↔ chữ hằng ngày
   loaWords: [['即將', '快要', 'sắp'], ['請勿', '不要', 'đừng'], ['前往', '去', 'đi tới'], ['停靠', '停', 'dừng ở'], ['誤點', '晚到', 'trễ giờ'], ['稍後', '等一下', 'lát nữa'], ['結束營業', '關門', 'đóng cửa'], ['禁止', '不可以', 'cấm']],
+  // Tuần đầu ở Đài Loan: [mốc, tên chặng, lời dẫn, các phần theo thứ tự]. Mã: tình huống, 'nhan-…' tin nhắn, còn lại là bài tập tai và đọc chữ
+  week: [
+    ['Trước khi bay', 'Bộ đồ nghề', 'Nghe không kịp là chuyện chắc chắn xảy ra. Thủ sẵn mấy câu xin nói lại đã.', ['cuu', 'nuot']],
+    ['Ngày 1', 'Xuống máy bay', 'Qua cửa nhập cảnh, mua SIM, rồi nghe loa mà tìm đúng chuyến tàu vào thành phố.', ['arrive', 'sim', 'loa']],
+    ['Ngày 2', 'Có chỗ ngủ', 'Đi xem phòng, đọc tin chủ nhà nhắn, và chào bà hàng xóm trong thang máy.', ['rent', 'nhan-landlord', 'lift']],
+    ['Ngày 3', 'Có cái ăn', 'Ba quầy bạn sẽ đứng mỗi ngày, và nghe giá cho khỏi đưa nhầm tiền.', ['breakfast', 'cvs', 'boba2', 'gia']],
+    ['Ngày 4', 'Tới lab', 'Đàn anh nói tắt, thầy nhắn trong nhóm, và tin nhắn riêng đầu tiên cho thầy.', ['lab', 'nhan-lab', 'nhan-prof']],
+    ['Ngày 5', 'Chạy giấy tờ', 'Thẻ cư trú, tài khoản ngân hàng, biển báo trong nhà, và mấy tin nhắn lừa đảo.', ['office', 'bank', 'bien', 'nhan-sms']],
+    ['Ngày 6', 'Đi lại, lỡ ốm', 'Xe buýt đông, taxi đổi đường, rồi phòng khám khi trái gió trở trời.', ['bus', 'taxi2', 'clinic']],
+    ['Ngày 7', 'Có bạn rồi', 'Có người rủ đi ăn. Nhận lời, hẹn giờ, và ngồi vào nồi lẩu đầu tiên.', ['invite', 'nhan-mei', 'hotpot']]
+  ],
   // Câu cứu nguy khi nghe không kịp: [câu, nghĩa, dùng lúc nào]
   cuu: [
     ['不好意思，可以再說一次嗎？', 'Xin lỗi, nói lại một lần được không ạ?', 'Câu an toàn nhất, nói với ai cũng được. Sách dạy 請再說一次, đúng nhưng nghe như thầy bảo trò.'],

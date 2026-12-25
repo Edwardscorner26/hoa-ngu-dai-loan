@@ -2858,6 +2858,35 @@ N通道|N tōng dào
 推文|tuī wén
 貼圖|tiē tú
 注音文|zhù yīn wén
+哈|hā
+念|niàn
+碩士|shuò shì
+博士|bó shì
+宿舍|sù shè
+鏡頭|jìng tóu
+手指|shǒu zhǐ
+行李|xíng lǐ
+肉類|ròu lèi
+身分證|shēn fèn zhèng
+身分|shēn fèn
+綁|bǎng
+綁約|bǎng yuē
+雙證件|shuāng zhèng jiàn
+預付卡|yù fù kǎ
+月租|yuè zū
+吃到飽|chī dào bǎo
+門號|mén hào
+重開機|chóng kāi jī
+合約|hé yuē
+流量|liú liàng
+移民署|yí mín shǔ
+入學通知|rù xué tōng zhī
+通知|tōng zhī
+指紋|zhǐ wén
+海關|hǎi guān
+入境|rù jìng
+出境|chū jìng
+台科大|tái kē dà
 珍珠奶茶|zhēn zhū nǎi chá
 滷肉飯|lǔ ròu fàn
 小籠包|xiǎo lóng bāo

@@ -127,6 +127,7 @@
   A.routes.read = () => {
     const items = window.READING.slice().sort(lvSort);
     view().innerHTML = `<h1>Luyện đọc</h1><p class="lead">Văn bản tăng dần độ dài và độ khó. Nhấn vào một từ để xem pinyin, nghĩa và ví dụ. “Từ mới” là tỉ lệ từ ghép chưa có trong thẻ ôn của bạn.</p>
+      <section class="block"><h2>Chữ ngoài đời</h2>${A.doiRead()}</section><h2>Bài đọc theo cấp</h2>
       <div class="item-list">${items.map(it => { const s = textStats(it.paras); const r = S.state.reading[it.id]; return `<a class="item" href="#read-${it.id}">${A.picHTML(it.pic)}${window.App.lvl(it.level)}<div><b>${esc(it.title)}</b><small class="muted">${esc(it.genre)} · ${s.chars} chữ · từ mới ${s.fresh}%</small></div>${it.pro ? '<span class="tag pro">Chuyên ngành</span>' : ''}${r ? `<span class="tag ok">${r.score}/${r.total}</span>` : ''}</a>`; }).join('')}</div>`;
   };
   A.routes['read-x'] = id => {
@@ -232,6 +233,7 @@
   A.routes.pro = () => {
     view().innerHTML = `<h1>Chủ đề chuyên ngành: điện tử công suất</h1>
       <p class="lead">Học ngoài lộ trình TOCFL, theo công việc của bạn. Mỗi chủ đề có thuật ngữ bằng tiếng Hoa phồn thể Đài Loan (kèm pinyin, giải thích tiếng Việt, đối chiếu đại lục), bài học có cấu trúc riêng, bài đọc và bài nghe ở nhiều cấp độ.</p>
+      <a class="doi-card" href="#doi-mach"><small>Bên bàn đo người ta nói khác trong sách</small><span class="dc"><b lang="zh-Hant-TW">又炸掉了</b></span><small>${window.LABTALK.length} tiếng lóng của dân lab: gửi làm mạch, kéo tải, nổ, bốc khói</small>${icon('next')}</a>
       <div class="topic-grid">${window.PRO_TOPICS.map(t => `<a class="topic" href="#pro-${t.id}"><b>${esc(t.title)}</b><small class="muted">${esc(t.en)}</small><span class="small">${t.terms.length} thuật ngữ · ${t.lessons.length} bài · ${t.reading.length + t.listening.length} bài đọc/nghe</span></a>`).join('')}</div>`;
   };
   A.routes['pro-x'] = id => {

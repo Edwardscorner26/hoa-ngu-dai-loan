@@ -47,6 +47,7 @@
     const stars = best.quiz >= 10 ? 3 : best.quiz >= 8 ? 2 : best.quiz >= 6 ? 1 : 0;
     return { total: ws.length, seen, mastered, stars, best };
   }
+  A.topicSeen = t => topicProgress(t).seen / t.words.length >= 1 ? 1 : 0; // chủ đề đã xem hết thì xếp sau
   A.topicCard = t => {
     const p = topicProgress(t);
     return `<a class="topic-card" style="--c:${A.topicHue(t.id)}" href="#topic-${t.id}">${A.picHTML(t.pic, 'lg')}<div class="tc-body"><div class="lc-top">${window.App.lvl(t.level)}${t.pro ? '<span class="tag pro">Chuyên ngành</span>' : ''}<span class="stars" aria-label="${p.stars} sao">${'★'.repeat(p.stars)}<span class="off">${'★'.repeat(3 - p.stars)}</span></span></div><b>${esc(t.title)}</b><small class="muted">${p.total} từ · đã xem ${p.seen} · đã nhớ ${p.mastered}</small><span class="meter"><i style="width:${p.total ? p.seen / p.total * 100 : 0}%"></i></span></div></a>`;

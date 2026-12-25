@@ -67,7 +67,7 @@
   const origHome = A.routes.home;
   A.routes.home = () => {
     origHome();
-    const p = plan(); const hero = $('#xpBadge') || $('.hero'); if (!hero) return;
+    const p = plan(); const hero = $('#xpBadge'); if (!hero) return;
     const card = document.createElement('section'); card.className = 'panel today';
     if (!p) { card.innerHTML = `<h2>Đặt mục tiêu học</h2><p class="muted">Chọn band TOCFL mục tiêu, ngày thi, thời gian mỗi ngày và giờ nhắc. Trang sẽ chia bài theo tuần và nhắc bạn học mỗi ngày.</p><a class="btn primary" href="#plan">Lập kế hoạch học</a>`; hero.after(card); return; }
     const studyDay = p.days.includes(isoDow());

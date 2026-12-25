@@ -2245,4 +2245,243 @@ N通道|N tōng dào|kênh N
 募|mù|mộ
 招募|zhāo mù|tuyển dụng
 移|yí|dời
+# Phiêu lưu cùng 阿熊
+咦|yí|ơ, ủa (ngạc nhiên)
+你好|nǐ hǎo|xin chào
+淡水|dàn shuǐ|Đạm Thủy (địa danh); nước ngọt
+喔|ō|nhé, đấy (trợ từ)
+哈哈|hā hā|ha ha
+加值|jiā zhí|nạp tiền (vào thẻ)
+月台|yuè tái|sân ga
+請問|qǐng wèn|xin hỏi
+不可以|bù kě yǐ|không được
+指標|zhǐ biāo|biển chỉ dẫn; chỉ tiêu
+魚丸湯|yú wán tāng|canh cá viên
+湯|tāng|canh, súp
+冬粉|dōng fěn|miến
+碗|wǎn|bát, tô
+肚子|dù zi|bụng
+耶|ye|đấy, kìa (trợ từ)
+辣|là|cay
+加辣|jiā là|thêm cay
+大辣|dà là|cay nhiều
+嘴巴|zuǐ bā|miệng, mồm
+噴火|pēn huǒ|phun lửa
+夕陽|xì yáng|hoàng hôn, mặt trời lặn
+拍照|pāi zhào|chụp ảnh
+拍|pāi|chụp; vỗ
+笑|xiào|cười
+笑一個|xiào yí ge|cười lên nào
+內用|nèi yòng|ăn tại quán
+外帶|wài dài|mua mang đi
+一共|yí gòng|tổng cộng
+豆腐|dòu fǔ|đậu phụ
+阿給|ā gěi|a-gei (đậu phụ nhồi miến)
+哎呀|āi yā|ôi trời
+阿嬤|ā mà|bà (cách gọi ở Đài Loan)
+阿伯|ā bó|bác (gọi đàn ông lớn tuổi)
+阿熊|ā xióng|A Hùng, gấu bạn đồng hành
+小美|xiǎo měi|Tiểu Mỹ (tên người)
+燙|tàng|nóng bỏng
+壺|hú|ấm, bình
+呵呵|hē hē|hề hề
+啦|la|mà, thôi mà (trợ từ)
+多少錢|duō shǎo qián|bao nhiêu tiền
+顏色|yán sè|màu sắc
+紅色|hóng sè|màu đỏ
+黃色|huáng sè|màu vàng
+黑色|hēi sè|màu đen
+賺大錢|zhuàn dà qián|kiếm nhiều tiền
+賺|zhuàn|kiếm (tiền)
+祝|zhù|chúc
+身體|shēn tǐ|cơ thể, sức khỏe
+好巧|hǎo qiǎo|trùng hợp ghê
+天燈|tiān dēng|đèn trời
+願望|yuàn wàng|điều ước
+平安|píng ān|bình an
+成真|chéng zhēn|thành sự thật
+全家|quán jiā|cả nhà; cửa hàng FamilyMart
+放手|fàng shǒu|buông tay, thả ra
+密碼|mì mǎ|mật khẩu
+帥|shuài|đẹp trai
+呃|è|ờ…
+訂房|dìng fáng|đặt phòng
+護照|hù zhào|hộ chiếu
+馬上|mǎ shàng|ngay, lập tức
+哇|wā|oa
+風景|fēng jǐng|phong cảnh
+做夢|zuò mèng|nằm mơ
+餓|è|đói
+熱氣球|rè qì qiú|khinh khí cầu
+小心|xiǎo xīn|cẩn thận
+好玩|hǎo wán|vui, hay
+船|chuán|thuyền, tàu
+坐船|zuò chuán|đi thuyền
+船長|chuán zhǎng|thuyền trưởng
+船上|chuán shàng|trên thuyền
+游泳|yóu yǒng|bơi
+湖|hú|hồ
+湖裡|hú lǐ|trong hồ
+塔|tǎ|tháp
+慈恩塔|cí ēn tǎ|tháp Từ Ân
+辛苦|xīn kǔ|vất vả
+恭喜|gōng xǐ|chúc mừng
+恭喜發財|gōng xǐ fā cái|chúc phát tài
+日出|rì chū|mặt trời mọc
+來回票|lái huí piào|vé khứ hồi
+單程票|dān chéng piào|vé một chiều
+推薦|tuī jiàn|giới thiệu, gợi ý
+新鮮|xīn xiān|tươi
+牛肉湯|niú ròu tāng|canh thịt bò
+糖|táng|đường; kẹo
+全糖|quán táng|đủ đường
+半糖|bàn táng|nửa đường
+微糖|wéi táng|ít đường
+去冰|qù bīng|không đá
+少冰|shǎo bīng|ít đá
+牙齒|yá chǐ|răng
+欸|èi|ê, này
+買單|mǎi dān|tính tiền
+付錢|fù qián|trả tiền
+糟糕|zāo gāo|chết rồi, gay rồi
+熊|xióng|con gấu
+撿到|jiǎn dào|nhặt được
+不見了|bú jiàn le|mất rồi, biến mất
+剛剛|gāng gāng|vừa nãy
+警察|jǐng chá|cảnh sát
+打電話|dǎ diàn huà|gọi điện thoại
+曬傷|shài shāng|cháy nắng
+曬太陽|shài tài yáng|phơi nắng
+皮膚|pí fū|da
+過敏|guò mǐn|dị ứng
+擦|cā|bôi; lau
+不舒服|bù shū fú|khó chịu, không khỏe
+厲害|lì hài|giỏi, lợi hại
+煙火|yān huǒ|pháo hoa
+親切|qīn qiè|thân thiện
+聯絡|lián luò|liên lạc
+店員|diàn yuán|nhân viên bán hàng
+九份|jiǔ fèn|Cửu Phần (địa danh)
+平溪|píng xī|Bình Khê (địa danh)
+台東|tái dōng|Đài Đông (địa danh)
+日月潭|rì yuè tán|hồ Nhật Nguyệt
+阿里山|ā lǐ shān|A Lý Sơn (địa danh)
+澎湖|péng hú|Bành Hồ (địa danh)
+快樂|kuài lè|vui vẻ
+生日快樂|shēng rì kuài lè|chúc mừng sinh nhật
+碼頭|mǎ tóu|bến tàu
+山上種的|shān shàng zhòng de|trồng trên núi
+# Nhập môn và chuyện Đài Loan
+躺|tǎng|nằm
+田|tián|ruộng
+飽|bǎo|no
+兔|tù|con thỏ
+兔子|tù zi|con thỏ
+肚|dù|bụng
+古|gǔ|cổ, xưa
+魚|yú|cá
+木|mù|gỗ, cây
+椅|yǐ|ghế (trong 椅子)
+椅子|yǐ zi|cái ghế
+煮|zhǔ|nấu, luộc
+黑|hēi|đen
+食|shí|ăn, thức ăn
+餅|bǐng|bánh
+草|cǎo|cỏ
+樹|shù|cây
+英文|yīng wén|tiếng Anh
+救命|jiù mìng|cứu với
+統一發票|tǒng yī fā piào|hóa đơn thống nhất, có quay thưởng
+乖乖|guāi guāi|ngoan ngoãn; bim bim Kuai Kuai
+送鐘|sòng zhōng|tặng đồng hồ
+民國|mín guó|Dân Quốc (cách tính năm)
+小費|xiǎo fèi|tiền boa
+玉山|yù shān|núi Ngọc Sơn
+台灣黑熊|tái wān hēi xióng|gấu đen Đài Loan
+兩段式左轉|liǎng duàn shì zuǒ zhuǎn|rẽ trái hai lần (xe máy)
+擲筊|zhí jiǎo|gieo keo xin ý thần
+颱風假|tái fēng jià|nghỉ bão
+博愛座|bó ài zuò|ghế ưu tiên
+鬼月|guǐ yuè|tháng cô hồn
+紅包|hóng bāo|phong bì đỏ, lì xì
+溫泉|wēn quán|suối nước nóng
+注音|zhù yīn|chú âm
+繁體字|fán tǐ zì|chữ phồn thể
+吃飽|chī bǎo|ăn no
+鹹酥雞|xián sū jī|gà rán muối tiêu
+半導體|bàn dǎo tǐ|chất bán dẫn
+插座|chā zuò|ổ cắm điện
+環島|huán dǎo|đi vòng quanh đảo
+飲水機|yǐn shuǐ jī|máy nước uống
+端午節|duān wǔ jié|Tết Đoan Ngọ
+粽子|zòng zi|bánh ú, bánh chưng Đài Loan
+加油|jiā yóu|cố lên; đổ xăng
+# Bài học bổ sung A1, A2
+死|sǐ|chết
+鹿|lù|con hươu
+野|yě|hoang dã
+鹿野|lù yě|Lộc Dã (địa danh)
+潭|tán|đầm, hồ sâu
+診所|zhěn suǒ|phòng khám
+觀察|guān chá|quan sát
+毛|máo|lông
+葉子|yè zi|lá cây
+喂|wéi|a lô
+聲音|shēng yīn|âm thanh, tiếng
+火鍋|huǒ guō|lẩu
+歌|gē|bài hát
+唱|chàng|hát
+唱歌|chàng gē|hát, ca hát
+跳舞|tiào wǔ|nhảy múa
+嗯|ēn|ừm
+吹|chuī|thổi
+吹走|chuī zǒu|thổi bay đi
+呼|hū|phù; thở ra
+冰箱|bīng xiāng|tủ lạnh
+蛋糕|dàn gāo|bánh kem
+胖|pàng|béo
+藉口|jiè kǒu|cái cớ
+妹妹|mèi mei|em gái
+有空|yǒu kòng|rảnh
+禮拜|lǐ bài|tuần, thứ (khẩu ngữ)
+高雄|gāo xióng|Cao Hùng (địa danh)
+畢業|bì yè|tốt nghiệp
+鑰匙|yào shi|chìa khóa
+紅茶|hóng chá|hồng trà
+這裡|zhè lǐ|ở đây
+幾點|jǐ diǎn|mấy giờ
+生日|shēng rì|sinh nhật
+正在|zhèng zài|đang
+看書|kàn shū|đọc sách
+看電視|kàn diàn shì|xem tivi
+等一下|děng yí xià|đợi một chút; lát nữa
+客廳|kè tīng|phòng khách
+外面|wài miàn|bên ngoài
+好不好|hǎo bù hǎo|được không, nhé
+要不要|yào bú yào|có muốn không
+晚餐|wǎn cān|bữa tối
+下次|xià cì|lần sau
+有事|yǒu shì|có việc bận
+一樣|yí yàng|giống nhau, như nhau
+多久|duō jiǔ|bao lâu
+走路|zǒu lù|đi bộ
+大概|dà gài|khoảng, chắc là
+快要|kuài yào|sắp
+就要|jiù yào|sắp (có mốc thời gian)
+來不及|lái bù jí|không kịp
+回家|huí jiā|về nhà
+快一點|kuài yì diǎn|nhanh lên
+聊天|liáo tiān|nói chuyện phiếm
+聽不懂|tīng bù dǒng|nghe không hiểu
+找不到|zhǎo bú dào|tìm không thấy
+看到|kàn dào|nhìn thấy
+買到|mǎi dào|mua được
+功課|gōng kè|bài tập về nhà
+準備好|zhǔn bèi hǎo|chuẩn bị xong
+再說一次|zài shuō yí cì|nói lại lần nữa
+的話|de huà|nếu (đặt cuối vế điều kiện)
+早點|zǎo diǎn|sớm một chút
+桌子|zhuō zi|cái bàn
+茶葉蛋|chá yè dàn|trứng luộc nước trà
+茶葉|chá yè|lá trà, chè
 `;

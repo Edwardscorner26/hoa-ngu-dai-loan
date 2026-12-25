@@ -1,0 +1,30 @@
+"""Di het phan choi: play.py trip | basic | day | check. Co y chon sai truoc roi moi chon dung, de thu ca hai nhanh."""
+from lib import *
+import sys, time
+u=serve(); what=sys.argv[1]; W,H_=(int(sys.argv[2]),int(sys.argv[3])) if len(sys.argv)>3 else (360,740)
+HEAD='''const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],w=ms=>new Promise(r=>setTimeout(r,ms)),out=[];let n=0;
+const chk=l=>{const t=$('#view').innerText,m=t.match(/.{0,20}(undefined|NaN|\\[object).{0,20}/);if(m)out.push(l+' chu hong '+m[0]);if(document.documentElement.scrollWidth>innerWidth+1)out.push(l+' tran ngang')};'''
+JS={'trip':'''async()=>{'''+HEAD+'''Core.Store.state.play={};TRIPS.forEach(t=>{Core.Store.state.play['trip:'+t.id]={best:1,n:1,t:1}});
+for(const t of TRIPS){location.hash='trip-'+t.id;await w(60);if(!$('.stage')){out.push(t.id+' khong mo duoc');continue}
+ for(let i=0;i<t.s.length;i++){const x=t.s[i],L=t.id+' doan '+(i+1)+' '+x[0];n++;chk(L);
+  if(x[0]==='q'){const ps=()=>$$('.pk:not([disabled])'),sai=x.slice(2).find(p=>!p[0]);if(sai){const b=ps().find(b=>b.querySelector('small').textContent===sai[2]);if(!b){out.push(L+' thieu lua chon');break}b.click();if(!$('#sY')){out.push(L+' chon sai ma khong moi chon lai');break}chk(L+' sai');$('#sY').click()}
+   const dung=x.slice(2).find(p=>p[0]),b=ps().find(b=>b.querySelector('small').textContent===dung[2]);if(!b){out.push(L+' khong thay cau dung');break}b.click()}
+  if(x[0]==='h'){const f=v=>$$('.pk').find(b=>b.textContent===v);f(x[4]).click();if($('#sX')){out.push(L+' nhan dap an sai');}f(x[3]).click()}
+  if(x[0]==='o'){const r=x[2].split(' '),go=l=>l.forEach(v=>{const b=$$('.o-b .tile').find(z=>z.querySelector('span').textContent===v);b?b.click():out.push(L+' thieu manh '+v)});if(r.length>2){go(r.slice().reverse());if($('#sX')&&!(x[4]&&x[4]===r.slice().reverse().join(' ')))out.push(L+' nhan cau dao nguoc');else if(!$('#sX')){let k=0;while($('.o-a .tile')&&k++<9)$('.o-a .tile').click()}}if(!$('#sX'))go(r)}
+  if(x[0]==='p'){$$('.pk').find(b=>b.dataset.w===x[3]).click();if($('#sX'))out.push(L+' nhan hinh sai');$$('.pk').find(b=>b.dataset.w===x[2]).click()}
+  if(!$('#sX')){out.push(L+' ket, khong co nut Tiep');break}$('#sX').click()}
+ if(!$('.trip-end')){out.push(t.id+' khong toi trang ket thuc');continue}chk(t.id+' ket thuc');if(Core.Store.state.play['trip:'+t.id].n!==2)out.push(t.id+' khong luu');t.words.forEach(v=>{if(!Core.Store.state.vocab[v])out.push(t.id+' tu khong vao the on '+v)})}
+location.hash='trip';await w(60);chk('ban do');if($$('.trips .trip').length!==13)out.push('ban do thieu chang');return [n,out]}''',
+'basic':'''async()=>{'''+HEAD+'''for(const b of BASICS){location.hash='basic-'+b.id;await w(60);
+ for(const s of b.s){n++;chk(b.id+' '+s.k);if(s.k==='match'){for(const p of s.list){const c=$$('.pairs .mcard:not([disabled])'),a=c.find(z=>z.textContent===p[0]),d=c.find(z=>z.textContent===p[1]&&z!==a);if(a&&d){a.click();d.click()}}}
+  else if(s.n){for(let i=0;i<Math.min(s.n,s.list.length);i++){const o=$$('.pk');if(!o.length){out.push(b.id+' '+s.k+' cau '+(i+1)+' trong');break}o[i%o.length].click();if($$('.pk.yes').length!==1)out.push(b.id+' '+s.k+' khong chi ra dap an dung');chk(b.id+' tra loi');if(i<Math.min(s.n,s.list.length)-1)$('#bN').click()}}
+  if(!$('#bN')){out.push(b.id+' '+s.k+' ket');break}$('#bN').click()}
+ if(!$('.finish'))out.push(b.id+' khong ket thuc');if(!App.playOf('basic:'+b.id))out.push(b.id+' khong luu')}
+location.hash='path';await w(60);if($$('.l-0 .lesson-card.done').length!==BASICS.length)out.push('lo trinh khong ghi nhan nhap mon');return [n,out]}''',
+'day':'''async()=>{'''+HEAD+'''const seen=new Set();for(let d=20000;d<20400;d++){const p=App.puzzleOf(d);n++;if(!App.pic(p.w1[0]))out.push(d+' thieu hinh '+p.w1[0]);if(new Set([p.w1].concat(p.n1).map(x=>x[0])).size!==4||new Set([p.w2].concat(p.n2).map(x=>x[2])).size!==4)out.push(d+' lua chon trung');if(p.o[2].split(' ').length<3)out.push(d+' cau xep qua ngan');if(d<20040){if(seen.has(p.f.w[0]))out.push(d+' chuyen lap som '+p.f.w[0]);seen.add(p.f.w[0])}}
+if(JSON.stringify(App.puzzleOf(20500))!==JSON.stringify(App.puzzleOf(20500)))out.push('cung ngay ma de khac nhau');
+location.hash='day';await w(60);$('#dG').click();for(let i=0;i<3;i++){$$('.pk')[0].click();chk('cau '+(i+1));$('#bN').click()}const p=App.puzzleOf(Math.floor(Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())/864e5)),r=p.o[2].split(' ');r.forEach(v=>$$('.o-b .tile').find(z=>z.textContent===v).click());if(!$('#bN'))out.push('cau 4 dap an dung khong duoc nhan: '+p.o[2]);else $('#bN').click();$$('.pk')[0].click();chk('cau 5');$('#bN').click();if(!$('.emo')||[...$('.emo').textContent].length!==5)out.push('khong co ket qua');if(!App.dayDone())out.push('khong luu');location.hash='home';await w(60);location.hash='day';await w(60);if($('#dG'))out.push('choi lai duoc trong ngay');location.hash='facts';await w(60);if($$('.fact-c').length!==FACTS.length)out.push('trang chuyen thieu');chk('chuyen');return [n,out]}''',
+'check':'''async()=>{'''+HEAD+'''const run=async good=>{location.hash='home';await w(50);location.hash='check';await w(60);$('#cG').click();let k=0;while(!$('.finish')&&k++<20){n++;chk('cau '+k);const q=CHECK.flatMap(c=>c.q).find(q=>$('.chk .zh').textContent.replace(/[a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü ]/gi,'')===q[0].replace(/ /g,''));if(!q){out.push('khong tim thay cau');break}const b=$$('.pk').find(z=>z.textContent===(good?q[1]:'Không biết'));if(!b){out.push('thieu lua chon '+q[1]);break}b.click();$('#bN').click()}return App.levelOf()};
+const a=await run(true),b=await run(false);if(a!=='C1')out.push('dung het ma ra '+a);if(b!=='0')out.push('sai het ma ra '+b);return [n,out]}'''}[what]
+with sync_playwright() as p:
+    b,c,g=ctx(p,W,H_,touch=W<1000); g.set_default_timeout(80000); g.goto(u+'#home'); g.wait_for_selector('#view h1'); g.wait_for_timeout(1700); t0=time.time(); r=g.evaluate(JS); print('==',sys.argv[1:],r[0],'doan,',len(r[1]),'loi,',round(time.time()-t0,1),'s'); [print('  *',x) for x in r[1][:40]]; print('  loi trang',g.errs[:5]); b.close()

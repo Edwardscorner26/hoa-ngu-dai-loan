@@ -8,7 +8,7 @@
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden;
 
   /* ---------- Màu của từng mục: tên lớp h-… (màu khai báo trong app.css) ---------- */
-  const SAME = { w: 'dict', c: 'dict', lesson: 'path', topic: 'topics', skills: 'more' };
+  const SAME = { w: 'dict', c: 'dict', lesson: 'path', topic: 'topics', skills: 'more', basic: 'path', check: 'path', facts: 'day' };
   A.hueOf = base => SAME[base] || base;
   A.lvl = (id, big) => `<span class="lvl l-${esc(id)}${big ? ' big' : ''}">${esc(id)}</span>`;
   const TOPIC_HUE = { food: '#c24300', transport: '#0a66b5', daily: '#7443c2', weather: '#00788f', office: '#4a4fc9', shopping: '#b92a78', health: '#c0322b', people: '#a0461f', feelings: '#8a5a00', places: '#1d7f3f', parts: '#00766b', power: '#2861d0' };
@@ -150,7 +150,7 @@
 
   /* ---------- Đầu trang có màu và hình riêng ----------
      Trang nào bắt đầu bằng <h1> thì tự được gói vào khung màu, kể cả khi trang tự vẽ lại. */
-  const HEAD = { dict: '📖', notes: '📝', path: '🚇', topics: '🧋', review: '', grammar: '🧩', vocab: '🗃️', listen: '🎧', rec: '🗣️', read: '📚', viet: '✍️', write: '🖊️', pro: '⚡', exam: '🏆', plan: '📅', errors: '🛠️', sync: '📱', offline: '📥', prefs: '🖥️', more: '' };
+  const HEAD = { dict: '📖', notes: '📝', path: '🚇', topics: '🧋', review: '', grammar: '🧩', vocab: '🗃️', listen: '🎧', rec: '🗣️', read: '📚', viet: '✍️', write: '🖊️', pro: '⚡', exam: '🏆', plan: '📅', errors: '🛠️', sync: '📱', offline: '📥', prefs: '🖥️', more: '', trip: '', day: '🧩', lop: '👥', me: '' };
   A.watchHead = v => {
     const dress = () => {
       const h = v.firstElementChild; if (!h || !(h.tagName === 'H1' || h.className === 'dict-head')) return;

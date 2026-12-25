@@ -234,23 +234,7 @@
       <a class="hub-card h-pro" href="#pro">${icon('bolt')}<b>Chuyên ngành</b><span>Điện tử công suất</span></a></div>`;
   };
   A.routes.more = () => {
-    view().innerHTML = `<h1>Thêm</h1><div class="hub compact">
-      <a class="hub-card h-rec" href="#rec">${icon('mic')}<b>Học từ ghi âm</b><span>Chép lời, dịch, lọc từ mới từ bản ghi âm đến 3 tiếng</span></a>
-      <a class="hub-card h-exam" href="#exam">${icon('flag')}<b>Luyện thi TOCFL</b><span>Đề luyện nghe – đọc, thi thử tính giờ, đoán dạng đề</span></a>
-      <a class="hub-card h-plan" href="#plan">${icon('bell')}<b>Kế hoạch & nhắc học</b><span>Lộ trình theo tuần, việc hôm nay, nhắc qua lịch và email</span></a>
-      <a class="hub-card h-listen" href="#listen">${icon('ear')}<b>Nghe</b><span>Hội thoại, bản tin, chép chính tả</span></a>
-      <a class="hub-card h-read" href="#read">${icon('read')}<b>Đọc</b><span>Tin nhắn, email, tài liệu kỹ thuật</span></a>
-      <a class="hub-card h-viet" href="#viet">${icon('brush')}<b>Luyện viết chữ</b><span>Viết từng nét bằng tay, chấm ngay</span></a>
-      <a class="hub-card h-write" href="#write">${icon('pen')}<b>Viết</b><span>Từ câu đến báo cáo, có chữa bài</span></a>
-      <a class="hub-card h-topics" href="#topics">${icon('image')}<b>Chủ đề có hình</b><span>Từ vựng theo chủ đề, trò chơi</span></a>
-      <a class="hub-card h-notes" href="#notes">${icon('star')}<b>Sổ tay</b><span>Từ đã lưu khi tra cứu</span></a>
-      <a class="hub-card h-grammar" href="#grammar">${icon('grammar')}<b>Cấu trúc câu</b><span>Thư viện, lịch sử câu sai</span></a>
-      <a class="hub-card h-vocab" href="#vocab">${icon('vocab')}<b>Từ vựng</b><span>Danh sách và thẻ ôn</span></a>
-      <a class="hub-card h-errors" href="#errors">${icon('alert')}<b>Sổ lỗi</b><span>Lỗi theo loại, làm lại</span></a>
-      <a class="hub-card h-pro" href="#pro">${icon('bolt')}<b>Chuyên ngành</b><span>Điện tử công suất</span></a>
-      <a class="hub-card h-sync" href="#sync">${icon('review')}<b>Đồng bộ</b><span>Laptop ↔ điện thoại, hai tài khoản</span></a>
-      ${window.claude && window.claude.use ? '' : `<a class="hub-card h-offline" href="#offline">${icon('down')}<b>Học không cần mạng</b><span>Cài lên máy, tải sẵn từ điển</span></a>`}
-      <a class="hub-card h-prefs" href="#prefs">${icon('gear')}<b>Cài đặt</b><span>Phiên âm, giọng đọc, AI, sao lưu</span></a></div>`;
+    view().innerHTML = `<h1>Thêm</h1>` + A.GROUPS.map(([g, l]) => { const x = l.filter(n => !['dict', 'home', 'path', 'review'].includes(n[0]) && (n[0] !== 'pro' || A.showPro())); return x.length ? `<section class="block"><h2>${g}</h2><div class="hub compact">${x.map(n => `<a class="hub-card h-${n[0]}" href="#${n[0]}">${icon(n[2])}<b>${n[1]}</b><span>${n[3]}</span></a>`).join('')}</div></section>` : ''; }).join('');
   };
 })();
 

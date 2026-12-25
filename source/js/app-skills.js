@@ -264,6 +264,7 @@
         <label class="field">Phiên âm<select id="pAnn"><option value="pinyin">Pinyin (Hanyu Pinyin, cách đọc Đài Loan)</option><option value="zhuyin">Chú âm ㄅㄆㄇㄈ</option><option value="both">Pinyin + chú âm</option><option value="none">Ẩn (bấm vào câu để xem)</option></select></label>
         <label class="check"><input type="checkbox" id="pEn" ${s.en !== false ? 'checked' : ''}> Hiện nghĩa tiếng Anh bên dưới nghĩa tiếng Việt (chữ nhỏ, để học thêm tiếng Anh)</label>
         <label class="check"><input type="checkbox" id="pTr" ${s.showTrans ? 'checked' : ''}> Hiện bản dịch tiếng Việt (tắt để tự kiểm tra; bấm vào bản dịch bị che để xem)</label>
+        <label class="check"><input type="checkbox" id="pPro" ${A.showPro() ? 'checked' : ''}> Hiện phần chuyên ngành điện tử công suất</label>
         <label class="field">Gợi ý trong bài tập<select id="pHint"><option value="auto">Tự động giảm dần theo tiến bộ</option><option value="always">Luôn hiện đầy đủ</option><option value="off">Không gợi ý (tự kiểm tra)</option></select></label></section>
       <section class="panel"><h2>Giọng đọc</h2>
         <p class="muted small">Giọng đọc dùng bộ tổng hợp giọng nói có sẵn trong trình duyệt và hệ điều hành; chất lượng phụ thuộc thiết bị của bạn. Khi mở trang trên claude.ai mà máy không có giọng tiếng Hoa, bạn có thể bật giọng đọc của Claude ở ô bên dưới. Không có giọng nào thì phần nghe chuyển sang chế độ đọc pinyin.</p>
@@ -294,6 +295,7 @@
       if (id === 'pAnn') { s.ann = ev.target.value; }
       if (id === 'pTr') s.showTrans = ev.target.checked;
       if (id === 'pEn') { s.en = ev.target.checked; if (s.en && window.Dict && window.Dict.ready) window.Dict.loadEn(); }
+      if (id === 'pPro') s.pro = ev.target.checked;
       if (id === 'pHint') s.hints = ev.target.value;
       if (id === 'pRate') s.rate = +ev.target.value;
       if (id === 'pVoice') { s.voiceURI = ev.target.value; C.Speech.voice = C.Speech.voices.find(v => v.voiceURI === s.voiceURI) || C.Speech.voice; C.Speech.mode = 'web'; }

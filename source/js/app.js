@@ -36,7 +36,7 @@
       play: '<path d="M7 5v14l11-7z"/>', slow: '<path d="M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0zm8-4v4l3 2"/>', home: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>', path: '<path d="M5 19c4 0 4-6 7-6s3 6 7 6M5 5h3M16 5h3"/><circle cx="12" cy="7" r="2"/>',
       review: '<path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/>', book: '<path d="M5 4h9a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z"/>', grammar: '<path d="M4 6h16M4 12h10M4 18h7"/>', vocab: '<path d="M5 5h14v14H5z M9 9h6M9 13h4"/>',
       ear: '<path d="M8 10a4 4 0 1 1 8 0c0 3-3 4-3 7a2 2 0 0 1-4 0"/>', read: '<path d="M3 6c3-1 6-1 9 1 3-2 6-2 9-1v12c-3-1-6-1-9 1-3-2-6-2-9-1z"/>', brush: '<path d="M5 5h14v14H5zM12 8v8M8 11h8M9.5 16l2.5-5 2.5 5"/>', pen: '<path d="M4 20l4-1 11-11-3-3L5 16z"/>', bolt: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
-      alert: '<path d="M12 4l9 16H3zM12 10v4M12 17v.5"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M4 20c1-4.500 4.500-6 8-6s7 1.500 8 6"/>', users: '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 19c.8-4 3.500-5.500 6.500-5.500s5.700 1.500 6.500 5.500M15.500 5a3.500 3.500 0 0 1 0 6.500M17.500 13.800c2 .6 3.500 2.200 4 5.200"/>', plus: '<path d="M12 5v14M5 12h14"/>', map: '<path d="M4 7l5-3 6 3 5-3v13l-5 3-6-3-5 3zM9 4v13M15 7v13"/>', gift: '<path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0"/>', gear: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>', more: '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',
+      alert: '<path d="M12 4l9 16H3zM12 10v4M12 17v.5"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M4 20c1-4.500 4.500-6 8-6s7 1.500 8 6"/>', users: '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 19c.8-4 3.500-5.500 6.500-5.500s5.700 1.500 6.500 5.500M15.500 5a3.500 3.500 0 0 1 0 6.500M17.500 13.800c2 .6 3.500 2.200 4 5.200"/>', plus: '<path d="M12 5v14M5 12h14"/>', lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', map: '<path d="M4 7l5-3 6 3 5-3v13l-5 3-6-3-5 3zM9 4v13M15 7v13"/>', gift: '<path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0"/>', gear: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>', more: '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',
       check: '<path d="M5 12l5 5 9-10"/>', down: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>', share: '<path d="M12 15V4M8 8l4-4 4 4M6 12H5v8h14v-8h-1"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/>', flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>', bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/>', search: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>', image: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>', star: '<path d="M12 4l2.5 5 5.5.8-4 3.9.9 5.5L12 16.6 7.1 19.2 8 13.7 4 9.8l5.5-.8z"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', back: '<path d="M15 5l-7 7 7 7"/>', next: '<path d="M9 5l7 7-7 7"/>', eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', skills: '<path d="M4 18V8M10 18V5M16 18v-7M22 18H2"/>'
     }[n] || '';
     return `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
@@ -110,7 +110,7 @@
   };
   // Chạm đúp: lần chạm thứ hai rơi vào đáp án vừa hiện ra dưới ngón tay thì không tính (chưa ai kịp đọc trong 0,25 giây)
   App.hold = () => { held = performance.now(); };
-  document.addEventListener('click', ev => { if (ev.isTrusted && ev.detail && performance.now() - held < 250 && ev.target.closest('[data-o],[data-g]')) { ev.preventDefault(); ev.stopImmediatePropagation(); } }, true);
+  document.addEventListener('click', ev => { if (ev.isTrusted && ev.detail && performance.now() - held < 250 && ev.target.closest('[data-o],[data-g],.pk')) { ev.preventDefault(); ev.stopImmediatePropagation(); } }, true);
 
   /* ---------- Hộp thoại ---------- */
   const drop = w => { if (w.className !== 'modal-wrap') return; w.className = 'modal-out'; w.setAttribute('aria-hidden', 'true'); setTimeout(() => w.remove(), 150); };
@@ -404,17 +404,23 @@
   };
 
   /* ---------- Điều hướng ---------- */
-  const NAV = [
-    ['dict', 'Tra từ', 'search'], ['notes', 'Sổ tay', 'star'], ['home', 'Tổng quan', 'home'], ['path', 'Lộ trình', 'path'], ['topics', 'Chủ đề có hình', 'image'], ['review', 'Ôn tập', 'review'], ['grammar', 'Cấu trúc câu', 'grammar'], ['vocab', 'Từ vựng', 'vocab'],
-    ['listen', 'Nghe', 'ear'], ['rec', 'Học từ ghi âm', 'mic'], ['read', 'Đọc', 'read'], ['viet', 'Luyện viết chữ', 'brush'], ['write', 'Viết', 'pen'], ['pro', 'Chuyên ngành', 'bolt'], ['exam', 'Luyện thi TOCFL', 'flag'], ['plan', 'Kế hoạch & nhắc học', 'bell'], ['errors', 'Sổ lỗi', 'alert'], ['sync', 'Đồng bộ', 'review'], ['prefs', 'Cài đặt', 'gear']
+  const onClaude = !!(window.claude && window.claude.use);
+  const GROUPS = App.GROUPS = [
+    ['', [['dict', 'Tra từ', 'search', 'Trung – Việt – Anh, viết tay để tra'], ['home', 'Tổng quan', 'home', 'Việc hôm nay, chuỗi ngày, tem']]],
+    ['Học', [['path', 'Lộ trình', 'path', 'Nhập môn và bài học từ A1 đến C2'], ['trip', 'Phiêu lưu', 'map', '12 truyện tương tác vòng quanh Đài Loan'], ['topics', 'Chủ đề có hình', 'image', 'Từ vựng theo chủ đề, trò chơi'], ['day', 'Đố vui mỗi ngày', 'gift', 'Năm câu mỗi ngày, ai cũng cùng đề']]],
+    ['Luyện', [['review', 'Ôn tập', 'review', 'Thẻ từ đến hạn, câu từng làm sai'], ['listen', 'Nghe', 'ear', 'Hội thoại, bản tin, chép chính tả'], ['read', 'Đọc', 'read', 'Tin nhắn, email, tin tức'], ['viet', 'Luyện viết chữ', 'brush', 'Viết từng nét bằng tay, chấm ngay'], ['write', 'Viết bài', 'pen', 'Từ câu đến báo cáo, có chữa bài'], ['exam', 'Luyện thi TOCFL', 'flag', 'Đề nghe, đọc, thi thử tính giờ']]],
+    ['Kho của tôi', [['notes', 'Sổ tay', 'star', 'Từ đã lưu khi tra cứu'], ['vocab', 'Từ vựng', 'vocab', 'Danh sách và thẻ ôn'], ['grammar', 'Cấu trúc câu', 'grammar', 'Thư viện cấu trúc'], ['errors', 'Sổ lỗi', 'alert', 'Lỗi theo loại, làm lại'], ['rec', 'Học từ ghi âm', 'mic', 'Chép lời, dịch, lọc từ mới từ bản ghi âm'], ['pro', 'Chuyên ngành', 'bolt', 'Điện tử công suất']]],
+    ['Cá nhân', [['plan', 'Kế hoạch & nhắc học', 'bell', 'Lộ trình theo tuần, nhắc qua lịch']].concat(onClaude ? [['sync', 'Đồng bộ', 'review', 'Laptop và điện thoại, hai tài khoản']] : [['lop', 'Lớp học', 'users', 'Rủ bạn bè, xem điểm tuần'], ['me', 'Tài khoản', 'user', 'Đăng nhập, đổi người học'], ['offline', 'Học không cần mạng', 'down', 'Cài lên máy, tải sẵn từ điển']], [['prefs', 'Cài đặt', 'gear', 'Phiên âm, giọng đọc, sao lưu']])]
   ];
+  const NAV = GROUPS.flatMap(g => g[1]);
   const TABS = [['dict', 'Tra từ', 'search'], ['home', 'Tổng quan', 'home'], ['path', 'Lộ trình', 'path'], ['review', 'Ôn tập', 'review'], ['more', 'Thêm', 'more']];
-  if (!(window.claude && window.claude.use)) NAV.splice(NAV.length - 1, 0, ['offline', 'Học không cần mạng', 'down']);
-  const RAIL = { home: 'Tổng quan', topics: 'Chủ đề', grammar: 'Cấu trúc', rec: 'Ghi âm', viet: 'Viết chữ', pro: 'Ngành', exam: 'TOCFL', plan: 'Kế hoạch', offline: 'Ngoại tuyến' };
+  // Phần chuyên ngành: người dùng có từ trước vẫn thấy; người mới thì ẩn, bật trong Cài đặt
+  App.showPro = () => { const st = S.state; return st.settings.pro === true || (st.settings.pro !== false && (st.gen === 1 || Object.keys(st.lessons).some(k => k.startsWith('pe-')))); };
+  const RAIL = { home: 'Tổng quan', topics: 'Chủ đề', grammar: 'Cấu trúc', rec: 'Ghi âm', viet: 'Viết chữ', pro: 'Ngành', exam: 'TOCFL', plan: 'Kế hoạch', offline: 'Ngoại tuyến', trip: 'Phiêu lưu', day: 'Đố vui', lop: 'Lớp học', me: 'Tài khoản' };
   // Lối tắt ở trang chủ: mục hay dùng lên trước
   const USED = 'hn-hay-dung'; const used = () => { try { return JSON.parse(C.local.get(USED) || '{}'); } catch (e) { return {}; } };
   const countUse = r => { if (['home', 'more', 'prefs'].includes(r) || !NAV.some(n => n[0] === r)) return; const u = used(); u[r] = (u[r] || 0) + 1; try { C.local.set(USED, JSON.stringify(u)); } catch (e) { /* bỏ qua */ } };
-  App.shortcuts = () => { const u = used(), base = ['dict', 'rec', 'review', 'topics', 'listen', 'vocab', 'exam', 'notes', 'read', 'grammar', 'viet', 'write', 'pro', 'plan', 'errors', 'sync', 'path']; const l = base.filter(r => NAV.some(n => n[0] === r)).sort((x, y) => (u[y] || 0) - (u[x] || 0) || base.indexOf(x) - base.indexOf(y)).slice(0, 8);
+  App.shortcuts = () => { const u = used(), base = ['trip', 'review', 'topics', 'day', 'dict', 'listen', 'viet', 'exam', 'vocab', 'notes', 'read', 'grammar', 'write', 'rec', 'pro', 'plan', 'errors', 'lop', 'sync', 'path']; const l = base.filter(r => NAV.some(n => n[0] === r)).sort((x, y) => (u[y] || 0) - (u[x] || 0) || base.indexOf(x) - base.indexOf(y)).slice(0, 8);
     return `<nav class="quick" aria-label="Lối tắt">${l.map(r => { const n = NAV.find(z => z[0] === r); return `<a href="#${r}" class="h-${r}">${icon(n[2])}<span>${RAIL[r] || n[1]}</span></a>`; }).join('')}</nav>`; };
   // Nhớ chỗ đang đọc: bấm Quay lại thì về đúng vị trí cũ
   const POS = 'hn-vi-tri'; let pos = {}, key = '', lastY = 0; try { pos = JSON.parse(sessionStorage.getItem(POS) || '{}'); history.scrollRestoration = 'manual'; } catch (e) { /* bỏ qua */ }
@@ -441,8 +447,9 @@
     document.body.classList.toggle('wide', name === 'rec-x');
     fn(arg);
     if (!how && !arg) countUse(base);
-    const tabOf = { me: 'more', lop: 'more', trip: 'path', basic: 'path', day: 'home', thu: 'home', facts: 'home', listen: 'more', read: 'more', write: 'more', skills: 'more', grammar: 'more', vocab: 'more', pro: 'more', errors: 'more', prefs: 'more', more: 'more', notes: 'dict', w: 'dict', c: 'dict', lesson: 'path', topics: 'more', topic: 'more', sync: 'more', exam: 'more', plan: 'more', rec: 'more', viet: 'more', offline: 'more' }[base] || base;
-    $$('.nav a').forEach(a => a.classList.toggle('active', a.dataset.r === base || (base === 'lesson' && a.dataset.r === 'path') || ((base === 'w' || base === 'c') && a.dataset.r === 'dict') || (base === 'topic' && a.dataset.r === 'topics')));
+    const UP = { basic: 'path', facts: 'day', check: 'path', sync: onClaude ? 'sync' : 'me' };
+    const tabOf = { check: 'home', me: 'more', lop: 'more', trip: 'path', basic: 'path', day: 'home', thu: 'home', facts: 'home', listen: 'more', read: 'more', write: 'more', skills: 'more', grammar: 'more', vocab: 'more', pro: 'more', errors: 'more', prefs: 'more', more: 'more', notes: 'dict', w: 'dict', c: 'dict', lesson: 'path', topics: 'more', topic: 'more', sync: 'more', exam: 'more', plan: 'more', rec: 'more', viet: 'more', offline: 'more' }[base] || base;
+    $$('.nav a').forEach(a => a.classList.toggle('active', a.dataset.r === base || (base === 'lesson' && a.dataset.r === 'path') || ((base === 'w' || base === 'c') && a.dataset.r === 'dict') || (base === 'topic' && a.dataset.r === 'topics') || a.dataset.r === UP[base])); const act = $('.nav a.active'), grp = act && act.closest('.nav-g.shut'); if (grp) grp.classList.add('peek'); $$('.nav-g.peek').forEach(x => { if (x !== grp) x.classList.remove('peek'); }); if (act && act.offsetParent) { const n = $('.nav'), r = act.getBoundingClientRect(), z = n.getBoundingClientRect(); if (r.top < z.top || r.bottom > z.bottom) n.scrollTop += r.top - z.top - z.height / 2; }
     $$('.tabs a').forEach(a => a.classList.toggle('active', a.dataset.r === tabOf));
     if (how === 'keep') goTo(y0);
     else {
@@ -454,6 +461,9 @@
   App.go = r => { if (location.hash === '#' + r) route('top'); else location.hash = r; };
   App.rerender = () => route('top');
 
+  // Nhóm mục trong menu: bấm tiêu đề để gập lại, nhớ cho lần sau
+  const shut = () => { try { return JSON.parse(C.local.get('hn-gap')) || []; } catch (e) { return []; } };
+  function fold(b) { const g = b.dataset.g, l = shut(), on = !l.includes(g); C.local.set('hn-gap', JSON.stringify(on ? l.concat(g) : l.filter(x => x !== g))); b.parentElement.classList.toggle('shut', on); b.setAttribute('aria-expanded', !on); }
   function shell() {
     document.getElementById('app').innerHTML = `
       <a class="skip" href="#view">Bỏ qua điều hướng</a>
@@ -467,11 +477,11 @@
           ${window.claude && window.claude.use ? '' : '<button class="who-btn" id="whoBtn" type="button" title="Người học và tài khoản" aria-label="Người học và tài khoản"></button>'}
         </div>
       </header>
-      <nav class="nav" aria-label="Điều hướng chính">${NAV.map(([r, t, i]) => `<a href="#${r}" class="h-${r}" data-r="${r}" title="${t}">${icon(i)}<span class="n-l">${t}</span><span class="n-s" aria-hidden="true">${RAIL[r] || t}</span></a>`).join('')}
+      <nav class="nav" aria-label="Điều hướng chính">${GROUPS.map(([g, l]) => `<div class="nav-g${shut().includes(g) ? ' shut' : ''}">${g ? `<button type="button" class="nav-h" data-g="${g}" aria-expanded="${!shut().includes(g)}">${g}${icon('next')}</button>` : ''}${l.map(([r, t, i]) => `<a href="#${r}" class="h-${r}" data-r="${r}" title="${t}">${icon(i)}<span class="n-l">${t}</span><span class="n-s" aria-hidden="true">${RAIL[r] || t}</span></a>`).join('')}</div>`).join('')}
         <p class="nav-foot">Mục tiêu dài hạn: TOCFL C2. Lộ trình giúp bạn tiến tới mục tiêu này, nhưng không thể bảo đảm kết quả thi.</p></nav>
       <main id="view" tabindex="-1"></main>
       <nav class="tabs" aria-label="Điều hướng nhanh">${TABS.map(([r, t, i]) => `<a href="#${r}" class="h-${r}" data-r="${r}">${icon(i)}<span>${t}</span></a>`).join('')}</nav>`;
-    paintToggles(); App.watchHead(view());
+    paintToggles(); App.watchHead(view()); $('.nav').addEventListener('click', ev => { const b = ev.target.closest('.nav-h'); if (b) fold(b); });
     $('.skip').addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); view().focus(); });
     $('#annBtn').addEventListener('click', () => {
       const order = ['pinyin', 'zhuyin', 'both', 'none']; const s = S.state.settings;
@@ -509,15 +519,28 @@
   });
 
   /* ---------- Tổng quan ---------- */
+  const rankLv = id => window.LEVELS.findIndex(l => l.id === id);
+  // Bài nên học tiếp: từ cấp hợp với kết quả kiểm tra trình độ trở lên
+  App.nextLesson = () => { const st = S.state, un = window.LESSONS.filter(l => !(st.lessons[l.id] || {}).done), from = rankLv(App.levelOf()); return un.find(l => !l.pro && rankLv(l.level) >= from) || un.find(l => !l.pro) || (App.showPro() ? un[0] : null); };
   App.routes.home = () => {
-    const st = S.state;
+    const st = S.state, work = Object.keys(st.lessons).length || Object.keys(st.vocab).length || Object.keys(st.play || {}).length;
+    const topics = window.TOPICS.filter(t => !t.pro || App.showPro()), levels = `<section class="block"><div class="row gap wrap between"><h2>Lộ trình theo cấp TOCFL</h2><a class="btn sm" href="#path">Mở bản đồ</a></div><div class="lvl-row">${window.LEVELS.map(lv => {
+      const ls = window.LESSONS.filter(l => l.level === lv.id && !l.pro); const d = ls.filter(l => (st.lessons[l.id] || {}).done).length;
+      return `<a class="lvl-card l-${lv.id}${ls.length && d === ls.length ? ' full' : ''}" href="#path"><span class="stn"><b>${lv.id}</b></span><b lang="zh-Hant-TW">${esc(lv.name.split(' · ')[1] || '')}</b><small>${esc(lv.name.split(' · ')[0])} · ${d}/${ls.length} bài</small><span class="meter"><i style="width:${ls.length ? d / ls.length * 100 : 0}%"></i></span></a>`;
+    }).join('')}</div></section>`;
+    const pics = l => `<section class="block"><div class="row gap wrap between"><h2>Từ vựng theo chủ đề có hình</h2><a class="btn sm" href="#topics">Xem tất cả ${topics.length} chủ đề</a></div><div class="topic-grid2 four">${l.map(t => App.topicCard(t)).join('')}</div></section>`;
+    if (!work) { // người mới tinh: một việc duy nhất để bắt đầu, rồi mới tới phần chọn
+      view().innerHTML = `${App.hero('Nói câu tiếng Hoa đầu tiên trong 1 phút', 'Gọi một ly trà sữa ở Đài Loan cùng gấu <span lang="zh-Hant-TW">阿熊</span>. Miễn phí, không cần đăng ký.', '<a class="btn sun" href="#trip-boba">Bắt đầu ngay</a><a class="btn glass" href="#check">Tôi đã biết tiếng Hoa</a>')}
+        <div id="voiceNote">${speechNote()}</div>${App.whatNext()}<div class="duo">${App.dayCard()}${App.tripTease()}</div>${pics(topics.slice(0, 4))}${levels}`;
+      return;
+    }
     const lessonsDone = window.LESSONS.filter(l => (st.lessons[l.id] || {}).done).length;
     const introduced = window.GRAMMAR.filter(g => App.introduced(g.id)).length;
     const known = Object.keys(st.vocab).filter(w => ['known', 'mastered'].includes(C.SRS.status(w))).length;
     const learning = Object.keys(st.vocab).length;
     const dueErr = st.errors.filter(e => !e.resolved && e.due <= Date.now() && App.EX[e.ref]).length;
     const dueVoc = C.SRS.due().length;
-    const next = window.LESSONS.find(l => !(st.lessons[l.id] || {}).done && !l.pro) || window.LESSONS.find(l => !(st.lessons[l.id] || {}).done);
+    const next = App.nextLesson();
     const cats = {}; st.errors.filter(e => !e.resolved).forEach(e => (e.cats || []).forEach(c => { if (c !== 'note') cats[c] = (cats[c] || 0) + 1; }));
     const catList = Object.entries(cats).sort((a, b) => b[1] - a[1]);
     const maxC = catList.length ? catList[0][1] : 1;
@@ -527,13 +550,11 @@
     view().innerHTML = `
       ${App.hero(st.last ? 'Tiếp tục từ chỗ bạn dừng lại' : 'Bắt đầu học tiếng Hoa Đài Loan', st.last ? 'Lần trước bạn đang học: <b>' + esc(st.last.title) + '</b>.' : 'Mỗi bài dạy cấu trúc câu trước, rồi mới luyện ghép câu và gõ pinyin.', btns)}
       <div class="xp-row week" id="xpBadge">${App.weekStrip()}</div>
+      <div class="duo">${App.dayCard()}${App.tripTease()}</div>
       ${App.shortcuts()}
       <div id="voiceNote">${speechNote()}</div>
-      <section class="block"><div class="row gap wrap between"><h2>Từ vựng theo chủ đề có hình</h2><a class="btn sm" href="#topics">Xem tất cả ${window.TOPICS ? window.TOPICS.length : ''} chủ đề</a></div><div class="topic-grid2 four">${(window.TOPICS || []).slice(0, 4).map(t => App.topicCard(t)).join('')}</div></section>
-      <section class="block"><div class="row gap wrap between"><h2>Lộ trình theo cấp TOCFL</h2><a class="btn sm" href="#path">Mở bản đồ</a></div><div class="lvl-row">${window.LEVELS.map(lv => {
-        const ls = window.LESSONS.filter(l => l.level === lv.id && !l.pro); const d = ls.filter(l => (st.lessons[l.id] || {}).done).length;
-        return `<a class="lvl-card l-${lv.id}${ls.length && d === ls.length ? ' full' : ''}" href="#path"><span class="stn"><b>${lv.id}</b></span><b lang="zh-Hant-TW">${esc(lv.name.split(' · ')[1] || '')}</b><small>${esc(lv.name.split(' · ')[0])} · ${d}/${ls.length} bài</small><span class="meter"><i style="width:${ls.length ? d / ls.length * 100 : 0}%"></i></span></a>`;
-      }).join('')}</div></section>
+      ${pics(topics.slice().sort((x, y) => App.topicSeen(x) - App.topicSeen(y)).slice(0, 4))}
+      ${levels}
       ${App.stampBook()}
       <section class="stats">
         <div class="stat"><b>${lessonsDone}<small>/${window.LESSONS.length}</small></b><span>Bài đã hoàn thành</span></div>
@@ -550,17 +571,19 @@
           <p class="muted small">Mỗi cột là một ngày; cột ngoài cùng bên phải là hôm nay.</p>
         </section>
       </div>
-      <a class="pro-card" href="#pro">${App.picHTML ? App.picHTML('c:inverter') : ''}<span><b>Chuyên ngành: điện tử công suất</b><small>Từ vựng và cách diễn đạt kỹ thuật ở nhiều cấp, từ câu đơn giản đến báo cáo thử nghiệm.</small></span>${icon('next')}</a>`;
+      ${App.showPro() ? `<a class="pro-card" href="#pro">${App.picHTML ? App.picHTML('c:inverter') : ''}<span><b>Chuyên ngành: điện tử công suất</b><small>Từ vựng và cách diễn đạt kỹ thuật ở nhiều cấp, từ câu đơn giản đến báo cáo thử nghiệm.</small></span>${icon('next')}</a>` : ''}`;
     App.checkStamps(900);
   };
 
   /* ---------- Lộ trình ---------- */
   App.routes.path = () => {
-    const st = S.state, left = window.LESSONS.filter(l => !(st.lessons[l.id] || {}).done), here = left.find(l => (st.lessons[l.id] || {}).max) || left.find(l => !l.pro) || left[0]; // bài đang học dở, không có thì bài kế
+    const st = S.state, left = window.LESSONS.filter(l => !(st.lessons[l.id] || {}).done), here = left.find(l => (st.lessons[l.id] || {}).max) || (Object.keys(st.lessons).length || App.levelOf() > '0' ? App.nextLesson() : null); // bài đang học dở, không có thì bài kế
     view().innerHTML = `<h1>Lộ trình học</h1>
       <p class="lead">Mỗi cấp TOCFL là một tuyến tàu, mỗi bài là một ga. Bạn có thể đi theo thứ tự hoặc chọn ga bất kỳ. Mỗi bài đi theo các bước: cấu trúc → phân tích → ví dụ → từ vựng → ghép câu → gõ câu → tự đặt câu.</p>
+      <div class="row gap wrap"><a class="btn" href="#check">Kiểm tra xem tôi ở cấp nào</a><a class="btn ghost" href="#trip">Học qua truyện phiêu lưu</a></div>
+      ${App.basicsLine()}
       ${window.LEVELS.map(lv => {
-        const ls = window.LESSONS.filter(l => l.level === lv.id);
+        const ls = window.LESSONS.filter(l => l.level === lv.id && (!l.pro || App.showPro()));
         return `<section class="level l-${lv.id}"><div class="level-head">${window.App.lvl(lv.id, 1)}<div><h2>${esc(lv.band)} · ${esc(lv.name)}</h2><p class="muted small">${esc(lv.desc)} Từ vựng tham khảo: ${esc(lv.vocab)}.</p></div></div>
         <div class="lesson-list metro">${ls.map((l, i) => lessonCard(l, st, i, l === here)).join('') || '<p class="muted small">Chưa có bài mẫu ở cấp này.</p>'}</div></section>`;
       }).join('')}
@@ -580,21 +603,22 @@
 
   /* ---------- Bài học ---------- */
   function buildSteps(l) {
-    const s = [];
+    const s = window.HOOKS[l.id] ? [{ t: 'hook' }] : [];
     l.structures.forEach(id => { s.push({ t: 'intro', s: id }, { t: 'breakdown', s: id }, { t: 'examples', s: id }); });
-    s.push({ t: 'vocab' });
+    s.push({ t: 'vocab' }, { t: 'warm' });
     l.order.forEach((o, k) => s.push({ t: 'order', k, s: o.s }));
     l.type.forEach((o, k) => s.push({ t: 'type', k, s: o.s }));
     s.push({ t: 'create' }, { t: 'summary' });
     return s;
   }
   App.buildSteps = buildSteps;
-  const STEP_LABEL = { intro: 'Cấu trúc', breakdown: 'Phân tích', examples: 'Ví dụ', vocab: 'Từ vựng', order: 'Ghép câu', type: 'Gõ câu', create: 'Tự đặt câu', summary: 'Tổng kết' };
+  const STEP_LABEL = { hook: 'Nghe chuyện', warm: 'Kiểm nhanh', intro: 'Cấu trúc', breakdown: 'Phân tích', examples: 'Ví dụ', vocab: 'Từ vựng', order: 'Ghép câu', type: 'Gõ câu', create: 'Tự đặt câu', summary: 'Tổng kết' };
 
   App.routes['lesson-x'] = id => {
     const l = L(id); if (!l) return App.go('path');
     const steps = buildSteps(l);
-    const p = S.state.lessons[id] = S.state.lessons[id] || { step: 0, max: 0, results: {}, errors: [] };
+    const p = S.state.lessons[id] = S.state.lessons[id] || { step: 0, max: 0, results: {}, errors: [], v: 2 };
+    if (!p.v) { const k = 3 * l.structures.length, f = i => i > k ? i + 2 : i + 1; if (p.max) { p.max = f(p.max); p.step = f(p.step || 0); } p.v = 2; } // bài học dở từ trước khi có phần nghe chuyện và kiểm nhanh: giữ đúng chỗ đang học
     if (p.step >= steps.length) p.step = 0;
     App.setLast('lesson-' + id, `${l.level} · ${l.title}`); view().classList.add('l-' + l.level);
     let cur = p.step;
@@ -633,6 +657,25 @@
   };
 
   const STEP = {
+    hook(body, s, l, p, unlock) {
+      const h = window.HOOKS[l.id]; s.unlocked = true; unlock(); let k = 0;
+      body.innerHTML = `<div class="hook"><div class="stg-p">${App.scene(h.scene)}<div class="stg-b">${App.bear('tea')}</div><div class="stg-n">${App.npc(h.npc)}</div></div><p class="muted small">Nghe một mẩu chuyện trước. Chưa hiểu hết cũng không sao, công thức sẽ học ngay sau đây.</p><div class="hook-l" aria-live="polite"></div><div class="hook-q"></div></div>`;
+      const box = $('.hook-l', body), q = $('.hook-q', body), more = () => {
+        const x = h.l[k++]; box.insertAdjacentHTML('beforeend', App.bubble(x[0], h.npc, x[1], x[2])); if (k > 1) { App.enter(box.lastElementChild, 0); App.reveal(box.lastElementChild); if (C.Speech.available()) C.Speech.speak(x[1]); }
+        if (k < h.l.length) { q.innerHTML = `<div class="stg-x"><button class="btn" id="hkN">Câu tiếp ${icon('down')}</button></div>`; $('#hkN', q).onclick = more; return; }
+        const ops = C.shuffle(h.q.slice(1)); q.innerHTML = `<p class="ask">${esc(h.q[0]).replace(/阿熊|小美/g, m => `<span lang="zh-Hant-TW">${m}</span>`)}</p><div class="picks short">${ops.map((o, i) => `<button type="button" class="pk" data-n="${i}"><span>${esc(o)}</span></button>`).join('')}</div>`; App.hold(); App.reveal(q);
+      };
+      body.onclick = ev => { const b = ev.target.closest('.pk'); if (!b || b.disabled) return; const ok = b.textContent === h.q[1]; b.classList.add(ok ? 'yes' : 'no'); if (ok) { $$('.pk', q).forEach(z => { z.disabled = true; }); $('.stg-b', body).innerHTML = App.bear('yay'); if (!p.hk) { p.hk = 1; App.addXP(3, body); } } else b.disabled = true; };
+      more();
+    },
+    warm(body, s, l, p, unlock) {
+      const ws = l.vocab.map(v => v[0]).filter(w => (C.lookup(w) || {}).vi), vi = w => C.lookup(w).vi, pick = C.shuffle(ws).slice(0, 5), voice = C.Speech.available(); if (p.wq) { s.unlocked = true; unlock(); }
+      if (ws.length < 4) { s.unlocked = true; unlock(); body.innerHTML = '<p>Bài này ít từ, mời bạn sang bước sau.</p>'; return; }
+      App.quickQuiz(body, pick.map((w, i) => { const e = C.lookup(w), other = C.shuffle(ws.filter(x => x !== w && vi(x) !== vi(w))).slice(0, 3), why = `<b lang="zh-Hant-TW">${esc(w)}</b> <span class="d-py">${esc(e.py)}</span> · ${esc(e.vi)}`;
+        return i % 2 ? { ask: 'Chọn chữ cho nghĩa này', html: `<p class="q-vi center-t">${esc(e.vi)}</p>`, after: w, why, ops: [w].concat(other).map((x, j) => ({ ok: !j, h: `<span class="pk-z" lang="zh-Hant-TW">${esc(x)}</span>` })) }
+          : { ask: voice ? 'Nghe và chọn nghĩa' : 'Chữ này nghĩa là gì?', say: voice ? w : '', html: voice ? `<div class="center-t"><button type="button" class="btn primary big-play" data-say="${esc(w)}">${icon('play')} Nghe lại</button></div>` : `<p class="q-zh" lang="zh-Hant-TW">${esc(w)}</p>`, why, ops: [w].concat(other).map((x, j) => ({ ok: !j, t: vi(x) })) }; }),
+        (ok, all) => { s.unlocked = true; unlock(); if (!p.wq) { p.wq = 1; App.addXP(ok * 2, body); } S.save(); body.innerHTML = `${App.finish(ok >= 3, `Đúng ${ok}/${all}`, ok === all ? 'Bạn nhớ hết rồi. Sang phần ghép câu thôi!' : 'Từ nào quên cứ quay lại bước Từ vựng xem thêm.')}`; App.enter(body, 1); });
+    },
     intro(body, s, l, p, unlock) {
       const g = G(s.s); s.unlocked = true; unlock();
       body.innerHTML = `<div class="s-head">${window.App.lvl(g.level)}<h2>${esc(g.name)}</h2><div class="s-zh big" lang="zh-Hant-TW">${esc(g.zh)}</div></div>

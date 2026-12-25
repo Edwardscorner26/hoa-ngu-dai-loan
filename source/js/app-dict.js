@@ -144,7 +144,7 @@
     return (S.state.wordInfo || {})[w] || { py: '', vi: '' };
   }
   function saveInfo(w) { const inf = wordInfo(w); if (!C.LEX.has(w) && inf.py) { S.state.wordInfo = S.state.wordInfo || {}; S.state.wordInfo[w] = inf; } return inf; }
-  A.wordInfo = wordInfo; A.decW = decW; A.withDict = withDict;
+  A.wordInfo = wordInfo; A.decW = decW; A.vietHref = w => '#viet-' + enc(w); A.withDict = withDict;
   A.addToNotebook = (w, nbId) => {
     const nb = (S.state.notebooks || []).find(n => n.id === nbId) || S.state.notebooks[0];
     if (!nb.words.some(x => x.w === w)) nb.words.unshift({ w, t: Date.now() });

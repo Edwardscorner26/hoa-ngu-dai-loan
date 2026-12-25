@@ -7,6 +7,8 @@ const chk=l=>{const t=$('#view').innerText,m=t.match(/.{0,20}(undefined|NaN|\\[o
 for(const l of LESSONS.slice(a,b)){location.hash='lesson-'+l.id;await w(70);const steps=App.buildSteps(l);
  for(let i=0;i<steps.length;i++){const s=steps[i];const lab=$('.step-label');if(!lab||!lab.innerText.startsWith('Bước '+(i+1)+'/')){out.push(l.id+' ket o buoc '+(i+1)+' '+(lab&&lab.innerText));break}chk(l);
   if(s.t==='breakdown')while($('[data-more]'))$('[data-more]').click();
+  if(s.t==='hook'){let k=0;while($('#hkN')&&k++<12)$('#hkN').click();const h=HOOKS[l.id],f=v=>$$('.hook-q .pk').find(b=>b.textContent===v);if(!f(h.q[1]))out.push(l.id+' chuyen mo dau thieu cau hoi');else{f(h.q[2]).click();f(h.q[1]).click();if(!$('.hook-q .pk.yes'))out.push(l.id+' chuyen mo dau khong nhan dap an')}}
+  if(s.t==='warm'){let k=0;while($$('.pk').length&&k++<9){$$('.pk')[0].click();if($$('.pk.yes').length!==1)out.push(l.id+' kiem nhanh khong chi dap an');$('#bN').click()}if(!$('.finish'))out.push(l.id+' kiem nhanh khong ket thuc')}
   if(s.t==='order'){const ex=l.order[s.k],parts=Grader.parseParts(ex.p);const go=list=>list.forEach(p=>{const t=$$('.bank .tile').find(x=>x.querySelector('span').textContent===p.t);if(!t)out.push(l.id+':o'+s.k+' thieu manh '+p.t);else t.click()});
    if(n%3===0&&parts.length>2){go(parts.slice().reverse());$('[data-act=check]').click();if($('.fb.ok')&&parts.slice().reverse().map(p=>p.t).join('')!==parts.map(p=>p.t).join(''))out.push(l.id+':o'+s.k+' NHAN CAU DAO NGUOC '+parts.slice().reverse().map(p=>p.t).join(''));else if($('[data-act=retry]'))$('[data-act=retry]').click()}
    if(!$('.fb.ok')){go(parts);$('[data-act=check]').click()}if(!$('.fb.ok'))out.push(l.id+':o'+s.k+' dap an dung bi cham sai: '+parts.map(p=>p.t).join(''))}

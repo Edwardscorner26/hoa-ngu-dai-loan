@@ -178,7 +178,7 @@
         if (t === '以前' || t === '以後') continue;
         if (s.length > t.length + 1 && s.endsWith(t)) {
           const pre = s[s.length - t.length - 1];
-          if (!'是到從至在的等於了到'.includes(pre)) add('order', i + s.length - t.length, t.length, `Từ chỉ thời gian 「${t}」 nên đứng trước động từ, không để cuối câu như tiếng Việt. Ví dụ: ✗ 我去學校明天 → ✓ 我明天去學校.`);
+          if (!'是到從至在的等於了到個半幾整'.includes(pre)) /* 兩個晚上, 整個早上: khoảng thời gian thì đứng sau động từ là đúng */ add('order', i + s.length - t.length, t.length, `Từ chỉ thời gian 「${t}」 nên đứng trước động từ, không để cuối câu như tiếng Việt. Ví dụ: ✗ 我去學校明天 → ✓ 我明天去學校.`);
           break;
         }
       }

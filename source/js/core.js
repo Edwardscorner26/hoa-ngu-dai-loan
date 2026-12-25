@@ -249,7 +249,7 @@
   const LS_KEY = 'tocfl-tw-state-v1';
   function freshState() {
     return {
-      v: 1, updatedAt: 0,
+      v: 1, gen: 2, updatedAt: 0,
       settings: { ann: 'pinyin', showTrans: true, hints: 'auto', rate: 0.9, voiceURI: '', ai: true, claudeVoice: false, en: true, theme: '' },
       lessons: {}, structures: {}, vocab: {}, errors: [], ex: {}, listening: {}, reading: {}, writing: {}, created: [],
       notebooks: [{ id: 'nb-main', name: 'Sổ tay của tôi', words: [] }], history: [], wordInfo: {}, aiCache: {},
@@ -326,7 +326,8 @@
       });
       return this.state;
     },
-    normalize(s) { const st = Object.assign(freshState(), s); st.settings = Object.assign(freshState().settings, s.settings); return st; },
+    normalize(s) { const st = Object.assign(freshState(), s); st.gen = s.gen || 1; // gen 1: người dùng có từ trước khi trang mở cho nhiều người
+       st.settings = Object.assign(freshState().settings, s.settings); return st; },
     fromTab(raw) { try { graft(this.state, this.normalize(JSON.parse(raw))); this.raw = raw; this.listeners.forEach(f => f('tab')); } catch (e) { /* bỏ qua */ } },
     // Ghi xuống trình duyệt. Tab khác đã ghi mà tab này chưa biết (bị tạm dừng ở nền) thì gộp trước, không ghi đè
     write() {

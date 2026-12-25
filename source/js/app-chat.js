@@ -44,7 +44,7 @@
     const row = (who, inner) => { const same = prev === who; prev = who; return ['m n' + (same ? ' same' : ''), `${same ? '<span class="av gap"></span>' : face(who)}<div class="m-b">${same || c.who.length < 2 ? '' : `<small class="who" lang="zh-Hant-TW">${A.NPC[who].n}</small>`}${inner}</div>`]; };
     const text = (z, vi, note) => `<div class="m-c"><button type="button" class="m-t" lang="zh-Hant-TW" title="Chạm để xem nghĩa">${esc(z)}</button>${detail(z, vi, note)}</div>`;
     // Tin của mình; mở sẵn để đọc lời nhận xét
-    const mine = r => { prev = 'y'; const li = add(['m y', `<div class="m-b">${text(r[1], r[2], r[3])}<small class="seen" lang="zh-Hant-TW"></small></div>`]); li.classList.add('open'); setTimeout(() => { if (on()) $('.seen', li).textContent = '已讀'; }, 700); return li; };
+    const mine = r => { prev = 'y'; const li = add(['m y', `<div class="m-b">${text(r[1], r[2], r[3])}<small class="seen" lang="zh-Hant-TW"></small></div>`]); li.classList.add('open'); setTimeout(() => { if (on()) $('.seen', li).textContent = c.n ? '已讀 ' + (c.n - 1) : '已讀'; }, 700); return li; };
     const goOn = label => { q.innerHTML = `<div class="stg-x"><button type="button" class="btn primary" id="cN">${label || 'Tiếp'} ${icon('next')}</button></div>`; const b = $('#cN'); b.onclick = () => { q.innerHTML = ''; step(); }; b.focus({ preventScroll: true }); A.reveal(q); };
     function ask(x) {
       const first = { v: true }; asked++; const reply = x[0] === 'r', ops = C.shuffle(reply ? x[2].map((r, n) => ({ n, ok: r[0], h: `<span class="pk-z">${zh(r[1], {})}</span><small>${vz(r[2])}</small>`, why: r[3], r })) : [{ ok: 1, h: `<span>${vz(x[2])}</span>` }].concat(x[3].map(t => ({ ok: 0, h: `<span>${vz(t)}</span>` }))));

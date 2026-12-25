@@ -109,9 +109,9 @@ window.CHATS = {
       ['', '今天'],
       ['sms', '您的包裹已送達公館門市，請於 12/30 前攜帶證件取貨。', 'Kiện hàng của bạn đã tới cửa hàng Công Quán, vui lòng mang giấy tờ tới lấy trước 30/12.'],
       ['h', 'Tin này bảo bạn làm gì?', 'Mang giấy tờ ra cửa hàng lấy, trước 30/12', ['Bấm vào link để trả tiền', 'Ở nhà đợi người giao'], 'Không có link, không đòi tiền, có tên cửa hàng và hạn. 門市 là chi nhánh, 取貨 là nhận hàng. Vẫn nên khớp với món bạn thật sự đã đặt.'],
-      ['sms', '【物流】您的包裹因地址錯誤無法配送，請點擊連結更新：tw-post.top/x8', 'Kiện hàng không giao được vì sai địa chỉ, vui lòng bấm link để cập nhật.'],
+      ['sms', '【物流】您的包裹因地址錯誤無法配送，請點擊連結更新：tw-post.xx/x8', 'Kiện hàng không giao được vì sai địa chỉ, vui lòng bấm link để cập nhật.'],
       ['h', 'Bạn làm gì?', 'Không bấm, tự mở trang chính thức để tra mã đơn', ['Bấm vào sửa địa chỉ', 'Bấm vào xem thử thôi'], 'Lừa đảo (詐騙). Dấu hiệu: thúc bấm link lạ, đuôi tên miền kỳ quặc, không ghi mã đơn. Trang của cơ quan nhà nước Đài Loan có đuôi .gov.tw.'],
-      ['sms', '海關通知：您的國際包裹尚欠關稅 NT$45，逾期將退回，請立即繳納 cutt.ly/9dk', 'Hải quan báo: kiện hàng quốc tế còn thiếu thuế 45 đồng, quá hạn sẽ trả lại, hãy nộp ngay.'],
+      ['sms', '海關通知：您的國際包裹尚欠關稅 NT$45，逾期將退回，請立即繳納 haiguan-pay.xx/9dk', 'Hải quan báo: kiện hàng quốc tế còn thiếu thuế 45 đồng, quá hạn sẽ trả lại, hãy nộp ngay.'],
       ['h', 'Chỉ 45 đồng thôi, trả cho xong?', 'Không. Gọi 165 hỏi lại', ['Trả, có 45 đồng thôi mà', 'Nhắn lại xin hoãn'], 'Số tiền nhỏ là mồi: thứ họ cần là số thẻ của bạn. 165 là đường dây chống lừa đảo của cảnh sát Đài Loan, gọi miễn phí.'],
       ['r', 'Bạn chụp màn hình gửi nhóm bạn để cảnh báo:', [[1, '這是詐騙 不要點', 'Lừa đảo đấy, đừng bấm.', '詐騙 (zhà piàn) là từ nên thuộc sớm nhất khi sống ở Đài Loan.'], [0, '這個很好用 大家點看看', 'Cái này hay lắm, mọi người bấm thử đi.', 'Ấy, ngược rồi.'], [0, '笑死', 'Cười chết mất.', 'Buồn cười thật, nhưng bạn mới sang có thể không biết là bẫy.']]]
     ], words: [['包裹', 'kiện hàng'], ['門市', 'cửa hàng, chi nhánh'], ['取貨', 'nhận hàng'], ['詐騙', 'lừa đảo'], ['連結', 'đường link']] }
@@ -140,7 +140,7 @@ window.CHATS = {
 
   // Chữ tắt, chữ đánh theo âm: [nhóm, chữ, đọc, nghĩa, ghi chú, câu ví dụ?]
   slang: [
-    ['Số và chữ cái', '88', 'bā bā', 'bye bye', 'Người trên ba mươi dùng nhiều hơn. Giới trẻ gõ 掰掰.'],
+    ['Số và chữ cái', '88', 'bā bā', 'bye bye', 'Kiểu gõ hơi cũ. Giới trẻ gõ 掰掰.'],
     ['Số và chữ cái', '3Q', 'sān kiu', 'cảm ơn (thank you)', '3 đọc sān, cộng chữ Q. Chỉ dùng với bạn bè.'],
     ['Số và chữ cái', '+1', 'jiā yī', 'tính cả tôi; tôi cũng thế', 'Đặt nước chung, đăng ký, hay chỉ để đồng tình.'],
     ['Số và chữ cái', '94', 'jiǔ sì', 'chính là, đúng là', 'Nhại 就是 (jiù shì). Giọng Đài Loan đọc shì gần như sì nên mới giống. Hơi cũ rồi.'],

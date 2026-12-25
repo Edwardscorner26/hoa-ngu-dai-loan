@@ -234,7 +234,7 @@
       <a class="hub-card h-pro" href="#pro">${icon('bolt')}<b>Chuyên ngành</b><span>Điện tử công suất</span></a></div>`;
   };
   A.routes.more = () => {
-    view().innerHTML = `<h1>Thêm</h1>` + A.GROUPS.map(([g, l]) => { const x = l.filter(n => !['dict', 'home', 'path', 'review'].includes(n[0]) && (n[0] !== 'pro' || A.showPro())); return x.length ? `<section class="block"><h2>${g}</h2><div class="hub compact">${x.map(n => `<a class="hub-card h-${n[0]}" href="#${n[0]}">${icon(n[2])}<b>${n[1]}</b><span>${n[3]}</span></a>`).join('')}</div></section>` : ''; }).join('');
+    view().innerHTML = `<h1>Thêm</h1><p class="lead">Mọi phần để học, luyện và quản lý việc học của bạn.</p>` + A.GROUPS.map(([g, l]) => { const x = l.filter(n => !['dict', 'home', 'path', 'review'].includes(n[0]) && (n[0] !== 'pro' || A.showPro())); return x.length ? `<section class="block"><h2>${g}</h2><div class="hub compact">${x.map(n => `<a class="hub-card h-${n[0]}" href="#${n[0]}">${icon(n[2])}<b>${n[1]}</b><span>${n[3]}</span></a>`).join('')}</div></section>` : ''; }).join('');
   };
 })();
 

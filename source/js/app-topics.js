@@ -19,6 +19,10 @@
   A.picHTML = (keyOrWord, cls) => { const k = PICMAP[keyOrWord] || keyOrWord; const svg = svgOf(k); return svg ? `<span class="pic${cls ? ' ' + cls : ''}" aria-hidden="true">${svg}</span>` : ''; };
   A.pic = (w, cls) => (PICMAP[w] ? A.picHTML(PICMAP[w], cls) : '');
   A.topicInfo = w => INFO[w];
+  // Hai từ dễ lẫn khi đặt cạnh nhau (cùng hình, hoặc chung một nghĩa): không dùng làm đáp án nhiễu của nhau
+  const bits = v => String(v || '').toLowerCase().replace(/\([^)]*\)/g, '').split(/[,;/]/).map(x => x.trim()).filter(Boolean), viOf = w => (INFO[w] || C.lookup(w) || {}).vi;
+  A.clash = (a, b) => a !== b && !!((PICMAP[a] && PICMAP[a] === PICMAP[b]) || bits(viOf(a)).some(x => bits(viOf(b)).includes(x)));
+  A.decoys = (w, l, n) => { const out = []; for (const x of C.shuffle(l)) { if (out.length === n) break; if (x !== w && !out.includes(x) && !A.clash(x, w)) out.push(x); } return out; };
 
   /* ---------- Điểm kinh nghiệm, chuỗi ngày ---------- */
   const today = () => C.day();
@@ -118,10 +122,10 @@
     function next() {
       if (k >= qs.length) return end();
       const w = qs[k]; const type = types[k % types.length];
-      const opts = C.shuffle([w].concat(C.shuffle(all.filter(x => x !== w)).slice(0, 3)));
+      const opts = C.shuffle([w].concat(A.decoys(w, all, 3)));
       let prompt, optHTML;
-      if (type === 'pic') { prompt = `<p class="q-t">Hình này là từ nào?</p>${A.pic(w, 'xxl')}`; optHTML = opts.map(o => `<button class="opt-btn" data-o="${esc(o)}"><span class="ob-zh" lang="zh-Hant-TW">${esc(o)}</span>${S.state.settings.ann !== 'none' ? `<small>${esc(info(o).py)}</small>` : ''}</button>`).join(''); }
-      else if (type === 'listen') { prompt = `<p class="q-t">Nghe và chọn hình đúng</p><button class="btn primary big-play" data-say="${esc(w)}">${icon('play')} Nghe lại</button>`; optHTML = opts.map(o => `<button class="opt-btn pic-opt" data-o="${esc(o)}" aria-label="Lựa chọn">${A.pic(o, 'lg')}</button>`).join(''); setTimeout(() => { if (box.isConnected && qs[k] === w) C.Speech.speak(w); }, 250); }
+      if (type === 'pic') { prompt = `<p class="q-t">Hình này là từ nào?</p>${A.pic(w, 'xxl')}${t.id === 'feelings' ? `<p class="q-vi">${esc(info(w).vi)}</p>` : ''}`; optHTML = opts.map(o => `<button class="opt-btn" data-o="${esc(o)}"><span class="ob-zh" lang="zh-Hant-TW">${esc(o)}</span>${S.state.settings.ann !== 'none' ? `<small>${esc(info(o).py)}</small>` : ''}</button>`).join(''); }
+      else if (type === 'listen') { prompt = `<p class="q-t">Nghe và chọn hình đúng</p><button class="btn primary big-play" data-say="${esc(w)}">${icon('play')} Nghe lại</button>`; optHTML = opts.map(o => `<button class="opt-btn pic-opt" data-o="${esc(o)}" aria-label="Lựa chọn">${A.pic(o, 'lg')}${t.id === 'feelings' ? `<small>${esc(info(o).vi)}</small>` : ''}</button>`).join(''); setTimeout(() => { if (box.isConnected && qs[k] === w) C.Speech.speak(w); }, 250); }
       else if (type === 'mean') { prompt = `<p class="q-t">Từ này nghĩa là gì?</p><div class="q-zh" lang="zh-Hant-TW">${esc(w)}</div>${A.say(w)}`; optHTML = opts.map(o => `<button class="opt-btn" data-o="${esc(o)}">${esc(info(o).vi)}</button>`).join(''); }
       else { prompt = `<p class="q-t">Chọn chữ Hán cho nghĩa:</p><p class="q-vi">${esc(info(w).vi)}</p>`; optHTML = opts.map(o => `<button class="opt-btn" data-o="${esc(o)}"><span class="ob-zh" lang="zh-Hant-TW">${esc(o)}</span></button>`).join(''); }
       box.innerHTML = `<div class="g-top"><span class="meter"><i class="grow" style="width:${k / qs.length * 100}%;--from:${Math.max(0, k - 1) / qs.length * 100}%"></i></span><span class="small">${k + 1}/${qs.length} · đúng ${score}${combo > 1 ? ` · <b class="combo">chuỗi ${combo}</b>` : ''}</span></div>
@@ -154,11 +158,11 @@
 
   /* ---------- Ghép cặp ---------- */
   function match(t) {
-    const ws = C.shuffle(wordsOf(t)).slice(0, 6);
+    const ws = []; for (const w of C.shuffle(wordsOf(t))) if (ws.length < 6 && !ws.some(x => A.clash(x, w))) ws.push(w);
     const cards = C.shuffle(ws.map(w => ({ w, kind: 'pic' })).concat(ws.map(w => ({ w, kind: 'zh' }))));
     const box = shell(t, 'Ghép cặp hình và chữ');
     let sel = null, done = 0, miss = 0; const t0 = Date.now(); let timer;
-    box.innerHTML = `<p class="muted">Chạm một hình rồi chạm chữ Hán tương ứng. Ghép đúng cả 6 cặp càng nhanh càng tốt.</p><div class="g-top"><span class="small" id="mTime">0 giây</span><span class="small" id="mMiss">Sai: 0</span></div>
+    box.innerHTML = `<p class="muted">Chạm một hình rồi chạm chữ Hán tương ứng. Ghép đúng cả ${ws.length} cặp càng nhanh càng tốt.</p><div class="g-top"><span class="small" id="mTime">0 giây</span><span class="small" id="mMiss">Sai: 0</span></div>
       <div class="match-grid">${cards.map((c, i) => `<button class="mcard ${c.kind}" data-i="${i}">${c.kind === 'pic' ? A.pic(c.w, 'lg') : `<span lang="zh-Hant-TW">${esc(c.w)}</span>`}</button>`).join('')}</div><div class="g-fb"></div>`;
     timer = setInterval(() => { const el = $('#mTime'); if (!el) return clearInterval(timer); el.textContent = Math.round((Date.now() - t0) / 1000) + ' giây'; }, 500);
     box.onclick = ev => {

@@ -28,7 +28,7 @@
     const items = window.LISTENING.slice().sort(lvSort);
     view().innerHTML = `<h1>Luyện nghe</h1><p class="lead">Nghe trước khi xem chữ. Sau đó mở chữ Hán, pinyin và bản dịch để kiểm tra; có nghe chậm, lặp từng câu và chép chính tả.</p>
       <div id="voiceNote">${A.speechNote()}</div>
-      <div class="item-list">${items.map(it => { const r = S.state.listening[it.id]; return `<a class="item" href="#listen-${it.id}">${window.App.lvl(it.level)}<div><b>${esc(it.title)}</b><small class="muted">${esc(it.kind)} · ${it.lines.length} câu · ${it.questions.length} câu hỏi</small></div>${it.pro ? '<span class="tag pro">Chuyên ngành</span>' : ''}${r ? `<span class="tag ok">${r.score}/${r.total}</span>` : ''}</a>`; }).join('')}</div>`;
+      <div class="item-list">${items.map(it => { const r = S.state.listening[it.id]; return `<a class="item" href="#listen-${it.id}">${A.picHTML(it.pic)}${window.App.lvl(it.level)}<div><b>${esc(it.title)}</b><small class="muted">${esc(it.kind)} · ${it.lines.length} câu · ${it.questions.length} câu hỏi</small></div>${it.pro ? '<span class="tag pro">Chuyên ngành</span>' : ''}${r ? `<span class="tag ok">${r.score}/${r.total}</span>` : ''}</a>`; }).join('')}</div>`;
   };
   let lastRate = 0; // tốc độ vừa chọn ở bài nghe, giữ cho các bài sau trong lần mở trang này
   A.routes['listen-x'] = id => {
@@ -119,7 +119,7 @@
   A.routes.read = () => {
     const items = window.READING.slice().sort(lvSort);
     view().innerHTML = `<h1>Luyện đọc</h1><p class="lead">Văn bản tăng dần độ dài và độ khó. Nhấn vào một từ để xem pinyin, nghĩa và ví dụ. “Từ mới” là tỉ lệ từ ghép chưa có trong thẻ ôn của bạn.</p>
-      <div class="item-list">${items.map(it => { const s = textStats(it.paras); const r = S.state.reading[it.id]; return `<a class="item" href="#read-${it.id}">${window.App.lvl(it.level)}<div><b>${esc(it.title)}</b><small class="muted">${esc(it.genre)} · ${s.chars} chữ · từ mới ${s.fresh}%</small></div>${it.pro ? '<span class="tag pro">Chuyên ngành</span>' : ''}${r ? `<span class="tag ok">${r.score}/${r.total}</span>` : ''}</a>`; }).join('')}</div>`;
+      <div class="item-list">${items.map(it => { const s = textStats(it.paras); const r = S.state.reading[it.id]; return `<a class="item" href="#read-${it.id}">${A.picHTML(it.pic)}${window.App.lvl(it.level)}<div><b>${esc(it.title)}</b><small class="muted">${esc(it.genre)} · ${s.chars} chữ · từ mới ${s.fresh}%</small></div>${it.pro ? '<span class="tag pro">Chuyên ngành</span>' : ''}${r ? `<span class="tag ok">${r.score}/${r.total}</span>` : ''}</a>`; }).join('')}</div>`;
   };
   A.routes['read-x'] = id => {
     const it = window.READING.find(x => x.id === id); if (!it) return A.go('read');

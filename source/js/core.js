@@ -119,7 +119,8 @@
     }
     return out;
   }
-  // Biến điệu của 不 và 一 khi đọc (不貴 bú guì, 一杯 yì bēi, 一個 yí ge); chỉ dùng để hiển thị
+  // Biến điệu của 不 và 一 khi đọc (不貴 bú guì, 一杯 yì bēi, 一個 yí ge); chỉ dùng để hiển thị.
+  // Số thứ tự và 一 đứng cuối một từ thì giữ nguyên: 一月 yī yuè, 一號 yī hào, 星期一, 萬一, 唯一
   const NUMERAL = '零一二三四五六七八九十兩';
   function sandhi(tokens) {
     const flat = [];
@@ -131,7 +132,7 @@
       if (nx.ti !== x.ti && tokens.slice(x.ti + 1, nx.ti).some(t => !t.han)) continue;
       const nt = parseSyl(nx.s).tone;
       if (x.c === '不' && x.s === 'bù' && nt === 4) x.s = 'bú';
-      else if (x.c === '一' && x.s === 'yī' && !(pv && '第十週'.includes(pv.c)) && !NUMERAL.includes(nx.c) && !(pv && pv.c === '期')) x.s = (nt === 4 || nt === 0) ? 'yí' : 'yì';
+      else if (x.c === '一' && x.s === 'yī' && !NUMERAL.includes(nx.c) && !(pv && '第十週期拜統唯萬'.includes(pv.c)) && !'月號'.includes(nx.c) && !(pv && (pv.c === '月' && nx.c === '日' || pv.c === '買' && nx.c === '送')) && !(x.k && nx.ti !== x.ti)) x.s = (nt === 4 || nt === 0) ? 'yí' : 'yì';
       else continue;
       const t = tokens[x.ti]; const ss = sylls(t.py); ss[x.k] = x.s; t.py = ss.join(' ');
     }
@@ -262,7 +263,7 @@
   function mergeState(a, b) {
     const o = JSON.parse(JSON.stringify(a)); b = b || {};
     const each = (obj, fn) => Object.keys(obj || {}).forEach(k => fn(k, obj[k]));
-    each(b.lessons, (id, r) => { const l = o.lessons[id]; if (!l) { o.lessons[id] = r; return; } if (tm(r.max) > tm(l.max)) l.step = r.step; l.max = Math.max(tm(l.max), tm(r.max)); l.done = !!(l.done || r.done); l.doneAt = l.doneAt || r.doneAt; l.results = Object.assign({}, r.results, l.results); l.errors = Array.from(new Set((l.errors || []).concat(r.errors || []))); });
+    each(b.lessons, (id, r) => { const l = o.lessons[id]; if (!l) { o.lessons[id] = r; return; } if (tm(r.max) > tm(l.max)) l.step = r.step; l.max = Math.max(tm(l.max), tm(r.max)); l.done = !!(l.done || r.done); l.doneAt = l.doneAt || r.doneAt; if (tm(r.rt) > tm(l.rt)) { l.r = r.r; l.rt = r.rt; } l.results = Object.assign({}, r.results, l.results); l.errors = Array.from(new Set((l.errors || []).concat(r.errors || []))); });
     each(b.structures, (id, r) => { const l = o.structures[id]; if (!l) { o.structures[id] = r; return; } const intro = [l.introduced, r.introduced].filter(Boolean); if (tm(r.attempts) > tm(l.attempts)) Object.assign(l, { mastery: r.mastery, attempts: r.attempts, correct: r.correct }); l.introduced = intro.length ? Math.min(...intro) : l.introduced; });
     each(b.vocab, (w, r) => { const l = o.vocab[w]; if (!l || cardMod(r) > cardMod(l)) o.vocab[w] = r; });
     const errs = new Map(); (o.errors || []).forEach(e => errs.set(e.id, e));
@@ -289,6 +290,7 @@
     each(b.daily, (d, r) => { o.daily = o.daily || {}; o.daily[d] = Object.assign({}, r, o.daily[d]); });
     // trò chơi, chuyến đi, nhập môn, câu đố mỗi ngày: giữ kết quả tốt nhất và lần chơi mới nhất
     each(b.play, (k, r) => { const l = (o.play = o.play || {})[k]; if (!l) { o.play[k] = r; return; } l.best = Math.max(tm(l.best), tm(r.best)); l.n = Math.max(tm(l.n), tm(r.n)); if (tm(r.t) > tm(l.t)) { l.t = r.t; if (r.x !== undefined) l.x = r.x; } });
+    if (b.self || o.self) { const sf = new Map(); (o.self || []).concat(b.self || []).forEach(x => sf.set(x.t, x)); o.self = Array.from(sf.values()).sort((x, y) => x.t - y.t).slice(-40); } // các lần tự đánh giá
     each(b.cls, (c, r) => { const l = (o.cls = o.cls || {})[c]; if (!l || tm(r.t) > tm(l.t)) o.cls[c] = r; }); Object.keys(o.cls || {}).forEach(c => { if (tm(gone['c|' + c]) >= tm(o.cls[c].t)) delete o.cls[c]; });
     if (b.me && (!o.me || tm(b.me.mod) > tm(o.me.mod))) o.me = b.me;
     if (b.plan && (!o.plan || tm(b.plan.savedAt) > tm(o.plan.savedAt))) o.plan = b.plan;

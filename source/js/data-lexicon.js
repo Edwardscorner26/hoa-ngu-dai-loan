@@ -7,11 +7,11 @@ window.LEXICON_TEXT = `
 他|tā|anh ấy, ông ấy
 她|tā|cô ấy, chị ấy
 它|tā|nó (đồ vật)
-我們|wǒ mén|chúng tôi, chúng ta
-你們|nǐ mén|các bạn
-他們|tā mén|họ
-她們|tā mén|họ (nữ)
-們|mén|(hậu tố số nhiều)
+我們|wǒ men|chúng tôi, chúng ta
+你們|nǐ men|các bạn
+他們|tā men|họ
+她們|tā men|họ (nữ)
+們|men|(hậu tố số nhiều)
 是|shì|là
 不|bù|không
 不是|bú shì|không phải
@@ -69,7 +69,7 @@ window.LEXICON_TEXT = `
 林|lín|Lâm (họ); rừng
 陳|chén|Trần (họ)
 王|wáng|Vương (họ); vua
-張|zhāng|Trương (họ); tờ, tấm
+張|zhāng|tờ, tấm, chiếc (vé, giấy, bàn); họ Trương
 明|míng|sáng; Minh (tên)
 阿明|ā míng|anh Minh (cách gọi thân mật)
 美玲|měi líng|Mỹ Linh (tên)
@@ -300,7 +300,7 @@ window.LEXICON_TEXT = `
 安靜|ān jìng|yên tĩnh
 特別|tè bié|đặc biệt
 有名|yǒu míng|nổi tiếng
-有意思|yǒu yì sī|thú vị
+有意思|yǒu yì si|thú vị
 重要|zhòng yào|quan trọng
 容易|róng yì|dễ
 難|nán|khó
@@ -1474,7 +1474,7 @@ N通道|N tōng dào|kênh N
 使|shǐ|sử dụng, khiến
 式|shì|kiểu
 隔|gé|cách
-離|lí|rời
+離|lí|cách (nói khoảng cách); rời
 金|jīn|vàng, kim loại
 氧|yǎng|oxy
 閘|zhá|cổng
@@ -1906,7 +1906,7 @@ N通道|N tōng dào|kênh N
 培|péi|bồi
 安培|ān péi|ampe (A)
 扇|shàn|quạt
-塊|kuài|miếng, tấm
+塊|kuài|đồng (tiền Đài Loan); miếng, cục
 看起來|kàn qǐ lái|trông có vẻ
 當機|dàng jī|máy bị treo
 靜音|jìng yīn|im lặng
@@ -2484,4 +2484,126 @@ N通道|N tōng dào|kênh N
 桌子|zhuō zi|cái bàn
 茶葉蛋|chá yè dàn|trứng luộc nước trà
 茶葉|chá yè|lá trà, chè
+牠|tā|nó (con vật)
+兇|xiōng|dữ, hung dữ
+咳嗽|ké sòu|ho
+咳|ké|ho
+搭乘|dā chéng|đi (tàu, xe, máy bay)
+左營|zuǒ yíng|Tả Doanh (ở Cao Hùng)
+嘉義|jiā yì|Gia Nghĩa
+開往|kāi wǎng|chạy tới, đi về phía
+車廂|chē xiāng|toa tàu
+自由座|zì yóu zuò|ghế tự do (vé không số ghế)
+小聲|xiǎo shēng|khẽ, nhỏ tiếng
+剩下|shèng xià|còn lại
+保留|bǎo liú|giữ lại
+壽星|shòu xīng|người có sinh nhật
+誠懇|chéng kěn|chân thành
+撞到|zhuàng dào|va phải
+檸檬|níng méng|chanh
+檸檬綠茶|níng méng lǜ chá|trà xanh chanh
+號碼|hào mǎ|số (điện thoại, nhà)
+電話號碼|diàn huà hào mǎ|số điện thoại
+空|kōng|rỗng, trống
+阿蘭|ā lán|A Lan (tên người)
+阿俊|ā jùn|A Tuấn (tên người)
+軟|ruǎn|mềm
+強|qiáng|mạnh
+傍晚|bàng wǎn|chiều tối
+貝多芬|bèi duō fēn|Beethoven
+給愛麗絲|gěi ài lì sī|“Thư gửi Elise”
+冰淇淋|bīng qí lín|kem
+巷口|xiàng kǒu|đầu ngõ
+乾淨|gān jìng|sạch
+城市|chéng shì|thành phố
+親手|qīn shǒu|tự tay
+家庭|jiā tíng|gia đình
+有趣|yǒu qù|thú vị
+推行|tuī xíng|thực hiện, đẩy mạnh
+資源回收|zī yuán huí shōu|thu gom tái chế
+倒垃圾|dào lè sè|đổ rác
+居民|jū mín|người dân, cư dân
+街道|jiē dào|đường phố
+分類|fēn lèi|phân loại
+處理費|chǔ lǐ fèi|phí xử lý
+專用|zhuān yòng|chuyên dụng
+落地|luò dì|chạm đất
+蛋餅|dàn bǐng|bánh trứng cuộn
+慢走|màn zǒu|đi cẩn thận nhé (chào khách)
+水費|shuǐ fèi|tiền nước
+客滿|kè mǎn|kín chỗ
+位子|wèi zi|chỗ ngồi
+分開|fēn kāi|tách ra
+老地方|lǎo dì fāng|chỗ cũ
+火鍋店|huǒ guō diàn|quán lẩu
+借過|jiè guò|cho tôi qua với
+服務生|fú wù shēng|phục vụ bàn
+引起|yǐn qǐ|gây ra, khơi lên
+損失|sǔn shī|thiệt hại
+字面|zì miàn|mặt chữ
+例子|lì zi|ví dụ
+來賓|lái bīn|khách mời
+老闆娘|lǎo bǎn niáng|bà chủ
+司機|sī jī|tài xế
+病人|bìng rén|người bệnh
+房東|fáng dōng|chủ nhà
+廣播|guǎng bò|loa thông báo; phát thanh
+甜度|tián dù|độ ngọt
+無糖|wú táng|không đường
+冰塊|bīng kuài|đá viên
+買一送一|mǎi yī sòng yī|mua một tặng một
+大杯|dà bēi|ly lớn
+中杯|zhōng bēi|ly vừa
+停車|tíng chē|đỗ xe
+證件|zhèng jiàn|giấy tờ tùy thân
+退回去|tuì huí qù|trả lại
+賣家|mài jiā|người bán
+數字|shù zì|con số
+北部|běi bù|miền Bắc
+中部|zhōng bù|miền Trung
+南部|nán bù|miền Nam
+整天|zhěng tiān|cả ngày
+適合|shì hé|hợp, phù hợp
+布丁|bù dīng|bánh flan
+小菜|xiǎo cài|đồ ăn kèm
+中山店|zhōng shān diàn|chi nhánh Trung Sơn
+全友|quán yǒu|Toàn Hữu (tên cửa hàng)
+睡不好|shuì bù hǎo|ngủ không ngon
+溫水|wēn shuǐ|nước ấm
+路邊|lù biān|ven đường
+意思|yì si|ý, nghĩa
+不好意思|bù hǎo yì si|xin lỗi, ngại quá
+它們|tā men|chúng (đồ vật)
+牠們|tā men|chúng (con vật)
+咱們|zán men|chúng mình
+人們|rén men|mọi người
+杯子|bēi zi|cốc, ly
+袋子|dài zi|cái túi
+盤子|pán zi|cái đĩa
+瓶子|píng zi|cái chai
+箱子|xiāng zi|cái hộp, va li
+褲子|kù zi|quần
+裙子|qún zi|váy
+帽子|mào zi|mũ, nón
+房子|fáng zi|căn nhà
+車子|chē zi|xe
+孩子|hái zi|đứa trẻ, con
+兒子|ér zi|con trai
+鼻子|bí zi|mũi
+筷子|kuài zi|đũa
+本子|běn zi|quyển vở
+句子|jù zi|câu
+日子|rì zi|ngày tháng
+樣子|yàng zi|dáng vẻ, kiểu
+影子|yǐng zi|cái bóng
+院子|yuàn zi|sân
+鏡子|jìng zi|cái gương
+被子|bèi zi|cái chăn
+窗子|chuāng zi|cửa sổ
+包子|bāo zi|bánh bao
+餃子|jiǎo zi|sủi cảo
+橘子|jú zi|quýt
+猴子|hóu zi|con khỉ
+獅子|shī zi|sư tử
+萬一|wàn yī|lỡ như
 `;

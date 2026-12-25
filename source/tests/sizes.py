@@ -15,7 +15,7 @@ with sync_playwright() as p:
         s,_,z=a.partition('@'); w,h=map(int,s.split('x')); c=b.new_context(viewport={'width':w,'height':h},has_touch=w<1100,service_workers='block'); c.route('**/*',lambda r:r.continue_() if '127.0.0.1' in r.request.url else r.abort()); c.add_init_script(MOCK); g=c.new_page(); g.set_default_timeout(8000)
         if z: cdp=c.new_cdp_session(g); cdp.send('Page.enable'); cdp.send('Page.setFontSizes',{'fontSizes':{'standard':int(16*float(z)),'fixed':int(13*float(z))}})
         g.goto(u+'#home'); g.wait_for_selector('#view h1'); g.evaluate("()=>{const S=Core.Store.state;LESSONS.slice(0,6).forEach(l=>{S.lessons[l.id]={step:0,max:99,done:true,results:{},errors:[]};l.structures.forEach(s=>S.structures[s]={mastery:40,attempts:3,correct:2,introduced:1});l.vocab.forEach(v=>Core.SRS.card(v[0]))});S.plan={target:'B',examDate:'2027-03-15',minutes:45,days:[1,2,3,4,5,6,7],time:'20:00',tz:'Asia/Taipei',savedAt:1};const x=Object.values(App.EX)[0];App.logError({kind:'order',ref:x.id,sid:x.s,lesson:x.lesson,user:'我學生是',correct:'我是學生',cats:['order'],msgs:['Sai.']});Core.Store.save()}")
-        ids=g.evaluate("[LISTENING[0].id,READING[0].id,WRITING[0].id,EXAMS[0].id,EXAMS[1].id,TOPICS[0].id,PRO_TOPICS[0].id]"); R=['home','dict','notes','path','topics','review','grammar','vocab','listen','rec','read','viet','write','pro','exam','plan','errors','sync','prefs','more','offline','grammar-shi','listen-'+ids[0],'read-'+ids[1],'write-'+ids[2],'topic-'+ids[5],'pro-'+ids[6],'w-96fb-58d3','c-8b8a','viet-8b8a']
+        ids=g.evaluate("[LISTENING[0].id,READING[0].id,WRITING[0].id,EXAMS[0].id,EXAMS[1].id,TOPICS[0].id,PRO_TOPICS[0].id]"); R=['home','dict','notes','path','topics','review','grammar','vocab','listen','rec','read','viet','write','pro','exam','plan','errors','sync','prefs','more','offline','trip','day','check','facts','me','lop','self','grammar-shi','listen-'+ids[0],'read-'+ids[1],'write-'+ids[2],'topic-'+ids[5],'pro-'+ids[6],'w-96fb-58d3','c-8b8a','viet-8b8a']
         out=[]
         def chk(n):
             g.evaluate("document.getAnimations().forEach(a=>{try{a.finish()}catch(e){}})")
@@ -23,8 +23,14 @@ with sync_playwright() as p:
         for r in R: g.evaluate("h=>{location.hash=h}",r); g.wait_for_timeout(420 if r[1]=='-' else 45); chk(r)
         for k in range(g.evaluate("App.buildSteps(LESSONS[4]).length")):
             g.evaluate("k=>{location.hash='x';setTimeout(()=>{Core.Store.state.lessons[LESSONS[4].id].step=k;location.hash='lesson-'+LESSONS[4].id},0)}",k); g.wait_for_timeout(60); chk('buoc%d'%k)
+        g.evaluate(ADV)
+        for r,k,n in PLAYS:
+            g.evaluate('([r,k])=>__go(r,k)',[r,k]); g.wait_for_timeout(170); chk(n)
+            for i in range(90):
+                if not g.evaluate('__adv()'): break
+                g.wait_for_timeout(230 if r=='self' else 12); chk(n+' '+str(i))
         g.evaluate("i=>{location.hash='exam-'+i}",ids[3]); g.wait_for_timeout(60); g.evaluate("document.querySelector('[data-start=practice]').click()"); chk('thi nghe'); g.evaluate("i=>{location.hash='exam-'+i}",ids[4]); g.wait_for_timeout(60); g.evaluate("document.querySelector('[data-start=exam]').click()"); chk('thi doc')
         for m in('learn','quiz','match'): g.evaluate("([i,m])=>{location.hash='x';setTimeout(()=>{location.hash='topic-'+i;setTimeout(()=>document.querySelector('[data-mode='+m+']').click(),40)},0)}",[ids[5],m]); g.wait_for_timeout(330); chk('choi '+m)
         g.evaluate("location.hash='review'"); g.wait_for_timeout(60); g.evaluate("document.querySelector('[data-sess=vocab]').click()"); chk('the tu'); g.evaluate("document.querySelector('[data-flip]').click()"); chk('the tu lat'); g.evaluate("location.hash='vocab'"); g.wait_for_timeout(80); g.evaluate("document.querySelector('.vrow').click()"); chk('hop thoai')
-        out=list(dict.fromkeys(out)); bad+=len(out); print(f'{a:12} {"sach" if not out else str(len(out))+" cho vo"}'); [print('    ',x[:150]) for x in out[:7]]; c.close()
+        out=list(dict.fromkeys(out)); bad+=len(out); print(f'{a:12} {"sach" if not out else str(len(out))+" cho vo"}'); [print('    ',x[:150]) for x in out[:int(os.environ.get("N",7))]]; c.close()
     print('TONG',bad); b.close()

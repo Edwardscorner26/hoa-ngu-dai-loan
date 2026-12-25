@@ -38,7 +38,7 @@
   };
 
   // Thẻ mời đi tiếp trên trang Tổng quan
-  A.tripTease = () => { const t = nextTrip(), n = A.tripCount(); return t ? `<a class="tease" href="#trip-${t.id}">${A.scene(t.scene, 'still')}<span class="tease-t"><small>${n ? `Đã đi ${n}/12 nơi` : 'Phiêu lưu cùng 阿熊'}</small><b><span lang="zh-Hant-TW">${t.zh}</span> ${esc(t.place)}</b><span>${esc(t.t)}</span></span></a>` : `<a class="tease" href="#trip">${A.scene('penghu', 'still')}<span class="tease-t"><small>Phiêu lưu cùng 阿熊</small><b>Đã đi hết 12 nơi!</b><span>Chơi lại để đủ ba sao</span></span></a>`; };
+  A.tripTease = () => { const t = nextTrip(), n = A.tripCount(); return t ? `<a class="tease" href="#trip-${t.id}"><span class="tease-p">${A.scene(t.scene, 'still')}${A.bear('hi')}</span><span class="tease-t"><small>${n ? `Đã đi ${n}/12 nơi` : 'Phiêu lưu cùng 阿熊'}</small><b><span lang="zh-Hant-TW">${t.zh}</span> ${esc(t.place)}</b><span>${esc(t.t)}</span></span>${icon('next')}</a>` : `<a class="tease" href="#trip"><span class="tease-p">${A.scene('penghu', 'still')}${A.bear('yay')}</span><span class="tease-t"><small>Phiêu lưu cùng 阿熊</small><b>Đã đi hết 12 nơi!</b><span>Chơi lại để đủ ba sao</span></span>${icon('next')}</a>`; };
 
   /* ---------- Chơi một chặng ---------- */
   A.routes['trip-x'] = id => {
@@ -100,7 +100,7 @@
     function point(x) {
       const ops = C.shuffle(x.slice(2, 5)), w = x[2]; let first = true; hush();
       show(`<p class="ask">${esc(x[1]).replace(w, `<b lang="zh-Hant-TW">${w}</b>`)} ${A.say(w)}</p><div class="picks pics">${ops.map(p => `<button type="button" class="pk" data-w="${esc(p)}" aria-label="Hình">${A.pic(p, 'lg')}</button>`).join('')}</div><div class="hx"></div>`); A.hold(); say(w);
-      box.onclick = ev => { const b = ev.target.closest('.pk'); if (!b || busy || b.disabled) return; const v = b.dataset.w, ok = v === w, e = C.lookup(v) || {}; if (!ok) { bad(); first = false; b.disabled = true; b.classList.add('no'); $('.hx', box).innerHTML = `<p class="hm">Đó là <b lang="zh-Hant-TW">${esc(v)}</b> <span class="d-py">${esc(e.py || '')}</span>, ${esc(e.vi || '')}.</p>`; say(v); return; }
+      box.onclick = ev => { const b = ev.target.closest('.pk'); if (!b || busy || b.disabled) return; const v = b.dataset.w, ok = v === w, e = C.lookup(v) || {}; if (!ok) { bad(); first = false; b.disabled = true; b.classList.add('no'); $('.hx', box).innerHTML = `<p class="hm"><span>Đó là <b lang="zh-Hant-TW">${esc(v)}</b> <span class="d-py">${esc(e.py || '')}</span>, ${esc(e.vi || '')}.</span></p>`; say(v); return; }
         if (first) good(); mood('b', 'yay'); b.classList.add('yes'); $$('.pk', box).forEach(z => { z.disabled = true; }); say(w); $('.hx', box).innerHTML = `<div class="ok-l"><b lang="zh-Hant-TW" class="v-w">${esc(w)}</b> <span class="d-py">${esc(e.py || '')}</span> ${esc(e.vi || '')}</div>` + next(); const z = $('#sX', box); z.onclick = go; z.focus({ preventScroll: true }); A.reveal($('.hx', box)); };
     }
     function end() { C.Speech.stop(); const st = miss === 0 ? 3 : miss <= Math.max(1, Math.round(tests / 4)) ? 2 : 1; if (o.onEnd) o.onEnd(st, xp); }
@@ -113,7 +113,7 @@
   /* ---------- Ảnh kỷ niệm ---------- */
   A.photo = (t, st) => `<figure class="photo"><div class="stg-p">${A.scene(t.scene)}<div class="stg-b">${A.bear('yay')}</div><div class="stg-n">${A.npc(t.npc, 'happy')}</div></div><figcaption><b lang="zh-Hant-TW">${t.zh}</b> <span>${esc(t.place)}, ${new Date().toLocaleDateString('vi-VN')}</span>${stars(st)}</figcaption></figure>`;
   function finish(t, k, st, xp) {
-    const first = A.playSave('trip:' + t.id, st), bonus = first ? 20 : 5; t.words.forEach(w => C.SRS.card(w)); if (A.markDaily) A.markDaily('game'); A.addXP(bonus); const nx = T[k + 1];
+    A.focus(false); const first = A.playSave('trip:' + t.id, st), bonus = first ? 20 : 5; t.words.forEach(w => C.SRS.card(w)); if (A.markDaily) A.markDaily('game'); A.addXP(bonus); const nx = T[k + 1];
     view().innerHTML = `<a class="back" href="#${k ? 'trip' : 'home'}">${icon('back')} ${k ? 'Phiêu lưu' : 'Tổng quan'}</a><div class="trip-end">${A.photo(t, st)}<div>${A.finish(true, st === 3 ? 'Không nói nhầm câu nào!' : st === 2 ? 'Chuyến đi suôn sẻ!' : 'Đi tới nơi rồi!', `Bạn nhận được <b>${xp + bonus} XP</b>.`)}
       <h2>Câu mang về dùng ngay</h2><div class="ex-list">${t.say.map(x => `<div class="ex-row"><div class="ex-main">${A.zh(x[0], { gloss: true })}${A.tr(x[1])}</div><div class="ex-act">${A.say(x[0])}</div></div>`).join('')}</div></div></div>
       <section class="panel"><h2>Từ gặp trên đường</h2><p class="muted small">Các từ này đã vào thẻ ôn.</p><div class="wchips">${t.words.map(w => { const e = C.lookup(w) || {}; return `<button type="button" class="wchip" data-say="${esc(w)}"><b lang="zh-Hant-TW">${esc(w)}</b><span class="d-py">${esc(e.py || '')}</span><small>${esc(e.vi || '')}</small></button>`; }).join('')}</div></section>

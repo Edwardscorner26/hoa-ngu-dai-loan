@@ -7,6 +7,7 @@
   const TZ = { 'Asia/Ho_Chi_Minh': 'Giờ Việt Nam (GMT+7)', 'Asia/Taipei': 'Giờ Đài Loan (GMT+8)' };
   const LV = { A: ['A1', 'A2'], B: ['A1', 'A2', 'B1', 'B2'], C: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] };
   const plan = () => S.state.plan || null;
+  const fits = l => l.level >= (A.levelOf() > '0' ? A.levelOf() : 'A1') && (!l.pro || A.showPro()); // đã qua kiểm tra trình độ thì bỏ các cấp dễ hơn
   const localDate = (d) => { d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   const isoDow = d => ((d || new Date()).getDay() + 6) % 7 + 1; // T2 = 1 … CN = 7
 
@@ -23,7 +24,7 @@
   /* ---------- Lập lộ trình ---------- */
   function build(p) {
     const lv = LV[p.target] || LV.A;
-    const lessons = window.LESSONS.filter(l => lv.includes(l.level)).map((l, i) => [l, i]).sort((a, b) => lv.indexOf(a[0].level) - lv.indexOf(b[0].level) || a[1] - b[1]).map(x => x[0]);
+    const lessons = window.LESSONS.filter(l => lv.includes(l.level) && fits(l)).map((l, i) => [l, i]).sort((a, b) => lv.indexOf(a[0].level) - lv.indexOf(b[0].level) || a[1] - b[1]).map(x => x[0]);
     const left = lessons.filter(l => !(S.state.lessons[l.id] || {}).done);
     const topics = window.TOPICS.filter(t => lv.includes(t.level));
     const bandOf = lvl => ({ A1: 'A', A2: 'A', B1: 'B', B2: 'B' })[lvl] || 'C';
@@ -51,7 +52,7 @@
     const dueCards = C.SRS.due().length;
     const dueErr = S.state.errors.filter(e => !e.resolved && e.due <= Date.now() && A.EX[e.ref]).length;
     const lv = LV[p.target] || LV.A;
-    const next = window.LESSONS.filter(l => lv.includes(l.level) && !(S.state.lessons[l.id] || {}).done).sort((a, b) => lv.indexOf(a.level) - lv.indexOf(b.level))[0];
+    const next = window.LESSONS.filter(l => lv.includes(l.level) && fits(l) && !(S.state.lessons[l.id] || {}).done).sort((a, b) => lv.indexOf(a.level) - lv.indexOf(b.level))[0];
     const topic = window.TOPICS.filter(t => lv.includes(t.level)).map(t => [t, t.words.filter(x => S.state.vocab[x[0]]).length / t.words.length]).sort((a, b) => a[1] - b[1])[0];
     const t = today(); const list = [];
     list.push({ k: 'review', text: dueCards + dueErr ? `Ôn tập: ${dueCards} thẻ từ, ${dueErr} câu sai đến hạn` : 'Ôn tập nhanh (không có mục đến hạn, ôn thẻ từ bất kỳ)', href: '#review', done: !!t.review });

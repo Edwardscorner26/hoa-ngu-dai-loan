@@ -31,7 +31,7 @@
       ${left !== null ? `<div class="countdown"><b>${left >= 0 ? left : 0}</b><span>${left > 0 ? 'ngày nữa đến kỳ thi' : left === 0 ? 'Hôm nay là ngày thi. Chúc bạn thi tốt!' : 'Kỳ thi đã qua. Cập nhật ngày thi mới ở trang Kế hoạch.'} (${esc(plan.examDate)}${plan.target ? ', mục tiêu Band ' + esc(plan.target) : ''})</span><a class="btn sm" href="#plan">Sửa kế hoạch</a></div>` : `<div class="notice">Chưa có ngày thi. <a href="#plan">Đặt mục tiêu và ngày thi</a> để có lộ trình ôn và đếm ngược.</div>`}
       <section class="panel"><h2>Đề luyện mô phỏng</h2>
         <p class="muted small">Đề do website soạn theo cấu trúc đề chính thức để luyện, không phải đề thi thật. Mỗi đề là một phần rút gọn (8–12 câu, 15 phút); đề thật mỗi phần có 50 câu trong khoảng 60 phút.</p>
-        ${bands.map(b => { const list = window.EXAMS.filter(e => e.band === b); return `<h3>Band ${b} <span class="muted small">${BANDS[b].join(' · ')}</span></h3><div class="exam-grid">${list.map(e => { const r = rec(e.id); const n = flatten(e).length; return `<a class="exam-card" href="#exam-${e.id}"><span class="tag ${e.skill === 'listen' ? 'pro' : ''}">${e.skill === 'listen' ? 'Nghe 聽力' : 'Đọc 閱讀'}</span><b>${esc(e.title)}</b><small class="muted">${n} câu · ${e.minutes} phút · ${e.parts.length} phần</small>${r.best !== null ? `<span class="small">Cao nhất: <b>${r.best}/${n}</b> · ${r.attempts.length} lần</span>` : '<span class="small muted">Chưa làm</span>'}</a>`; }).join('')}</div>`; }).join('')}
+        ${bands.map(b => { const list = window.EXAMS.filter(e => e.band === b); return `<h3>Band ${b} <span class="muted small">${BANDS[b].join(' · ')}</span></h3><div class="exam-grid">${list.map(e => { const r = rec(e.id); const n = flatten(e).length; return `<a class="exam-card b-${b}" href="#exam-${e.id}">${A.picHTML(e.skill === 'listen' ? '🎧' : '📖')}<span class="tag">${e.skill === 'listen' ? 'Nghe 聽力' : 'Đọc 閱讀'}</span><b>${esc(e.title)}</b><small class="muted">${n} câu · ${e.minutes} phút · ${e.parts.length} phần</small>${r.best !== null ? `<span class="small">Cao nhất: <b>${r.best}/${n}</b> · ${r.attempts.length} lần</span>` : '<span class="small muted">Chưa làm</span>'}</a>`; }).join('')}</div>`; }).join('')}
       </section>
       <section class="panel"><h2>Kỳ thi TOCFL gồm những gì</h2>
         <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Band</th><th>Cấp đạt được</th><th>Nghe</th><th>Đọc</th></tr></thead><tbody>
@@ -134,7 +134,7 @@
       const pct = Math.round(score / qs.length * 100);
       const est = pct >= 85 ? `Vững ở Band ${ex.band}: có khả năng đạt cấp cao hơn của band (${BANDS[ex.band][1]}).` : pct >= 60 ? `Có thể đạt cấp thấp hơn của Band ${ex.band} (${BANDS[ex.band][0]}). Ôn thêm phần sai để lên cấp cao hơn.` : `Chưa chắc đạt Band ${ex.band}. Nên ôn lại các bài và chủ đề ở mức này rồi làm lại đề.`;
       const byPart = ex.parts.map((p, pi) => { const list = qs.map((q, k) => [q, k]).filter(([q]) => q.pi === pi); return [p.name, list.filter(([q, k]) => st.ans[k] === q.a).length, list.length]; });
-      box.innerHTML = `<a class="back" href="#exam">${icon('back')} Luyện thi TOCFL</a><h1>Kết quả: ${esc(ex.title)}</h1>
+      box.innerHTML = `<a class="back" href="#exam">${icon('back')} Luyện thi TOCFL</a><h1>Kết quả: ${esc(ex.title)}</h1>${A.finish(pct >= 60)}
         <div class="stats"><div class="stat"><b>${score}<small>/${qs.length}</small></b><span>Câu đúng (${pct}%)</span></div>${byPart.map(([n, s, t]) => `<div class="stat"><b>${s}<small>/${t}</small></b><span>${esc(n)}</span></div>`).join('')}</div>
         <div class="notice ${pct >= 60 ? '' : 'warn'}"><b>Ước lượng:</b> ${esc(est)} <span class="muted small">Chỉ là ước lượng theo tỉ lệ đúng trên đề mô phỏng ngắn, không phải thang điểm chính thức của TOCFL.</span></div>
         <div class="row gap wrap"><a class="btn primary" href="#exam-${ex.id}">Làm lại đề này</a><a class="btn" href="#exam">Chọn đề khác</a></div>
@@ -144,7 +144,7 @@
           ${q.q && it.type !== 'dlg' ? `<p class="zh" lang="zh-Hant-TW">${C.ruby(q.q)}</p>` : ''}${it.type === 'cloze' ? `<p class="small">Chỗ trống（${q.blank}）</p>` : ''}${it.type === 'gap' || it.type === 'rpic' ? `<p class="zh" lang="zh-Hant-TW">${C.ruby(it.text)}</p>` : ''}
           <p class="small">${['pic', 'rpic'].includes(it.type) ? `Đáp án đúng: ${A.picHTML(q.opts[q.a], 'sm')}` : `Đáp án đúng: <b lang="zh-Hant-TW">${esc(q.opts[q.a])}</b>`}</p>
           <p class="small">${esc(q.why || '')}</p>${it.vi && (k === 0 || qs[k - 1].it !== it) ? `<p class="small muted">${esc(it.vi)}</p>` : ''}</div>`; }).join('')}`;
-      box.onclick = null; window.scrollTo(0, 0);
+      box.onclick = null; window.scrollTo(0, 0); if (pct >= 60) A.party();
     }
     box.onclick = ev => {
       if (st.done) return;

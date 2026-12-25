@@ -45,7 +45,8 @@
     const leave = () => { clearTimeout(tmr); if (backTo) location.hash = backTo; else A.rerender(); };
     function finish() {
       const all = Array.from(res.values()), bad = all.filter(r => r.total), chars = bad.map(r => r.ch); if (all.length && A.markDaily) A.markDaily('review'); if (all.length && A.addXP) A.addXP(all.length * 2);
-      box.innerHTML = `<h1>Xong lượt viết</h1><div class="stats"><div class="stat"><b>${all.length}</b><span>chữ đã viết</span></div><div class="stat"><b>${all.length - bad.length}</b><span>đúng ngay mọi nét</span></div></div>
+      if (all.length && bad.length <= all.length / 3) A.party();
+      box.innerHTML = `<h1>Xong lượt viết</h1>${all.length ? A.finish(bad.length <= all.length / 3) : ''}<div class="stats"><div class="stat"><b>${all.length}</b><span>chữ đã viết</span></div><div class="stat"><b>${all.length - bad.length}</b><span>đúng ngay mọi nét</span></div></div>
         ${bad.length ? `<p>Nên viết lại:</p><div class="chips">${bad.map(r => `<a class="chip-btn" href="${A.charHref(r.ch)}" lang="zh-Hant-TW">${esc(r.ch)}</a>`).join('')}</div>` : all.length ? '<p>Không có chữ nào phải viết lại.</p>' : ''}
         <div class="row gap wrap">${bad.length ? '<button class="btn primary" id="vBad">Viết lại các chữ này</button>' : ''}<button class="btn ${bad.length ? '' : 'primary'}" id="vEnd">${backTo ? 'Về trang từ' : 'Chọn bộ khác'}</button></div>`;
       if (bad.length) $('#vBad').onclick = () => session(chars, backTo); $('#vEnd').onclick = leave; window.scrollTo(0, 0);

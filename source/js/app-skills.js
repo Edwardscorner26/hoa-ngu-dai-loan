@@ -28,7 +28,7 @@
     const items = window.LISTENING.slice().sort(lvSort);
     view().innerHTML = `<h1>Luyện nghe</h1><p class="lead">Nghe trước khi xem chữ. Sau đó mở chữ Hán, pinyin và bản dịch để kiểm tra; có nghe chậm, lặp từng câu và chép chính tả.</p>
       <div id="voiceNote">${A.speechNote()}</div>
-      <div class="item-list">${items.map(it => { const r = S.state.listening[it.id]; return `<a class="item" href="#listen-${it.id}"><span class="lvl">${it.level}</span><div><b>${esc(it.title)}</b><small class="muted">${esc(it.kind)} · ${it.lines.length} câu · ${it.questions.length} câu hỏi</small></div>${it.pro ? '<span class="tag pro">Chuyên ngành</span>' : ''}${r ? `<span class="tag ok">${r.score}/${r.total}</span>` : ''}</a>`; }).join('')}</div>`;
+      <div class="item-list">${items.map(it => { const r = S.state.listening[it.id]; return `<a class="item" href="#listen-${it.id}">${window.App.lvl(it.level)}<div><b>${esc(it.title)}</b><small class="muted">${esc(it.kind)} · ${it.lines.length} câu · ${it.questions.length} câu hỏi</small></div>${it.pro ? '<span class="tag pro">Chuyên ngành</span>' : ''}${r ? `<span class="tag ok">${r.score}/${r.total}</span>` : ''}</a>`; }).join('')}</div>`;
   };
   let lastRate = 0; // tốc độ vừa chọn ở bài nghe, giữ cho các bài sau trong lần mở trang này
   A.routes['listen-x'] = id => {
@@ -43,7 +43,7 @@
     }
     function draw() {
       view().innerHTML = `<a class="back" href="#listen">${icon('back')} Luyện nghe</a>
-        <h1>${esc(it.title)} <span class="lvl">${it.level}</span></h1>
+        <h1>${esc(it.title)} ${window.App.lvl(it.level)}</h1>
         <div id="voiceNote">${A.speechNote()}</div>
         ${noVoice() ? '<div class="notice">Chế độ dự phòng: không có âm thanh nên mỗi câu hiện bằng pinyin. Hãy đọc pinyin, đoán chữ Hán và ý nghĩa, rồi mở chữ để kiểm tra.</div>' : ''}
         <div class="player">
@@ -119,14 +119,14 @@
   A.routes.read = () => {
     const items = window.READING.slice().sort(lvSort);
     view().innerHTML = `<h1>Luyện đọc</h1><p class="lead">Văn bản tăng dần độ dài và độ khó. Nhấn vào một từ để xem pinyin, nghĩa và ví dụ. “Từ mới” là tỉ lệ từ ghép chưa có trong thẻ ôn của bạn.</p>
-      <div class="item-list">${items.map(it => { const s = textStats(it.paras); const r = S.state.reading[it.id]; return `<a class="item" href="#read-${it.id}"><span class="lvl">${it.level}</span><div><b>${esc(it.title)}</b><small class="muted">${esc(it.genre)} · ${s.chars} chữ · từ mới ${s.fresh}%</small></div>${it.pro ? '<span class="tag pro">Chuyên ngành</span>' : ''}${r ? `<span class="tag ok">${r.score}/${r.total}</span>` : ''}</a>`; }).join('')}</div>`;
+      <div class="item-list">${items.map(it => { const s = textStats(it.paras); const r = S.state.reading[it.id]; return `<a class="item" href="#read-${it.id}">${window.App.lvl(it.level)}<div><b>${esc(it.title)}</b><small class="muted">${esc(it.genre)} · ${s.chars} chữ · từ mới ${s.fresh}%</small></div>${it.pro ? '<span class="tag pro">Chuyên ngành</span>' : ''}${r ? `<span class="tag ok">${r.score}/${r.total}</span>` : ''}</a>`; }).join('')}</div>`;
   };
   A.routes['read-x'] = id => {
     const it = window.READING.find(x => x.id === id); if (!it) return A.go('read');
     A.setLast('read-' + id, 'Đọc: ' + it.title);
     const s = textStats(it.paras);
     view().innerHTML = `<a class="back" href="#read">${icon('back')} Luyện đọc</a>
-      <h1>${esc(it.title)} <span class="lvl">${it.level}</span></h1><p class="muted small">${esc(it.genre)} · ${s.chars} chữ · ${s.uniq} từ khác nhau · từ mới ${s.fresh}%</p>
+      <h1>${esc(it.title)} ${window.App.lvl(it.level)}</h1><p class="muted small">${esc(it.genre)} · ${s.chars} chữ · ${s.uniq} từ khác nhau · từ mới ${s.fresh}%</p>
       <article class="reader">${it.paras.map((p, i) => `<div class="para"><div class="para-zh">${A.zh(p, { gloss: true })}</div><div class="para-act"><button class="btn sm ghost" data-tr="${i}">Dịch đoạn</button>${A.say(p)}</div><p class="para-vi" data-vi="${i}" hidden>${esc(it.vi[i] || '')}</p></div>`).join('')}</article>
       <h2>Câu hỏi đọc hiểu</h2><div id="quiz-${id}"></div>`;
     quiz($('#quiz-' + id), shuffleQs(it.questions), (sc, t) => { S.state.reading[id] = { score: sc, total: t, t: Date.now() }; S.save(); A.toast(`Bạn đúng ${sc}/${t} câu.`); });
@@ -140,14 +140,14 @@
   /* ---------- Viết ---------- */
   A.routes.write = () => {
     view().innerHTML = `<h1>Luyện viết</h1><p class="lead">Bắt đầu từ câu theo cấu trúc đã học, rồi đến đoạn văn, email, giải thích quy trình, báo cáo kỹ thuật và bài nghị luận. Mỗi bài có chấm theo quy tắc${A.AIhint ? '' : ''}; nếu bật AI, Claude sẽ chữa chi tiết hơn.</p>
-      <div class="item-list">${window.WRITING.map(w => { const r = S.state.writing[w.id]; return `<a class="item" href="#write-${w.id}"><span class="lvl">${w.level}</span><div><b>${esc(w.title)}</b><small class="muted">${esc(w.kind)} · ${w.structures.map(s => A.G(s).zh).join(' · ')}</small></div>${w.pro ? '<span class="tag pro">Chuyên ngành</span>' : ''}${r && r.versions.length ? `<span class="tag">${r.versions.length} bản</span>` : ''}</a>`; }).join('')}</div>`;
+      <div class="item-list">${window.WRITING.map(w => { const r = S.state.writing[w.id]; return `<a class="item" href="#write-${w.id}">${window.App.lvl(w.level)}<div><b>${esc(w.title)}</b><small class="muted">${esc(w.kind)} · ${w.structures.map(s => A.G(s).zh).join(' · ')}</small></div>${w.pro ? '<span class="tag pro">Chuyên ngành</span>' : ''}${r && r.versions.length ? `<span class="tag">${r.versions.length} bản</span>` : ''}</a>`; }).join('')}</div>`;
   };
   A.routes['write-x'] = id => {
     const w = window.WRITING.find(x => x.id === id); if (!w) return A.go('write');
     A.setLast('write-' + id, 'Viết: ' + w.title);
     const rec = S.state.writing[id] = S.state.writing[id] || { versions: [], draft: '' };
     view().innerHTML = `<a class="back" href="#write">${icon('back')} Luyện viết</a>
-      <h1>${esc(w.title)} <span class="lvl">${w.level}</span></h1><p class="muted small">${esc(w.kind)}</p>
+      <h1>${esc(w.title)} ${window.App.lvl(w.level)}</h1><p class="muted small">${esc(w.kind)}</p>
       <div class="panel flat"><p class="lead">${esc(w.prompt)}</p>
         <div class="row gap wrap">${w.structures.map(s => `<button class="chip-btn" data-show-s="${s}"><span lang="zh-Hant-TW">${esc(A.G(s).zh)}</span></button>`).join('')}</div>
         <h4>Từ gợi ý <span class="muted small">(bấm để chèn)</span></h4><div class="chips">${w.words.map(x => `<button class="wb" data-ins="${esc(x)}" lang="zh-Hant-TW">${esc(x)}<small>${esc(C.pinyinOf(x))}</small></button>`).join('')}</div></div>
@@ -237,9 +237,9 @@
         <button class="btn" id="addAll">Thêm tất cả vào thẻ ôn tập</button></section>
       <section class="panel"><h2>Học theo cấp độ ngôn ngữ</h2>
         ${lessons.length ? `<h4>Bài học (cấu trúc trước, luyện sau)</h4><div class="lesson-list">${lessons.map(l => A.lessonCard(l, S.state)).join('')}</div>` : ''}
-        ${reads.length ? `<h4>Bài đọc</h4><div class="item-list">${reads.map(r => `<a class="item" href="#read-${r.id}"><span class="lvl">${r.level}</span><div><b>${esc(r.title)}</b><small class="muted">${esc(r.genre)}</small></div></a>`).join('')}</div>` : ''}
-        ${lis.length ? `<h4>Bài nghe</h4><div class="item-list">${lis.map(r => `<a class="item" href="#listen-${r.id}"><span class="lvl">${r.level}</span><div><b>${esc(r.title)}</b><small class="muted">${esc(r.kind)}</small></div></a>`).join('')}</div>` : ''}
-        ${writes.length ? `<h4>Bài viết</h4><div class="item-list">${writes.map(r => `<a class="item" href="#write-${r.id}"><span class="lvl">${r.level}</span><div><b>${esc(r.title)}</b><small class="muted">${esc(r.kind)}</small></div></a>`).join('')}</div>` : ''}
+        ${reads.length ? `<h4>Bài đọc</h4><div class="item-list">${reads.map(r => `<a class="item" href="#read-${r.id}">${window.App.lvl(r.level)}<div><b>${esc(r.title)}</b><small class="muted">${esc(r.genre)}</small></div></a>`).join('')}</div>` : ''}
+        ${lis.length ? `<h4>Bài nghe</h4><div class="item-list">${lis.map(r => `<a class="item" href="#listen-${r.id}">${window.App.lvl(r.level)}<div><b>${esc(r.title)}</b><small class="muted">${esc(r.kind)}</small></div></a>`).join('')}</div>` : ''}
+        ${writes.length ? `<h4>Bài viết</h4><div class="item-list">${writes.map(r => `<a class="item" href="#write-${r.id}">${window.App.lvl(r.level)}<div><b>${esc(r.title)}</b><small class="muted">${esc(r.kind)}</small></div></a>`).join('')}</div>` : ''}
       </section>
       <section class="panel"><h2>Câu hỏi ứng dụng</h2><p class="muted">Dùng thuật ngữ trên để trả lời bằng tiếng Hoa (viết ở mục Viết hoặc nói to):</p><ol>${appliedQs(id).map(q => `<li>${esc(q)}</li>`).join('')}</ol></section>`;
     $('#addAll').onclick = ev => { t.terms.forEach(([w]) => C.SRS.card(w)); S.save(); ev.target.textContent = 'Đã thêm vào thẻ ôn tập'; ev.target.disabled = true; };

@@ -67,7 +67,7 @@
   const origHome = A.routes.home;
   A.routes.home = () => {
     origHome();
-    const p = plan(); const hero = $('.hero'); if (!hero) return;
+    const p = plan(); const hero = $('#xpBadge') || $('.hero'); if (!hero) return;
     const card = document.createElement('section'); card.className = 'panel today';
     if (!p) { card.innerHTML = `<h2>Đặt mục tiêu học</h2><p class="muted">Chọn band TOCFL mục tiêu, ngày thi, thời gian mỗi ngày và giờ nhắc. Trang sẽ chia bài theo tuần và nhắc bạn học mỗi ngày.</p><a class="btn primary" href="#plan">Lập kế hoạch học</a>`; hero.after(card); return; }
     const studyDay = p.days.includes(isoDow());
@@ -76,8 +76,8 @@
     const [hh, mm] = (p.time || '20:00').split(':').map(Number); const now = new Date();
     const late = studyDay && !studiedToday() && (now.getHours() * 60 + now.getMinutes()) >= hh * 60 + mm;
     card.innerHTML = `${late ? `<div class="notice warn"><b>Đã đến giờ học (${esc(p.time)}) mà hôm nay bạn chưa học.</b> Chỉ cần ${p.minutes} phút, bắt đầu từ việc đầu tiên bên dưới.</div>` : ''}
-      <div class="row gap wrap" style="justify-content:space-between"><h2>Hôm nay ${studyDay ? `<span class="muted small">${done}/${tasks.length} việc</span>` : ''}</h2><span class="small muted">Mục tiêu Band ${esc(p.target)}${left !== null && left >= 0 ? ` · còn ${left} ngày đến kỳ thi` : ''} · <a href="#plan">Kế hoạch</a></span></div>
-      ${studyDay ? `<ul class="tasks">${tasks.map(x => `<li class="${x.done ? 'done' : ''}">${icon(x.done ? 'check' : 'next')}<a href="${x.href}">${esc(x.text)}</a></li>`).join('')}</ul>` : '<p class="muted">Hôm nay là ngày nghỉ theo kế hoạch. Nếu rảnh, ôn 5 phút thẻ từ để giữ chuỗi ngày học.</p>'}`;
+      <div class="row gap wrap between"><h2>Hôm nay ${studyDay ? `<span class="muted small">${done}/${tasks.length} việc</span>` : ''}</h2><span class="small muted">Mục tiêu Band ${esc(p.target)}${left !== null && left >= 0 ? ` · còn ${left} ngày đến kỳ thi` : ''} · <a href="#plan">Kế hoạch</a></span></div>
+      ${studyDay ? `<ul class="tasks">${tasks.map(x => `<li class="h-${{ lesson: 'path', game: 'topics' }[x.k] || x.k}${x.done ? ' done' : ''}"><a href="${x.href}">${icon(x.done ? 'check' : { review: 'review', lesson: 'path', game: 'image', exam: 'flag' }[x.k])}<span>${esc(x.text)}</span>${icon('next')}</a></li>`).join('')}</ul>${done === tasks.length ? A.finish(true, '', 'Bạn đã xong hết việc hôm nay.') : ''}` : '<p class="muted">Hôm nay là ngày nghỉ theo kế hoạch. Nếu rảnh, ôn 5 phút thẻ từ để giữ chuỗi ngày học.</p>'}`;
     hero.after(card);
   };
 

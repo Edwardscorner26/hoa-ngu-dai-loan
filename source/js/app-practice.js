@@ -58,7 +58,8 @@
     if (!q.length) { A.toast('Không có mục nào để ôn lúc này.'); return; }
     function next() {
       if (i >= q.length) {
-        box.innerHTML = `<h1>Hoàn thành buổi ôn</h1><div class="stats"><div class="stat"><b>${okN}<small>/${q.length}</small></b><span>Mục làm đúng</span></div></div><p class="muted">Câu làm đúng sẽ được hẹn ôn lại sau 1, 3, rồi 7 ngày; đúng ba lần liên tiếp thì lỗi được đánh dấu đã khắc phục.</p><div class="row gap"><a class="btn primary" href="#review">Về trang ôn tập</a><a class="btn ghost" href="#errors">Xem sổ lỗi</a></div>`;
+        const good = okN >= q.length * .6; if (good) A.party();
+        box.innerHTML = `<h1>Hoàn thành buổi ôn</h1>${A.finish(good, `Đúng ${okN}/${q.length} mục`)}<p class="muted">Câu làm đúng sẽ được hẹn ôn lại sau 1, 3, rồi 7 ngày; đúng ba lần liên tiếp thì lỗi được đánh dấu đã khắc phục.</p><div class="row gap"><a class="btn primary" href="#review">Về trang ôn tập</a><a class="btn ghost" href="#errors">Xem sổ lỗi</a></div>`;
         return;
       }
       const it = q[i];
@@ -177,7 +178,7 @@
   /* ---------- Thư viện cấu trúc ---------- */
   A.routes.grammar = () => {
     view().innerHTML = `<h1>Cấu trúc câu</h1><p class="lead">Tất cả cấu trúc trong khóa học. Cấu trúc đã học mới xuất hiện trong bài ôn và bài luyện tự do; bạn vẫn có thể đọc trước cấu trúc chưa học.</p>
-      ${window.LEVELS.map(lv => { const gs = window.GRAMMAR.filter(g => g.level === lv.id); return gs.length ? `<section class="level"><h2><span class="lvl">${lv.id}</span> ${esc(lv.name)}</h2><div class="g-list">${gs.map(g => `<a class="g-card" href="#grammar-${g.id}"><span class="g-zh" lang="zh-Hant-TW">${esc(g.zh)}</span><b>${esc(g.name)}</b>${g.pro ? '<span class="tag pro">Chuyên ngành</span>' : ''}<span class="g-st">${A.introduced(g.id) ? `<span class="meter sm"><i style="width:${A.mastery(g.id)}%"></i></span><small>${A.mastery(g.id)}% thành thạo</small>` : '<small class="muted">Chưa học</small>'}</span></a>`).join('')}</div></section>` : ''; }).join('')}`;
+      ${window.LEVELS.map(lv => { const gs = window.GRAMMAR.filter(g => g.level === lv.id); return gs.length ? `<section class="level l-${lv.id}"><h2>${window.App.lvl(lv.id)} ${esc(lv.name)}</h2><div class="g-list">${gs.map(g => `<a class="g-card" href="#grammar-${g.id}"><span class="g-zh" lang="zh-Hant-TW">${esc(g.zh)}</span><b>${esc(g.name)}</b>${g.pro ? '<span class="tag pro">Chuyên ngành</span>' : ''}<span class="g-st">${A.introduced(g.id) ? `<span class="meter sm"><i style="width:${A.mastery(g.id)}%"></i></span><small>${A.mastery(g.id)}% thành thạo</small>` : '<small class="muted">Chưa học</small>'}</span></a>`).join('')}</div></section>` : ''; }).join('')}`;
   };
   A.routes['grammar-x'] = id => {
     const g = A.G(id); if (!g) return A.go('grammar');
@@ -226,30 +227,30 @@
   /* ---------- Trang trung chuyển (điện thoại) ---------- */
   A.routes.skills = () => {
     view().innerHTML = `<h1>Luyện kỹ năng</h1><div class="hub">
-      <a class="hub-card" href="#listen">${icon('ear')}<b>Nghe</b><span>Hội thoại, bản tin, chép chính tả</span></a>
-      <a class="hub-card" href="#read">${icon('read')}<b>Đọc</b><span>Tin nhắn, email, tin tức, tài liệu kỹ thuật</span></a>
-      <a class="hub-card" href="#viet">${icon('brush')}<b>Luyện viết chữ</b><span>Viết từng nét bằng tay, chấm ngay</span></a>
-      <a class="hub-card" href="#write">${icon('pen')}<b>Viết</b><span>Từ câu đến báo cáo, có chữa bài</span></a>
-      <a class="hub-card" href="#pro">${icon('bolt')}<b>Chuyên ngành</b><span>Điện tử công suất</span></a></div>`;
+      <a class="hub-card h-listen" href="#listen">${icon('ear')}<b>Nghe</b><span>Hội thoại, bản tin, chép chính tả</span></a>
+      <a class="hub-card h-read" href="#read">${icon('read')}<b>Đọc</b><span>Tin nhắn, email, tin tức, tài liệu kỹ thuật</span></a>
+      <a class="hub-card h-viet" href="#viet">${icon('brush')}<b>Luyện viết chữ</b><span>Viết từng nét bằng tay, chấm ngay</span></a>
+      <a class="hub-card h-write" href="#write">${icon('pen')}<b>Viết</b><span>Từ câu đến báo cáo, có chữa bài</span></a>
+      <a class="hub-card h-pro" href="#pro">${icon('bolt')}<b>Chuyên ngành</b><span>Điện tử công suất</span></a></div>`;
   };
   A.routes.more = () => {
     view().innerHTML = `<h1>Thêm</h1><div class="hub compact">
-      <a class="hub-card" href="#rec">${icon('mic')}<b>Học từ ghi âm</b><span>Chép lời, dịch, lọc từ mới từ bản ghi âm đến 3 tiếng</span></a>
-      <a class="hub-card" href="#exam">${icon('flag')}<b>Luyện thi TOCFL</b><span>Đề luyện nghe – đọc, thi thử tính giờ, đoán dạng đề</span></a>
-      <a class="hub-card" href="#plan">${icon('bell')}<b>Kế hoạch & nhắc học</b><span>Lộ trình theo tuần, việc hôm nay, nhắc qua lịch và email</span></a>
-      <a class="hub-card" href="#listen">${icon('ear')}<b>Nghe</b><span>Hội thoại, bản tin, chép chính tả</span></a>
-      <a class="hub-card" href="#read">${icon('read')}<b>Đọc</b><span>Tin nhắn, email, tài liệu kỹ thuật</span></a>
-      <a class="hub-card" href="#viet">${icon('brush')}<b>Luyện viết chữ</b><span>Viết từng nét bằng tay, chấm ngay</span></a>
-      <a class="hub-card" href="#write">${icon('pen')}<b>Viết</b><span>Từ câu đến báo cáo, có chữa bài</span></a>
-      <a class="hub-card" href="#topics">${icon('image')}<b>Chủ đề có hình</b><span>Từ vựng theo chủ đề, trò chơi</span></a>
-      <a class="hub-card" href="#notes">${icon('star')}<b>Sổ tay</b><span>Từ đã lưu khi tra cứu</span></a>
-      <a class="hub-card" href="#grammar">${icon('grammar')}<b>Cấu trúc câu</b><span>Thư viện, lịch sử câu sai</span></a>
-      <a class="hub-card" href="#vocab">${icon('vocab')}<b>Từ vựng</b><span>Danh sách và thẻ ôn</span></a>
-      <a class="hub-card" href="#errors">${icon('alert')}<b>Sổ lỗi</b><span>Lỗi theo loại, làm lại</span></a>
-      <a class="hub-card" href="#pro">${icon('bolt')}<b>Chuyên ngành</b><span>Điện tử công suất</span></a>
-      <a class="hub-card" href="#sync">${icon('review')}<b>Đồng bộ</b><span>Laptop ↔ điện thoại, hai tài khoản</span></a>
-      ${window.claude && window.claude.use ? '' : `<a class="hub-card" href="#offline">${icon('down')}<b>Học không cần mạng</b><span>Cài lên máy, tải sẵn từ điển</span></a>`}
-      <a class="hub-card" href="#prefs">${icon('gear')}<b>Cài đặt</b><span>Phiên âm, giọng đọc, AI, sao lưu</span></a></div>`;
+      <a class="hub-card h-rec" href="#rec">${icon('mic')}<b>Học từ ghi âm</b><span>Chép lời, dịch, lọc từ mới từ bản ghi âm đến 3 tiếng</span></a>
+      <a class="hub-card h-exam" href="#exam">${icon('flag')}<b>Luyện thi TOCFL</b><span>Đề luyện nghe – đọc, thi thử tính giờ, đoán dạng đề</span></a>
+      <a class="hub-card h-plan" href="#plan">${icon('bell')}<b>Kế hoạch & nhắc học</b><span>Lộ trình theo tuần, việc hôm nay, nhắc qua lịch và email</span></a>
+      <a class="hub-card h-listen" href="#listen">${icon('ear')}<b>Nghe</b><span>Hội thoại, bản tin, chép chính tả</span></a>
+      <a class="hub-card h-read" href="#read">${icon('read')}<b>Đọc</b><span>Tin nhắn, email, tài liệu kỹ thuật</span></a>
+      <a class="hub-card h-viet" href="#viet">${icon('brush')}<b>Luyện viết chữ</b><span>Viết từng nét bằng tay, chấm ngay</span></a>
+      <a class="hub-card h-write" href="#write">${icon('pen')}<b>Viết</b><span>Từ câu đến báo cáo, có chữa bài</span></a>
+      <a class="hub-card h-topics" href="#topics">${icon('image')}<b>Chủ đề có hình</b><span>Từ vựng theo chủ đề, trò chơi</span></a>
+      <a class="hub-card h-notes" href="#notes">${icon('star')}<b>Sổ tay</b><span>Từ đã lưu khi tra cứu</span></a>
+      <a class="hub-card h-grammar" href="#grammar">${icon('grammar')}<b>Cấu trúc câu</b><span>Thư viện, lịch sử câu sai</span></a>
+      <a class="hub-card h-vocab" href="#vocab">${icon('vocab')}<b>Từ vựng</b><span>Danh sách và thẻ ôn</span></a>
+      <a class="hub-card h-errors" href="#errors">${icon('alert')}<b>Sổ lỗi</b><span>Lỗi theo loại, làm lại</span></a>
+      <a class="hub-card h-pro" href="#pro">${icon('bolt')}<b>Chuyên ngành</b><span>Điện tử công suất</span></a>
+      <a class="hub-card h-sync" href="#sync">${icon('review')}<b>Đồng bộ</b><span>Laptop ↔ điện thoại, hai tài khoản</span></a>
+      ${window.claude && window.claude.use ? '' : `<a class="hub-card h-offline" href="#offline">${icon('down')}<b>Học không cần mạng</b><span>Cài lên máy, tải sẵn từ điển</span></a>`}
+      <a class="hub-card h-prefs" href="#prefs">${icon('gear')}<b>Cài đặt</b><span>Phiên âm, giọng đọc, AI, sao lưu</span></a></div>`;
   };
 })();
 

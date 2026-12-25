@@ -13,6 +13,7 @@ Chạy sau khi dựng trang (`node source/tools/build.js`). Cần Python, `pip i
 | `sizes.py 280x653 360x740 820x1180@2` | Vỡ bố cục, tràn, chữ lòi khỏi nút ở mọi cỡ màn hình (`@2`: người dùng phóng chữ 200%) |
 | `motion.py` | Hiệu ứng: bấm dồn dập, chạm đúp, xoay màn hình, máy tắt hiệu ứng |
 | `smooth.py 360 740` | Độ giật trên máy chậm 4 lần; so với bản đang chạy bằng `SITE=<thư mục gốc kho>` |
+| `contrast.py 390 844 light` | Chữ có đủ rõ trên nền màu không (WCAG AA), cả chế độ tối. Còn báo: phần cố ý che, sao chưa đạt, chữ 華 ở logo |
 | `other.py webkit 390 844` | Safari / Firefox (cần `playwright install webkit firefox`) |
 | `pin.py`, `lab.py` | So pinyin với `pypinyin` (cần `pip install pypinyin`) |
 | `read1.py`, `plan1.py`, `live.py PHIÊN_BẢN` | Cách đọc trong từ điển, lịch nhắc, trang trên mạng |

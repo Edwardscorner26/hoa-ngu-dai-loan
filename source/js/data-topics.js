@@ -65,7 +65,7 @@ window.TOPICS = [
     ]
   },
   {
-    id: 'weather', title: 'Thời tiết và mùa', level: 'A1', pic: '🌀', desc: 'Nắng, mưa, bão và bốn mùa ở Đài Loan.',
+    id: 'weather', title: 'Thời tiết và mùa', level: 'A1', pic: '🌤️', desc: 'Nắng, mưa, bão và bốn mùa ở Đài Loan.',
     words: [
       ['天氣', 'tiān qì', 'thời tiết', '🌤️', '今天天氣很好。', 'Hôm nay thời tiết rất đẹp.'],
       ['太陽', 'tài yáng', 'mặt trời', '☀️', '今天太陽好大。', 'Hôm nay nắng to quá.'],

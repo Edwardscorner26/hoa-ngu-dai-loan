@@ -49,7 +49,7 @@
   }
   A.topicCard = t => {
     const p = topicProgress(t);
-    return `<a class="topic-card" href="#topic-${t.id}">${A.picHTML(t.pic, 'lg')}<div class="tc-body"><div class="lc-top"><span class="lvl">${t.level}</span>${t.pro ? '<span class="tag pro">Chuyên ngành</span>' : ''}<span class="stars" aria-label="${p.stars} sao">${'★'.repeat(p.stars)}<span class="off">${'★'.repeat(3 - p.stars)}</span></span></div><b>${esc(t.title)}</b><small class="muted">${p.total} từ · đã xem ${p.seen} · đã nhớ ${p.mastered}</small><span class="meter"><i style="width:${p.total ? p.seen / p.total * 100 : 0}%"></i></span></div></a>`;
+    return `<a class="topic-card" style="--c:${A.topicHue(t.id)}" href="#topic-${t.id}">${A.picHTML(t.pic, 'lg')}<div class="tc-body"><div class="lc-top">${window.App.lvl(t.level)}${t.pro ? '<span class="tag pro">Chuyên ngành</span>' : ''}<span class="stars" aria-label="${p.stars} sao">${'★'.repeat(p.stars)}<span class="off">${'★'.repeat(3 - p.stars)}</span></span></div><b>${esc(t.title)}</b><small class="muted">${p.total} từ · đã xem ${p.seen} · đã nhớ ${p.mastered}</small><span class="meter"><i style="width:${p.total ? p.seen / p.total * 100 : 0}%"></i></span></div></a>`;
   };
   A.routes.topics = () => {
     const total = window.TOPICS.reduce((n, t) => n + t.words.length, 0);
@@ -64,9 +64,9 @@
   A.routes['topic-x'] = id => {
     const t = window.TOPICS.find(x => x.id === id); if (!t) return A.go('topics');
     A.setLast('topic-' + id, 'Chủ đề: ' + t.title);
-    const p = topicProgress(t);
+    const p = topicProgress(t); view().style.setProperty('--c', A.topicHue(t.id));
     view().innerHTML = `<a class="back" href="#topics">${icon('back')} Chủ đề từ vựng</a>
-      <header class="topic-head">${A.picHTML(t.pic, 'xl')}<div><h1>${esc(t.title)} <span class="lvl">${t.level}</span></h1><p class="muted">${esc(t.desc)}</p>
+      <header class="topic-head">${A.picHTML(t.pic, 'xl')}<div><h1>${esc(t.title)} ${window.App.lvl(t.level)}</h1><p class="muted">${esc(t.desc)}</p>
         <div class="xp-row" id="xpBadge">${xpBadge()}</div></div></header>
       <div class="mode-grid">
         <button class="mode" data-mode="learn">${A.picHTML('📖')}<b>Học thẻ có hình</b><span>Xem hình, nghe, đọc câu ví dụ</span></button>
@@ -134,7 +134,7 @@
         else { combo = 0; b.classList.add('wrongopt'); missed.push(w); C.SRS.card(w); C.SRS.grade(w, 0); }
         S.save();
         const x = info(w);
-        $('.g-fb', box).innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}">${A.pic(w, 'sm')}<div><b lang="zh-Hant-TW">${esc(w)}</b> <span class="d-py">${esc(x.py)}</span> · ${esc(x.vi)}${A.en(w, true)} ${A.say(w)}${ok ? '' : '<p class="small">Từ này đã được thêm vào thẻ ôn tập.</p>'}</div></div><div class="row center"><button class="btn primary" id="gNext">${k < qs.length - 1 ? 'Câu tiếp' : 'Xem kết quả'} ${icon('next')}</button></div>`;
+        $('.g-fb', box).innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}">${A.bear(ok ? 'yay' : 'oops', 'sm')}<div>${A.cheer(ok)}${A.pic(w, 'sm')} <b lang="zh-Hant-TW">${esc(w)}</b> <span class="d-py">${esc(x.py)}</span> · ${esc(x.vi)}${A.en(w, true)} ${A.say(w)}${ok ? '' : '<p class="small">Từ này đã được thêm vào thẻ ôn tập.</p>'}</div></div><div class="row center"><button class="btn primary" id="gNext">${k < qs.length - 1 ? 'Câu tiếp' : 'Xem kết quả'} ${icon('next')}</button></div>`;
         $('#gNext').onclick = () => { k++; delete box.dataset.lock; next(); }; $('#gNext').focus();
       };
     }
@@ -142,9 +142,10 @@
       const best = S.state.topicBest = S.state.topicBest || {}; const b = best[t.id] = best[t.id] || {};
       const record = b.quiz === undefined || score > b.quiz; if (record) b.quiz = score; S.save();
       const stars = score >= 10 ? 3 : score >= 8 ? 2 : score >= 6 ? 1 : 0;
-      box.innerHTML = `<div class="g-end"><div class="big-stars">${'★'.repeat(stars)}<span class="off">${'★'.repeat(3 - stars)}</span></div><h3>Đúng ${score}/10${record ? ' · kỷ lục mới!' : ''}</h3><p>Bạn nhận được <b>${xp} XP</b>.</p>
+      box.innerHTML = `<div class="g-end"><div class="big-stars">${'★'.repeat(stars)}<span class="off">${'★'.repeat(3 - stars)}</span></div>${A.finish(score >= 6, `Đúng ${score}/10${record ? ' · kỷ lục mới!' : ''}`, `Bạn nhận được <b>${xp} XP</b>.`)}
         ${missed.length ? `<h4>Từ cần ôn thêm</h4><div class="miss">${Array.from(new Set(missed)).map(w => `<span class="miss-i">${A.pic(w, 'sm')}<b lang="zh-Hant-TW">${esc(w)}</b><small>${esc((INFO[w] || {}).vi || '')}</small></span>`).join('')}</div>` : '<p>Không sai câu nào. Tuyệt vời!</p>'}
         <div class="row gap wrap center"><button class="btn primary" id="again">Chơi lại</button><button class="btn" id="toMatch">Chơi ghép cặp</button><a class="btn ghost" href="#review">Ôn thẻ từ</a></div></div>`;
+      if (score >= 8) A.party();
       $('#again').onclick = () => quiz(t); $('#toMatch').onclick = () => match(t);
     }
     next();
@@ -171,8 +172,8 @@
           clearInterval(timer); const sec = Math.round((Date.now() - t0) / 1000);
           const best = S.state.topicBest = S.state.topicBest || {}; const r = best[t.id] = best[t.id] || {}; const rec = !r.match || sec < r.match; if (rec) r.match = sec;
           A.addXP(miss ? 10 : 20); S.save();
-          $('.g-fb', box).innerHTML = `<div class="fb ok">${icon('check')}<div><b>Hoàn thành trong ${sec} giây${rec ? ' · kỷ lục mới!' : ''}</b> Sai ${miss} lần. Thưởng thêm ${miss ? 10 : 20} XP.<div class="row gap wrap"><button class="btn primary" id="mAgain">Chơi lại</button><button class="btn" id="mQuiz">Trò chơi 10 câu</button></div></div></div>`;
-          $('#mAgain').onclick = () => match(t); $('#mQuiz').onclick = () => quiz(t);
+          $('.g-fb', box).innerHTML = `<div class="fb ok">${A.bear('yay', 'sm')}<div>${A.cheer(true)}<b>Hoàn thành trong ${sec} giây${rec ? ' · kỷ lục mới!' : ''}</b> Sai ${miss} lần. Thưởng thêm ${miss ? 10 : 20} XP.<div class="row gap wrap"><button class="btn primary" id="mAgain">Chơi lại</button><button class="btn" id="mQuiz">Trò chơi 10 câu</button></div></div></div>`;
+          A.party(); $('#mAgain').onclick = () => match(t); $('#mQuiz').onclick = () => quiz(t);
         }
       } else {
         miss++; $('#mMiss').textContent = 'Sai: ' + miss;

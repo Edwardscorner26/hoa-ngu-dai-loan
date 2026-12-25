@@ -152,7 +152,7 @@
   App.structureCard = (g, opts) => {
     opts = opts || {};
     return `<div class="s-card">
-      <div class="s-head"><span class="lvl">${g.level}</span><h3>${esc(g.name)}</h3><div class="s-zh" lang="zh-Hant-TW">${esc(g.zh)}</div></div>
+      <div class="s-head">${window.App.lvl(g.level)}<h3>${esc(g.name)}</h3><div class="s-zh" lang="zh-Hant-TW">${esc(g.zh)}</div></div>
       <p class="lead">${esc(g.purpose)}</p>
       <h4>Công thức</h4>${App.formulaHTML(g)}
       <h4>Câu mẫu phân tích</h4>${App.breakdownHTML(g)}
@@ -262,9 +262,9 @@
       const fb = $('.feedback', el);
       const target = res.target.join('');
       if (res.ok) {
-        fb.innerHTML = `<div class="fb ok">${icon('check')}<div><b>Chính xác!</b> ${App.zh(target + '。')} ${App.say(target)}${res.isAlt && res.note ? `<p class="small">Cách sắp xếp này cũng tự nhiên. ${esc(res.note)}</p>` : ''}${App.tr(ex.vi)}</div></div>`;
+        fb.innerHTML = `<div class="fb ok">${App.bear('yay', 'sm')}<div>${App.cheer(true)}${App.zh(target + '。')} ${App.say(target)}${res.isAlt && res.note ? `<p class="small">Cách sắp xếp này cũng tự nhiên. ${esc(res.note)}</p>` : ''}${App.tr(ex.vi)}</div></div>`;
       } else {
-        fb.innerHTML = `<div class="fb bad">${icon('x')}<div><b>Chưa đúng.</b>
+        fb.innerHTML = `<div class="fb bad">${App.bear('oops', 'sm')}<div>${App.cheer(false, true)}<b>Chưa đúng.</b>
           <ul class="issues">${res.issues.map(i => `<li><span class="cat cat-${i.cat}">${esc(Gr.CAT[i.cat] || '')}</span> ${esc(i.msg)}</li>`).join('')}</ul>
           <div class="row gap wrap"><button class="btn" data-act="retry">Thử lại</button><button class="btn ghost" data-act="reveal">Xem đáp án</button></div></div></div>`;
       }
@@ -373,12 +373,12 @@
       if (res.ok) {
         st.done = true;
         const tw = res.issues.length ? `<ul class="issues">${res.issues.map(i => `<li><span class="cat cat-${i.cat}">${Gr.CAT[i.cat]}</span> ${esc(i.msg)}</li>`).join('')}</ul>` : '';
-        fb.innerHTML = `<div class="fb ok">${icon('check')}<div><b>Chính xác!</b> ${App.zh(res.answer)} ${App.say(res.answer)}${res.isAlt && res.note ? `<p class="small">${esc(res.note)} Đáp án tự nhiên nhất: <span lang="zh-Hant-TW">${esc(ex.a[0])}</span></p>` : ''}${tw}</div></div>`;
+        fb.innerHTML = `<div class="fb ok">${App.bear('yay', 'sm')}<div>${App.cheer(true)}${App.zh(res.answer)} ${App.say(res.answer)}${res.isAlt && res.note ? `<p class="small">${esc(res.note)} Đáp án tự nhiên nhất: <span lang="zh-Hant-TW">${esc(ex.a[0])}</span></p>` : ''}${tw}</div></div>`;
       } else {
         const diffU = res.U ? res.U.map((ch, i) => `<span class="${res.markU[i] ? '' : 'del'}">${esc(ch)}</span>`).join('') : esc(input.value);
         const diffA = res.A ? res.A.map((ch, i) => `<span class="${res.markA[i] ? '' : 'ins'}">${esc(ch)}</span>`).join('') : '';
         const g = G(ex.s);
-        fb.innerHTML = `<div class="fb bad">${icon('x')}<div><b>Chưa đúng.</b>
+        fb.innerHTML = `<div class="fb bad">${App.bear('oops', 'sm')}<div>${App.cheer(false, true)}<b>Chưa đúng.</b>
           <div class="diff"><div><span class="muted small">Câu của bạn</span><p class="zh-line" lang="zh-Hant-TW">${diffU}</p></div><div><span class="muted small">Đáp án tự nhiên nhất</span><p class="zh-line" lang="zh-Hant-TW">${diffA}</p></div></div>
           <ul class="issues">${res.issues.map(i => `<li><span class="cat cat-${i.cat}">${esc(Gr.CAT[i.cat] || '')}</span> ${esc(i.msg)}</li>`).join('')}</ul>
           ${g ? `<p class="memo small"><b>Mẹo nhớ:</b> ${esc(g.memo)}</p>` : ''}
@@ -415,7 +415,7 @@
   const USED = 'hn-hay-dung'; const used = () => { try { return JSON.parse(localStorage.getItem(USED) || '{}'); } catch (e) { return {}; } };
   const countUse = r => { if (['home', 'more', 'prefs'].includes(r) || !NAV.some(n => n[0] === r)) return; const u = used(); u[r] = (u[r] || 0) + 1; try { localStorage.setItem(USED, JSON.stringify(u)); } catch (e) { /* bỏ qua */ } };
   App.shortcuts = () => { const u = used(), base = ['dict', 'rec', 'review', 'topics', 'listen', 'vocab', 'exam', 'notes', 'read', 'grammar', 'viet', 'write', 'pro', 'plan', 'errors', 'sync', 'path']; const l = base.filter(r => NAV.some(n => n[0] === r)).sort((x, y) => (u[y] || 0) - (u[x] || 0) || base.indexOf(x) - base.indexOf(y)).slice(0, 8);
-    return `<nav class="quick" aria-label="Lối tắt">${l.map(r => { const n = NAV.find(z => z[0] === r); return `<a href="#${r}">${icon(n[2])}<span>${RAIL[r] || n[1]}</span></a>`; }).join('')}</nav>`; };
+    return `<nav class="quick" aria-label="Lối tắt">${l.map(r => { const n = NAV.find(z => z[0] === r); return `<a href="#${r}" class="h-${r}">${icon(n[2])}<span>${RAIL[r] || n[1]}</span></a>`; }).join('')}</nav>`; };
   // Nhớ chỗ đang đọc: bấm Quay lại thì về đúng vị trí cũ
   const POS = 'hn-vi-tri'; let pos = {}, key = '', lastY = 0; try { pos = JSON.parse(sessionStorage.getItem(POS) || '{}'); history.scrollRestoration = 'manual'; } catch (e) { /* bỏ qua */ }
   addEventListener('scroll', () => { lastY = scrollY; }, { passive: true });
@@ -437,9 +437,10 @@
     C.Speech.stop();
     $$('.modal-wrap').forEach(drop); const first = !key; let isBack = false;
     App.repaint = null; const v = view(); v.innerHTML = ''; v.onclick = v.onchange = v.oninput = v.onsubmit = v.onkeydown = null;
+    const base = name.replace('-x', ''), hue = App.hueOf(base); v.style.cssText = ''; v.className = 'h-' + hue; v.dataset.h = hue; // màu riêng của từng mục
     document.body.classList.toggle('wide', name === 'rec-x');
     fn(arg);
-    const base = name.replace('-x', ''); if (!how && !arg) countUse(base);
+    if (!how && !arg) countUse(base);
     const tabOf = { listen: 'more', read: 'more', write: 'more', skills: 'more', grammar: 'more', vocab: 'more', pro: 'more', errors: 'more', prefs: 'more', more: 'more', notes: 'dict', w: 'dict', c: 'dict', lesson: 'path', topics: 'more', topic: 'more', sync: 'more', exam: 'more', plan: 'more', rec: 'more', viet: 'more', offline: 'more' }[base] || base;
     $$('.nav a').forEach(a => a.classList.toggle('active', a.dataset.r === base || (base === 'lesson' && a.dataset.r === 'path') || ((base === 'w' || base === 'c') && a.dataset.r === 'dict') || (base === 'topic' && a.dataset.r === 'topics')));
     $$('.tabs a').forEach(a => a.classList.toggle('active', a.dataset.r === tabOf));
@@ -465,11 +466,11 @@
           <a class="sync" id="syncSt" href="#sync" title="Đồng bộ và sao lưu tiến độ"></a>
         </div>
       </header>
-      <nav class="nav" aria-label="Điều hướng chính">${NAV.map(([r, t, i]) => `<a href="#${r}" data-r="${r}" title="${t}">${icon(i)}<span class="n-l">${t}</span><span class="n-s" aria-hidden="true">${RAIL[r] || t}</span></a>`).join('')}
+      <nav class="nav" aria-label="Điều hướng chính">${NAV.map(([r, t, i]) => `<a href="#${r}" class="h-${r}" data-r="${r}" title="${t}">${icon(i)}<span class="n-l">${t}</span><span class="n-s" aria-hidden="true">${RAIL[r] || t}</span></a>`).join('')}
         <p class="nav-foot">Mục tiêu dài hạn: TOCFL C2. Lộ trình giúp bạn tiến tới mục tiêu này, nhưng không thể bảo đảm kết quả thi.</p></nav>
       <main id="view" tabindex="-1"></main>
-      <nav class="tabs" aria-label="Điều hướng nhanh">${TABS.map(([r, t, i]) => `<a href="#${r}" data-r="${r}">${icon(i)}<span>${t}</span></a>`).join('')}</nav>`;
-    paintToggles();
+      <nav class="tabs" aria-label="Điều hướng nhanh">${TABS.map(([r, t, i]) => `<a href="#${r}" class="h-${r}" data-r="${r}">${icon(i)}<span>${t}</span></a>`).join('')}</nav>`;
+    paintToggles(); App.watchHead(view());
     $('.skip').addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); view().focus(); });
     $('#annBtn').addEventListener('click', () => {
       const order = ['pinyin', 'zhuyin', 'both', 'none']; const s = S.state.settings;
@@ -521,16 +522,18 @@
     const maxC = catList.length ? catList[0][1] : 1;
     const days = []; for (let i = 13; i >= 0; i--) { const d = C.day(i); days.push([d, st.days[d] || 0]); }
     const maxD = Math.max(1, ...days.map(d => d[1]));
+    const btns = `${st.last ? `<a class="btn sun" href="#${esc(st.last.route)}">Tiếp tục học</a>` : ''}${st.last || dueErr + dueVoc ? `<a class="btn glass" href="#review">Ôn tập (${dueErr + dueVoc})</a>` : ''}${next && !(st.last && st.last.route === 'lesson-' + next.id) ? `<a class="btn ${st.last ? 'glass' : 'sun'}" href="#lesson-${next.id}">${st.last ? 'Bài tiếp theo' : 'Học bài đầu tiên'}: ${esc(next.title)}</a>` : ''}`;
     view().innerHTML = `
-      <section class="hero">
-        <div><p class="eyebrow">Hôm nay</p><h1>${st.last ? 'Tiếp tục từ chỗ bạn dừng lại' : 'Bắt đầu học tiếng Hoa Đài Loan'}</h1>
-        <p class="lead">${st.last ? 'Lần trước bạn đang học: <b>' + esc(st.last.title) + '</b>.' : 'Mỗi bài dạy cấu trúc câu trước, rồi mới luyện ghép câu và gõ pinyin.'}</p>
-        <div class="row gap wrap">${st.last ? `<a class="btn primary" href="#${esc(st.last.route)}">Tiếp tục học</a>` : ''}${next && !(st.last && st.last.route === 'lesson-' + next.id) ? `<a class="btn ${st.last ? '' : 'primary'}" href="#lesson-${next.id}">${st.last ? 'Bài tiếp theo' : 'Học bài đầu tiên'}: ${esc(next.title)}</a>` : ''}<a class="btn ghost" href="#review">Ôn tập (${dueErr + dueVoc})</a></div></div>
-      </section>
+      ${App.hero(st.last ? 'Tiếp tục từ chỗ bạn dừng lại' : 'Bắt đầu học tiếng Hoa Đài Loan', st.last ? 'Lần trước bạn đang học: <b>' + esc(st.last.title) + '</b>.' : 'Mỗi bài dạy cấu trúc câu trước, rồi mới luyện ghép câu và gõ pinyin.', btns)}
+      <div class="xp-row week" id="xpBadge">${App.weekStrip()}</div>
       ${App.shortcuts()}
-      <div class="xp-row" id="xpBadge">${App.xpBadge ? App.xpBadge() : ''}</div>
       <div id="voiceNote">${speechNote()}</div>
-      <section class="panel"><div class="row gap wrap" style="justify-content:space-between"><h2>Từ vựng theo chủ đề có hình</h2><a class="btn sm" href="#topics">Xem tất cả ${window.TOPICS ? window.TOPICS.length : ''} chủ đề</a></div><p class="muted small">Học bằng thẻ có hình, chơi nhìn hình chọn chữ, nghe chọn hình và ghép cặp.</p><div class="topic-grid2">${(window.TOPICS || []).slice(0, 4).map(t => App.topicCard(t)).join('')}</div></section>
+      <section class="block"><div class="row gap wrap between"><h2>Từ vựng theo chủ đề có hình</h2><a class="btn sm" href="#topics">Xem tất cả ${window.TOPICS ? window.TOPICS.length : ''} chủ đề</a></div><div class="topic-grid2 four">${(window.TOPICS || []).slice(0, 4).map(t => App.topicCard(t)).join('')}</div></section>
+      <section class="block"><div class="row gap wrap between"><h2>Lộ trình theo cấp TOCFL</h2><a class="btn sm" href="#path">Mở bản đồ</a></div><div class="lvl-row">${window.LEVELS.map(lv => {
+        const ls = window.LESSONS.filter(l => l.level === lv.id && !l.pro); const d = ls.filter(l => (st.lessons[l.id] || {}).done).length;
+        return `<a class="lvl-card l-${lv.id}${ls.length && d === ls.length ? ' full' : ''}" href="#path"><span class="stn"><b>${lv.id}</b></span><b lang="zh-Hant-TW">${esc(lv.name.split(' · ')[1] || '')}</b><small>${esc(lv.name.split(' · ')[0])} · ${d}/${ls.length} bài</small><span class="meter"><i style="width:${ls.length ? d / ls.length * 100 : 0}%"></i></span></a>`;
+      }).join('')}</div></section>
+      ${App.stampBook()}
       <section class="stats">
         <div class="stat"><b>${lessonsDone}<small>/${window.LESSONS.length}</small></b><span>Bài đã hoàn thành</span></div>
         <div class="stat"><b>${introduced}<small>/${window.GRAMMAR.length}</small></b><span>Cấu trúc đã học</span></div>
@@ -543,33 +546,31 @@
         </section>
         <section class="panel"><h2>Hoạt động 14 ngày</h2>
           <div class="spark" role="img" aria-label="Số hoạt động học mỗi ngày trong 14 ngày qua">${days.map(([d, n]) => `<span title="${d}: ${n} lượt"><i style="height:${Math.max(4, Math.round(n / maxD * 100))}%" class="${n ? 'on' : ''}"></i></span>`).join('')}</div>
-          <p class="muted small">Mỗi cột là một ngày; cột cao hơn nghĩa là bạn làm nhiều bài hơn.</p>
+          <p class="muted small">Mỗi cột là một ngày; cột ngoài cùng bên phải là hôm nay.</p>
         </section>
       </div>
-      <section class="panel"><h2>Lộ trình theo cấp TOCFL</h2><div class="lvl-row">${window.LEVELS.map(lv => {
-        const ls = window.LESSONS.filter(l => l.level === lv.id && !l.pro); const d = ls.filter(l => (st.lessons[l.id] || {}).done).length;
-        return `<a class="lvl-card" href="#path"><span class="lvl">${lv.id}</span><b>${esc(lv.name)}</b><small>${d}/${ls.length} bài mẫu</small><span class="meter"><i style="width:${ls.length ? d / ls.length * 100 : 0}%"></i></span></a>`;
-      }).join('')}</div></section>
-      <section class="panel"><h2>Chủ đề chuyên ngành: điện tử công suất</h2><p class="muted">Từ vựng và cách diễn đạt kỹ thuật ở nhiều cấp ngôn ngữ, từ câu đơn giản đến báo cáo thử nghiệm.</p><a class="btn" href="#pro">Mở chủ đề chuyên ngành</a></section>`;
+      <a class="pro-card" href="#pro">${App.picHTML ? App.picHTML('c:inverter') : ''}<span><b>Chuyên ngành: điện tử công suất</b><small>Từ vựng và cách diễn đạt kỹ thuật ở nhiều cấp, từ câu đơn giản đến báo cáo thử nghiệm.</small></span>${icon('next')}</a>`;
+    App.checkStamps(900);
   };
 
   /* ---------- Lộ trình ---------- */
   App.routes.path = () => {
-    const st = S.state;
+    const st = S.state, left = window.LESSONS.filter(l => !(st.lessons[l.id] || {}).done), here = left.find(l => (st.lessons[l.id] || {}).max) || left.find(l => !l.pro) || left[0]; // bài đang học dở, không có thì bài kế
     view().innerHTML = `<h1>Lộ trình học</h1>
-      <p class="lead">Các bài mẫu được xếp theo cấp độ gần với TOCFL. Bạn có thể học theo thứ tự hoặc chọn bài bất kỳ. Mỗi bài đi theo các bước: cấu trúc → phân tích → ví dụ → từ vựng → ghép câu → gõ câu → tự đặt câu.</p>
+      <p class="lead">Mỗi cấp TOCFL là một tuyến tàu, mỗi bài là một ga. Bạn có thể đi theo thứ tự hoặc chọn ga bất kỳ. Mỗi bài đi theo các bước: cấu trúc → phân tích → ví dụ → từ vựng → ghép câu → gõ câu → tự đặt câu.</p>
       ${window.LEVELS.map(lv => {
         const ls = window.LESSONS.filter(l => l.level === lv.id);
-        return `<section class="level"><div class="level-head"><span class="lvl big">${lv.id}</span><div><h2>${esc(lv.band)} · ${esc(lv.name)}</h2><p class="muted small">${esc(lv.desc)} Từ vựng tham khảo: ${esc(lv.vocab)}.</p></div></div>
-        <div class="lesson-list">${ls.map(l => lessonCard(l, st)).join('') || '<p class="muted small">Chưa có bài mẫu ở cấp này.</p>'}</div></section>`;
+        return `<section class="level l-${lv.id}"><div class="level-head">${window.App.lvl(lv.id, 1)}<div><h2>${esc(lv.band)} · ${esc(lv.name)}</h2><p class="muted small">${esc(lv.desc)} Từ vựng tham khảo: ${esc(lv.vocab)}.</p></div></div>
+        <div class="lesson-list metro">${ls.map((l, i) => lessonCard(l, st, i, l === here)).join('') || '<p class="muted small">Chưa có bài mẫu ở cấp này.</p>'}</div></section>`;
       }).join('')}
       <p class="muted small">Ghi chú: phân cấp dựa trên mô tả công khai của TOCFL (Band A–C, cấp 1–6). Lượng bài hiện có là bài mẫu minh họa; mục tiêu C2 cần nhiều văn bản dài và luyện tập hơn nữa.</p>`;
   };
-  function lessonCard(l, st) {
+  function lessonCard(l, st, i, here) {
     const p = st.lessons[l.id] || {}; const steps = buildSteps(l).length;
     const pct = p.done ? 100 : Math.round(((p.max || 0) / steps) * 100);
-    return `<a class="lesson-card${p.done ? ' done' : ''}" href="#lesson-${l.id}">
-      <div class="lc-top"><span class="lvl">${l.level}</span>${l.pro ? '<span class="tag pro">Chuyên ngành</span>' : ''}${p.done ? '<span class="tag ok">Đã xong</span>' : pct ? `<span class="tag">${pct}%</span>` : ''}</div>
+    return `<a class="lesson-card l-${l.level}${p.done ? ' done' : ''}${here ? ' here' : ''}" href="#lesson-${l.id}">
+      ${i === undefined ? '' : `<span class="stn"><b>${l.level}</b><i>${String(i + 1).padStart(2, '0')}</i></span>`}${p.done ? '<span class="seal-ok" lang="zh-Hant-TW" aria-hidden="true">完成</span>' : ''}
+      <div class="lc-top">${i === undefined ? App.lvl(l.level) : ''}${here ? '<span class="tag here-t">Bạn đang ở ga này</span>' : ''}${l.pro ? '<span class="tag pro">Chuyên ngành</span>' : ''}${p.done ? '<span class="tag ok">Đã xong</span>' : pct ? `<span class="tag">${pct}%</span>` : ''}</div>
       <h3>${esc(l.title)}</h3><p class="small muted">${esc(l.goal)}</p>
       <div class="lc-s">${l.structures.map(s => `<span class="chip mini" lang="zh-Hant-TW">${esc(G(s).zh)}</span>`).join('')}</div>
       <span class="meter"><i style="width:${pct}%"></i></span></a>`;
@@ -594,13 +595,13 @@
     const steps = buildSteps(l);
     const p = S.state.lessons[id] = S.state.lessons[id] || { step: 0, max: 0, results: {}, errors: [] };
     if (p.step >= steps.length) p.step = 0;
-    App.setLast('lesson-' + id, `${l.level} · ${l.title}`);
+    App.setLast('lesson-' + id, `${l.level} · ${l.title}`); view().classList.add('l-' + l.level);
     let cur = p.step;
     function canGo(i) { return i <= (p.max || 0); }
     function render() {
       const s = steps[cur];
       view().innerHTML = `
-        <div class="lesson-head"><a class="back" href="#path">${icon('back')} Lộ trình</a><div><span class="lvl">${l.level}</span> <b>${esc(l.title)}</b></div></div>
+        <div class="lesson-head"><a class="back" href="#path">${icon('back')} Lộ trình</a><div>${window.App.lvl(l.level)} <b>${esc(l.title)}</b></div></div>
         <ol class="stepper" aria-label="Các bước của bài">${steps.map((x, i) => `<li><button type="button" class="${i === cur ? 'cur' : ''} ${i < (p.max || 0) || p.done ? 'seen' : ''}" data-step="${i}" ${canGo(i) || p.done ? '' : 'disabled'} title="${STEP_LABEL[x.t]}${x.k !== undefined ? ' ' + (x.k + 1) : ''}"><span class="sr">${STEP_LABEL[x.t]}</span></button></li>`).join('')}</ol>
         <p class="step-label">Bước ${cur + 1}/${steps.length}: <b>${STEP_LABEL[s.t]}${s.k !== undefined ? ' ' + (s.k + 1) : ''}</b>${s.s && s.t !== 'intro' && s.t !== 'breakdown' && s.t !== 'examples' ? ` · <button class="linkish" data-show-s="${s.s}">Xem lại cấu trúc ${esc(G(s.s).zh)}</button>` : ''}</p>
         <section class="step" id="stepBody"></section>
@@ -633,7 +634,7 @@
   const STEP = {
     intro(body, s, l, p, unlock) {
       const g = G(s.s); s.unlocked = true; unlock();
-      body.innerHTML = `<div class="s-head"><span class="lvl">${g.level}</span><h2>${esc(g.name)}</h2><div class="s-zh big" lang="zh-Hant-TW">${esc(g.zh)}</div></div>
+      body.innerHTML = `<div class="s-head">${window.App.lvl(g.level)}<h2>${esc(g.name)}</h2><div class="s-zh big" lang="zh-Hant-TW">${esc(g.zh)}</div></div>
         <div class="panel flat"><h4>Dùng để làm gì?</h4><p class="lead">${esc(g.purpose)}</p><h4>Khi nào dùng?</h4><ul>${g.when.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>
         <h4>Công thức</h4>${App.formulaHTML(g)}
         <div class="callouts"><div class="callout"><h5>So với tiếng Việt</h5><p>${esc(g.compareVi)}</p></div><div class="callout tw"><h5>Cách dùng ở Đài Loan</h5><p>${esc(g.taiwan)}</p></div></div>
@@ -755,16 +756,17 @@
       };
     },
     summary(body, s, l, p) {
-      p.done = true; p.doneAt = p.doneAt || Date.now(); S.save();
+      const fresh = !p.done; p.done = true; p.doneAt = p.doneAt || Date.now(); S.save();
       const ids = l.order.map((o, k) => `${l.id}:o${k}`).concat(l.type.map((o, k) => `${l.id}:t${k}`));
       const okFirst = ids.filter(id => p.results[id] === 'ok').length;
       const errs = S.state.errors.filter(e => e.lesson === l.id && !e.resolved);
       const cats = {}; errs.forEach(e => (e.cats || []).forEach(c => { if (c !== 'note') cats[c] = (cats[c] || 0) + 1; }));
       const idx = window.LESSONS.indexOf(l); const nxt = window.LESSONS[idx + 1];
-      body.innerHTML = `<h2>Tổng kết bài</h2>
+      body.innerHTML = `${App.finish(true, 'Xong bài: ' + esc(l.title))}
         <div class="stats"><div class="stat"><b>${okFirst}<small>/${ids.length}</small></b><span>Đúng ngay lần đầu</span></div>${l.structures.map(id => `<div class="stat"><b>${App.mastery(id)}%</b><span lang="zh-Hant-TW">${esc(G(id).zh)}</span></div>`).join('')}</div>
         ${Object.keys(cats).length ? `<h4>Lỗi trong bài này</h4><div class="chips">${Object.entries(cats).map(([c, n]) => `<span class="cat cat-${c}">${Gr.CAT[c]}: ${n}</span>`).join('')}</div><p class="muted small">Các câu sai đã được lưu vào Sổ lỗi và sẽ xuất hiện trong buổi ôn tập.</p>` : '<p>Bạn không mắc lỗi nào ở lần làm đầu tiên. Rất tốt!</p>'}
         <div class="row gap wrap">${errs.length ? `<a class="btn primary" href="#review">Ôn lại lỗi của bài (${errs.length})</a>` : ''}${nxt ? `<a class="btn ${errs.length ? '' : 'primary'}" href="#lesson-${nxt.id}">Bài tiếp theo: ${esc(nxt.title)}</a>` : ''}<a class="btn ghost" href="#path">Về lộ trình</a></div>`;
+      if (fresh) { App.party(); App.checkStamps(1200); }
     }
   };
   function hintBadge(h) { return `<p class="muted small hint-lv">Mức gợi ý: ${['không gợi ý', 'gợi ý khi cần', 'có khung câu', 'đầy đủ'][h]}. Gợi ý giảm dần khi bạn làm đúng nhiều hơn.</p>`; }

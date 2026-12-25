@@ -6,3 +6,4 @@ ghi-am/bin/
 ghi-am/tam/
 ghi-am/ket-qua/
 __pycache__/
+source/tests/*.png

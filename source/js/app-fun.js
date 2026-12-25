@@ -150,7 +150,7 @@
 
   /* ---------- Đầu trang có màu và hình riêng ----------
      Trang nào bắt đầu bằng <h1> thì tự được gói vào khung màu, kể cả khi trang tự vẽ lại. */
-  const HEAD = { dict: '📖', notes: '📝', path: '🚇', topics: '🧋', review: '', grammar: '🧩', vocab: '🗃️', listen: '🎧', noi: '🗣️', rec: 'c:wave', read: '📚', viet: '✍️', write: '🖊️', pro: '⚡', exam: '🏆', plan: '📅', errors: '🛠️', sync: '📱', offline: '📥', prefs: '🖥️', more: '', trip: '', day: '🧩', lop: '👥', me: '', self: '🎯' };
+  const HEAD = { dict: '📖', notes: '📝', path: '🚇', topics: '🧋', review: '', grammar: '🧩', vocab: '🗃️', listen: '🎧', noi: '🗣️', rec: 'c:wave', read: '📚', viet: '✍️', write: '🖊️', pro: '⚡', exam: '🏆', plan: '📅', errors: '🛠️', sync: '📱', offline: '📥', prefs: '🖥️', more: '', trip: '', day: '🧩', lop: '👥', me: '', self: '🎯', doi: '🏪' };
   A.watchHead = v => {
     const dress = () => {
       const h = v.firstElementChild; if (!h || !(h.tagName === 'H1' || h.className === 'dict-head')) return;

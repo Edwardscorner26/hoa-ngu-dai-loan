@@ -16,7 +16,7 @@ with sync_playwright() as p:
         g.evaluate("document.getAnimations().forEach(a=>{try{a.finish()}catch(e){}})")
         for k,r,t in g.evaluate(CHK): seen.setdefault(k,(r,t,n))
     ids=g.evaluate("[LISTENING[0].id,READING[0].id,WRITING[0].id,EXAMS[1].id,TOPICS[0].id,PRO_TOPICS[0].id]")
-    for r in 'a' in part and ['home','dict','notes','path','topics','review','grammar','vocab','listen','rec','read','viet','write','pro','exam','plan','errors','sync','prefs','more','offline','trip','day','check','facts','me','lop','self','noi','noi-first','grammar-shi','listen-'+ids[0],'read-'+ids[1],'write-'+ids[2],'pro-'+ids[5],'w-96fb-58d3','c-8b8a']+['topic-'+t for t in g.evaluate('TOPICS.map(t=>t.id)')] or []:
+    for r in 'a' in part and ['home','dict','notes','path','topics','review','grammar','vocab','listen','rec','read','viet','write','pro','exam','plan','errors','sync','prefs','more','offline','trip','day','check','facts','me','lop','self','noi','noi-first','doi','doi-lab','doi-gia','doi-nuot','doi-giong','doi-y','doi-cap','doi-chu','noi-doi-cvs','grammar-shi','listen-'+ids[0],'read-'+ids[1],'write-'+ids[2],'pro-'+ids[5],'w-96fb-58d3','c-8b8a']+['topic-'+t for t in g.evaluate('TOPICS.map(t=>t.id)')] or []:
         g.evaluate("h=>{location.hash=h}",r); g.wait_for_timeout(700 if r[:2] in('w-','c-') else 70); chk(r)
     for k in range('a' in part and g.evaluate("App.buildSteps(LESSONS[0]).length") or 0): g.evaluate("k=>{location.hash='x';setTimeout(()=>{Core.Store.state.lessons['a1-1'].step=k;location.hash='lesson-a1-1'},0)}",k); g.wait_for_timeout(60); chk('buoc%d'%k)
     if 'b' in part:

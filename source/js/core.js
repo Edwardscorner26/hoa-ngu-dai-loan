@@ -132,7 +132,7 @@
       if (nx.ti !== x.ti && tokens.slice(x.ti + 1, nx.ti).some(t => !t.han)) continue;
       const nt = parseSyl(nx.s).tone;
       if (x.c === '不' && x.s === 'bù' && nt === 4) x.s = 'bú';
-      else if (x.c === '一' && x.s === 'yī' && !NUMERAL.includes(nx.c) && !(pv && '第十週期拜統唯萬'.includes(pv.c)) && !'月號'.includes(nx.c) && !(pv && (pv.c === '月' && nx.c === '日' || pv.c === '買' && nx.c === '送')) && !(x.k && nx.ti !== x.ti)) x.s = (nt === 4 || nt === 0) ? 'yí' : 'yì';
+      else if (x.c === '一' && x.s === 'yī' && !NUMERAL.includes(nx.c) && !(pv && '第十週期拜統唯萬'.includes(pv.c)) && !'月號'.includes(nx.c) && !(pv && (pv.c === '月' && nx.c === '日' || pv.c === '買' && nx.c === '送')) && !(x.k && nx.ti !== x.ti) && !'喔啦啊吧嗎呢欸囉'.includes(nx.c)) x.s = (nt === 4 || nt === 0) ? 'yí' : 'yì';
       else continue;
       const t = tokens[x.ti]; const ss = sylls(t.py); ss[x.k] = x.s; t.py = ss.join(' ');
     }
@@ -458,7 +458,8 @@
     // Đoạn dài: đọc theo từng cụm câu, vì vài trình duyệt tự ngắt giọng sau khoảng 15 giây
     parts(t) { if (t.length <= 80) return [t]; const o = []; (t.match(/[^。！？；!?;\n]+[。！？；!?;\n」』”）]*|[。！？；!?;\n]+/g) || [t]).forEach(s => { if (o.length && o[o.length - 1].length + s.length <= 80) o[o.length - 1] += s; else o.push(s); }); return o.filter(s => s.trim()); },
     // trả về Promise kết thúc khi đọc xong: true nếu đọc hết, false nếu bị ngắt (bấm dừng, đọc câu khác, rời trang) hoặc lỗi
-    speak(text, rate) {
+    // who: người nói thứ mấy trong hội thoại. Máy có nhiều giọng Đài Loan thì mỗi người một giọng, không thì đổi cao thấp cho dễ phân biệt
+    speak(text, rate, who) {
       rate = rate || Store.state.settings.rate || 0.9;
       const clean = text.replace(/[A-Za-z]+:/g, '');
       const synth = W.speechSynthesis, was = this.mode === 'web' && synth && (synth.speaking || synth.pending);
@@ -472,7 +473,7 @@
           if (over) return; if (k >= ps.length) return job.end(true);
           try {
             const t = ps[k++], u = job.u = new SpeechSynthesisUtterance(t); // giữ tham chiếu, nếu không Chrome có thể quên báo “đọc xong”
-            u.voice = this.voice; u.lang = this.voice.lang; u.rate = rate; since = Date.now(); idle = 0; max = 8000 + t.length * 900 / rate;
+            const alt = who ? this.voices.filter(v => v !== this.voice && /TW|Hant/i.test(v.lang))[who - 1] : null; u.voice = alt || this.voice; u.lang = u.voice.lang; u.rate = rate; if (who && !alt) u.pitch = [1, .78, 1.25][who % 3]; since = Date.now(); idle = 0; max = 8000 + t.length * 900 / rate;
             u.onend = () => { if (job.u === u) next(); }; u.onerror = () => { if (job.u === u) job.end(false); };
             synth.speak(u);
           } catch (e) { job.end(false); }

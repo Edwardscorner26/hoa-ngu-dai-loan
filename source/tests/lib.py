@@ -14,12 +14,12 @@ speak(u){q.push(u);setTimeout(run,0)},cancel(){const all=(cur?[cur]:[]).concat(q
 Object.defineProperty(window,'speechSynthesis',{value:S,configurable:true});})();'''
 # __adv(): lam mot buoc trong truyen, nhap mon, do vui, kiem tra, tu cham; tra ve false khi da toi trang ket qua. __go(route, nut): mo trang roi bam nut bat dau
 ADV='''()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-window.__adv=()=>{if($('.finish')||$('.self-res'))return false;const n=$('#sX')||$('#sY')||$('#bN');if(n){n.click();return true}
+window.__adv=()=>{if($('.finish')||$('.self-res'))return false;const n=$('#sX')||$('#sY')||$('#bN')||$('#sA');if(n){n.click();return true}
  const t=$$('.o-b .tile');if(t.length){const q=($('.ask b')||{}).textContent,L=TRIPS.flatMap(t=>t.s.filter(x=>x[0]==='o').map(x=>[x[1],x[2]])).concat(LESSONS.flatMap(l=>l.order.map(x=>[x.vi,x.p.replace(/\\/[A-Za-z]+/g,'')]))),r=(L.find(x=>x[0]===q)||[])[1];if(!r)return false;for(const w of r.split(' ')){const b=$$('.o-b .tile').find(z=>z.querySelector('span').textContent===w);if(!b)return false;b.click()}return true}
  const m=$$('.pairs .mcard:not([disabled])');if(m.length){for(const b of m.slice(1)){m[0].click();b.click();if(m[0].disabled)break}return true}
  const p=$('.pk:not([disabled])');if(p){p.click();return true}return false};
 window.__go=(r,b)=>{location.hash='x';setTimeout(()=>{location.hash=r;if(b)setTimeout(()=>{const e=document.querySelector(b);if(e)e.click()},60)},0)}}'''
-PLAYS=[('trip-boba','','truyen'),('trip-taipei','','truyen tp'),('basic-tone','','nm thanh'),('basic-zhuyin','','nm chu am'),('basic-stroke','','nm net'),('basic-first','','nm cau'),('day','#dG','do vui'),('check','#cG','kiem tra'),('self','#sfG','tu cham')]
+PLAYS=[('trip-boba','','truyen'),('trip-taipei','','truyen tp'),('basic-tone','','nm thanh'),('basic-zhuyin','','nm chu am'),('basic-stroke','','nm net'),('basic-first','','nm cau'),('day','#dG','do vui'),('check','#cG','kiem tra'),('self','#sfG','tu cham'),('doi-lab','[data-m=drill]','tinh huong'),('doi-gia','#eG','nghe gia')]
 def ctx(p,w=360,h=740,touch=True,mock=True,**k):
     E=os.environ.get('ENG'); b=getattr(p,E).launch(headless=True) if E else p.chromium.launch(channel='chrome',headless=True)
     c=b.new_context(viewport={'width':w,'height':h},has_touch=touch,service_workers='block',**({} if E=='firefox' else {'is_mobile':touch and w<900}),**k)

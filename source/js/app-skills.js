@@ -26,10 +26,12 @@
   /* ---------- Nghe ---------- */
   A.routes.listen = () => {
     const items = window.LISTENING.slice().sort(lvSort);
-    view().innerHTML = `<h1>Luyện nghe</h1><p class="lead">Nghe trước khi xem chữ. Sau đó mở chữ Hán, pinyin và bản dịch để kiểm tra; có nghe chậm, lặp từng câu và chép chính tả.</p>
+    view().innerHTML = `<h1>Luyện nghe</h1><p class="lead">Nghe trước khi xem chữ, rồi mới mở chữ Hán, pinyin, bản dịch để kiểm tra. Nghe quen rồi thì tăng tốc độ và bật tiếng nền: quán ngoài đời không bao giờ im.</p>
+      <a class="doi-card" href="#doi"><small>Nghe ở quầy khác nghe trong sách</small><span class="dc"><b>Ngoài đời</b></span><small>Câu hỏi thật, nói nhanh, nuốt chữ, có tiếng ồn</small>${icon('next')}</a>
       <div id="voiceNote">${A.speechNote()}</div>
       <div class="item-list">${items.map(it => { const r = S.state.listening[it.id]; return `<a class="item" href="#listen-${it.id}">${A.picHTML(it.pic)}${window.App.lvl(it.level)}<div><b>${esc(it.title)}</b><small class="muted">${esc(it.kind)} · ${it.lines.length} câu · ${it.questions.length} câu hỏi</small></div>${it.pro ? '<span class="tag pro">Chuyên ngành</span>' : ''}${r ? `<span class="tag ok">${r.score}/${r.total}</span>` : ''}</a>`; }).join('')}</div>`;
   };
+  let bed = ''; // tiếng nền vừa chọn
   let lastRate = 0; // tốc độ vừa chọn ở bài nghe, giữ cho các bài sau trong lần mở trang này
   A.routes['listen-x'] = id => {
     const it = window.LISTENING.find(x => x.id === id); if (!it) return A.go('listen');
@@ -48,7 +50,7 @@
         ${noVoice() ? '<div class="notice">Chế độ dự phòng: không có âm thanh nên mỗi câu hiện bằng pinyin. Hãy đọc pinyin, đoán chữ Hán và ý nghĩa, rồi mở chữ để kiểm tra.</div>' : ''}
         <div class="player">
           <div class="row gap wrap"><button class="btn primary" id="playAll" ${noVoice() ? 'disabled' : ''}>Nghe cả bài</button>
-          <label class="inline">Tốc độ <select id="rate">${A.rateOpts(st.rate)}</select></label></div>
+          <label class="inline">Tốc độ <select id="rate">${A.rateOpts(st.rate)}</select></label><label class="inline">Tiếng nền <select id="bed">${[['', 'Im lặng'], ['cafe', 'Quán đông'], ['street', 'Ngoài đường'], ['bus', 'Trên xe buýt'], ['market', 'Chợ đêm']].map(o => `<option value="${o[0]}" ${o[0] === bed ? 'selected' : ''}>${o[1]}</option>`).join('')}</select></label></div>
           <div class="row gap wrap toggles"><label class="check"><input type="checkbox" id="tZh" ${st.zh ? 'checked' : ''}> Hiện chữ Hán</label><label class="check"><input type="checkbox" id="tPy" ${st.py ? 'checked' : ''}> Hiện phiên âm</label><label class="check"><input type="checkbox" id="tTr" ${st.tr ? 'checked' : ''}> Hiện bản dịch</label></div>
         </div>
         <ol class="lines"></ol>
@@ -63,13 +65,14 @@
     function drawLines() {
       $('.lines').innerHTML = it.lines.map((x, i) => `<li class="line" data-i="${i}"><span class="spk">${esc(x[0])}</span><div class="l-body">${lineText(x)}${st.tr ? `<p class="small muted">${esc(x[2])}</p>` : ''}</div><div class="l-act"><button class="icon-btn" data-play="${i}" aria-label="Nghe câu ${i + 1}" ${noVoice() ? 'disabled' : ''}>${icon('play')}</button><button class="icon-btn" data-rep="${i}" aria-label="Lặp câu ${i + 1} ba lần" title="Lặp 3 lần" ${noVoice() ? 'disabled' : ''}>${icon('review')}</button></div></li>`).join(''); mark();
     }
-    const mark = () => { const r = st.run; $$('.line').forEach(l => l.classList.toggle('cur', !!r && +l.dataset.i === r.i)); const b = $('#playAll'); if (b) b.textContent = r && r.all ? 'Dừng' : 'Nghe cả bài'; };
+    const mark = () => { const r = st.run; $$('.line').forEach(l => l.classList.toggle('cur', !!r && +l.dataset.i === r.i)); const b = $('#playAll'); if (b) b.textContent = r && r.all ? 'Dừng' : 'Nghe cả bài'; if (!r) A.noise.stop(); };
     // Mỗi lượt nghe có thẻ riêng: bấm câu khác, bấm dừng hay rời trang thì lượt cũ dừng hẳn
+    const cast = Object.keys(it.speakers);
     async function run(list, all) {
-      C.Speech.stop(); const me = st.run = { i: -1, all }; const mine = () => st.run === me && location.hash === here;
+      C.Speech.stop(); if (bed) A.noise.start(bed, .8); const me = st.run = { i: -1, all }; const mine = () => st.run === me && location.hash === here;
       for (let k = 0; k < list.length; k++) {
         me.i = list[k]; mark(); let ok;
-        do { me.again = false; ok = await C.Speech.speak(it.lines[me.i][1], st.rate); } while (me.again && mine());
+        do { me.again = false; ok = await C.Speech.speak(it.lines[me.i][1], st.rate, Math.max(0, cast.indexOf(it.lines[me.i][0]))); } while (me.again && mine());
         if (!mine()) return; if (!ok) break; if (k < list.length - 1) { await new Promise(r => setTimeout(r, 350)); if (!mine()) return; }
       }
       st.run = null; mark();
@@ -102,6 +105,7 @@
     };
     view().onchange = ev => {
       if (ev.target.id === 'rate') { st.rate = lastRate = +ev.target.value; if (st.run) { st.run.again = true; C.Speech.stop(); } } // đang nghe: đọc lại câu này theo tốc độ mới
+      if (ev.target.id === 'bed') { bed = ev.target.value; if (st.run) { if (bed) A.noise.start(bed, .8); else A.noise.stop(); } }
       if (ev.target.id === 'tZh') { st.zh = ev.target.checked; if (!st.zh) st.py = $('#tPy').checked = false; drawLines(); }
       if (ev.target.id === 'tPy') { st.py = ev.target.checked; if (st.py) st.zh = $('#tZh').checked = true; drawLines(); }
       if (ev.target.id === 'tTr') { st.tr = ev.target.checked; drawLines(); }

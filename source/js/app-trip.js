@@ -53,7 +53,7 @@
     let i = -1, miss = 0, xp = 0, lastLine = null, busy = false; const N = A.NPC[t.npc] || {}, tests = t.s.filter(x => 'qhop'.includes(x[0])).length;
     view().innerHTML = `<div class="lesson-head"><a class="back" href="#${o.back}">${icon('back')} ${o.back === 'trip' ? 'Phiêu lưu' : o.back === 'home' ? 'Tổng quan' : 'Quay lại'}</a><div class="tr-h"><b lang="zh-Hant-TW">${t.zh}</b> ${esc(t.t)}</div></div><span class="meter" id="tM"><i></i></span>
       <section class="stage"><div class="stg-p">${A.scene(t.scene)}<div class="stg-b" id="sB">${A.bear('tea')}</div><div class="stg-n" id="sN">${A.npc(t.npc)}</div></div><div class="stg-s" id="sS" aria-live="polite"></div></section>`;
-    const box = $('#sS'), say = (zh, r) => { if (C.Speech.available()) C.Speech.speak(zh, r); }, mood = (who, m) => { if (who === 'n') $('#sN').innerHTML = A.npc(t.npc, m || ''); else $('#sB').innerHTML = A.bear(m || 'tea'); $('#sN').classList.toggle('dim', who !== 'n'); $('#sB').classList.toggle('dim', who !== 'b' && who !== 'y'); };
+    const box = $('#sS'), tone = w => w === 'b' ? 2 : N.girl ? 0 : 1, say = (zh, r, w) => { if (C.Speech.available()) C.Speech.speak(zh, r, w ? tone(w) : 0); }, mood = (who, m) => { if (who === 'n') $('#sN').innerHTML = A.npc(t.npc, m || ''); else $('#sB').innerHTML = A.bear(m || 'tea'); $('#sN').classList.toggle('dim', who !== 'n'); $('#sB').classList.toggle('dim', who !== 'b' && who !== 'y'); };
     const hush = () => { $('#sN').classList.add('dim'); $('#sB').classList.add('dim'); };
     const line = (who, zh, vi) => A.bubble(who, t.npc, zh, vi);
     const next = (txt, cls) => `<div class="stg-x"><button class="btn primary${cls ? ' ' + cls : ''}" id="sX">${txt || 'Tiếp'} ${icon('next')}</button></div>`;
@@ -64,7 +64,7 @@
       i++; box.onclick = null; $('#tM i').style.width = i / t.s.length * 100 + '%'; const x = t.s[i]; if (!x) return end(); ({ t: tell, n: talk, b: talk, q: choose, h: hear, o: order, p: point, f: fact })[x[0]](x);
     }
     function tell(x) { hush(); C.Speech.stop(); show(`<p class="tell">${x[1].replace(/阿熊|小美/g, m => `<span lang="zh-Hant-TW">${m}</span>`)}</p>${next()}`); }
-    function talk(x) { const w = x[0]; mood(w, x[3]); ctx(w, x[1], x[2]); show(line(w, x[1], x[2]) + next()); say(x[1]); }
+    function talk(x) { const w = x[0]; mood(w, x[3]); ctx(w, x[1], x[2]); show(line(w, x[1], x[2]) + next()); say(x[1], 0, w); }
     function fact(x) { hush(); C.Speech.stop(); show(`<div class="fact">${A.bear('hi', 'sm')}<div><h3>Có thể bạn chưa biết</h3><p>${esc(x[1])}</p></div></div>${next()}`); }
     // Chọn câu nói
     function choose(x) {
@@ -75,7 +75,7 @@
         const b = ev.target.closest('.pk'); if (!b || busy) return; const n = +b.dataset.n, p = ops[n]; busy = true; const who = p[5] || 'n'; if (p[0]) { if (first) good(); } else { bad(); dead.add(n); } first = false;
         C.Speech.stop(); mood(who, p[0] ? (who === 'b' ? 'yay' : 'happy') : (who === 'b' ? 'oops' : 'sad')); ctx(who, p[3], p[4]);
         box.innerHTML = `<div class="react">${line('y', p[1], p[2])}${line(who, p[3], p[4])}</div>` + (p[0] ? next() : `<p class="hm">${icon('review')} Người ta hiểu nhầm rồi! Thử câu khác nhé.</p><div class="stg-x"><button class="btn primary" id="sY">Chọn lại</button></div>`); A.enter(box, 1); busy = false;
-        const seq = async () => { const ok = await C.Speech.speak(p[1]); if (ok && box.isConnected && $('.bub.' + who, box)) C.Speech.speak(p[3]); }; if (C.Speech.available()) seq();
+        const seq = async () => { const ok = await C.Speech.speak(p[1]); if (ok && box.isConnected && $('.bub.' + who, box)) say(p[3], 0, who); }; if (C.Speech.available()) seq();
         const y = $('#sY', box), z = $('#sX', box); if (y) { y.onclick = () => { lastLine = null; draw(); }; y.focus({ preventScroll: true }); } if (z) { z.onclick = go; z.focus({ preventScroll: true }); }
       };
     }

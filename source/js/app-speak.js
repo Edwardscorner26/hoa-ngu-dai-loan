@@ -15,21 +15,26 @@
     const k = id.split('-')[0], r = id.slice(k.length + 1);
     if (id === 'first') return once(window.BASICS.find(b => b.id === 'first').s.filter(x => x.ex).flatMap(x => x.ex.map(e => [e[0], e[2]])));
     if (k === 'trip') { const t = window.TRIPS.find(x => x.id === r); return t ? once(t.say.concat(t.s.filter(x => x[0] === 'q').map(x => { const p = x.slice(2).find(y => y[0]); return p && [p[1], p[2]]; }))) : []; }
+    if (k === 'doi') { const s = window.DOI.scenes.find(x => x.id === r); return s ? once(s.l.flatMap(x => x.y)) : []; }
     if (k === 'lesson') { const l = window.LESSONS.find(x => x.id === r); return l ? once(l.structures.flatMap(s => A.G(s).examples.filter(e => e.lv < 3).map(e => [e.zh, e.vi]))) : []; }
     return [];
   }
-  const nameOf = id => { const k = id.split('-')[0], r = id.slice(k.length + 1); return id === 'first' ? '20 câu sống còn' : k === 'trip' ? (window.TRIPS.find(x => x.id === r) || {}).place : (window.LESSONS.find(x => x.id === r) || {}).title; };
+  const nameOf = id => { const k = id.split('-')[0], r = id.slice(k.length + 1); return id === 'first' ? '20 câu sống còn' : k === 'doi' ? (window.DOI.scenes.find(x => x.id === r) || {}).t : k === 'trip' ? (window.TRIPS.find(x => x.id === r) || {}).place : (window.LESSONS.find(x => x.id === r) || {}).title; };
   A.speakSet = sentences;
 
   /* ---------- Danh sách ---------- */
   A.routes.noi = () => {
     const st = S.state, done = window.LESSONS.filter(l => (st.lessons[l.id] || {}).done && !l.pro).slice(-6).reverse(), lv = A.levelOf() > '0' ? A.levelOf() : 'A1', more = window.LESSONS.filter(l => l.level === lv && !l.pro && !done.includes(l)).slice(0, Math.max(0, 6 - done.length));
     const row = (id, pic, sub) => `<a class="item" href="#noi-${id}">${pic}<div><b>${esc(nameOf(id))}</b><small class="muted">${sub || ''}${sentences(id).length} câu</small></div>${bestOf(id) ? A.stars3(bestOf(id)) : ''}</a>`;
-    view().innerHTML = `<h1>Luyện nói</h1><p class="lead">Nghe mẫu, nói theo, nghe lại giọng mình rồi tự chấm. Bản ghi chỉ nằm trong trang này, không lưu và không gửi đi đâu.</p>
+    const hot = window.DOI.scenes.slice().sort((a, b) => ((A.playOf('doi:' + a.id) || {}).best || 0) - ((A.playOf('doi:' + b.id) || {}).best || 0)).slice(0, 6);
+    view().innerHTML = `<h1>Luyện nói</h1><p class="lead">Nói với người thật khác đọc theo sách: họ hỏi nhanh, hỏi tắt, và không đợi. Bản ghi giọng bạn chỉ nằm trong trang này, không gửi đi đâu.</p>
       <div id="voiceNote">${A.speechNote()}</div>${canRec() ? '' : '<div class="notice warn">Trình duyệt này không cho trang dùng micro. Bạn vẫn nghe mẫu và nói theo được; muốn nghe lại giọng mình thì mở trang bằng Chrome hoặc Safari.</div>'}
+      <section class="block"><div class="row gap wrap between"><h2>Đáp lại ngay, như ở quầy thật</h2><a class="btn sm" href="#doi">Cả ${window.DOI.scenes.length} tình huống</a></div><div class="trips">${hot.map(s => A.doiScene(s)).join('')}</div></section>
+      <section class="block"><h2>Nói đuổi câu ngoài đời</h2><p class="muted">Câu đáp ngắn người ta dùng hằng ngày. Nghe rồi nói đè lên, giống cả tốc độ lẫn chỗ lên xuống giọng.</p><div class="item-list">${window.DOI.scenes.map(s => row('doi-' + s.id, `<span class="noi-p">${A.scene(s.scene, 'still')}</span>`, `<span lang="zh-Hant-TW">${s.zh}</span> · `)).join('')}</div></section>
+      <details class="panel" ${Object.keys(st.play || {}).some(k => k.startsWith('noi:') && !k.startsWith('noi:doi')) ? 'open' : ''}><summary><b>Câu mẫu cơ bản</b>, cho ai mới tập phát âm</summary>
       <h2>Dùng được ngay</h2><div class="item-list">${row('first', A.picHTML('🙋'), 'Ngày đầu ở Đài Loan · ')}</div>
       <h2>Theo bài học</h2><div class="item-list">${done.concat(more).map(l => row('lesson-' + l.id, A.lvl(l.level))).join('')}</div>
-      <h2>Theo truyện phiêu lưu</h2><div class="item-list">${window.TRIPS.map(t => row('trip-' + t.id, `<span class="noi-p">${A.scene(t.scene, 'still')}</span>`, `<span lang="zh-Hant-TW">${t.zh}</span> · `)).join('')}</div>`;
+      <h2>Theo truyện phiêu lưu</h2><div class="item-list">${window.TRIPS.map(t => row('trip-' + t.id, `<span class="noi-p">${A.scene(t.scene, 'still')}</span>`, `<span lang="zh-Hant-TW">${t.zh}</span> · `)).join('')}</div></details>`;
   };
 
   /* ---------- Chấm bằng máy: so âm (bỏ qua thanh điệu và chữ đồng âm) ---------- */
@@ -48,19 +53,20 @@
   let live = null; // bản ghi đang chạy
   const quit = () => { if (live) { const l = live; live = null; l(); } };
   // Ghi một câu: tự dừng khi im lặng 1,4 giây sau khi đã nói, hoặc sau 12 giây. on(mức 0–1) để vẽ vạch âm lượng
-  async function record(on) {
-    quit(); C.Speech.stop(); const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+  // o: { stream: dùng micro đã mở sẵn, wait: chưa nói gì sau bấy nhiêu ms thì thôi, max: dài nhất }
+  async function record(on, o) {
+    o = o || {}; quit(); C.Speech.stop(); const stream = o.stream || await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }), free = () => { if (!o.stream) stream.getTracks().forEach(t => t.stop()); };
     return new Promise((res, rej) => {
-      let mr; try { mr = new MediaRecorder(stream); } catch (e) { stream.getTracks().forEach(t => t.stop()); return rej(e); }
+      let mr; try { mr = new MediaRecorder(stream); } catch (e) { free(); return rej(e); }
       const parts = [], AC = window.AudioContext || window.webkitAudioContext, ac = AC ? new AC() : null, an = ac && ac.createAnalyser(), t0 = Date.now(); let spoke = 0, timer = 0, keep = true;
       const end = () => { clearInterval(timer); if (mr.state !== 'inactive') mr.stop(); };
       if (an) { an.fftSize = 512; ac.createMediaStreamSource(stream).connect(an); } const buf = an && new Uint8Array(an.fftSize);
       timer = setInterval(() => { // đọc âm lượng 12 lần mỗi giây
         let v = 0; if (an) { an.getByteTimeDomainData(buf); let s = 0; for (const x of buf) s += (x - 128) * (x - 128); v = Math.min(1, Math.sqrt(s / buf.length) / 32); } if (v > .12) spoke = Date.now(); if (on(v) === false) { keep = false; return end(); }
-        if ((spoke && Date.now() - spoke > 1400) || Date.now() - t0 > 12000) end();
+        if ((spoke && Date.now() - spoke > 1400) || Date.now() - t0 > (o.max || 12000) || (!spoke && o.wait && an && Date.now() - t0 > o.wait)) end();
       }, 80);
       mr.ondataavailable = e => { if (e.data && e.data.size) parts.push(e.data); };
-      mr.onstop = () => { clearInterval(timer); stream.getTracks().forEach(t => t.stop()); if (ac) ac.close().catch(() => { }); live = null; res(keep && parts.length ? { url: URL.createObjectURL(new Blob(parts, { type: mr.mimeType || 'audio/webm' })), quiet: !!an && !spoke } : null); };
+      mr.onstop = () => { clearInterval(timer); free(); if (ac) ac.close().catch(() => { }); live = null; res(keep && parts.length ? { url: URL.createObjectURL(new Blob(parts, { type: mr.mimeType || 'audio/webm' })), quiet: !!an && !spoke } : null); };
       mr.start(); live = end;
     });
   }
@@ -73,10 +79,13 @@
     });
   }
 
+  A.mic = { canRec, record, listen, quit, stop: () => { if (live) live(); }, ai: () => !!SR() && C.local.get('hn-noi-may') === '1', why: e => WHY[e.name] || 'Chưa ghi được: ' + (e.message || e.name || 'lỗi lạ') };
+
   /* ---------- Luyện một bộ câu ---------- */
   const N = 8;
   A.routes['noi-x'] = id => {
     const all = sentences(id); if (!all.length) return A.go('noi'); A.setLast('noi-' + id, 'Luyện nói: ' + nameOf(id));
+    const isDoi = id.startsWith('doi-'), model = zh => isDoi ? A.clip.play(A.clip.key('y', zh), zh, { real: true }) : C.Speech.speak(zh); if (isDoi) A.clip.load(id.slice(4));
     const pick = new Set(C.shuffle(all.map((x, i) => i)).slice(0, N)), L = all.filter((x, i) => pick.has(i)), marks = []; let i = 0, url = '', busy = false, player = null, ai = false; try { ai = !!SR() && C.local.get('hn-noi-may') === '1'; } catch (e) { /* bỏ qua */ }
     view().innerHTML = `<div class="lesson-head"><a class="back" href="#noi">${icon('back')} Luyện nói</a><div><b>${esc(nameOf(id))}</b></div></div><section class="step bs noi-s" id="spk"></section>${SR() ? `<details class="small muted spk-ai"><summary>Chấm bằng máy: <b id="spS">${ai ? 'đang bật' : 'đang tắt'}</b></summary><label class="check"><input type="checkbox" id="spM" ${ai ? 'checked' : ''}> Để trình duyệt nghe và chỉ ra chữ nào chưa rõ</label><p>Miễn phí, cần mạng. Khi bật, trình duyệt gửi tiếng bạn nói tới máy chủ của hãng làm ra nó (Chrome: Google, Safari: Apple) để đổi thành chữ. Khi tắt, giọng của bạn không rời khỏi máy.</p></details>` : ''}`;
     const box = $('#spk'), hx = h => { const e = $('.hx', box); if (e) { e.innerHTML = h; A.reveal(e); } }, drop = () => { if (player) player.pause(); if (url) URL.revokeObjectURL(url); url = ''; };
@@ -88,9 +97,9 @@
     function draw() {
       quit(); drop(); const [zh, vi] = L[i]; busy = false;
       box.innerHTML = `<div class="q-top"><p class="ask">Câu ${i + 1}/${L.length}</p><span class="dots">${L.map((x, n) => `<i class="${n < marks.length ? ['no', 'mid', 'ok'][marks[n]] : n === i ? 'cur' : ''}"></i>`).join('')}</span></div>
-        <div class="spk-z">${A.zh(zh, { gloss: true, big: true })}${A.tr(vi)}</div><div class="row gap wrap center">${A.say(zh, 'Nghe mẫu')} ${A.saySlow(zh)}</div>
+        <div class="spk-z">${A.zh(zh, { gloss: true, big: true })}${A.tr(vi)}</div><div class="row gap wrap center">${isDoi ? A.sayClip('y', zh, 'Nghe mẫu', { real: 1 }) + ' ' + A.sayClip('y', zh, 'Chậm', { slow: 1 }) : A.say(zh, 'Nghe mẫu') + ' ' + A.saySlow(zh)}</div>
         <div class="spk-c">${canRec() || ai ? `<button type="button" class="rec-b" id="spR" aria-pressed="false">${icon('mic')}<span>Bấm rồi nói</span></button><div class="spk-m" hidden><i></i></div>` : ''}</div><div class="hx" aria-live="polite">${canRec() || ai ? '' : rate()}</div><div class="stg-x"><button type="button" class="btn ghost" id="spN">Bỏ qua câu này</button></div>`;
-      A.enter([$('.spk-z', box)], i ? 1 : 0); if (C.Speech.available()) setTimeout(() => { if (box.isConnected && L[i][0] === zh && !busy) C.Speech.speak(zh); }, 300);
+      A.enter([$('.spk-z', box)], i ? 1 : 0); if (isDoi || C.Speech.available()) setTimeout(() => { if (box.isConnected && L[i] && L[i][0] === zh && !busy) model(zh); }, 300);
     }
     async function talk() {
       if (busy) { if (live) live(); return; } hx(''); state(true); const at = i, [zh] = L[i];
@@ -108,7 +117,7 @@
       A.focus(false); const got = marks.reduce((s, x) => s + (x || 0), 0) / (2 * L.length), st = got >= .8 ? 3 : got >= .45 ? 2 : 1, first = A.playSave('noi:' + id, st), xp = first ? 15 : 5; A.addXP(xp); if (A.markDaily) A.markDaily('lesson'); if (st > 1) A.party();
       view().innerHTML = `<a class="back" href="#noi">${icon('back')} Luyện nói</a><section class="step"><div class="big-stars center-t">${'★'.repeat(st)}<span class="off">${'★'.repeat(3 - st)}</span></div>${A.finish(st > 1, `Nói xong ${L.length} câu`, st === 1 ? 'Nói nhiều lần miệng sẽ quen dần. Mai thử lại bộ này nhé.' : 'Giờ thử nói mà không nhìn chữ xem sao.')}<div class="row gap wrap"><button class="btn primary" id="spG">Luyện lại${all.length > N ? ' (câu khác)' : ''}</button><a class="btn" href="#noi">Chọn bộ khác</a></div></section>`; window.scrollTo(0, 0); A.enter(view(), 1); $('#spG').onclick = () => A.rerender();
     }
-    box.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; if (b.id === 'spR' || b.id === 'spA') talk(); else if (b.id === 'spP') play(); else if (b.id === 'spB') C.Speech.speak(L[i][0]).then(ok => { if (ok && box.isConnected) play(); }); else if (b.id === 'spN') next(0); else if (b.dataset.r) next(+b.dataset.r); };
+    box.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; if (b.id === 'spR' || b.id === 'spA') talk(); else if (b.id === 'spP') play(); else if (b.id === 'spB') model(L[i][0]).then(ok => { if (ok && box.isConnected) play(); }); else if (b.id === 'spN') next(0); else if (b.dataset.r) next(+b.dataset.r); };
     draw();
   };
   addEventListener('hashchange', quit); addEventListener('pagehide', quit);

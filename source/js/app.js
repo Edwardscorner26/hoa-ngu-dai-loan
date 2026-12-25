@@ -37,7 +37,7 @@
       review: '<path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/>', book: '<path d="M5 4h9a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z"/>', grammar: '<path d="M4 6h16M4 12h10M4 18h7"/>', vocab: '<path d="M5 5h14v14H5z M9 9h6M9 13h4"/>',
       ear: '<path d="M8 10a4 4 0 1 1 8 0c0 3-3 4-3 7a2 2 0 0 1-4 0"/>', read: '<path d="M3 6c3-1 6-1 9 1 3-2 6-2 9-1v12c-3-1-6-1-9 1-3-2-6-2-9-1z"/>', brush: '<path d="M5 5h14v14H5zM12 8v8M8 11h8M9.5 16l2.5-5 2.5 5"/>', pen: '<path d="M4 20l4-1 11-11-3-3L5 16z"/>', bolt: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
       alert: '<path d="M12 4l9 16H3zM12 10v4M12 17v.5"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M4 20c1-4.500 4.500-6 8-6s7 1.500 8 6"/>', users: '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 19c.8-4 3.500-5.500 6.500-5.500s5.700 1.500 6.500 5.500M15.500 5a3.500 3.500 0 0 1 0 6.500M17.500 13.800c2 .6 3.500 2.200 4 5.200"/>', plus: '<path d="M12 5v14M5 12h14"/>', lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', map: '<path d="M4 7l5-3 6 3 5-3v13l-5 3-6-3-5 3zM9 4v13M15 7v13"/>', gift: '<path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0"/>', gear: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>', more: '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',
-      check: '<path d="M5 12l5 5 9-10"/>', down: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>', share: '<path d="M12 15V4M8 8l4-4 4 4M6 12H5v8h14v-8h-1"/>', rec: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/>', flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>', bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/>', search: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>', image: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>', star: '<path d="M12 4l2.5 5 5.5.8-4 3.9.9 5.5L12 16.6 7.1 19.2 8 13.7 4 9.8l5.5-.8z"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', back: '<path d="M15 5l-7 7 7 7"/>', next: '<path d="M9 5l7 7-7 7"/>', eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', skills: '<path d="M4 18V8M10 18V5M16 18v-7M22 18H2"/>'
+      check: '<path d="M5 12l5 5 9-10"/>', down: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>', share: '<path d="M12 15V4M8 8l4-4 4 4M6 12H5v8h14v-8h-1"/>', chat: '<path d="M4 5h16v11h-9l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/>', rec: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/>', flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>', bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/>', search: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>', image: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>', star: '<path d="M12 4l2.5 5 5.5.8-4 3.9.9 5.5L12 16.6 7.1 19.2 8 13.7 4 9.8l5.5-.8z"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', back: '<path d="M15 5l-7 7 7 7"/>', next: '<path d="M9 5l7 7-7 7"/>', eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', skills: '<path d="M4 18V8M10 18V5M16 18v-7M22 18H2"/>'
     }[n] || '';
     return `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
   }
@@ -160,7 +160,7 @@
       <ul class="bd-notes">${g.breakdown.parts.map(([t, r, n]) => `<li><span class="chip mini role-${(window.ROLES[r] || {}).c}">${esc(t)}</span> ${esc(n)}</li>`).join('')}</ul>
       ${App.tr(g.breakdown.vi)}
       ${opts.short ? '' : `<h4>Ví dụ</h4><div class="ex-list">${g.examples.map(e => exampleRow(e)).join('')}</div>`}
-      <div class="callouts"><div class="callout"><h5>So với tiếng Việt</h5><p>${esc(g.compareVi)}</p></div><div class="callout tw"><h5>Cách dùng ở Đài Loan</h5><p>${esc(g.taiwan)}</p></div></div>
+      <div class="callouts"><div class="callout"><h5>So với tiếng Việt</h5><p>${esc(g.compareVi)}</p></div><div class="callout tw"><h5>Cách dùng ở Đài Loan</h5><p>${esc(g.taiwan)}</p></div>${App.gramReal(g.id)}</div>
       <h4>Lỗi hay gặp</h4><ul class="pitfalls">${g.pitfalls.map(p => `<li lang="zh-Hant-TW">${esc(p)}</li>`).join('')}</ul>
       <div class="memo"><b>Mẹo nhớ:</b> ${esc(g.memo)}</div>
     </div>`;
@@ -408,7 +408,7 @@
   const onClaude = !!(window.claude && window.claude.use);
   const GROUPS = App.GROUPS = [
     ['', [['dict', 'Tra từ', 'search', 'Trung – Việt – Anh, viết tay để tra'], ['home', 'Tổng quan', 'home', 'Việc hôm nay, chuỗi ngày, tem']]],
-    ['Học', [['path', 'Lộ trình', 'path', 'Nhập môn và bài học từ A1 đến C2'], ['trip', 'Phiêu lưu', 'map', '12 truyện tương tác vòng quanh Đài Loan'], ['topics', 'Chủ đề có hình', 'image', 'Từ vựng theo chủ đề, trò chơi'], ['day', 'Đố vui mỗi ngày', 'gift', 'Năm câu mỗi ngày, ai cũng cùng đề']]],
+    ['Học', [['path', 'Lộ trình', 'path', 'Nhập môn và bài học từ A1 đến C2'], ['trip', 'Phiêu lưu', 'map', '12 truyện tương tác vòng quanh Đài Loan'], ['doi', 'Ngoài đời', 'chat', 'Người ta nói thật thế nào, đáp lại ngay'], ['topics', 'Chủ đề có hình', 'image', 'Từ vựng theo chủ đề, trò chơi'], ['day', 'Đố vui mỗi ngày', 'gift', 'Năm câu mỗi ngày, ai cũng cùng đề']]],
     ['Luyện', [['review', 'Ôn tập', 'review', 'Thẻ từ đến hạn, câu từng làm sai'], ['listen', 'Nghe', 'ear', 'Hội thoại, bản tin, chép chính tả'], ['noi', 'Nói', 'mic', 'Nói theo mẫu, nghe lại giọng mình'], ['read', 'Đọc', 'read', 'Tin nhắn, email, tin tức'], ['viet', 'Luyện viết chữ', 'brush', 'Viết từng nét bằng tay, chấm ngay'], ['write', 'Viết bài', 'pen', 'Từ câu đến báo cáo, có chữa bài'], ['exam', 'Luyện thi TOCFL', 'flag', 'Đề nghe, đọc, thi thử tính giờ']]],
     ['Kho của tôi', [['notes', 'Sổ tay', 'star', 'Từ đã lưu khi tra cứu'], ['vocab', 'Từ vựng', 'vocab', 'Danh sách và thẻ ôn'], ['grammar', 'Cấu trúc câu', 'grammar', 'Thư viện cấu trúc'], ['errors', 'Sổ lỗi', 'alert', 'Lỗi theo loại, làm lại'], ['rec', 'Học từ ghi âm', 'rec', 'Chép lời, dịch, lọc từ mới từ bản ghi âm'], ['pro', 'Chuyên ngành', 'bolt', 'Điện tử công suất']]],
     ['Cá nhân', [['self', 'Tự đánh giá', 'eye', 'Một phút mỗi tuần, biết nên luyện gì'], ['plan', 'Kế hoạch & nhắc học', 'bell', 'Lộ trình theo tuần, nhắc qua lịch']].concat(onClaude ? [['sync', 'Đồng bộ', 'review', 'Laptop và điện thoại, hai tài khoản']] : [['lop', 'Lớp học', 'users', 'Rủ bạn bè, xem điểm tuần'], ['me', 'Tài khoản', 'user', 'Đăng nhập, đổi người học'], ['offline', 'Học không cần mạng', 'down', 'Cài lên máy, tải sẵn từ điển']], [['prefs', 'Cài đặt', 'gear', 'Phiên âm, giọng đọc, sao lưu']])]
@@ -421,7 +421,7 @@
   // Lối tắt ở trang chủ: mục hay dùng lên trước
   const USED = 'hn-hay-dung'; const used = () => { try { return JSON.parse(C.local.get(USED) || '{}'); } catch (e) { return {}; } };
   const countUse = r => { if (['home', 'more', 'prefs'].includes(r) || !NAV.some(n => n[0] === r)) return; const u = used(); u[r] = (u[r] || 0) + 1; try { C.local.set(USED, JSON.stringify(u)); } catch (e) { /* bỏ qua */ } };
-  App.shortcuts = () => { const u = used(), base = ['trip', 'review', 'topics', 'day', 'dict', 'noi', 'listen', 'exam', 'viet', 'vocab', 'notes', 'read', 'grammar', 'write', 'rec', 'pro', 'plan', 'errors', 'lop', 'sync', 'path']; const l = base.filter(r => NAV.some(n => n[0] === r)).sort((x, y) => (u[y] || 0) - (u[x] || 0) || base.indexOf(x) - base.indexOf(y)).slice(0, 8);
+  App.shortcuts = () => { const u = used(), base = ['doi', 'trip', 'review', 'topics', 'day', 'dict', 'noi', 'listen', 'exam', 'viet', 'vocab', 'notes', 'read', 'grammar', 'write', 'rec', 'pro', 'plan', 'errors', 'lop', 'sync', 'path']; const l = base.filter(r => NAV.some(n => n[0] === r)).sort((x, y) => (u[y] || 0) - (u[x] || 0) || base.indexOf(x) - base.indexOf(y)).slice(0, 8);
     return `<nav class="quick" aria-label="Lối tắt">${l.map(r => { const n = NAV.find(z => z[0] === r); return `<a href="#${r}" class="h-${r}">${icon(n[2])}<span>${RAIL[r] || n[1]}</span></a>`; }).join('')}</nav>`; };
   // Nhớ chỗ đang đọc: bấm Quay lại thì về đúng vị trí cũ
   const POS = 'hn-vi-tri'; let pos = {}, key = '', lastY = 0; try { pos = JSON.parse(sessionStorage.getItem(POS) || '{}'); history.scrollRestoration = 'manual'; } catch (e) { /* bỏ qua */ }
@@ -439,7 +439,7 @@
     how = typeof how === 'string' ? how : ''; const y0 = scrollY; if (!how) keep();
     const h = (location.hash || '#home').slice(1) || 'home';
     let name = h, arg = '';
-    const m = h.match(/^(lesson|grammar|listen|read|write|pro|w|c|topic|exam|rec|viet|lop|trip|basic|noi)-(.+)$/); if (m) { name = m[1] + '-x'; arg = m[2]; }
+    const m = h.match(/^(lesson|grammar|listen|read|write|pro|w|c|topic|exam|rec|viet|lop|trip|basic|noi|doi)-(.+)$/); if (m) { name = m[1] + '-x'; arg = m[2]; }
     const fn = App.routes[name] || App.routes.home;
     C.Speech.stop();
     $$('.modal-wrap').forEach(drop); const first = !key; let isBack = false;
@@ -449,7 +449,7 @@
     fn(arg);
     if (!how && !arg) countUse(base);
     const UP = { basic: 'path', facts: 'day', check: 'path', sync: onClaude ? 'sync' : 'me' };
-    const tabOf = { noi: 'more', self: 'more', check: 'home', me: 'more', lop: 'more', trip: 'path', basic: 'path', day: 'home', thu: 'home', facts: 'home', listen: 'more', read: 'more', write: 'more', skills: 'more', grammar: 'more', vocab: 'more', pro: 'more', errors: 'more', prefs: 'more', more: 'more', notes: 'dict', w: 'dict', c: 'dict', lesson: 'path', topics: 'more', topic: 'more', sync: 'more', exam: 'more', plan: 'more', rec: 'more', viet: 'more', offline: 'more' }[base] || base;
+    const tabOf = { doi: 'path', noi: 'more', self: 'more', check: 'home', me: 'more', lop: 'more', trip: 'path', basic: 'path', day: 'home', thu: 'home', facts: 'home', listen: 'more', read: 'more', write: 'more', skills: 'more', grammar: 'more', vocab: 'more', pro: 'more', errors: 'more', prefs: 'more', more: 'more', notes: 'dict', w: 'dict', c: 'dict', lesson: 'path', topics: 'more', topic: 'more', sync: 'more', exam: 'more', plan: 'more', rec: 'more', viet: 'more', offline: 'more' }[base] || base;
     $$('.nav a').forEach(a => a.classList.toggle('active', a.dataset.r === base || (base === 'lesson' && a.dataset.r === 'path') || ((base === 'w' || base === 'c') && a.dataset.r === 'dict') || (base === 'topic' && a.dataset.r === 'topics') || a.dataset.r === UP[base])); const act = $('.nav a.active'), grp = act && act.closest('.nav-g.shut'); if (grp) grp.classList.add('peek'); $$('.nav-g.peek').forEach(x => { if (x !== grp) x.classList.remove('peek'); }); if (act && act.offsetParent) { const n = $('.nav'), r = act.getBoundingClientRect(), z = n.getBoundingClientRect(); if (r.top < z.top || r.bottom > z.bottom) n.scrollTop += r.top - z.top - z.height / 2; }
     $$('.tabs a').forEach(a => a.classList.toggle('active', a.dataset.r === tabOf));
     if (how === 'keep') goTo(y0);
@@ -513,7 +513,7 @@
   // Sự kiện toàn cục
   document.addEventListener('click', ev => {
     const s = ev.target.closest('[data-say]');
-    if (s) { ev.preventDefault(); s.classList.add('playing'); C.Speech.speak(s.dataset.say, s.dataset.rate ? +s.dataset.rate : undefined).then(ok => { s.classList.remove('playing'); if (!ok && !C.Speech.available()) App.toast('Trình duyệt này chưa có giọng đọc tiếng Hoa.'); }); return; }
+    if (s) { ev.preventDefault(); s.classList.add('playing'); (App.playEl ? App.playEl(s) : C.Speech.speak(s.dataset.say, s.dataset.rate ? +s.dataset.rate : undefined)).then(ok => { s.classList.remove('playing'); if (!ok && !s.dataset.clip && !C.Speech.available()) App.toast('Trình duyệt này chưa có giọng đọc tiếng Hoa.'); }); return; }
     // Bấm lại liên kết của trang đang mở (vd: đang ôn thẻ ở #vocab) thì tải lại trang đó
     const sameLink = ev.target.closest('a[href^="#"]'); if (sameLink && sameLink.getAttribute('href') === (location.hash || '#home')) { ev.preventDefault(); route('top'); return; }
     const mb = ev.target.closest('[data-master]');
@@ -532,6 +532,7 @@
     if (!x) return { next: B1() || L1() }; const k = x.route.split('-')[0], id = x.route.slice(k.length + 1);
     if (k === 'lesson' && (st.lessons[id] || {}).done) return { was: x.title, next: L1() };
     if (k === 'basic' && App.playOf('basic:' + id)) return { was: x.title, next: B1() || L1() };
+    if (k === 'doi' && App.playOf('doi:' + id)) { const s = window.DOI.scenes, n = s.find(z => !App.playOf('doi:' + z.id)); return { was: x.title, next: n ? { href: 'doi-' + n.id, t: n.t } : B1() || L1() }; }
     if (k === 'noi' && App.playOf('noi:' + id)) return { was: x.title, next: B1() || L1() };
     if (k === 'trip' && App.playOf('trip:' + id)) { const n = App.tripNext(); return { was: x.title, next: n ? { href: 'trip-' + n.id, t: `Đi tiếp tới ${n.place}` } : L1() }; }
     return { now: x };
@@ -567,7 +568,7 @@
       ${App.hero(hi[0], hi[1], btns)}
       <div class="xp-row week" id="xpBadge">${App.weekStrip()}</div>
       <div id="clsCard"></div>
-      <div class="duo">${App.dayCard()}${App.tripTease()}</div>
+      <div class="duo">${App.doiCard()}${App.dayCard()}${App.tripTease()}</div>
       ${App.selfCard()}
       ${App.shortcuts()}
       <div id="voiceNote">${speechNote()}</div>
@@ -701,7 +702,7 @@
       body.innerHTML = `<div class="s-head">${window.App.lvl(g.level)}<h2>${esc(g.name)}</h2><div class="s-zh big" lang="zh-Hant-TW">${esc(g.zh)}</div></div>
         <div class="panel flat"><h4>Dùng để làm gì?</h4><p class="lead">${esc(g.purpose)}</p><h4>Khi nào dùng?</h4><ul>${g.when.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>
         <h4>Công thức</h4>${App.formulaHTML(g)}
-        <div class="callouts"><div class="callout"><h5>So với tiếng Việt</h5><p>${esc(g.compareVi)}</p></div><div class="callout tw"><h5>Cách dùng ở Đài Loan</h5><p>${esc(g.taiwan)}</p></div></div>
+        <div class="callouts"><div class="callout"><h5>So với tiếng Việt</h5><p>${esc(g.compareVi)}</p></div><div class="callout tw"><h5>Cách dùng ở Đài Loan</h5><p>${esc(g.taiwan)}</p></div>${App.gramReal(g.id)}</div>
         <div class="memo"><b>Mẹo nhớ:</b> ${esc(g.memo)}</div>`;
     },
     breakdown(body, s, l, p, unlock) {

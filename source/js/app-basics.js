@@ -24,17 +24,19 @@
   const nextBtn = t => `<div class="step-nav"><span></span><button class="btn primary" id="bN">${t || 'Tiếp'} ${icon('next')}</button></div>`;
   const wireNext = (box, fn) => { const b = $('#bN', box); if (b) { b.onclick = fn; b.focus({ preventScroll: true }); } };
   // Chuỗi câu hỏi nhanh trong một màn. qs: [{ html, ops: [{ t, ok }], say, why }]
+  // q.play: tự phát tiếng (khu Ngoài đời dùng tiếng thu sẵn) thay cho q.say
   // o: { pre: kết quả các câu trước đó, total: tổng số câu của cả lượt } để các chấm tròn chạy liền mạch qua nhiều phần
   const dots = (marks, total) => `<span class="dots" aria-label="Câu ${Math.min(total, marks.length + 1)} trên ${total}">${Array.from({ length: total }, (x, n) => `<i class="${n < marks.length ? (marks[n] ? 'ok' : 'no') : n === marks.length ? 'cur' : ''}"></i>`).join('')}</span>`;
+  const snd = q => q.play ? q.play() : say(q.say, q.rate);
   function quiz(box, qs, done, head, o) {
     let k = 0, ok = 0; const marks = [], pre = (o && o.pre) || [], total = (o && o.total) || qs.length;
     const draw = () => {
       if (k >= qs.length) return done(ok, qs.length, marks); const q = qs[k], ops = q.keep ? q.ops : C.shuffle(q.ops); let first = true;
       box.innerHTML = `<div class="q-top"><p class="ask">${q.ask || head || ''}</p>${dots(pre.concat(marks), total)}</div><div class="q-body">${q.html || ''}</div><div class="picks ${q.cls || 'short'}">${ops.map((p, n) => `<button type="button" class="pk" data-n="${n}">${p.h || `<span>${esc(p.t)}</span>`}</button>`).join('')}</div><div class="hx" aria-live="polite"></div>`;
-      A.enter([$('.q-body', box), $('.picks', box)], k ? 1 : 0); A.hold(); if (q.say) setTimeout(() => { if (box.isConnected && qs[k] === q && first) say(q.say, q.rate); }, 240);
+      A.enter([$('.q-body', box), $('.picks', box)], k ? 1 : 0); A.hold(); if (q.say || q.play) setTimeout(() => { if (box.isConnected && qs[k] === q && first) snd(q); }, 240);
       box.onclick = ev => {
         const b = ev.target.closest('.pk'); if (!b || b.disabled) return; const p = ops[+b.dataset.n];
-        if (!first) return; first = false; marks.push(p.ok ? 1 : 0); const dt = $$('.dots i', box)[pre.length + k]; if (dt) dt.className = p.ok ? 'ok' : 'no'; if (p.ok) { ok++; if (q.xp) A.addXP(q.xp, b); } $$('.pk', box).forEach((z, n) => { z.disabled = true; if (ops[n].ok) z.classList.add('yes'); }); if (!p.ok) b.classList.add('no'); if (q.say) say(q.say, q.rate); else if (q.after) say(q.after);
+        if (!first) return; first = false; marks.push(p.ok ? 1 : 0); const dt = $$('.dots i', box)[pre.length + k]; if (dt) dt.className = p.ok ? 'ok' : 'no'; if (p.ok) { ok++; if (q.xp) A.addXP(q.xp, b); } $$('.pk', box).forEach((z, n) => { z.disabled = true; if (ops[n].ok) z.classList.add('yes'); }); if (!p.ok) b.classList.add('no'); if (q.say || q.play) snd(q); else if (q.after) say(q.after);
         $('.hx', box).innerHTML = `<div class="fb ${p.ok ? 'ok' : 'bad'}">${A.bear(p.ok ? 'yay' : 'oops', 'sm')}<div>${A.cheer(p.ok)}${q.why ? `<p>${q.why}</p>` : ''}</div></div><div class="stg-x"><button class="btn primary" id="bN">${k < qs.length - 1 ? 'Câu tiếp' : 'Tiếp'} ${icon('next')}</button></div>`; wireNext(box, () => { k++; draw(); }); A.reveal($('.hx', box));
       };
     };

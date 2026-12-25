@@ -79,6 +79,7 @@
       <path d="M0 296C60 280 120 290 180 296H800V330H0z" fill="#141842"/><path d="M0 306h800v144H0z" fill="#1c2560"/>${C.map((c, i) => `<path d="M${110 + i * 11} 306Q400 ${76 + i * 21} ${690 - i * 11} 306" stroke="${c}" stroke-width="10" fill="none"/><path d="M${110 + i * 11} 312Q400 ${430 - i * 13} ${690 - i * 11} 312" stroke="${c}" stroke-width="7" fill="none" opacity=".28"/>`).join('')}<path d="M90 306h620" stroke="#d9def5" stroke-width="7"/>${[150, 230, 310, 400, 490, 570, 650].map(x => `<path d="M${x} 306v-${Math.round(96 - Math.pow((x - 400) / 31, 2))}" stroke="#d9def5" stroke-width="3" opacity=".7"/>`).join('')}
       <g stroke="#6f7bd0" stroke-width="5" stroke-linecap="round" opacity=".6"><path d="M60 350h70M260 370h90M480 352h80M660 376h70"/></g><path d="M0 404h800v46H0z" fill="#3a3560"/><path d="M0 404h800v8H0z" fill="#5a5490"/>`; }
   };
+  A.SCENES = SC;
   A.scene = (id, cls) => SC[id] ? `<svg class="sc${cls ? ' ' + cls : ''}" viewBox="0 0 800 450" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${SC[id]()}</svg>` : '';
 
   /* ---------- Nhân vật ----------

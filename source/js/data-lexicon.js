@@ -2607,4 +2607,143 @@ N通道|N tōng dào|kênh N
 獅子|shī zi|sư tử
 萬一|wàn yī|lỡ như
 優先席|yōu xiān xí|ghế ưu tiên
+統編|tǒng biān|mã số thuế (nói tắt)
+統一編號|tǒng yī biān hào|mã số thuế
+唸|niàn|đọc thành tiếng
+椰果|yé guǒ|thạch dừa
+號碼牌|hào mǎ pái|số thứ tự
+叫號|jiào hào|gọi số
+蘿蔔糕|luó bo gāo|bánh củ cải
+蘿蔔|luó bo|củ cải
+辣椒醬|là jiāo jiàng|tương ớt
+辣椒|là jiāo|ớt
+醬|jiàng|nước sốt, tương
+一會兒|yī huǐ er|một lát
+稍等|shāo děng|đợi một chút
+結帳|jié zhàng|trả tiền, tính tiền
+櫃檯|guì tái|quầy
+畫單|huà dān|đánh dấu món vào phiếu
+畫記|huà jì|đánh dấu
+乾|gān|khô
+細麵|xì miàn|mì sợi nhỏ
+寬麵|kuān miàn|mì sợi to
+寬|kuān|rộng
+細|xì|mảnh, nhỏ sợi
+看診|kàn zhěn|khám bệnh
+初診|chū zhěn|khám lần đầu
+初診單|chū zhěn dān|tờ khai khám lần đầu
+初診資料表|chū zhěn zī liào biǎo|tờ khai khám lần đầu
+填|tián|điền
+填寫|tián xiě|điền vào
+喉嚨|hóu lóng|cổ họng
+喉嚨痛|hóu lóng tòng|đau họng
+肚子痛|dù zi tòng|đau bụng
+地址|dì zhǐ|địa chỉ
+高架|gāo jià|đường trên cao
+高架道路|gāo jià dào lù|đường trên cao
+平面|píng miàn|mặt phẳng; đường dưới
+繞|rào|đi vòng
+宅配|zhái pèi|giao hàng tận nhà
+宅配來電|zhái pèi lái diàn|điện thoại giao hàng
+領取|lǐng qǔ|nhận
+掰掰|bāi bāi|tạm biệt (bye bye)
+焊|hàn|hàn (linh kiện)
+怪怪的|guài guài de|sai sai, kỳ kỳ
+怪|guài|lạ, kỳ
+雜訊|zá xùn|nhiễu
+掛|guà|treo; (khẩu ngữ) hỏng
+掛了|guà le|hỏng, “tèo” rồi
+蛤|há|hả? gì cơ?
+簡報|jiǎn bào|bài trình bày
+熬夜|áo yè|thức khuya
+宵夜|xiāo yè|đồ ăn khuya
+悶|mēn|giữ trong lòng; ngột ngạt
+煩惱|fán nǎo|lo nghĩ, phiền lòng
+開伙|kāi huǒ|nấu ăn (ở nhà)
+電鍋|diàn guō|nồi cơm điện
+齁|hòu|(tiểu từ) nhỉ
+居留證|jū liú zhèng|thẻ cư trú
+欄|lán|cột, mục
+漏寫|lòu xiě|viết sót
+補寫|bǔ xiě|viết bổ sung
+符合|fú hé|phù hợp
+剪|jiǎn|cắt
+剪頭髮|jiǎn tóu fǎ|cắt tóc
+頭髮|tóu fǎ|tóc
+髮型|fǎ xíng|kiểu tóc
+電剪|diàn jiǎn|tông đơ
+推短|tuī duǎn|đẩy ngắn
+組|zǔ|nhóm, tổ
+囉|lo|(tiểu từ) rồi nhé
+阿姨|ā yí|cô, dì
+揪|jiū|rủ (đi chơi)
+揪團|jiū tuán|lập nhóm đi chung
+乘客|chéng kè|hành khách
+稱呼|chēng hū|xưng hô, gọi
+幹嘛|gàn má|làm gì thế
+嘛|ma|(tiểu từ) mà
+讚|zàn|tuyệt, hay
+慘了|cǎn le|chết rồi, gay rồi
+傻眼|shǎ yǎn|cạn lời, đứng hình
+吃土|chī tǔ|“ăn đất”, hết sạch tiền
+盡快|jìn kuài|càng sớm càng tốt
+塞爆|sāi bào|kẹt cứng
+爆|bào|nổ; cực độ
+吼|hǒu|(kêu lên khi bực)
+咧|lie|(tiểu từ) thì sao
+複雜|fù zá|phức tạp
+扯|chě|vô lý, quá đáng
+歹勢|pāi sè|ngại quá (tiếng Đài Loan)
+鬧|nào|quậy, ồn
+手搖飲|shǒu yáo yǐn|trà sữa pha tại quầy
+餘額不足|yú é bù zú|không đủ số dư
+餘額|yú é|số dư
+投現|tóu xiàn|bỏ tiền mặt
+付現|fù xiàn|trả tiền mặt
+載具|zài jù|mã lưu hóa đơn điện tử
+裝袋|zhuāng dài|cho vào túi
+加料|jiā liào|thêm topping
+配料|pèi liào|đồ ăn kèm, topping
+固定|gù dìng|cố định
+珍奶|zhēn nǎi|trà sữa trân châu (nói tắt)
+大冰奶|dà bīng nǎi|trà sữa lạnh ly lớn
+原味|yuán wèi|vị nguyên bản
+起司|qǐ sī|phô mai
+帥哥|shuài gē|anh đẹp trai
+貨到付款|huò dào fù kuǎn|nhận hàng mới trả tiền
+管理室|guǎn lǐ shì|phòng quản lý tòa nhà
+超商|chāo shāng|cửa hàng tiện lợi (nói tắt)
+板子|bǎn zi|bo mạch (nói tắt)
+送電|sòng diàn|cấp điện
+訂金|dìng jīn|tiền đặt cọc
+另計|lìng jì|tính riêng
+水電|shuǐ diàn|điện nước
+在學證明|zài xué zhèng míng|giấy chứng nhận đang học
+影本|yǐng běn|bản photo
+簡訊|jiǎn xùn|tin nhắn SMS
+工作天|gōng zuò tiān|ngày làm việc
+本人|běn rén|chính chủ, đích thân
+預約|yù yuē|hẹn trước
+洗頭|xǐ tóu|gội đầu
+水溫|shuǐ wēn|nhiệt độ nước
+低消|dī xiāo|mức gọi tối thiểu (nói tắt)
+最低消費|zuì dī xiāo fèi|mức gọi tối thiểu
+適應|shì yìng|thích nghi
+集合|jí hé|tập trung
+火車站|huǒ chē zhàn|ga tàu
+真的假的|zhēn de jiǎ de|thật hay đùa
+沒差|méi chā|sao cũng được
+幾位|jǐ wèi|mấy người
+叫你|jiào nǐ|gọi bạn
+在用|zài yòng|đang dùng
+好好玩|hǎo hǎo wán|vui ghê
+老地方火鍋|lǎo dì fāng huǒ guō|lẩu Chỗ Cũ
+計程車上|jì chéng chē shàng|trên taxi
+夜市攤位|yè shì tān wèi|sạp chợ đêm
+看房子|kàn fáng zi|xem nhà
+櫃子|guì zi|cái tủ
+加辣椒醬|jiā là jiāo jiàng|thêm tương ớt
+念書|niàn shū|học, đi học
+群組|qún zǔ|nhóm chat
+燒掉|shāo diào|cháy mất
 `;

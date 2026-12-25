@@ -9,7 +9,7 @@
   const HAN = /[㐀-鿿豈-﫿]/;
   const fmt = s => { s = Math.max(0, Math.floor(s || 0)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
   const long = s => { const m = Math.round((s || 0) / 60); return m >= 60 ? `${Math.floor(m / 60)} giờ ${m % 60} phút` : m ? `${m} phút` : 'dưới 1 phút'; };
-  const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* bỏ qua */ } };
+  const lsGet = k => C.local.get(k), lsSet = (k, v) => { C.local.set(k, v); };
 
   /* ---------- Thuật ngữ điện tử công suất ---------- */
   const POWER = new Map(), POWER_EN = new Map();
@@ -54,7 +54,7 @@
       if (this.db || this.failed) return Promise.resolve(this.db);
       return new Promise(res => {
         let rq; const no = () => { this.failed = true; res(null); };
-        try { rq = indexedDB.open('hoa-ngu-ghi-am', 1); } catch (e) { return no(); }
+        try { rq = indexedDB.open(C.People.dbName(), 1); } catch (e) { return no(); }
         rq.onupgradeneeded = () => { rq.result.createObjectStore('recs', { keyPath: 'id' }); rq.result.createObjectStore('audio', { keyPath: 'id' }); };
         rq.onsuccess = () => { this.db = rq.result; res(this.db); }; rq.onerror = no; rq.onblocked = no;
       });
@@ -351,9 +351,9 @@
   }
   async function drawJobs() {
     const box = $('#rJobs'); if (!box) return; if (!H.st) { box.innerHTML = ''; return; }
-    const js = H.st.jobs.filter(j => j.state !== 'done');
-    const have = new Set((await DB.all() || []).map(r => r.id)); const skip = new Set((lsGet('hn-rec-an') || '').split('|'));
-    const res = H.st.results.filter(n => !skip.has(n)); const extra = [];
+    const have = new Set((await DB.all() || []).map(r => r.id)), mine = C.People.cur === 'me'; // máy nghe giữ bản ghi riêng của chủ máy: người học khác chỉ thấy việc do chính mình gửi
+    const js = H.st.jobs.filter(j => j.state !== 'done' && (mine || have.has('r-' + j.id))); const skip = new Set((lsGet('hn-rec-an') || '').split('|'));
+    const res = mine ? H.st.results.filter(n => !skip.has(n)) : []; const extra = [];
     for (const n of res.slice(0, 12)) { if (!H.map) H.map = {}; if (!H.map[n]) { try { const d = await H.call('GET', 'results/' + encodeURIComponent(n)); H.map[n] = { id: d.id, title: d.title, lines: d.lines.length }; } catch (e) { continue; } } if (!have.has(H.map[n].id)) { have.add(H.map[n].id); extra.push([n, H.map[n]]); } }
     if (!$('#rJobs')) return;
     const html = js.map(j => j.state === 'error' ? `<div class="fb bad">${icon('x')}<div><b>${esc(j.title)}</b><br>${esc(j.error)}<div class="row gap"><button class="btn sm" data-drop="${esc(j.id)}">Đã hiểu</button></div></div></div>`

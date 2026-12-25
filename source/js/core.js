@@ -217,19 +217,43 @@
   }
 
   /* ---------- Lưu trữ ---------- */
-  const LS_KEY = 'tocfl-tw-state-v1';
-  const ls = {
+  const raw = {
     get(k) { try { return W.localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { W.localStorage.setItem(k, v); return true; } catch (e) { return false; } },
     del(k) { try { W.localStorage.removeItem(k); } catch (e) { /* bỏ qua */ } }
   };
+  /* ---------- Người học trên máy này ----------
+     Mỗi người một ngăn riêng trong trình duyệt. Người đầu tiên (me) dùng đúng các khóa cũ nên tiến độ có từ trước vẫn nguyên; người khác có tiền tố “hn.<id>/”.
+     Tab đang mở giữ nguyên người của nó đến khi tải lại, nên đổi người ở tab khác không làm hai người lẫn vào nhau. */
+  const PK = 'hn-nguoi-hoc', DEV = new Set([PK, 'hn-tk-cfg']);
+  const People = {
+    cur: 'me',
+    read() { let x = null; try { x = JSON.parse(raw.get(PK)); } catch (e) { /* hỏng thì dùng danh sách mới */ } if (!x || !Array.isArray(x.all) || !x.all.length) x = { cur: 'me', all: [{ id: 'me', name: '', av: 0 }] }; return x; },
+    // Đọc lại rồi mới sửa: tab khác có thể vừa thêm người
+    edit(fn) { const x = this.read(); fn(x); if (!x.all.some(p => p.id === 'me')) x.all.unshift({ id: 'me', name: '', av: 0 }); if (!x.all.some(p => p.id === x.cur)) x.cur = 'me'; raw.set(PK, JSON.stringify(x)); return x; },
+    list() { return this.read().all; },
+    me() { return this.list().find(p => p.id === this.cur) || { id: this.cur, name: '', av: 0 }; },
+    set(o) { this.edit(x => { const p = x.all.find(y => y.id === this.cur); if (p) Object.assign(p, o); }); },
+    add(o) { const id = 'n' + Math.random().toString(36).slice(2, 9); this.edit(x => { x.all.push(Object.assign({ name: '', av: 0 }, o, { id })); }); return id; },
+    // Đổi người: ghi lựa chọn rồi tải lại trang, để mọi phần đều đọc đúng ngăn mới
+    go(id, hash) { this.edit(x => { x.cur = id; }); try { W.sessionStorage.removeItem('hn-vi-tri'); W.sessionStorage.setItem('hn-da-chon', '1'); } catch (e) { /* bỏ qua */ } W.location.hash = hash || '#home'; W.location.reload(); },
+    pre: id => id === 'me' ? '' : 'hn.' + id + '/',
+    keysOf(id) { const o = []; try { for (let i = 0; i < W.localStorage.length; i++) { const k = W.localStorage.key(i); if (id === 'me' ? /^(tocfl-tw-|hn-)/.test(k) && !DEV.has(k) : k.startsWith(this.pre(id))) o.push(k); } } catch (e) { /* bỏ qua */ } return o; },
+    dbName(id) { id = id || this.cur; return 'hoa-ngu-ghi-am' + (id === 'me' ? '' : '.' + id); },
+    // Xóa hẳn dữ liệu của một người khỏi máy này
+    wipe(id) { this.keysOf(id).forEach(raw.del); try { W.indexedDB.deleteDatabase(this.dbName(id)); } catch (e) { /* bỏ qua */ } this.edit(x => { x.all = x.all.filter(p => p.id !== id); }); }
+  };
+  { const x = People.read(); if (x.all.some(p => p.id === x.cur)) People.cur = x.cur; }
+  // Ngăn của người đang học: mọi phần khác lưu gì vào trình duyệt đều đi qua đây
+  const ls = { key: k => People.pre(People.cur) + k, get(k) { return raw.get(this.key(k)); }, set(k, v) { return raw.set(this.key(k), v); }, del(k) { raw.del(this.key(k)); } };
+  const LS_KEY = 'tocfl-tw-state-v1';
   function freshState() {
     return {
       v: 1, updatedAt: 0,
       settings: { ann: 'pinyin', showTrans: true, hints: 'auto', rate: 0.9, voiceURI: '', ai: true, claudeVoice: false, en: true, theme: '' },
       lessons: {}, structures: {}, vocab: {}, errors: [], ex: {}, listening: {}, reading: {}, writing: {}, created: [],
       notebooks: [{ id: 'nb-main', name: 'Sổ tay của tôi', words: [] }], history: [], wordInfo: {}, aiCache: {},
-      last: null, days: {}
+      last: null, days: {}, play: {}, cls: {}
     };
   }
   /* ---------- Gộp tiến độ từ hai nơi (hai thiết bị, hai tài khoản, tệp sao lưu) ---------- */
@@ -263,6 +287,10 @@
     each(b.hanzi, (c, r) => { const l = (o.hanzi = o.hanzi || {})[c]; if (!l || tm(r.t) > tm(l.t)) o.hanzi[c] = r; });
     each(b.exams, (id, r) => { const l = (o.exams = o.exams || {})[id]; if (!l) { o.exams[id] = r; return; } const at = new Map(); (r.attempts || []).concat(l.attempts || []).forEach(x => at.set(x.t, x)); l.attempts = Array.from(at.values()).sort((x, y) => x.t - y.t).slice(-10); const best = [l.best, r.best].filter(x => typeof x === 'number'); l.best = best.length ? Math.max(...best) : null; });
     each(b.daily, (d, r) => { o.daily = o.daily || {}; o.daily[d] = Object.assign({}, r, o.daily[d]); });
+    // trò chơi, chuyến đi, nhập môn, câu đố mỗi ngày: giữ kết quả tốt nhất và lần chơi mới nhất
+    each(b.play, (k, r) => { const l = (o.play = o.play || {})[k]; if (!l) { o.play[k] = r; return; } l.best = Math.max(tm(l.best), tm(r.best)); l.n = Math.max(tm(l.n), tm(r.n)); if (tm(r.t) > tm(l.t)) { l.t = r.t; if (r.x !== undefined) l.x = r.x; } });
+    each(b.cls, (c, r) => { const l = (o.cls = o.cls || {})[c]; if (!l || tm(r.t) > tm(l.t)) o.cls[c] = r; }); Object.keys(o.cls || {}).forEach(c => { if (tm(gone['c|' + c]) >= tm(o.cls[c].t)) delete o.cls[c]; });
+    if (b.me && (!o.me || tm(b.me.mod) > tm(o.me.mod))) o.me = b.me;
     if (b.plan && (!o.plan || tm(b.plan.savedAt) > tm(o.plan.savedAt))) o.plan = b.plan;
     if (b.last && (!o.last || tm(b.last.t) > tm(o.last.t))) o.last = b.last;
     o.updatedAt = Math.max(tm(a.updatedAt), tm(b.updatedAt));
@@ -292,13 +320,17 @@
       if (raw) { try { this.state = this.normalize(JSON.parse(raw)); } catch (e) { ls.set(LS_KEY + '-hong', raw); /* hỏng thì dùng mới, giữ lại bản cũ */ } }
       this.raw = raw;
       // Tab khác vừa lưu: nhận ngay tiến độ của tab đó
-      W.addEventListener('storage', ev => { if (ev.key === LS_KEY && ev.newValue && ev.newValue !== this.raw) this.fromTab(ev.newValue); });
+      W.addEventListener('storage', ev => {
+        if (ev.key === ls.key(LS_KEY) && ev.newValue && ev.newValue !== this.raw) this.fromTab(ev.newValue);
+        if (ev.key === PK && !People.list().some(p => p.id === People.cur)) { this.dead = true; W.location.reload(); } // người này vừa bị xóa khỏi máy ở tab khác: không ghi lại nữa
+      });
       return this.state;
     },
     normalize(s) { const st = Object.assign(freshState(), s); st.settings = Object.assign(freshState().settings, s.settings); return st; },
     fromTab(raw) { try { graft(this.state, this.normalize(JSON.parse(raw))); this.raw = raw; this.listeners.forEach(f => f('tab')); } catch (e) { /* bỏ qua */ } },
     // Ghi xuống trình duyệt. Tab khác đã ghi mà tab này chưa biết (bị tạm dừng ở nền) thì gộp trước, không ghi đè
     write() {
+      if (this.dead) return;
       const disk = ls.get(LS_KEY);
       if (disk && disk !== this.raw) try { const o = this.normalize(JSON.parse(disk)); graft(this.state, tm(o.resetAt) > tm(this.state.resetAt) ? o : this.normalize(mergeState(this.state, o))); } catch (e) { /* bỏ qua */ }
       let s = JSON.stringify(this.state), ok = ls.set(LS_KEY, s);
@@ -306,8 +338,10 @@
       if (ok) this.raw = s; const was = this.full; this.full = !ok; if (was !== this.full) this.listeners.forEach(f => f('full'));
     },
     forget(k) { const g = this.state.gone = this.state.gone || {}; g[k] = Date.now(); const ks = Object.keys(g); if (ks.length > 600) ks.sort((a, b) => g[a] - g[b]).slice(0, ks.length - 600).forEach(x => delete g[x]); },
-    // Gộp dữ liệu từ nơi khác vào máy này
-    mergeIn(other) { const before = JSON.stringify(portable(this.state)); graft(this.state, this.normalize(mergeState(this.state, this.normalize(other)))); const changed = before !== JSON.stringify(portable(this.state)); this.write(); if (changed) this.listeners.forEach(f => f('remote')); return changed; },
+    // Gộp dữ liệu từ nơi khác vào máy này. live: cùng một người ở máy khác, nên lệnh “Xóa toàn bộ tiến độ” bên nào mới hơn thì theo bên đó
+    mergeIn(other, live) {
+      if (live && tm(this.state.resetAt) > tm(other.resetAt)) return false;
+      const before = JSON.stringify(portable(this.state)), all = live && tm(other.resetAt) > tm(this.state.resetAt), ai = this.state.aiCache; graft(this.state, this.normalize(all ? other : mergeState(this.state, this.normalize(other)))); if (all) this.state.aiCache = ai || {}; const changed = before !== JSON.stringify(portable(this.state)); this.write(); if (changed) this.listeners.forEach(f => f('remote')); return changed; },
     async connectRemote() {
       if (!W.claude || typeof W.claude.use !== 'function') return;
       try {
@@ -324,7 +358,7 @@
           const d = snap.data() || {};
           let remote = null;
           if (d.z) remote = JSON.parse(await gunz(b64.dec(d.z), d.gz !== false)); else if (d.json) remote = JSON.parse(d.json);
-          if (remote) this.mergeIn(remote);
+          if (remote) this.mergeIn(remote, true);
         }
         this.status = 'cloud'; this.listeners.forEach(f => f('status'));
         this.flush();
@@ -461,6 +495,6 @@
   const stripPunct = s => (s || '').replace(/[\s，。！？、；：「」『』（）,.!?;:"'()…—\-]/g, '');
   const uid = () => Math.random().toString(36).slice(2, 10);
 
-  W.Core = { sandhi, segmentShow, parseSyl, sylls, mark, numToMarked, toneless, tonesOf, sylToZhuyin, toZhuyin, loadLexicon, addEntry, lookup, LEX, LEX_LIST, segment, pinyinOf, esc, ruby, isHan, imeCandidates, imeConsume, typedTones, Store, SRS, Speech, mergeState, gz, gunz, b64, portable, lcs, shuffle, cut, stripPunct, uid, DAY, day };
+  W.Core = { People, local: ls, device: raw, sandhi, segmentShow, parseSyl, sylls, mark, numToMarked, toneless, tonesOf, sylToZhuyin, toZhuyin, loadLexicon, addEntry, lookup, LEX, LEX_LIST, segment, pinyinOf, esc, ruby, isHan, imeCandidates, imeConsume, typedTones, Store, SRS, Speech, mergeState, gz, gunz, b64, portable, lcs, shuffle, cut, stripPunct, uid, DAY, day };
 })();
 

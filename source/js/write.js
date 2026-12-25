@@ -94,9 +94,9 @@
   const WHY = { nguoc: 'Đúng nét nhưng ngược chiều. Bắt đầu từ chấm tròn.', vitri: 'Lệch chỗ. Nét này nằm ở chỗ khác.', ngan: 'Nét hơi ngắn, kéo dài thêm.', dai: 'Nét hơi dài.', chieu: 'Sai hướng. Bắt đầu từ chấm tròn.', dang: 'Hình nét chưa đúng, xem lại chỗ gập hoặc móc.' };
 
   /* ---------- Ô luyện viết một chữ ---------- */
-  const KEY = 'hn-viet'; let pref = { lv: 'de', guide: true }; try { pref = Object.assign(pref, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* bỏ qua */ }
+  const KEY = 'hn-viet'; let pref = { lv: 'de', guide: true }; try { pref = Object.assign(pref, JSON.parse(window.Core.local.get(KEY) || '{}')); } catch (e) { /* bỏ qua */ }
   if (!LEVELS[pref.lv]) pref.lv = 'de';
-  const keepPref = () => { try { localStorage.setItem(KEY, JSON.stringify(pref)); } catch (e) { /* bỏ qua */ } };
+  const keepPref = () => { try { window.Core.local.set(KEY, JSON.stringify(pref)); } catch (e) { /* bỏ qua */ } };
   A.writePad = (host, { ch, onDone, onMode, onStart, extra }) => {
     host.innerHTML = `<div class="wp"><div class="wp-box" role="img" aria-label="Ô luyện viết chữ ${esc(ch)}"><canvas class="wp-base"></canvas></div>
       <p class="wp-msg" role="status" aria-live="polite">Đang tải nét chữ…</p>

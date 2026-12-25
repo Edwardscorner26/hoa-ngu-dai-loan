@@ -123,7 +123,7 @@
   A.allVocab = allVocab;
   A.routes.vocab = () => {
     const list = allVocab(); const st = { q: '', f: 'all', src: 'all' };
-    try { const saved = JSON.parse(localStorage.getItem('tocfl-tw-vocab-filter') || 'null'); if (saved) Object.assign(st, saved); } catch (e) { /* bỏ qua */ }
+    try { const saved = JSON.parse(C.local.get('tocfl-tw-vocab-filter') || 'null'); if (saved) Object.assign(st, saved); } catch (e) { /* bỏ qua */ }
     view().innerHTML = `<h1>Từ vựng</h1><p class="lead">${list.length} từ trong các bài học và chủ đề chuyên ngành. Từ được đưa vào thẻ ôn tập khi bạn học qua bước Từ vựng, hoặc khi bạn tự thêm.</p>
       <div class="row gap wrap"><button class="btn primary" id="cardsBtn">Ôn thẻ đến hạn (${C.SRS.due().length})</button><button class="btn" id="revBtn">Ôn ngược: nghĩa → chữ</button></div>
       <div class="filters"><label class="sr" for="vq">Tìm từ</label><input id="vq" type="search" placeholder="Tìm chữ Hán, pinyin không dấu hoặc nghĩa tiếng Việt" value="${esc(st.q)}">
@@ -143,7 +143,7 @@
       const notM = rows.filter(x => !C.SRS.isMastered(x.w)).length, isM = rows.length - notM;
       $('#vbulk').innerHTML = rows.length ? `<span class="small muted">${rows.length} từ đang hiển thị, ${isM} từ đã thuộc.</span>${notM ? `<button class="btn sm" data-bulk="1">Đánh dấu đã thuộc ${notM} từ này</button>` : ''}${isM ? `<button class="btn sm ghost" data-bulk="0">Học lại ${isM} từ đã thuộc</button>` : ''}` : '';
       $('#vbulk').onclick = ev => { const b = ev.target.closest('[data-bulk]'); if (b) { A.setMastered(rows.map(x => x.w), b.dataset.bulk === '1'); A.toast(b.dataset.bulk === '1' ? 'Đã đánh dấu thuộc. Các từ này sẽ không vào ôn tập nữa.' : 'Đã đưa các từ trở lại danh sách ôn tập.'); } };
-      try { localStorage.setItem('tocfl-tw-vocab-filter', JSON.stringify(st)); } catch (e) { /* bỏ qua */ }
+      try { C.local.set('tocfl-tw-vocab-filter', JSON.stringify(st)); } catch (e) { /* bỏ qua */ }
     }
     draw();
     $('#vq').oninput = e => { st.q = e.target.value; draw(); };

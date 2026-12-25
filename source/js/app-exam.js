@@ -17,8 +17,8 @@
   }
   const rec = id => { const e = S.state.exams = S.state.exams || {}; return e[id] = e[id] || { best: null, attempts: [] }; };
   // Bài thi đang làm dở: lưu ngay trên máy này, lỡ tải lại trang hay điện thoại tự đóng trang vẫn làm tiếp được
-  const DR = 'hn-thi'; const drafts = () => { try { return JSON.parse(localStorage.getItem(DR) || '{}') || {}; } catch (e) { return {}; } };
-  const putDraft = (id, d) => { const a = drafts(); if (d) a[id] = d; else delete a[id]; Object.keys(a).sort((x, y) => a[y].t - a[x].t).slice(5).forEach(k => delete a[k]); try { localStorage.setItem(DR, JSON.stringify(a)); } catch (e) { /* bỏ qua */ } };
+  const DR = 'hn-thi'; const drafts = () => { try { return JSON.parse(C.local.get(DR) || '{}') || {}; } catch (e) { return {}; } };
+  const putDraft = (id, d) => { const a = drafts(); if (d) a[id] = d; else delete a[id]; Object.keys(a).sort((x, y) => a[y].t - a[x].t).slice(5).forEach(k => delete a[k]); try { C.local.set(DR, JSON.stringify(a)); } catch (e) { /* bỏ qua */ } };
   const draftOf = (id, n) => { const d = drafts()[id]; return d && Array.isArray(d.ans) && d.ans.length === n && Date.now() - d.t < 7 * C.DAY && d.ans.some(x => x !== null) ? d : null; };
   A.examDaysLeft = () => { const d = (S.state.plan || {}).examDate; if (!d) return null; const ms = new Date(d + 'T00:00:00') - new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()); return Math.round(ms / C.DAY); };
 

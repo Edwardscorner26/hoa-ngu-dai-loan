@@ -5,7 +5,7 @@
   const { $ } = A; const view = () => $('#view'); const icon = A.icon;
   const LS = 'tocfl-tw-sync';
   const ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // bỏ chữ dễ nhầm: I L O 0 1
-  const ls = { get() { try { return JSON.parse(localStorage.getItem(LS) || 'null'); } catch (e) { return null; } }, set(v) { try { if (v) localStorage.setItem(LS, JSON.stringify(v)); else localStorage.removeItem(LS); } catch (e) { /* bỏ qua */ } } };
+  const ls = { get() { try { return JSON.parse(C.local.get(LS) || 'null'); } catch (e) { return null; } }, set(v) { try { if (v) C.local.set(LS, JSON.stringify(v)); else C.local.del(LS); } catch (e) { /* bỏ qua */ } } };
 
   const Sync = window.Sync = {
     cfg: ls.get() || null, db: null, busy: false, msg: '', lastOk: 0, canPush: null, timer: null,
@@ -35,7 +35,7 @@
       const d = snap.data() || {};
       const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: C.b64.dec(d.iv) }, this._k.key, C.b64.dec(d.ct));
       const remote = JSON.parse(await C.gunz(new Uint8Array(plain), d.gz !== false));
-      return S.mergeIn(remote);
+      return S.mergeIn(remote, true);
     },
     async push() {
       const ref = await this.ref();

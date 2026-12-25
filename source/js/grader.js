@@ -246,8 +246,8 @@
       if (window.claude && window.claude.use) window.claude.use('sample').then(s => { this.sample = s; this.ready = true; if (window.App) App.onAIChange(); }).catch(() => { this.ready = true; });
       else this.ready = true;
     },
-    key() { try { return localStorage.getItem('tocfl-tw-apikey') || ''; } catch (e) { return ''; } },
-    setKey(k) { try { if (k) localStorage.setItem('tocfl-tw-apikey', k); else localStorage.removeItem('tocfl-tw-apikey'); } catch (e) { /* bỏ qua */ } },
+    key() { try { return window.Core.local.get('tocfl-tw-apikey') || ''; } catch (e) { return ''; } },
+    setKey(k) { try { if (k) window.Core.local.set('tocfl-tw-apikey', k); else window.Core.local.del('tocfl-tw-apikey'); } catch (e) { /* bỏ qua */ } },
     mode() { if (!C.Store.state.settings.ai) return null; if (this.sample) return 'sample'; if (this.key()) return 'key'; return null; },
     label() { const m = this.mode(); return m === 'sample' ? 'Claude trên claude.ai' : m === 'key' ? 'Claude API (khóa của bạn)' : ''; },
     prompt(o) {

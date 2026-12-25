@@ -310,7 +310,7 @@
       if (id === 'imp') { $('#bk').innerHTML = `<label class="field">Dán nội dung sao lưu<textarea id="impTxt" rows="6"></textarea></label><button class="btn sm primary" id="doImp">Khôi phục</button>`; }
       if (id === 'doImp') { try { S.importJSON($('#impTxt').value); A.toast('Đã khôi phục tiến độ.'); A.go('home'); } catch (e) { $('#bk').insertAdjacentHTML('beforeend', `<p class="bad-t small">Không đọc được bản sao lưu: ${esc(e.message)}</p>`); } }
       if (id === 'rst') { $('#bk').innerHTML = `<div class="fb bad"><div><b>Xóa toàn bộ tiến độ?</b> Bài đã học, thẻ từ, sổ lỗi và bài viết sẽ mất. Không thể hoàn tác.${window.Sync && window.Sync.has() ? ' Máy này cũng sẽ ngắt mã đồng bộ, để tiến độ cũ từ máy khác không chép trở lại; các máy khác giữ nguyên tiến độ của chúng.' : ''}<div class="row gap"><button class="btn danger sm" id="rstYes">Xóa hết</button><button class="btn sm ghost" id="rstNo">Giữ lại</button></div></div></div>`; }
-      if (id === 'rstYes') { if (window.Sync && window.Sync.has()) window.Sync.unlink(); try { localStorage.removeItem('hn-thi'); } catch (e) { /* bỏ qua */ } S.reset(); A.toast('Đã xóa tiến độ.'); A.go('home'); }
+      if (id === 'rstYes') { if (window.Sync && window.Sync.has()) window.Sync.unlink(); try { C.local.del('hn-thi'); } catch (e) { /* bỏ qua */ } S.reset(); A.toast('Đã xóa tiến độ.'); A.go('home'); }
       if (id === 'rstNo') $('#bk').innerHTML = ''; if (['exp', 'imp', 'rst'].includes(id)) A.reveal($('#bk'));
     };
   };

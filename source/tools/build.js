@@ -4,6 +4,8 @@ const root = path.join(__dirname, '..');
 let html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 html = html.replace(/<link rel="stylesheet" href="css\/app.css">/, () => '<style>\n' + fs.readFileSync(path.join(root, 'css/app.css'), 'utf8') + '\n</style>');
 html = html.replace(/<script src="(js\/[^"]+)"><\/script>/g, (m, f) => '<script>\n' + fs.readFileSync(path.join(root, f), 'utf8').replace(/<\/script/gi, '<\\/script') + '\n</script>');
+// Cấu hình tài khoản: chủ trang dán vào tai-khoan.json ở gốc kho; bản claude.ai không dùng
+const accFile = path.join(root, '..', 'tai-khoan.json'); let acc = {}; try { acc = JSON.parse(fs.readFileSync(accFile, 'utf8')); } catch (e) { if (fs.existsSync(accFile)) throw new Error('tai-khoan.json sai định dạng: ' + e.message); }
 for (const f of fs.readdirSync(path.join(root, 'js'))) if (/\(\?<[=!](?!…)/.test(fs.readFileSync(path.join(root, 'js', f), 'utf8'))) throw new Error(f + ': có mẫu (?<= hoặc (?<!, iPhone/iPad trước iOS 16.4 sẽ mở ra trang trắng');
 fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
 fs.writeFileSync(path.join(root, 'dist/hoa-ngu-dai-loan.html'), html);
@@ -18,8 +20,9 @@ const crypto = require('crypto');
 const site = path.join(root, 'dist/site');
 fs.rmSync(site, { recursive: true, force: true });
 fs.mkdirSync(site, { recursive: true });
-const version = crypto.createHash('sha256').update(html + fs.readFileSync(path.join(root, 'site-src/sw.js'), 'utf8') + fs.readFileSync(path.join(root, 'site-src/manifest.webmanifest'), 'utf8')).digest('hex').slice(0, 10);
+const version = crypto.createHash('sha256').update(html + JSON.stringify(acc) + fs.readFileSync(path.join(root, 'site-src/sw.js'), 'utf8') + fs.readFileSync(path.join(root, 'site-src/manifest.webmanifest'), 'utf8')).digest('hex').slice(0, 10);
 const siteHtml = html
+  .replace('window.CLOUD_CFG = null;', () => 'window.CLOUD_CFG = ' + (acc.apiKey ? JSON.stringify({ apiKey: acc.apiKey, authDomain: acc.authDomain, projectId: acc.projectId, google: acc.google }) : 'null') + ';')
   .replace('</title>', '</title>\n<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#0b5650">\n<link rel="icon" href="icon-192.png">\n<link rel="apple-touch-icon" href="icon-192.png">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="hn-version" content="' + version + '">')
   // phông chữ tải sau, không chặn trang hiện ra
   .replace(/<link rel="stylesheet" href="(https:\/\/fonts[^"]+)">/, '<link rel="stylesheet" href="$1" media="print" onload="this.media=\'all\'">')
@@ -28,6 +31,8 @@ fs.writeFileSync(path.join(site, 'index.html'), siteHtml);
 for (const f of ['manifest.webmanifest', 'icon-192.png', 'icon-512.png']) fs.copyFileSync(path.join(root, 'site-src', f), path.join(site, f));
 fs.writeFileSync(path.join(site, 'sw.js'), fs.readFileSync(path.join(root, 'site-src/sw.js'), 'utf8').replace('__VERSION__', version));
 fs.writeFileSync(path.join(site, '.nojekyll'), '');
+fs.writeFileSync(path.join(site, 'tai-khoan.json'), fs.existsSync(accFile) ? fs.readFileSync(accFile) : '{}\n');
+fs.mkdirSync(path.join(site, 'tai-khoan'), { recursive: true }); for (const f of fs.readdirSync(path.join(root, '..', 'tai-khoan'))) fs.copyFileSync(path.join(root, '..', 'tai-khoan', f), path.join(site, 'tai-khoan', f));
 // dữ liệu từ điển nằm ở thư mục gốc của kho (cạnh thư mục source)
 const pick = d => fs.existsSync(path.join(root, d)) ? path.join(root, d) : path.join(root, '..', d);
 fs.cpSync(pick('data'), path.join(site, 'data'), { recursive: true });

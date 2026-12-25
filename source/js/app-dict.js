@@ -8,7 +8,7 @@
   A.wordHref = w => '#w-' + enc(w);
   A.charHref = c => '#c-' + enc(c);
   A.dictQuery = '';
-  try { A.dictQuery = localStorage.getItem('tocfl-tw-dq') || ''; } catch (e) { /* bỏ qua */ }
+  try { A.dictQuery = C.local.get('tocfl-tw-dq') || ''; } catch (e) { /* bỏ qua */ }
 
   function addHistory(q) {
     q = q.trim(); if (!q) return;
@@ -45,7 +45,7 @@
       <div id="dres" aria-live="polite"></div>`;
     const inp = $('#dq'); let tmr;
     const run = (save) => {
-      const q = inp.value.trim(); A.dictQuery = q; try { localStorage.setItem('tocfl-tw-dq', q); } catch (e) { /* bỏ qua */ }
+      const q = inp.value.trim(); A.dictQuery = q; try { C.local.set('tocfl-tw-dq', q); } catch (e) { /* bỏ qua */ }
       const lead = $('.dict-head p'); if (lead) lead.hidden = !!q && innerWidth < 700; // điện thoại: đang tra thì nhường chỗ cho kết quả
       withDict($('#dres'), () => {
         if (q && !D.idx && !D.isHanQuery(q)) { $('#dres').innerHTML = loadingBox('Đang chuẩn bị tra cứu lần đầu…'); D.prepare(true).then(() => { if (inp.isConnected && inp.value.trim() === q) run(save); }); return; }
@@ -300,6 +300,6 @@
   }
 
   /* ---------- Ô tìm kiếm trên thanh trên cùng ---------- */
-  A.topSearch = q => { A.dictQuery = q; try { localStorage.setItem('tocfl-tw-dq', q); } catch (e) { /* bỏ qua */ } addHistory(q); A.go('dict'); };
+  A.topSearch = q => { A.dictQuery = q; try { C.local.set('tocfl-tw-dq', q); } catch (e) { /* bỏ qua */ } addHistory(q); A.go('dict'); };
 })();
 

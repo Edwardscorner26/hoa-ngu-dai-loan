@@ -1,0 +1,43 @@
+rules_version = '2';
+// Luật của trang Hoa Ngữ Đài Loan. Dán toàn bộ tệp này vào Firestore → Rules rồi bấm Publish.
+// Mỗi người chỉ đọc, ghi được tiến độ của chính mình. Trong lớp, chỉ thành viên mới xem được bảng của lớp.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signed() { return request.auth != null; }
+    function text(s, n) { return s is string && s.size() >= 1 && s.size() <= n; }
+    function whole(x, hi) { return x is int && x >= 0 && x <= hi; }
+
+    // Tiến độ học: riêng tư tuyệt đối
+    match /users/{uid} {
+      function ok(d) {
+        return d.keys().hasOnly(['v', 'z', 'gz', 't']) && d.v is int && d.gz is bool && d.t is int
+          && d.z is string && d.z.size() <= 900000;
+      }
+      allow get, delete: if signed() && request.auth.uid == uid;
+      allow create, update: if signed() && request.auth.uid == uid && ok(request.resource.data);
+    }
+
+    // Lớp học: phải biết mã 6 ký tự mới mở được, không liệt kê được các lớp
+    match /classes/{code} {
+      function okClass(d) { return d.keys().hasOnly(['name', 'owner', 't']) && text(d.name, 40) && d.owner is string && d.t is int; }
+      function member() { return exists(/databases/$(db)/documents/classes/$(code)/members/$(request.auth.uid)); }
+      function owner() { return get(/databases/$(db)/documents/classes/$(code)).data.owner == request.auth.uid; }
+      allow get: if signed();
+      allow create: if signed() && code.matches('^[A-HJ-NP-Z2-9]{6}$') && okClass(request.resource.data) && request.resource.data.owner == request.auth.uid;
+      allow update: if signed() && resource.data.owner == request.auth.uid && okClass(request.resource.data) && request.resource.data.owner == resource.data.owner;
+      allow delete: if signed() && resource.data.owner == request.auth.uid;
+
+      // Một dòng trong bảng của lớp: tên hiển thị, hình gấu, tuần, điểm tuần, chuỗi ngày, số tem
+      match /members/{uid} {
+        function okRow(d) {
+          return d.keys().hasOnly(['n', 'a', 'w', 'x', 's', 'd', 't']) && text(d.n, 24) && whole(d.a, 99)
+            && d.w is string && d.w.matches('^[0-9]{4}-W[0-9]{2}$') && whole(d.x, 50000) && whole(d.s, 5000) && whole(d.d, 99) && d.t is int;
+        }
+        allow get: if signed() && (request.auth.uid == uid || member());
+        allow list: if signed() && member();
+        allow create, update: if signed() && request.auth.uid == uid && okRow(request.resource.data) && exists(/databases/$(db)/documents/classes/$(code));
+        allow delete: if signed() && (request.auth.uid == uid || owner());
+      }
+    }
+  }
+}

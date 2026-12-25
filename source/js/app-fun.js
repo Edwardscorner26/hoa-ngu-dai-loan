@@ -135,9 +135,9 @@
   });
   // Vừa đủ điều kiện một tem: báo bằng vé nhỏ ở trên, không che nút đang bấm, tự biến mất
   const SEEN = 'hn-tem'; let chk = 0;
-  const seen = () => { try { return JSON.parse(localStorage.getItem(SEEN)); } catch (e) { return []; } };
+  const seen = () => { try { return JSON.parse(C.local.get(SEEN)); } catch (e) { return []; } };
   function checkStamps() {
-    const on = A.stamps().filter(x => x.on), old = seen(); try { localStorage.setItem(SEEN, JSON.stringify(on.map(x => x.zh))); } catch (e) { return; }
+    const on = A.stamps().filter(x => x.on), old = seen(); try { C.local.set(SEEN, JSON.stringify(on.map(x => x.zh))); } catch (e) { return; }
     if (!old) return; const nw = on.filter(x => !old.includes(x.zh)); if (!nw.length) return;
     $$('.ticket').forEach(x => x.remove()); const t = document.createElement('div'), x = nw[0]; t.className = 'ticket'; t.setAttribute('role', 'status'); t.style.setProperty('--c', x.c);
     t.innerHTML = `${stampHTML(x, 0, 'span')}<div><b>Tem mới: <span lang="zh-Hant-TW">${x.zh}</span> ${esc(x.py)}</b><small>${esc(x.vi)} · ${esc(x.how)}${nw.length > 1 ? ` · và ${nw.length - 1} tem nữa` : ''}</small></div>`;

@@ -29,7 +29,7 @@ const siteHtml = html
   .replace('</body>', '<script>if (\'serviceWorker\' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register(\'sw.js\', { updateViaCache: \'none\' }).catch(() => {});</script>\n</body>');
 fs.writeFileSync(path.join(site, 'index.html'), siteHtml);
 for (const f of ['manifest.webmanifest', 'icon-192.png', 'icon-512.png']) fs.copyFileSync(path.join(root, 'site-src', f), path.join(site, f));
-fs.writeFileSync(path.join(site, 'sw.js'), fs.readFileSync(path.join(root, 'site-src/sw.js'), 'utf8').replace('__VERSION__', version));
+fs.writeFileSync(path.join(site, 'sw.js'), fs.readFileSync(path.join(root, 'site-src/sw.js'), 'utf8').replace('__VERSION__', version).replace('__TIENG__', (fs.readFileSync(path.join(root, 'js/data-doi-clips.js'), 'utf8').match(/"?v"?:\s*(\d+)/) || [])[1] || '0'));
 fs.writeFileSync(path.join(site, '.nojekyll'), '');
 fs.writeFileSync(path.join(site, 'tai-khoan.json'), fs.existsSync(accFile) ? fs.readFileSync(accFile) : '{}\n');
 fs.mkdirSync(path.join(site, 'tai-khoan'), { recursive: true }); for (const f of fs.readdirSync(path.join(root, '..', 'tai-khoan'))) fs.copyFileSync(path.join(root, '..', 'tai-khoan', f), path.join(site, 'tai-khoan', f));

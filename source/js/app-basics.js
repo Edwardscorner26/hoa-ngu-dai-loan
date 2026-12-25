@@ -153,6 +153,6 @@
   A.whatNext = () => `<section class="block ways-b"><h2>Bạn muốn đi tiếp thế nào?</h2><div class="ways">
     <a class="way w1" href="#basic-tone">${A.picHTML('🐢')}<b>Tôi mới bắt đầu</b><span>Học phát âm, thanh điệu và 20 câu sống còn</span></a>
     <a class="way w2" href="#check">${A.picHTML('🎯')}<b>Tôi đã học một ít</b><span>Kiểm tra 2 phút để biết nên học từ đâu</span></a>
-    <a class="way w3" href="#trip">${A.picHTML('🚲')}<b>Tôi thích học qua truyện</b><span>Đi vòng quanh Đài Loan cùng 阿熊</span></a>
+    <a class="way w3" href="#doi-tuan">${A.picHTML('✈️')}<b>Tôi sắp sang Đài Loan</b><span>Học đúng những câu gặp trong tuần đầu, từ cửa nhập cảnh</span></a>
     <a class="way w4" href="#plan">${A.picHTML('🏆')}<b>Tôi muốn thi TOCFL</b><span>Đặt ngày thi, nhận việc phải làm mỗi ngày</span></a></div></section>`;
 })();

@@ -40,7 +40,7 @@ def mark(s):  # "zhong1" -> "zhōng"
     k = l.find('a') if 'a' in l else l.find('e') if 'e' in l else l.find('ou') if 'ou' in l else max(i for i, ch in enumerate(l) if ch in 'iouü') if re.search('[iouü]', l) else -1
     return unicodedata.normalize('NFC', b[:k + 1] + MARK[t] + b[k + 1:]) if k >= 0 else b
 def plain(s):  # "漢字|汉字[han4 zi4]" -> "漢字 (hàn zì)"
-    s = re.sub(r'\s*\(CL:[^)]*\)', '', s); s = re.sub(r'([\u3400-\u9fff·]+)\|[\u3400-\u9fff·]+', r'\1', s)
+    s = re.sub(r'\s*\(CL:[^)]*\)|\((?:literary, or )?bound form\);? ?', '', s); s = re.sub(r'([\u3400-\u9fff·]+)\|[\u3400-\u9fff·]+', r'\1', s)
     f = lambda p: re.sub(r'[A-Za-zü:]+[1-5]', lambda m: mark(m[0]), p)
     s = re.sub(r'([\u3400-\u9fff])\[([^\]]*[1-5])\]', lambda m: m[1] + ' (' + f(m[2]) + ')', s); return re.sub(r'\[([^\]]*[1-5])\]', lambda m: f(m[1]), s)
 SKIP = re.compile(r'^(CL:|variant of|old variant of|erhua variant|Japanese variant|used in|see |also pr\.|also written|abbr\. for|surname |Taiwan pr\.|\(old\)|\(archaic\)|Kangxi radical)')

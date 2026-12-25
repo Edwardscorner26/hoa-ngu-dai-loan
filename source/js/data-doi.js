@@ -318,6 +318,31 @@ window.DOI = {
   ],
   // Chữ của loa ↔ chữ hằng ngày
   loaWords: [['即將', '快要', 'sắp'], ['請勿', '不要', 'đừng'], ['前往', '去', 'đi tới'], ['停靠', '停', 'dừng ở'], ['誤點', '晚到', 'trễ giờ'], ['稍後', '等一下', 'lát nữa'], ['結束營業', '關門', 'đóng cửa'], ['禁止', '不可以', 'cấm']],
+  // Câu cứu nguy khi nghe không kịp: [câu, nghĩa, dùng lúc nào]
+  cuu: [
+    ['不好意思，可以再說一次嗎？', 'Xin lỗi, nói lại một lần được không ạ?', 'Câu an toàn nhất, nói với ai cũng được. Sách dạy 請再說一次, đúng nhưng nghe như thầy bảo trò.'],
+    ['不好意思，你說什麼？', 'Xin lỗi, bạn nói gì ạ?', 'Khi chẳng nghe được chữ nào. Với bạn thân thì chỉ cần 蛤？'],
+    ['可以講慢一點嗎？', 'Nói chậm một chút được không?', 'Khi họ nói quá nhanh. Ở Đài Loan 講 và 說 dùng lẫn nhau.'],
+    ['一千兩百多少？', 'Một nghìn hai trăm bao nhiêu?', 'Khi nghe được nửa câu: nhắc lại phần đã nghe, hỏi đúng chỗ thiếu. Họ chỉ phải nói lại một chữ.'],
+    ['載具是什麼？', '載具 là gì vậy?', 'Khi nghe ra chữ mà không biết nghĩa: lặp lại chữ đó rồi thêm 是什麼.'],
+    ['所以是明天下午三點，對嗎？', 'Vậy là ba giờ chiều mai, đúng không?', 'Khi nghe được nhưng chưa chắc. Giờ hẹn và tiền bạc thì lúc nào cũng nên nói lại một lần.'],
+    ['等我一下喔，我想一下。', 'Đợi mình chút, để mình nghĩ.', 'Khi cần thêm vài giây. Im lặng thì họ tưởng bạn không hiểu và đổi sang tiếng Anh.'],
+    ['可以幫我寫下來嗎？', 'Viết ra giúp mình được không?', 'Tên người, địa chỉ, tên thuốc. Đưa luôn điện thoại cho họ gõ cũng nói câu này.'],
+    ['喔，我懂了，謝謝。', 'À, mình hiểu rồi, cảm ơn.', 'Hiểu rồi thì báo một tiếng, để họ khỏi giải thích thêm.']
+  ],
+  // [ai nói, câu, nghĩa, tình huống, [đúng, sai, sai] mỗi câu kèm nghĩa, vì sao]
+  cuuQ: [
+    ['clerk', '這樣總共一千兩百八十五喔。', 'Tổng cộng 1.285 nhé.', 'Bạn chỉ bắt được “một nghìn hai trăm”, phần sau trôi mất.', [['一千兩百多少？', 'Một nghìn hai trăm bao nhiêu?'], ['我聽不懂。', 'Tôi nghe không hiểu.'], ['沒關係，謝謝。', 'Không sao, cảm ơn.']], 'Hỏi đúng chỗ thiếu thì họ chỉ nhắc lại con số. Nói 我聽不懂 thì họ phải đoán bạn vướng ở đâu.'],
+    ['clerk', '有載具嗎？', 'Có mã lưu hóa đơn điện tử không?', 'Bạn nghe rõ từng tiếng, nhưng không biết 載具 là gì.', [['載具是什麼？', '載具 là gì vậy?'], ['可以講慢一點嗎？', 'Nói chậm một chút được không?'], ['有，謝謝。', 'Có, cảm ơn.']], 'Bạn thiếu nghĩa chứ không thiếu tai, nên nói chậm lại cũng không giúp. Và đừng gật bừa.'],
+    ['courier', '你好，我宅配，我在樓下，方便下來拿一下嗎？', 'Chào bạn, mình giao hàng, đang ở dưới nhà, xuống lấy được không?', 'Điện thoại rè, bạn không nghe được chữ nào.', [['不好意思，你說什麼？', 'Xin lỗi, bạn nói gì ạ?'], ['蛤？', 'Há?'], ['好，掰掰。', 'Ừ, bye.']], '蛤？ với người lạ thì hơi cộc. Còn 好，掰掰 là họ mang hàng về luôn.'],
+    ['officer', '下禮拜三下午兩點以後再過來拿。', 'Sau hai giờ chiều thứ Tư tuần sau quay lại lấy.', 'Bạn nghe được “thứ Tư” và “hai giờ”, nhưng không dám chắc là tuần nào.', [['所以是下禮拜三兩點以後，對嗎？', 'Vậy là sau hai giờ thứ Tư tuần sau, đúng không ạ?'], ['好，謝謝，掰掰。', 'Vâng, cảm ơn, chào ạ.'], ['你說什麼？', 'Bạn nói gì?']], 'Nói lại theo ý mình rồi thêm 對嗎: đúng thì họ gật, sai thì họ sửa ngay chỗ sai.'],
+    ['senior', '欸，你那個 dead time 是設多少？', 'Ê, dead time của cậu đặt bao nhiêu?', 'Bạn hiểu câu hỏi, chỉ cần vài giây để nhớ con số.', [['等我一下喔，我看一下。', 'Đợi em chút, để em xem.'], ['我不知道。', 'Em không biết.'], ['可以再說一次嗎？', 'Nói lại được không?']], 'Câu đệm giữ lượt nói cho bạn. Hiểu rồi mà bảo nói lại thì 學長 sẽ giải thích thừa.'],
+    ['doctor', '這個飯後吃，那個睡前吃，不要跟感冒藥一起吃。', 'Thuốc này uống sau ăn, thuốc kia trước khi ngủ, đừng uống chung với thuốc cảm.', 'Nhiều thông tin quá, bạn sợ về nhà nhớ nhầm.', [['可以幫我寫下來嗎？', 'Viết ra giúp em được không ạ?'], ['喔，我懂了，謝謝。', 'À, em hiểu rồi, cảm ơn.'], ['我不要吃藥。', 'Em không uống thuốc.']], 'Chuyện thuốc men đừng ngại nhờ viết. Bác sĩ, dược sĩ nào cũng sẵn lòng.'],
+    ['mei', '欸我跟你說，那個誰昨天超扯的，你知道他幹嘛嗎？', 'Ê mình kể này, cái người kia hôm qua vô lý hết sức, cậu biết hắn làm gì không?', 'Bạn thân kể nhanh như gió, bạn chưa biết đang nói về ai.', [['等一下，你說誰？', 'Khoan, cậu nói ai cơ?'], ['請您再說一次。', 'Xin ngài nói lại một lần.'], ['可以幫我寫下來嗎？', 'Viết ra giúp mình được không?']], 'Với bạn thân thì cắt ngang tự nhiên. 請您再說一次 nghe như tổng đài chăm sóc khách hàng.'],
+    ['boss', '裡面坐喔，要吃什麼自己畫單，小菜在那邊自己拿。', 'Vào trong ngồi nhé, ăn gì tự đánh dấu vào phiếu, đồ ăn kèm ở đằng kia tự lấy.', 'Quán ồn, ông chủ nói một hơi, bạn không kịp chữ nào.', [['老闆，可以講慢一點嗎？', 'Chú ơi, nói chậm chút được không?'], ['老闆，買單。', 'Chú ơi, tính tiền.'], ['不用，謝謝。', 'Không cần, cảm ơn.']], 'Nói xong câu này họ thường vừa nói chậm vừa chỉ tay, thế là hiểu.'],
+    ['landlord', '房租五號以前轉，水費兩個月收一次。', 'Tiền nhà chuyển trước ngày 5, tiền nước hai tháng thu một lần.', 'Bạn nghe được tiền nhà, còn tiền nước thì không.', [['水費是多久收一次？', 'Tiền nước bao lâu thu một lần ạ?'], ['房租多少錢？', 'Tiền nhà bao nhiêu?'], ['好，沒問題。', 'Vâng, không vấn đề gì.']], 'Hỏi thẳng chỗ chưa nghe được, khỏi bắt cô chủ nói lại từ đầu.'],
+    ['driver', '前面在塞車，我走高架可以嗎？', 'Phía trước kẹt xe, tôi đi đường trên cao được không?', 'Bạn không biết 高架, nhưng đoán là bác muốn đổi đường.', [['高架會比較貴嗎？', 'Đi 高架 có đắt hơn không ạ?'], ['我不要坐了。', 'Tôi không đi nữa.'], ['對不起。', 'Xin lỗi.']], 'Không cần hiểu hết mới trả lời được: hỏi điều bạn thật sự quan tâm. 高架 là đường trên cao.']
+  ],
   // Giọng Đài Loan: zh ch sh nói nhẹ thành z c s. [cả câu, nghĩa, cách nghe, nghĩa sai × 2]
   accent: [
     ['{這是|zè sì}{什|sén}麼？', 'Đây là cái gì?', 'zè sì sén me', ['Bốn cái đấy à?', 'Ai đấy?']],

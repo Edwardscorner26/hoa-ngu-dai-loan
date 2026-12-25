@@ -2833,4 +2833,76 @@ N通道|N tōng dào|kênh N
 幾顆|jǐ kē|mấy con (linh kiện)
 那怎麼辦|nà zěn me bàn|thế làm sao bây giờ
 便宜一點|pián yí yì diǎn|rẻ hơn chút
+感恩|gǎn ēn|biết ơn
+番茄|fān qié|cà chua
+番茄鍋|fān qié guō|nồi lẩu cà chua
+師傅|shī fù|thợ, bác thợ
+嗨|hāi|hi, chào (thân mật)
+掰|bāi|bye (nói tắt)
+興趣|xìng qù|sở thích, hứng thú
+感興趣|gǎn xìng qù|có hứng thú
+可惜|kě xí|tiếc quá
+攜帶|xī dài|mang theo (văn viết)
+關稅|guān shuì|thuế nhập khẩu
+欠|qiàn|nợ, thiếu
+尚|shàng|còn, vẫn (văn viết)
+逾期|yú qí|quá hạn
+繳納|jiǎo nà|nộp (tiền)
+詐騙|zhà piàn|lừa đảo
+恕|shù|thứ lỗi
+恕不|shù bù|xin lỗi, chúng tôi không…
+即期|jí qí|sắp tới hạn
+即期品|jí qí pǐn|hàng sắp hết hạn
+登記|dēng jì|đăng ký, ghi vào sổ
+留|liú|để lại, giữ lại
+留著|liú zhe|giữ lại
+用畢|yòng bì|dùng xong (văn viết)
+四季|sì jì|bốn mùa
+四季春|sì jì chūn|trà Tứ Quý Xuân
+證明|zhèng míng|chứng minh; giấy chứng nhận
+證明聯|zhèng míng lián|bản in hóa đơn điện tử
+秒|miǎo|giây
+撕|sī|xé
+撕開|sī kāi|xé ra
+罰|fá|phạt
+罰款|fá kuǎn|tiền phạt
+攔車|lán chē|vẫy xe, đón xe
+投幣|tóu bì|bỏ tiền xu
+衛生紙|wèi shēng zhǐ|giấy vệ sinh
+馬桶|mǎ tǒng|bồn cầu
+垃圾桶|lè sè tǒng|thùng rác
+照相|zhào xiàng|chụp ảnh
+測速照相|cè sù zhào xiàng|máy bắn tốc độ
+末五碼|mò wǔ mǎ|năm số cuối của tài khoản
+私訊|sī xùn|tin nhắn riêng
+笑死|xiào sǐ|cười chết mất
+厭世|yàn shì|chán đời
+議價|yì jià|trả giá
+面交|miàn jiāo|gặp trực tiếp giao hàng
+店到店|diàn dào diàn|gửi qua cửa hàng tiện lợi
+打擾|dǎ rǎo|làm phiền
+門市|mén shì|cửa hàng, chi nhánh
+取貨|qǔ huò|nhận hàng
+連結|lián jié|đường link
+轉帳|zhuǎn zhàng|chuyển khoản
+已讀|yǐ dú|đã xem (tin nhắn)
+北車|běi chē|ga chính Đài Bắc (nói tắt)
+公休|gōng xiū|ngày nghỉ của quán
+候位|hòu wèi|đợi bàn
+自取|zì qǔ|tự lấy
+保養|bǎo yǎng|bảo dưỡng
+報修|bào xiū|báo sửa
+停收|tíng shōu|ngừng thu
+對號座|duì hào zuò|ghế theo số
+待轉區|dài zhuǎn qū|ô chờ rẽ trái của xe máy
+都可|dōu kě|sao cũng được (nói tắt của 都可以)
+沒空|méi kòng|không rảnh
+剛好|gāng hǎo|vừa khéo, đúng lúc
+慢慢來|màn màn lái|cứ từ từ
+門牌|mén pái|biển số nhà
+廁所|cè suǒ|nhà vệ sinh
+推文|tuī wén|bình luận ủng hộ (diễn đàn)
+貼圖|tiē tú|nhãn dán (trong tin nhắn)
+注音文|zhù yīn wén|kiểu nhắn tin bằng chú âm
+哈|hā|ha (tiếng cười)
 `;

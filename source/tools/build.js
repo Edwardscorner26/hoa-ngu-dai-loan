@@ -12,7 +12,7 @@ fs.writeFileSync(path.join(root, 'dist/hoa-ngu-dai-loan.html'), html);
 const head = html.match(/<head>([\s\S]*?)<\/head>/)[1].replace(/<meta charset[^>]*>\s*/, '').replace(/<meta name="viewport"[^>]*>\s*/, '');
 const body = html.match(/<body>([\s\S]*?)<\/body>/)[1];
 const title = head.match(/<title>[\s\S]*?<\/title>/)[0];
-fs.writeFileSync(path.join(root, 'dist/artifact.html'), title + '\n<meta name="claude:search" content="Trang tự học tiếng Hoa phồn thể Đài Loan cho người Việt, hướng tới TOCFL: bài học cấu trúc câu, khu Ngoài đời tập nghe và đáp như người Đài Loan nói thật, từ điển Trung–Việt–Anh, từ vựng có hình, luyện nghe đọc viết, đề luyện TOCFL, kế hoạch học và học từ bản ghi âm chuyên ngành điện tử công suất. A Traditional Chinese (Taiwan) learning app and dictionary for Vietnamese speakers.">\n<meta name="claude:viewport-fit-sides" content="cover">' + head.replace(title, '') + body);
+fs.writeFileSync(path.join(root, 'dist/artifact.html'), title + '\n<meta name="claude:search" content="Trang tự học tiếng Hoa phồn thể Đài Loan cho người Việt, hướng tới TOCFL: bài học cấu trúc câu, khu Ngoài đời tập nghe, đáp, đọc tin nhắn và biển hiệu như ở Đài Loan thật, từ điển Trung–Việt–Anh, từ vựng có hình, luyện nghe đọc viết, đề luyện TOCFL, kế hoạch học và học từ bản ghi âm chuyên ngành điện tử công suất. A Traditional Chinese (Taiwan) learning app and dictionary for Vietnamese speakers.">\n<meta name="claude:viewport-fit-sides" content="cover">' + head.replace(title, '') + body);
 console.log('Built', (fs.statSync(path.join(root, 'dist/artifact.html')).size / 1024).toFixed(0) + ' KB');
 
 // Bản web riêng (dist/site): chạy trên mọi máy chủ tĩnh như GitHub Pages, cài được lên màn hình điện thoại, dùng được khi mất mạng

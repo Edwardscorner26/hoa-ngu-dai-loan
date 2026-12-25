@@ -2787,6 +2787,77 @@ N通道|N tōng dào
 幾顆|jǐ kē
 那怎麼辦|nà zěn me bàn
 便宜一點|pián yí yì diǎn
+感恩|gǎn ēn
+番茄|fān qié
+番茄鍋|fān qié guō
+師傅|shī fù
+嗨|hāi
+掰|bāi
+興趣|xìng qù
+感興趣|gǎn xìng qù
+可惜|kě xí
+攜帶|xī dài
+關稅|guān shuì
+欠|qiàn
+尚|shàng
+逾期|yú qí
+繳納|jiǎo nà
+詐騙|zhà piàn
+恕|shù
+恕不|shù bù
+即期|jí qí
+即期品|jí qí pǐn
+登記|dēng jì
+留|liú
+留著|liú zhe
+用畢|yòng bì
+四季|sì jì
+四季春|sì jì chūn
+證明|zhèng míng
+證明聯|zhèng míng lián
+秒|miǎo
+撕|sī
+撕開|sī kāi
+罰|fá
+罰款|fá kuǎn
+攔車|lán chē
+投幣|tóu bì
+衛生紙|wèi shēng zhǐ
+馬桶|mǎ tǒng
+垃圾桶|lè sè tǒng
+照相|zhào xiàng
+測速照相|cè sù zhào xiàng
+末五碼|mò wǔ mǎ
+私訊|sī xùn
+笑死|xiào sǐ
+厭世|yàn shì
+議價|yì jià
+面交|miàn jiāo
+店到店|diàn dào diàn
+打擾|dǎ rǎo
+門市|mén shì
+取貨|qǔ huò
+連結|lián jié
+轉帳|zhuǎn zhàng
+已讀|yǐ dú
+北車|běi chē
+公休|gōng xiū
+候位|hòu wèi
+自取|zì qǔ
+保養|bǎo yǎng
+報修|bào xiū
+停收|tíng shōu
+對號座|duì hào zuò
+待轉區|dài zhuǎn qū
+都可|dōu kě
+沒空|méi kòng
+剛好|gāng hǎo
+慢慢來|màn màn lái
+門牌|mén pái
+廁所|cè suǒ
+推文|tuī wén
+貼圖|tiē tú
+注音文|zhù yīn wén
 珍珠奶茶|zhēn zhū nǎi chá
 滷肉飯|lǔ ròu fàn
 小籠包|xiǎo lóng bāo
@@ -2887,7 +2958,6 @@ N通道|N tōng dào
 圖書館|tú shū guǎn
 飯店|fàn diàn
 海邊|hǎi biān
-廁所|cè suǒ
 電梯|diàn tī
 發光二極體|fā guāng èr jí tǐ
 保險絲|bǎo xiǎn sī

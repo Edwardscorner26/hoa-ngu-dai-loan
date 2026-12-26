@@ -140,7 +140,7 @@ with sync_playwright() as p:
             J("location.hash='path'"); g.wait_for_timeout(250); touch(g,'#keptGo'); g.wait_for_timeout(450); d=J('__diff()')
             if d or J('location.hash')!=at: bad.append('bam dai quay lai: '+d+J('location.hash'))
             if J("!document.querySelector('#kept').hidden"): bad.append('dai con treo')
-            J("()=>{window.__s0=__sig();const q=s=>[...document.querySelectorAll('#view '+s)].find(e=>!e.disabled&&e.offsetHeight);const b=q('.pk')||q('.mcard:not(.sel)')||q('.o-b .tile')||q('.bank .tile')||q('.xopt')||q('[data-o]')||q('#gNext')||q('#sX')||q('#bN')||q('#nF button')||q('.grades [data-g]')||q('[data-act=check]')||q('#spN')||q('[data-r]')||q('#dictCheck')||q('.q input:not(:checked)')||q('[data-nav=next]')||q('[data-l=\"1\"]')||q('[data-step=\"1\"]');window.__hit=b?b.className+'#'+b.id:'';if(b)b.click()}"); g.wait_for_timeout(500)
+            J("()=>{window.__s0=__sig();const q=s=>[...document.querySelectorAll('#view '+s)].find(e=>!e.disabled&&e.offsetHeight);const b=q('.pk')||q('.mcard:not(.sel)')||q('.o-b .tile')||q('.bank .tile')||q('.xopt')||q('[data-o]')||q('#gNext')||q('#sX')||q('#bN')||q('#nF button')||q('.grades [data-g]')||q('[data-act=retry]')||q('.answer-zone .tile')||q('[data-act=check]')||q('#spN')||q('[data-r]')||q('#dictCheck')||q('.q input:not(:checked)')||q('[data-nav=next]')||q('[data-l=\"1\"]')||q('[data-step=\"1\"]');window.__hit=b?b.className+'#'+b.id:'';if(b)b.click()}"); g.wait_for_timeout(500)
             if not J('__hit') or J('__sig()===__s0'): bad.append('quay lai roi bam khong an: '+str(J('__hit')))
             ck(nm,not bad,bad[:3])
         if k==0:

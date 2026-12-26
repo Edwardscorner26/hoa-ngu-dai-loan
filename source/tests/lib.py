@@ -12,6 +12,9 @@ const run=()=>{if(cur||!q.length)return;cur=q.shift();const u=cur;log.push({t:Da
 const S={getVoices:()=>[{name:'Mock TW',lang:'zh-TW',voiceURI:'mock-tw',localService:true},{name:'Mock CN',lang:'zh-CN',voiceURI:'mock-cn',localService:true}],
 speak(u){q.push(u);setTimeout(run,0)},cancel(){const all=(cur?[cur]:[]).concat(q);cur=null;q=[];clearTimeout(t);all.forEach(u=>setTimeout(()=>u.onerror&&u.onerror({error:'canceled'}),0))},pause(){},resume(){},get speaking(){return !!cur},get pending(){return q.length>0},onvoiceschanged:null,addEventListener(){}};
 Object.defineProperty(window,'speechSynthesis',{value:S,configurable:true});})();'''
+# Tieng thu san: ghi vao __say nhu giong may (them clip:1), va phat nhanh gap 6 cho kip. NOTAPE: bo tieng thu, buoc trang dung giong may
+TAPE='''()=>{const K=App.clip,o=K.play;K.play=function(k,s,x){if(K.has(k))__say.push({t:Date.now(),text:K.plain(s),rate:(x||{}).rate||1,hash:location.hash,clip:1});return o.call(this,k,s,x)};const P=HTMLMediaElement.prototype,d=Object.getOwnPropertyDescriptor(P,'playbackRate');Object.defineProperty(P,'playbackRate',{configurable:true,get(){return d.get.call(this)/6},set(v){d.set.call(this,Math.min(16,v*6))}})}'''
+NOTAPE='()=>Object.keys(DOI_CLIPS.c).forEach(k=>delete DOI_CLIPS.c[k])'
 # __adv(): lam mot buoc trong truyen, nhap mon, do vui, kiem tra, tu cham; tra ve false khi da toi trang ket qua. __go(route, nut): mo trang roi bam nut bat dau
 ADV='''()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 window.__adv=()=>{if($('.finish')||$('.self-res'))return false;const n=$('#sX')||$('#sY')||$('#bN')||$('#sA');if(n){n.click();return true}

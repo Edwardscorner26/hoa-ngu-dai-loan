@@ -12,7 +12,7 @@ Chạy sau khi dựng trang (`node source/tools/build.js`). Cần Python, `pip i
 | `selfcheck.py` | Tự đánh giá, khó hay dễ sau bài, việc tiếp theo, chế độ tập trung, đáp án nhiễu không trùng nghĩa |
 | `speak.py` | Luyện nói: ghi âm bằng micro giả của Chrome, nghe lại, bị chặn micro, nhận dạng giả, rời trang giữa chừng |
 | `cloud.py rules`, `sync`, `ui`, `google` | Tài khoản, đồng bộ, lớp học. Cần Firebase Emulator đang chạy (cách bật ghi ở đầu tệp) |
-| `audio.py`, `rec.py 360 740` | Giọng đọc, tốc độ, trang ghi âm, trò chơi, tra từ |
+| `audio.py`, `audio.py thu`, `rec.py 360 740` | Giọng đọc, tốc độ, trang ghi âm, trò chơi, tra từ |
 | `data.py`, `merge.py` | Không mất tiến độ: hai tab, hai máy, bộ nhớ đầy, đề thi làm dở |
 | `write.py 360 740 dark de` | Viết chữ và tra bằng viết tay |
 | `see.py 360 740` | Kết quả hiện trong tầm mắt, không nút nào bị che |

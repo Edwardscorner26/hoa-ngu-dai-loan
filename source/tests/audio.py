@@ -1,8 +1,11 @@
+"""Giong doc, toc do, trang nghe: audio.py (giong may) | audio.py thu (tieng thu san)"""
 from lib import *
+import sys
+THU=len(sys.argv)>1
 u=serve(); R=[]
 def ck(n,ok,info=''): R.append(ok); print('OK ' if ok else 'LOI',n,info)
 with sync_playwright() as p:
-    b,c,g=ctx(p); g.goto(u+'#listen'); g.wait_for_selector('.item')
+    b,c,g=ctx(p); g.goto(u+'#listen'); g.wait_for_selector('.item'); g.evaluate(TAPE if THU else NOTAPE)
     ids=g.eval_on_selector_all('.item','a=>a.map(x=>x.getAttribute("href"))'); L=ids[0]
     say=lambda:g.evaluate('__say'); clr=lambda:g.evaluate('__say.length=0')
     go=lambda h:(g.evaluate("h=>{location.hash=h}",h),g.wait_for_timeout(150))
@@ -16,8 +19,8 @@ with sync_playwright() as p:
     g.click('[data-tab=d]'); g.fill('#dict-0','你好'); g.evaluate("document.querySelector('#tTr').click()"); g.click('[data-tab=q]'); g.click('[data-tab=d]'); ck('bai chep con nguyen',g.input_value('#dict-0')=='你好')
     g.evaluate("document.querySelector('#dict-0').value=%s"%json.dumps(lines[0])); g.click('#dictCheck'); ck('cham chinh ta','%' in g.inner_text('#dictSum'),g.inner_text('#dictSum')[:40])
     clr(); g.evaluate("document.querySelector('#playAll').click()"); g.wait_for_timeout(200); g.evaluate("document.querySelector('.line [data-play=\"3\"]').click()"); g.wait_for_timeout(3000); T=[x['text'] for x in say()]; ck('bam cau 4 khi nghe ca bai: chi doc cau 4 roi dung',T==[lines[0],lines[3]] and g.inner_text('#playAll')=='Nghe cả bài',[t[:6] for t in T])
-    clr(); g.evaluate("__ms=20;document.querySelector('#playAll').click()"); g.wait_for_timeout(300+sum(max(60,len(t)*20/.9) for t in lines)+400*len(lines)); ck('nghe het bai dung thu tu',[x['text'] for x in say()]==lines and g.inner_text('#playAll')=='Nghe cả bài',len(say()))
-    g.evaluate("__ms=60"); clr(); g.evaluate("document.querySelector('#playAll').click()"); g.wait_for_timeout(200); g.select_option('#rate','1.75'); g.wait_for_timeout(300); s=say(); ck('doi toc do khi dang nghe: doc lai cau do ngay',[(x['text']==lines[0],x['rate']) for x in s][:2]==[(True,.9),(True,1.75)],[x['rate'] for x in s]); g.click('#playAll'); g.wait_for_timeout(1500); ck('bam Dung thi dung',len(say())==2)
+    clr(); g.evaluate("__ms=20;document.querySelector('#playAll').click()"); g.wait_for_function("document.querySelector('#playAll').innerText==='Dừng'"); g.wait_for_function("document.querySelector('#playAll').innerText==='Nghe cả bài'",timeout=25000); ck('nghe het bai dung thu tu',[x['text'] for x in say()]==lines and g.inner_text('#playAll')=='Nghe cả bài',len(say()))
+    g.evaluate("__ms=60"); clr(); g.evaluate("document.querySelector('#playAll').click()"); g.wait_for_timeout(200); g.select_option('#rate','1.75'); g.wait_for_timeout(300); s=say(); ck('doi toc do khi dang nghe: doc lai cau do ngay',[x['text']==lines[0] for x in s][:2]==[True,True] and s[1]['rate']>=1.6>1.2>s[0]['rate'],[x['rate'] for x in s]); g.click('#playAll'); g.wait_for_timeout(1500); ck('bam Dung thi dung',len(say())==2)
     go(ids[1]); ck('bai sau giu toc do vua chon',g.input_value('#rate')=='1.75')
     ex=g.evaluate("EXAMS.find(e=>e.skill==='listen').id"); go('#exam-'+ex); g.click('[data-start=practice]'); clr(); g.wait_for_selector('#play')
     A9=g.evaluate("(()=>{const e=EXAMS.find(e=>e.skill==='listen');return JSON.stringify(e)})()")

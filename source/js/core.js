@@ -144,7 +144,7 @@
   /* ---------- Escape & ruby ---------- */
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  // Phiên âm luôn vẽ sẵn cả pinyin (.rp) lẫn chú âm (.rz). Kiểu nào hiện ra do lớp ann-… ở <body> quyết định (xem app.css),
+  // Phiên âm luôn vẽ sẵn cả pinyin (.rp) lẫn chú âm (.rz). Kiểu nào hiện ra do lớp ann-… của thân trang quyết định (xem app.css),
   // nên người học đổi kiểu, hay ẩn đi, là đổi ngay tại chỗ: không phải vẽ lại trang, không mất bài đang làm.
   const ZY = new Map(), zyOf = s => { let z = ZY.get(s); if (z === undefined) ZY.set(s, z = sylToZhuyin(s)); return z; };
   const ann2 = py => `<span class="rp">${esc(py)}</span><span class="rz">${esc(sylls(py || '').map(zyOf).join(' '))}</span>`, rt = py => `<rt><span class="rx">${ann2(py)}</span></rt>`;

@@ -9,6 +9,7 @@ const accFile = path.join(root, '..', 'tai-khoan.json'); let acc = {}; try { acc
 for (const f of fs.readdirSync(path.join(root, 'js'))) if (/\(\?<[=!](?!…)/.test(fs.readFileSync(path.join(root, 'js', f), 'utf8'))) throw new Error(f + ': có mẫu (?<= hoặc (?<!, iPhone/iPad trước iOS 16.4 sẽ mở ra trang trắng');
 fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
 fs.writeFileSync(path.join(root, 'dist/hoa-ngu-dai-loan.html'), html);
+for (const t of ['<head>', '</head>', '<body>', '</body>']) if (html.split(t).length !== 2) throw new Error('Chữ ' + t + ' xuất hiện hơn một lần (có thể trong chú thích): bản Artifact sẽ bị cắt sai chỗ');
 const head = html.match(/<head>([\s\S]*?)<\/head>/)[1].replace(/<meta charset[^>]*>\s*/, '').replace(/<meta name="viewport"[^>]*>\s*/, '');
 const body = html.match(/<body>([\s\S]*?)<\/body>/)[1];
 const title = head.match(/<title>[\s\S]*?<\/title>/)[0];

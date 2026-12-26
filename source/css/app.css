@@ -134,7 +134,7 @@ textarea { width: 100%; resize: vertical; }
 .zh { font-family: var(--f-zh); font-size: 1.2rem; line-height: 2.1; }
 .zh.big { font-size: 1.6rem; }
 ruby { ruby-position: over; } rt { padding: 0 .16em; font-family: var(--f-py); font-size: .5em; color: var(--muted); letter-spacing: 0; line-height: 1; }
-/* Mỗi chữ có sẵn cả pinyin (.rp) và chú âm (.rz); đổi kiểu phiên âm chỉ là đổi lớp ở <body>, chữ đứng yên tại chỗ */
+/* Mỗi chữ có sẵn cả pinyin (.rp) và chú âm (.rz); đổi kiểu phiên âm chỉ là đổi lớp của thân trang, chữ đứng yên tại chỗ */
 .rz { display: none; font-family: var(--f-zh); } rt .rz { font-size: .88em; } .ann-zhuyin .rp { display: none; } .ann-zhuyin .rz { display: inline; } .ann-both .rz { display: inline; } .ann-both .zh { line-height: 2.55; } .ann-both .rx { display: inline-block; text-align: center; } .ann-both .rx > span, .ann-both .tpy > span, .ann-both .opy > span { display: block; line-height: 1.2; } .ann-both .p2 .rz, .ann-both .rl-py .rz { margin-left: .35em; } .ann-both .chip-btn .rz::before { content: ' + '; }
 body.hide-rt .p2:not(.shown) { filter: blur(5px); cursor: pointer; user-select: none; }
 body.hide-rt rt { visibility: hidden; } body.hide-rt .zh.reveal rt, body.hide-rt .show-rt rt { visibility: visible; } body.hide-rt .opy { visibility: hidden; }

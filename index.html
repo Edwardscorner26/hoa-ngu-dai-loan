@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="hn-version" content="230301fd9e">
+<meta name="hn-version" content="1f0dba3701">
 <meta name="description" content="Tự học tiếng Hoa phồn thể theo cách dùng tại Đài Loan cho người Việt: cấu trúc trước, luyện sau, hướng tới TOCFL.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -151,7 +151,7 @@ textarea { width: 100%; resize: vertical; }
 .zh { font-family: var(--f-zh); font-size: 1.2rem; line-height: 2.1; }
 .zh.big { font-size: 1.6rem; }
 ruby { ruby-position: over; } rt { padding: 0 .16em; font-family: var(--f-py); font-size: .5em; color: var(--muted); letter-spacing: 0; line-height: 1; }
-/* Mỗi chữ có sẵn cả pinyin (.rp) và chú âm (.rz); đổi kiểu phiên âm chỉ là đổi lớp ở <body>, chữ đứng yên tại chỗ */
+/* Mỗi chữ có sẵn cả pinyin (.rp) và chú âm (.rz); đổi kiểu phiên âm chỉ là đổi lớp của thân trang, chữ đứng yên tại chỗ */
 .rz { display: none; font-family: var(--f-zh); } rt .rz { font-size: .88em; } .ann-zhuyin .rp { display: none; } .ann-zhuyin .rz { display: inline; } .ann-both .rz { display: inline; } .ann-both .zh { line-height: 2.55; } .ann-both .rx { display: inline-block; text-align: center; } .ann-both .rx > span, .ann-both .tpy > span, .ann-both .opy > span { display: block; line-height: 1.2; } .ann-both .p2 .rz, .ann-both .rl-py .rz { margin-left: .35em; } .ann-both .chip-btn .rz::before { content: ' + '; }
 body.hide-rt .p2:not(.shown) { filter: blur(5px); cursor: pointer; user-select: none; }
 body.hide-rt rt { visibility: hidden; } body.hide-rt .zh.reveal rt, body.hide-rt .show-rt rt { visibility: visible; } body.hide-rt .opy { visibility: hidden; }
@@ -1146,7 +1146,7 @@ button, .btn, .nav a, .tabs a, .quick a, .hub-card, .chip-btn { user-select: non
   /* ---------- Escape & ruby ---------- */
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  // Phiên âm luôn vẽ sẵn cả pinyin (.rp) lẫn chú âm (.rz). Kiểu nào hiện ra do lớp ann-… ở <body> quyết định (xem app.css),
+  // Phiên âm luôn vẽ sẵn cả pinyin (.rp) lẫn chú âm (.rz). Kiểu nào hiện ra do lớp ann-… của thân trang quyết định (xem app.css),
   // nên người học đổi kiểu, hay ẩn đi, là đổi ngay tại chỗ: không phải vẽ lại trang, không mất bài đang làm.
   const ZY = new Map(), zyOf = s => { let z = ZY.get(s); if (z === undefined) ZY.set(s, z = sylToZhuyin(s)); return z; };
   const ann2 = py => `<span class="rp">${esc(py)}</span><span class="rz">${esc(sylls(py || '').map(zyOf).join(' '))}</span>`, rt = py => `<rt><span class="rx">${ann2(py)}</span></rt>`;

@@ -9,7 +9,7 @@
     { id: 'dict', t: 'Từ điển', d: 'Tra từ, học từ ghi âm, nhận dạng chữ viết tay', mb: 8, f: ['dict.txt', 'hanviet.json', 'en-2.txt', 'chars.json', 'hw.txt'] },
     { id: 'net', t: 'Thứ tự nét chữ', d: 'Xem và luyện viết từng chữ Hán', mb: 13, f: Array.from({ length: 64 }, (_, i) => 'strokes/s' + String(i).padStart(2, '0') + '.json') }
   ];
-  if (A.clip && A.clip.groups().length) PACKS.push({ id: 'doi', t: 'Giọng thu sẵn', d: 'Tiếng nói của khu Ngoài đời và các bài Luyện nghe', mb: window.DOI_CLIPS.mb || 5, f: A.clip.groups().map(g => A.clip.file(g)) });
+  if (A.clip && A.clip.groups().length) PACKS.push({ id: 'doi', t: 'Giọng thu sẵn', d: 'Tiếng nói của khu Ngoài đời, bài Luyện nghe và truyện Phiêu lưu', mb: window.DOI_CLIPS.mb || 5, f: A.clip.groups().map(g => A.clip.file(g)) });
   const url = f => new URL('data/' + f, location.href.split('#')[0]).href;
   const missing = async p => { const c = await caches.open(BOX); const have = new Set((await c.keys()).map(r => r.url)); return p.f.filter(f => !have.has(url(f))); };
   const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;

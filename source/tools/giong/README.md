@@ -9,8 +9,8 @@ Giọng là giọng tổng hợp: mỗi vai một cách trộn các vectơ giọ
 1. Chọn một thư mục trống ở ổ còn chỗ (cần khoảng 6 GB), đặt biến `GIONG` trỏ tới đó. Ví dụ `set GIONG=D:\giong`.
 2. Tải mã nguồn [BreezyVoice](https://github.com/mtkresearch/BreezyVoice) vào `%GIONG%\src\BreezyVoice-main` (cần cả `third_party/Matcha-TTS`).
 3. Tải mô hình [BreezyVoice-300M](https://huggingface.co/MediaTek-Research/BreezyVoice-300M) vào `%GIONG%\model`: `llm.pt`, `flow.pt`, `hift.pt`, `spk2info.pt`, `cosyvoice.yaml`.
-4. Tạo môi trường Python 3.11 rồi cài: `torch==2.5.1 torchaudio==2.5.1 "numpy<2" conformer==0.3.2 diffusers==0.32.0 "huggingface_hub<0.27" HyperPyYAML==1.2.2 "ruamel.yaml<0.18" librosa soundfile openai-whisper lameenc omegaconf einops inflect tiktoken`.
-5. Bước nghe kiểm dùng môi trường và mô hình của máy nghe ghi âm (`ghi-am/.venv`, `ghi-am/models/asr`), thêm `pypinyin`.
+4. Tạo môi trường Python 3.11 rồi cài: `torch==2.5.1 torchaudio==2.5.1 "numpy<2" conformer==0.3.2 diffusers==0.32.0 "huggingface_hub<0.27" HyperPyYAML==1.2.2 "ruamel.yaml<0.18" librosa soundfile openai-whisper lameenc omegaconf einops inflect tiktoken pypinyin`.
+5. Bước nghe kiểm dùng môi trường và mô hình của máy nghe ghi âm (`ghi-am/.venv`, `ghi-am/models/asr`), cài thêm `pypinyin` vào đó.
 
 ## Các bước
 
@@ -27,6 +27,6 @@ Giọng là giọng tổng hợp: mỗi vai một cách trộn các vectơ giọ
 
 `cat.py`, `cuu.py` chạy bằng Python của `ghi-am/.venv`; các bước khác chạy bằng môi trường ở mục trên.
 
-Máy chấm thế nào (`diem.py`, `cham.py`): so âm nghe được với âm phải đọc, trừ điểm khi lệch thanh điệu, khi cao độ lệch hẳn giọng của vai, khi nhanh hay chậm bất thường. Câu nào quá 0,24 điểm thì không đóng gói, trang tự dùng giọng đọc của máy cho câu đó.
+Máy chấm thế nào (`diem.py`, `cham.py`): so âm nghe được với âm phải đọc, trừ điểm khi lệch thanh điệu, khi cao độ lệch hẳn giọng của vai, khi nhanh hay chậm bất thường, và khi đầu hoặc đuôi bị cắt đột ngột. Câu nào quá 0,24 điểm thì không đóng gói, trang tự dùng giọng đọc của máy cho câu đó.
 
 Đổi nội dung thì **tăng số bản** khi chạy `mk.py` (1, 2, 3…): trình duyệt giữ tệp trong `data/` mãi, tên tệp phải khác thì mới tải bản mới.

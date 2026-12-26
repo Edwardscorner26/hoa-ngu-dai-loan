@@ -53,13 +53,16 @@
     if ((k === ' ' || k === 'enter') && flip && !flip.hidden) b = flip; else if (/^[1-4]$/.test(k) && flip && flip.hidden) b = $(`.grades [data-g="${k - 1}"]`, f); else if (k === 's') b = $('[data-say]', f);
     if (b) { ev.preventDefault(); b.click(); }
   });
+  // Hết một buổi ôn: còn mục đến hạn thì ôn tiếp luôn, hết rồi thì sang bài học kế
+  const endBar = more => { const n = more().length; return A.after('review', { out: 'review', next: n ? { id: 'rvN', t: `${n} mục nữa đang đến hạn`, k: 'Ôn tiếp' } : A.toLesson(), more: '<a class="btn" href="#errors">Sổ lỗi</a>' }); };
+  const wireBar = more => { const b = $('#rvN'); if (b) b.onclick = () => { runSession(more()); window.scrollTo(0, 0); }; };
   function runSession(q) {
     const box = view(); let i = 0, okN = 0;
     if (!q.length) { A.toast('Không có mục nào để ôn lúc này.'); return; }
     function next() {
       if (i >= q.length) {
         const good = okN >= q.length * .6; if (good) A.party();
-        box.innerHTML = `<h1>Hoàn thành buổi ôn</h1>${A.finish(good, `Đúng ${okN}/${q.length} mục`)}<p class="muted">Câu làm đúng sẽ được hẹn ôn lại sau 1, 3, rồi 7 ngày; đúng ba lần liên tiếp thì lỗi được đánh dấu đã khắc phục.</p><div class="row gap"><a class="btn primary" href="#review">Về trang ôn tập</a><a class="btn ghost" href="#errors">Xem sổ lỗi</a></div>`;
+        box.innerHTML = `<h1>Hoàn thành buổi ôn</h1>${A.finish(good, `Đúng ${okN}/${q.length} mục`)}<p class="muted">Câu làm đúng sẽ được hẹn ôn lại sau 1, 3, rồi 7 ngày; đúng ba lần liên tiếp thì lỗi được đánh dấu đã khắc phục.</p>${endBar(() => buildSession('mix'))}`; wireBar(() => buildSession('mix'));
         return;
       }
       const it = q[i];
@@ -139,7 +142,7 @@
         if (st.f !== 'all' && status !== st.f) return false; if (st.src !== 'all' && x.src !== st.src) return false;
         if (!q) return true; return x.w.includes(q) || e.vi.toLowerCase().includes(q) || C.toneless(e.py).includes(q.replace(/\s/g, '')) || e.py.includes(q);
       });
-      $('#vlist').innerHTML = rows.length ? rows.map(x => { const e = C.lookup(x.w) || { py: '', vi: '' }; const s = C.SRS.status(x.w); return `<button class="vrow" data-w="${esc(x.w)}"><span class="v-w" lang="zh-Hant-TW">${esc(x.w)}</span><span class="v-py">${esc(e.py)}</span><span class="v-vi">${esc(e.vi)}${A.en(x.w, true)}</span><span class="tag ${s}">${A.STATUS_VI[s]}</span></button>`; }).join('') : '<p class="muted">Không có từ phù hợp.</p>';
+      $('#vlist').innerHTML = rows.length ? rows.map(x => { const e = C.lookup(x.w) || { py: '', vi: '' }; const s = C.SRS.status(x.w); return `<button class="vrow" data-w="${esc(x.w)}"><span class="v-w" lang="zh-Hant-TW">${esc(x.w)}</span><span class="v-py p2">${C.ann2(e.py)}</span><span class="v-vi">${esc(e.vi)}${A.en(x.w, true)}</span><span class="tag ${s}">${A.STATUS_VI[s]}</span></button>`; }).join('') : '<p class="muted">Không có từ phù hợp.</p>';
       const notM = rows.filter(x => !C.SRS.isMastered(x.w)).length, isM = rows.length - notM;
       $('#vbulk').innerHTML = rows.length ? `<span class="small muted">${rows.length} từ đang hiển thị, ${isM} từ đã thuộc.</span>${notM ? `<button class="btn sm" data-bulk="1">Đánh dấu đã thuộc ${notM} từ này</button>` : ''}${isM ? `<button class="btn sm ghost" data-bulk="0">Học lại ${isM} từ đã thuộc</button>` : ''}` : '';
       $('#vbulk').onclick = ev => { const b = ev.target.closest('[data-bulk]'); if (b) { A.setMastered(rows.map(x => x.w), b.dataset.bulk === '1'); A.toast(b.dataset.bulk === '1' ? 'Đã đánh dấu thuộc. Các từ này sẽ không vào ôn tập nữa.' : 'Đã đưa các từ trở lại danh sách ôn tập.'); } };
@@ -155,7 +158,7 @@
     $('#revBtn').onclick = () => {
       const pool = Object.keys(S.state.vocab).filter(w => !C.SRS.isMastered(w)); if (!pool.length) return A.toast('Chưa có từ nào cần ôn. Hãy học bước Từ vựng của một bài, hoặc bỏ đánh dấu “đã thuộc” ở một số từ.');
       const q = C.shuffle(pool).slice(0, 12); let i = 0; const box = view();
-      const step = () => { if (i >= q.length) return A.rerender(); box.innerHTML = `<div class="lesson-head"><button class="back linkish" data-quit>${icon('back')} Thoát</button><div>Ôn ngược · ${i + 1}/${q.length}</div></div><section class="step" id="sb"></section><div class="step-nav auto"><span></span><button class="btn primary" id="nx" disabled>Tiếp ${icon('next')}</button></div>`; flashcard($('#sb'), q[i], () => { $('#nx').disabled = false; autoNext($('#nx')); }, true); $('#nx').onclick = () => { i++; step(); }; $('[data-quit]').onclick = () => A.rerender(); A.enter($('#sb'), i ? 1 : 0); };
+      const step = () => { if (i >= q.length) { box.innerHTML = `<h1>Hoàn thành ôn ngược</h1>${A.finish(true, `Đã ôn ${q.length} từ`)}${A.after('vocab', { out: 'vocab', again: 'rvA', againT: 'Lượt nữa', next: A.toLesson() })}`; const b = $('#rvA'); b.onclick = () => { A.routes.vocab(); $('#revBtn').click(); }; window.scrollTo(0, 0); return A.enter(box, 1); } box.innerHTML = `<div class="lesson-head"><button class="back linkish" data-quit>${icon('back')} Thoát</button><div>Ôn ngược · ${i + 1}/${q.length}</div></div><section class="step" id="sb"></section><div class="step-nav auto"><span></span><button class="btn primary" id="nx" disabled>Tiếp ${icon('next')}</button></div>`; flashcard($('#sb'), q[i], () => { $('#nx').disabled = false; autoNext($('#nx')); }, true); $('#nx').onclick = () => { i++; step(); }; $('[data-quit]').onclick = () => A.rerender(); A.enter($('#sb'), i ? 1 : 0); };
       step();
     };
   };
@@ -189,7 +192,7 @@
       ${A.structureCard(g)}
       <section class="panel"><h2>Học và luyện</h2><div class="row gap wrap">${lessons.map(l => `<a class="btn" href="#lesson-${l.id}">Bài: ${esc(l.title)}</a>`).join('')}${A.introduced(id) ? `<button class="btn primary" id="practiceS">Luyện riêng cấu trúc này</button>` : '<span class="muted small">Học bài chứa cấu trúc này để mở phần luyện tập.</span>'}</div></section>
       <section class="panel"><h2>Lịch sử câu sai</h2>${wrong.length ? `<ul class="hist">${wrong.map(e => `<li><span class="muted small">${new Date(e.t).toLocaleDateString('vi-VN')}</span> <span class="zh-line del" lang="zh-Hant-TW">${esc(e.user)}</span>${e.correct ? ` → <span class="zh-line" lang="zh-Hant-TW">${esc(e.correct)}</span>` : ''} ${(e.cats || []).map(c => `<span class="cat cat-${c}">${Gr.CAT[c]}</span>`).join('')}${e.resolved ? ' <span class="tag ok">Đã khắc phục</span>' : ''}</li>`).join('')}</ul>` : '<p class="muted">Chưa có câu sai nào với cấu trúc này.</p>'}</section>
-      <section class="panel"><h2>Câu bạn tự đặt</h2>${created.length ? created.map(c => `<div class="ex-row"><div class="ex-main">${A.zh(c.text)}</div><span class="tag ${c.ok ? 'ok' : ''}">${c.ok ? 'Không lỗi' : 'Có lỗi'}</span></div>`).join('') : '<p class="muted">Bạn chưa tự đặt câu nào với cấu trúc này.</p>'}</section>`;
+      <section class="panel"><h2>Câu bạn tự đặt</h2>${created.length ? created.map(c => `<div class="ex-row"><div class="ex-main">${A.zh(c.text)}</div><span class="tag ${c.ok ? 'ok' : ''}">${c.ok ? 'Không lỗi' : 'Có lỗi'}</span></div>`).join('') : '<p class="muted">Bạn chưa tự đặt câu nào với cấu trúc này.</p>'}</section>${A.pager('grammar-' + id)}`;
     const b = $('#practiceS'); if (b) b.onclick = () => runSession(buildSession('structure', id));
   };
 

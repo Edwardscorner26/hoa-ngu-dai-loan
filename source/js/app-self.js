@@ -70,7 +70,7 @@
     // ba việc nên luyện: chưa làm được trước, hơi hơi sau, ưu tiên mỗi kỹ năng một việc
     const L = CAN[lv], cand = a.map((v, i) => ({ v, i, k: L[i][0] })).filter(x => x.v < 2).sort((x, y) => x.v - y.v), todo = []; [1, 9].forEach(cap => cand.forEach(x => { if (todo.length < 3 && !todo.includes(x.i) && todo.filter(i => L[i][0] === x.k).length < cap) todo.push(x.i); }));
     const r = { t: Date.now(), lv, a: a.slice(), todo }, first = !hist().length; S.state.self = hist().concat(r).slice(-40); S.save(); A.addXP(first ? 15 : 10); if (A.markDaily) A.markDaily('review');
-    A.focus(false); A.rerender(); const p = prevOf(r); if (total(r) >= 14 || (p && total(r) > total(p))) A.party();
+    A.focus(false); A.rerender(); const go = todos(r).find(x => !x.done); $('.self-res').insertAdjacentHTML('beforeend', A.after('self', { out: 'home', next: go ? { r: go.href, t: go.text, k: 'Luyện ngay' } : A.toLesson() })); const p = prevOf(r); if (total(r) >= 14 || (p && total(r) > total(p))) A.party();
   }
   function result(r) {
     const p = prevOf(r), n = total(r), up = p ? n - total(p) : 0, ago = Math.floor((Date.now() - r.t) / DAY), nx = LV[LV.indexOf(r.lv) + 1], T = todos(r);

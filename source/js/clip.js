@@ -38,13 +38,13 @@
     halt() { seq++; const c = cur; cur = null; if (c) c(false); },
     // Phát bản ghi của người học trên cùng thẻ đã mở khóa
     url(u) { C.Speech.stop(); return run(u, 1, false, false); },
-    /* o: { rate, real: nói nhanh như ngoài đời, phone: tiếng điện thoại }. Trả về true nếu phát hết, false nếu bị ngắt */
+    /* o: { rate, real: nói nhanh như ngoài đời, phone: tiếng điện thoại }. Trả về true nếu phát hết, false nếu bị ngắt, null nếu máy không phát được tiếng nào */
     async play(k, text, o) {
       o = o || {}; C.Speech.stop(); const it = IDX.c[k], me = seq; let b = null;
       if (it) try { b = await pack(it[0]); } catch (e) { /* mất mạng: dùng giọng máy */ }
       if (me !== seq) return false; // trong lúc tải đã rời trang hoặc bấm câu khác
-      if (!b) return C.Speech.speak(spoken(text), (o.rate || 1) * (o.real ? 1.15 : 1));
-      return run(URL.createObjectURL(new Blob([b.slice(it[1], it[1] + it[2])], { type: 'audio/mpeg' })), Math.max(.5, Math.min(2, (o.rate || 1) * (o.real ? it[3] || 1 : 1))), o.phone, true);
+      const tts = () => C.Speech.available() ? C.Speech.speak(spoken(text), (o.rate || 1) * (o.real ? 1.15 : 1)) : null; if (!b) return tts();
+      const ok = await run(URL.createObjectURL(new Blob([b.slice(it[1], it[1] + it[2])], { type: 'audio/mpeg' })), Math.max(.5, Math.min(2, (o.rate || 1) * (o.real ? it[3] || 1 : 1))), o.phone, true); return ok || me !== seq ? ok : tts(); // tiếng thu hỏng hoặc máy không mở được mp3: đọc bằng giọng máy
     }
   };
   const stop0 = C.Speech.stop; C.Speech.stop = function () { clip.halt(); return stop0.apply(this, arguments); };

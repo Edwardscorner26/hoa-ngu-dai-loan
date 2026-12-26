@@ -160,11 +160,11 @@
     return o.join(' ');
   }
   function pyOf(toks) {
-    const zy = A.annMode() === 'zhuyin'; let out = '';
+    let out = '';
     C.sandhi(toks.map(t => Object.assign({}, t))).forEach(t => {
       if (t.punct) { out += DOT[t.w] || esc(t.w); return; }
-      const sy = t.en ? [t.w] : C.sylls(t.py); const tx = t.en ? t.w : zy ? sy.map(x => C.sylToZhuyin(x)).join(' ') : glue(t.w, sy);
-      if (tx) out += (out && !/[\s(]$/.test(out) ? ' ' : '') + `<span data-w="${esc(t.w)}">${esc(tx)}</span>`;
+      const sy = t.en ? [t.w] : C.sylls(t.py), tx = t.en ? t.w : glue(t.w, sy);
+      if (tx) out += (out && !/[\s(]$/.test(out) ? ' ' : '') + `<span data-w="${esc(t.w)}">${t.en ? esc(tx) : `<span class="rp">${esc(tx)}</span><span class="rz">${esc(sy.map(x => C.sylToZhuyin(x)).join(' '))}</span>`}</span>`;
     });
     return out;
   }
@@ -423,7 +423,7 @@
         <button class="chip-btn ${loop ? 'on' : ''}" id="bLoop" aria-pressed="${loop}">Lặp câu</button><button class="chip-btn ${o.pause ? 'on' : ''}" id="bPause" aria-pressed="${o.pause}">Dừng sau mỗi câu</button><label class="sr" for="bS">Tốc độ</label><select id="bS">${A.rateOpts(o.rate, true)}</select>`;
     }
     function drawOpts() {
-      $('#rOpts').innerHTML = [['zh', 'Chữ Hán'], ['py', A.annMode() === 'zhuyin' ? 'Chú âm' : 'Pinyin'], ['vi', 'Tiếng Việt'], ['en', 'Tiếng Anh'], ['words', 'Từ mới dưới câu'], ['follow', 'Cuộn theo']].map(([k, t]) => `<button class="chip-btn ${o[k] ? 'on' : ''}" data-opt="${k}" aria-pressed="${!!o[k]}">${t}</button>`).join('') + `<button class="chip-btn ${only ? 'on' : ''}" data-only aria-pressed="${only}">Câu đánh dấu, có ghi chú</button><label class="sr" for="rQ">Tìm trong bài</label><input id="rQ" type="search" placeholder="Tìm trong cả bài" value="${esc(q)}">`;
+      $('#rOpts').innerHTML = [['zh', 'Chữ Hán'], ['py', '<span class="rp">Pinyin</span><span class="rz">Chú âm</span>'], ['vi', 'Tiếng Việt'], ['en', 'Tiếng Anh'], ['words', 'Từ mới dưới câu'], ['follow', 'Cuộn theo']].map(([k, t]) => `<button class="chip-btn ${o[k] ? 'on' : ''}" data-opt="${k}" aria-pressed="${!!o[k]}">${t}</button>`).join('') + `<button class="chip-btn ${only ? 'on' : ''}" data-only aria-pressed="${only}">Câu đánh dấu, có ghi chú</button><label class="sr" for="rQ">Tìm trong bài</label><input id="rQ" type="search" placeholder="Tìm trong cả bài" value="${esc(q)}">`;
     }
     function drawParts() { if ($('#rParts')) $('#rParts').innerHTML = parts.map((p, k) => `<button class="chip-btn ${k === part ? 'on' : ''}" data-part="${k}">${byTime ? fmt(rec.lines[p.a].s) : 'Phần ' + (k + 1)}</button>`).join(''); }
     const staleIds = () => rec.lines.map((l, i) => l.stale || !l.vi ? i : -1).filter(i => i >= 0);
@@ -438,7 +438,7 @@
         ${o.py ? `<p class="rl-py">${pyOf(tk)}</p>` : ''}
         ${!o.vi ? '' : l.vi ? `<p class="rl-vi">${esc(l.vi)}${l.stale ? ' <span class="tag">bản dịch của câu cũ</span>' : ''}</p>` : '<p class="rl-vi muted">(chưa có bản dịch)</p>'}
         ${o.en && l.en ? `<p class="rl-en" lang="en">${esc(l.en)}</p>` : ''}
-        ${ch.length ? `<div class="rl-w">${ch.slice(0, 6).map(w => { const m = meaning(rec, w); return `<button class="rw" data-w="${esc(w)}"><b lang="zh-Hant-TW">${esc(w)}</b> <span class="d-py">${/[A-Za-z]/.test(w[0]) ? '' : esc(m.py)}</span> ${esc(m.vi.split(/[;(]/)[0].trim().slice(0, 40))}</button>`; }).join('')}</div>` : ''}
+        ${ch.length ? `<div class="rl-w">${ch.slice(0, 6).map(w => { const m = meaning(rec, w); return `<button class="rw" data-w="${esc(w)}"><b lang="zh-Hant-TW">${esc(w)}</b> ${/[A-Za-z]/.test(w[0]) ? '' : A.py(m.py)} ${esc(m.vi.split(/[;(]/)[0].trim().slice(0, 40))}</button>`; }).join('')}</div>` : ''}
         ${l.note ? `<p class="rl-n">${icon('pen')} ${esc(l.note)}</p>` : ''}</div>
         <div class="rl-a"><button class="icon-btn" data-star="${i}" aria-label="Đánh dấu câu" aria-pressed="${!!l.star}">${icon('star')}</button><button class="icon-btn" data-edit="${i}" aria-label="Ghi chú, sửa câu">${icon('pen')}</button></div></li>`;
     }
@@ -462,7 +462,7 @@
         ${tab === 'mine' && !list.length ? '<p class="muted">Bôi đen một cụm trong câu rồi bấm “Thêm cụm này”, hoặc bấm vào từ bất kỳ để lưu.</p>' : ''}
         ${miss.length ? `<div class="row gap wrap"><button class="btn sm" id="wTr">Dịch ${miss.length} cụm bằng máy nghe</button><span id="wTrMsg" class="small muted" aria-live="polite"></span></div>` : ''}
         ${tab === 'patterns' ? `<div class="rec-words">${list.map(x => `<div class="rwd"><div><b lang="zh-Hant-TW">${esc(x.w)}</b> <span class="small muted">${x.at.length} câu</span><p>${esc(x.vi)}</p>${x.at.slice(0, 2).map(i => `<p class="small"><button class="linkish" data-play="${i}" aria-label="Nghe">${icon('play')}</button> <span lang="zh-Hant-TW">${esc(rec.lines[i].zh)}</span><br><span class="muted">${esc(rec.lines[i].vi)}</span></p>`).join('')}</div></div>`).join('') || '<p class="muted">Không thấy mẫu câu nào trong danh sách theo dõi.</p>'}</div>`
-          : `<div class="rec-words">${list.slice(0, limit).map(x => { const m = meaning(rec, x.w); return `<div class="rwd" data-row="${esc(x.w)}"><div><button class="rwd-w" data-w="${esc(x.w)}" lang="zh-Hant-TW">${esc(x.w)}</button> <span class="d-py">${/^[A-Za-z]/.test(x.w) ? '' : esc(m.py)}</span> <span class="small muted">${x.n} lần</span><p>${m.vi ? esc(m.vi) : '<span class="muted">chưa có nghĩa</span>'}${m.guess ? ' <span class="tag">máy dịch</span>' : ''}</p>${m.en ? `<div class="en" lang="en">${esc(m.en)}</div>` : ''}${m.note ? `<p class="rl-n">${icon('pen')} ${esc(m.note)}</p>` : ''}
+          : `<div class="rec-words">${list.slice(0, limit).map(x => { const m = meaning(rec, x.w); return `<div class="rwd" data-row="${esc(x.w)}"><div><button class="rwd-w" data-w="${esc(x.w)}" lang="zh-Hant-TW">${esc(x.w)}</button> ${/^[A-Za-z]/.test(x.w) ? '' : A.py(m.py)} <span class="small muted">${x.n} lần</span><p>${m.vi ? esc(m.vi) : '<span class="muted">chưa có nghĩa</span>'}${m.guess ? ' <span class="tag">máy dịch</span>' : ''}</p>${m.en ? `<div class="en" lang="en">${esc(m.en)}</div>` : ''}${m.note ? `<p class="rl-n">${icon('pen')} ${esc(m.note)}</p>` : ''}
             <p class="small">${x.at.slice(0, 4).map(i => `<button class="linkish" data-play="${i}">${icon('play')}${timed ? fmt(rec.lines[i].s) : 'câu ' + (i + 1)}</button>`).join(' ')}</p></div><div class="rwd-a">${saved(x.w) ? '<span class="tag known">Đã lưu</span>' : `<button class="btn sm primary" data-save="${esc(x.w)}" data-at="${x.at[0]}">Lưu</button>`}<button class="btn sm ghost" data-know="${esc(x.w)}">Đã thuộc</button></div></div>`; }).join('')}</div>`}
         ${list.length > limit && tab !== 'patterns' ? `<button class="btn" id="wMore">Xem thêm ${Math.min(30, list.length - limit)} từ</button>` : ''}
         <div class="row gap wrap">${left.length > 1 ? `<button class="btn primary" id="wAll">Lưu cả ${left.length} mục đang hiện</button>` : ''}<button class="btn" id="wStudy">Ôn từ đã lưu của bài</button></div>
@@ -634,7 +634,6 @@ ${rec.lines.slice(a, b).map((l, k) => `${a + k} | ${l.zh} | ${l.vi || ''}`).join
       } catch (e) { msg(`<span class="bad-t">${esc(e.offline ? 'Mất kết nối với máy nghe. Mở lại mo-ghi-am.bat, bài sẽ được làm tiếp.' : e.message)}</span>`); btn(true); }
     }
 
-    A.repaint = () => { drawOpts(); drawLines(); drawWords(); };
     // Điều khiển từ màn hình khóa và tai nghe: bấm tới, lui để chuyển câu
     if (navigator.mediaSession && window.MediaMetadata) { try { navigator.mediaSession.metadata = new MediaMetadata({ title: rec.title, artist: 'Học từ ghi âm' }); const on = (k, f) => navigator.mediaSession.setActionHandler(k, f); on('play', () => $('#bPlay').click()); on('pause', () => $('#bPlay').click()); on('previoustrack', () => $('#bPrev').click()); on('nexttrack', () => $('#bNext').click()); } catch (e) { /* trình duyệt cũ */ } }
     drawOld(); drawAudio(); drawBar(); drawOpts(); drawParts(); refresh();

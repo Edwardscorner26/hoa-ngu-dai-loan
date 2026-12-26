@@ -15,7 +15,7 @@ with sync_playwright() as p:
         for i,v in enumerate(A[:stop]): g.wait_for_selector('.can'); J("v=>document.querySelector(`.f3 [data-v=\"${v}\"]`).click()",v); g.wait_for_timeout(260)
     go('self'); ck('cap mac dinh A1',J("document.querySelector('#sfL').textContent")=='A1'); g.tap('#sfG'); ck('dang cham: an thanh duoi',J("getComputedStyle(document.querySelector('.tabs')).display")=='none')
     rate([0,1,2],3); href=J("document.querySelector('.can-n a').getAttribute('href')"); g.tap('.can-n a'); g.wait_for_timeout(120); ck('thu ngay: mo dung bai',J('location.hash')==href,href)
-    go('self'); ck('quay lai: cham tiep, con 5 viec','còn 5 việc' in vi(),vi()[:200]); g.tap('#sfC'); rate([2,1,0,2,2])
+    go('self'); ck('quay lai: dung ngay viec dang cham (viec thu 4)',g.locator('.can').count()==1 and 'đường, đá' in vi(),vi()[:200]); g.tap('#sfB'); g.wait_for_selector('#sfC'); ck('thoat ra: van cham tiep duoc, con 5 viec','còn 5 việc' in vi(),vi()[:200]); g.tap('#sfC'); rate([2,1,0,2,2])
     r=J("Core.Store.state.self.slice(-1)[0]"); ck('luu du 8 cau',r['a']==[0,1,2,2,1,0,2,2] and r['lv']=='A1',r); ks=J("i=>App.CAN.A1[i][0]",r['todo'][0]); ck('ba viec nen luyen: chua lam duoc xep truoc, moi ky nang mot viec truoc',r['todo'][:2]==[0,5] and len(r['todo'])==3,r['todo'])
     ck('trang ket qua: diem va bon ky nang','Cấp A1: 10/16' in vi() and J("document.querySelectorAll('.self-r').length")==4,vi()[:200]); ck('xong thi hien lai thanh duoi',J("getComputedStyle(document.querySelector('.tabs')).display")!='none')
     go('home'); ck('trang chu: 0/3 viec','Bạn muốn làm được 0/3' in vi().replace('\n',' '))

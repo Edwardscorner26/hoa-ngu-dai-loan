@@ -8,7 +8,7 @@
   A.sign = (s, big) => `<span class="sgn k-${s.k}${big ? ' lg' : ''}" lang="zh-Hant-TW">${TOP[s.k] || ''}<span class="sg-in">${s.l.map(l => `<span class="s-${l[0]}">${esc(l[1])}</span>`).join('')}</span></span>`;
   A.signs = (quizPage, vz, zh, first) => {
     A.setLast('doi-bien', 'Biển, nhãn, giấy dán'); A.clip.load('bien'); let cat = ''; const list = () => G.filter(s => !cat || s.g === cat);
-    const lines = s => `<ul class="sg-l">${s.l.map(l => `<li>${zh(l[1])}<span>${esc(l[2])}</span></li>`).join('')}</ul>`, say = s => `<p class="sg-s"><small>Nói miệng thì</small>${zh(s.s[0])} ${A.sayClip('r', s.s[0], '', { real: 1 })}<span>${esc(s.s[1])}</span></p>`;
+    const lines = s => `<ul class="sg-l">${s.l.map(l => `<li>${zh(l[1])}<span class="tr">${esc(l[2])}</span></li>`).join('')}</ul>`, say = s => `<p class="sg-s"><small>Nói miệng thì</small>${zh(s.s[0])} ${A.sayClip('r', s.s[0], '', { real: 1 })}<span class="tr">${esc(s.s[1])}</span></p>`;
     const page = () => {
       view().innerHTML = `<a class="back" href="#doi">${icon('back')} Ngoài đời</a><h1>Biển, nhãn, giấy dán</h1><p class="lead">Chữ trên giấy dán ngắn và trang trọng, khác hẳn lời nói: <span lang="zh-Hant-TW">今天沒開</span> viết ra thành <span lang="zh-Hant-TW">本日公休</span>. Chạm vào từng tấm để xem nghĩa. Đề đọc TOCFL Band A cũng có bài dùng mẩu thông báo, quảng cáo ngắn như thế.</p>
         <div class="row gap wrap between"><div class="segc doi-cat" role="group" aria-label="Lọc theo nơi gặp">${CAT.map(c => `<button type="button" data-c="${c[0]}" class="${c[0] === cat ? 'on' : ''}" aria-pressed="${c[0] === cat}">${c[1]}</button>`).join('')}</div><button type="button" class="btn primary" id="sgQ">Đố nhanh</button></div>

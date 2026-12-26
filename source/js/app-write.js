@@ -20,6 +20,14 @@
     return l;
   }
   let picked = '';
+  // Viết liền mạch: hết 10 từ thì tới 10 từ kế của bộ, hết bộ thì sang bộ sau
+  function chunk(s, ws, off) {
+    const left = ws.length - off - PER;
+    session(ws.slice(off, off + PER), '', () => {
+      if (left > 0) return { k: 'Viết tiếp', t: `${Math.min(PER, left)} từ nữa trong bộ “${s.t}”`, go: () => chunk(s, ws, off + PER) };
+      const all = sets(), i = all.findIndex(x => x.id === s.id), n = all.slice(i + 1).concat(all.slice(0, Math.max(0, i)))[0]; return n && n.id !== s.id ? { k: 'Bộ tiếp theo', t: n.t, go: () => { picked = n.id; chunk(n, n.ws, 0); } } : null;
+    });
+  }
   A.routes.viet = () => {
     const all = sets(), quick = all.filter(s => !s.id.startsWith('bai-')), les = all.filter(s => s.id.startsWith('bai-'));
     if (!all.some(s => s.id === picked)) picked = all[0].id;
@@ -32,30 +40,32 @@
         <form class="dsearch" id="vForm"><label class="sr" for="vIn">Từ muốn viết</label><input id="vIn" type="text" lang="zh-Hant-TW" autocomplete="off" placeholder="Hoặc dán chữ muốn luyện, vd: 變壓器"><button class="btn">Viết</button></form>
         ${n ? `<p class="muted small">Bạn đã luyện ${n} chữ, trong đó ${mem} chữ viết đúng từ trí nhớ.</p>` : ''}`;
       $('#vBai').onchange = ev => { if (ev.target.value) { picked = ev.target.value; draw(); } };
-      $('#vGo').onclick = () => { let ws = s.ws; if (s.id.startsWith('so-')) ws = C.shuffle(ws.slice()); if (s.id.startsWith('bai-')) { const seen = w => han(w).reduce((m, c) => Math.min(m, (h[c] || { n: 0 }).n), 99); ws = ws.slice().sort((a, b) => seen(a) - seen(b)); } session(ws.slice(0, PER)); };
-      $('#vForm').onsubmit = ev => { ev.preventDefault(); const t = $('#vIn').value.trim(); const ws = uniq(t.split(/[^㐀-鿿豈-﫿]+/).flatMap(x => han(x).length > 6 ? han(x) : [x])); if (!ws.length) return A.toast('Hãy nhập chữ Hán, ví dụ 變壓器.'); view().innerHTML = '<div id="vw"></div>'; A.withDict($('#vw'), () => session(ws.slice(0, 30))); };
+      $('#vGo').onclick = () => { let ws = s.ws; if (s.id.startsWith('so-')) ws = C.shuffle(ws.slice()); if (s.id.startsWith('bai-')) { const seen = w => han(w).reduce((m, c) => Math.min(m, (h[c] || { n: 0 }).n), 99); ws = ws.slice().sort((a, b) => seen(a) - seen(b)); } chunk(s, ws, 0); };
+      $('#vForm').onsubmit = ev => { ev.preventDefault(); const t = $('#vIn').value.trim(); const ws = uniq(t.split(/[^㐀-鿿豈-﫿]+/).flatMap(x => han(x).length > 6 ? han(x) : [x])); if (!ws.length) return A.toast('Hãy nhập chữ Hán, ví dụ 變壓器.'); view().innerHTML = '<div id="vw"></div>'; A.withDict($('#vw'), () => session(ws.slice(0, 30), '', studying)); };
     };
     view().onclick = ev => { const b = ev.target.closest('[data-set]'); if (b) { picked = b.dataset.set; draw(); } };
     draw();
   };
-  A.routes['viet-x'] = hex => { const w = A.decW(hex); if (!w || !han(w).length) return A.go('viet'); view().innerHTML = '<div id="vw"></div>'; A.withDict($('#vw'), () => session([w], A.wordHref(w))); };
+  A.routes['viet-x'] = hex => { const w = A.decW(hex); if (!w || !han(w).length) return A.go('viet'); view().innerHTML = '<div id="vw"></div>'; A.withDict($('#vw'), () => session([w], A.wordHref(w), studying)); };
+  // Vừa viết một chữ lẻ từ từ điển: mời viết tiếp các từ đang học
+  const studying = () => { const s = sets()[0]; return s ? { k: 'Viết tiếp', t: s.t, go: () => chunk(s, s.ws, 0) } : null; };
 
-  function session(ws, backTo) {
+  function session(ws, backTo, more) {
     const res = new Map(); let i = 0, at = 0, tmr = 0; const box = view(), total = ws.length; box.onclick = null;
-    const leave = () => { clearTimeout(tmr); if (backTo) location.hash = backTo; else A.rerender(); };
+    const leave = () => { clearTimeout(tmr); if (backTo) location.hash = backTo; else A.go('viet'); };
     function finish() {
       const all = Array.from(res.values()), bad = all.filter(r => r.total), chars = bad.map(r => r.ch); if (all.length && A.markDaily) A.markDaily('review'); if (all.length && A.addXP) A.addXP(all.length * 2);
-      if (all.length && bad.length <= all.length / 3) A.party();
+      const nx = more && more(); if (all.length && bad.length <= all.length / 3) A.party();
       box.innerHTML = `<h1>Xong lượt viết</h1>${all.length ? A.finish(bad.length <= all.length / 3) : ''}<div class="stats"><div class="stat"><b>${all.length}</b><span>chữ đã viết</span></div><div class="stat"><b>${all.length - bad.length}</b><span>đúng ngay mọi nét</span></div></div>
         ${bad.length ? `<p>Nên viết lại:</p><div class="chips">${bad.map(r => `<a class="chip-btn" href="${A.charHref(r.ch)}" lang="zh-Hant-TW">${esc(r.ch)}</a>`).join('')}</div>` : all.length ? '<p>Không có chữ nào phải viết lại.</p>' : ''}
-        <div class="row gap wrap">${bad.length ? '<button class="btn primary" id="vBad">Viết lại các chữ này</button>' : ''}<button class="btn ${bad.length ? '' : 'primary'}" id="vEnd">${backTo ? 'Về trang từ' : 'Chọn bộ khác'}</button></div>`;
-      if (bad.length) $('#vBad').onclick = () => session(chars, backTo); $('#vEnd').onclick = leave; window.scrollTo(0, 0);
+        ${A.after('viet', { out: backTo ? backTo.replace(/^#/, '') : 'viet', next: nx ? { id: 'vNx', t: nx.t, k: nx.k } : null, more: bad.length ? `<button class="btn" id="vBad">Viết lại ${bad.length} chữ sai</button>` : '' })}`;
+      if (bad.length) $('#vBad').onclick = () => session(chars, backTo, more); if (nx) $('#vNx').onclick = nx.go; window.scrollTo(0, 0);
     }
     function word() {
       if (i >= total) return finish();
       const w = ws[i], cs = han(w), x = info(w); at = 0;
       box.innerHTML = `<div class="lesson-head"><button class="back linkish" data-quit>${icon('back')} Thoát</button><div>Từ ${i + 1}/${total}</div></div><span class="meter"><i class="grow" style="width:${i / total * 100}%;--from:${Math.max(0, i - 1) / total * 100}%"></i></span>
-        <div class="vw"><div class="vw-q"><div class="vw-w" lang="zh-Hant-TW" id="vSlots"></div><p><span class="d-py">${esc(x.py)}</span> ${A.say(w)}</p><p class="vw-vi">${esc(x.vi)}</p>${A.en(w)}</div><div class="writer-box" id="vPad"></div></div>`;
+        <div class="vw"><div class="vw-q"><div class="vw-w" lang="zh-Hant-TW" id="vSlots"></div><p>${A.py(x.py)} ${A.say(w)}</p><p class="vw-vi">${esc(x.vi)}</p>${A.en(w)}</div><div class="writer-box" id="vPad"></div></div>`;
       $('[data-quit]').onclick = leave;
       const slots = guide => { $('#vSlots').innerHTML = cs.map((c, k) => `<span class="${k === at ? 'on' : ''}">${k < at || guide ? esc(c) : '□'}</span>`).join(''); };
       const one = () => {

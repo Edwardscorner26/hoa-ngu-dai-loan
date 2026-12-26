@@ -144,21 +144,20 @@
   /* ---------- Escape & ruby ---------- */
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  // opts: {ann:'pinyin'|'zhuyin'|'both'|'none', gloss:bool}
+  // Phiên âm luôn vẽ sẵn cả pinyin (.rp) lẫn chú âm (.rz). Kiểu nào hiện ra do lớp ann-… ở <body> quyết định (xem app.css),
+  // nên người học đổi kiểu, hay ẩn đi, là đổi ngay tại chỗ: không phải vẽ lại trang, không mất bài đang làm.
+  const ZY = new Map(), zyOf = s => { let z = ZY.get(s); if (z === undefined) ZY.set(s, z = sylToZhuyin(s)); return z; };
+  const ann2 = py => `<span class="rp">${esc(py)}</span><span class="rz">${esc(sylls(py || '').map(zyOf).join(' '))}</span>`, rt = py => `<rt><span class="rx">${ann2(py)}</span></rt>`;
+  // opts: { ann: 'none' để không ghi phiên âm (thi thử, nghe chưa mở chữ), gloss: chạm vào từ để tra }
   function ruby(text, opts) {
     opts = opts || {};
-    const ann = opts.ann || (W.App && App.annMode ? App.annMode() : 'pinyin');
     return segmentShow(text).map(t => {
       if (!t.han) return t.punct ? esc(t.w) : `<span class="lat">${esc(t.w)}</span>`;
       const chars = Array.from(t.w); const ss = sylls(t.py);
       let inner;
-      if (ann === 'none' || !t.py) inner = esc(t.w);
-      else if (ss.length === chars.length) {
-        inner = chars.map((c, k) => {
-          const p = ann === 'zhuyin' ? sylToZhuyin(ss[k]) : ann === 'both' ? `${ss[k]}<br>${sylToZhuyin(ss[k])}` : ss[k];
-          return `<ruby>${esc(c)}<rt${ann === 'zhuyin' ? ' class="zy"' : ''}>${ann === 'both' ? p : esc(p)}</rt></ruby>`;
-        }).join('');
-      } else inner = `<ruby>${esc(t.w)}<rt>${esc(t.py)}</rt></ruby>`;
+      if (opts.ann === 'none' || !t.py) inner = esc(t.w);
+      else if (ss.length === chars.length) inner = chars.map((c, k) => `<ruby>${esc(c)}${rt(ss[k])}</ruby>`).join('');
+      else inner = `<ruby>${esc(t.w)}${rt(t.py)}</ruby>`;
       return opts.gloss && t.known ? `<span class="w" data-w="${esc(t.w)}" tabindex="0">${inner}</span>` : `<span class="t">${inner}</span>`;
     }).join('');
   }
@@ -499,6 +498,6 @@
   const stripPunct = s => (s || '').replace(/[\s，。！？、；：「」『』（）,.!?;:"'()…—\-]/g, '');
   const uid = () => Math.random().toString(36).slice(2, 10);
 
-  W.Core = { People, local: ls, device: raw, sandhi, segmentShow, parseSyl, sylls, mark, numToMarked, toneless, tonesOf, sylToZhuyin, toZhuyin, loadLexicon, addEntry, lookup, LEX, LEX_LIST, segment, pinyinOf, esc, ruby, isHan, imeCandidates, imeConsume, typedTones, Store, SRS, Speech, mergeState, gz, gunz, b64, portable, lcs, shuffle, cut, stripPunct, uid, DAY, day };
+  W.Core = { People, local: ls, device: raw, sandhi, segmentShow, parseSyl, sylls, mark, numToMarked, toneless, tonesOf, sylToZhuyin, toZhuyin, loadLexicon, addEntry, lookup, LEX, LEX_LIST, segment, pinyinOf, esc, ruby, rt, ann2, isHan, imeCandidates, imeConsume, typedTones, Store, SRS, Speech, mergeState, gz, gunz, b64, portable, lcs, shuffle, cut, stripPunct, uid, DAY, day };
 })();
 

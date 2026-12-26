@@ -124,7 +124,7 @@
       const w = qs[k]; const type = types[k % types.length];
       const opts = C.shuffle([w].concat(A.decoys(w, all, 3)));
       let prompt, optHTML;
-      if (type === 'pic') { prompt = `<p class="q-t">Hình này là từ nào?</p>${A.pic(w, 'xxl')}${t.id === 'feelings' ? `<p class="q-vi">${esc(info(w).vi)}</p>` : ''}`; optHTML = opts.map(o => `<button class="opt-btn" data-o="${esc(o)}"><span class="ob-zh" lang="zh-Hant-TW">${esc(o)}</span>${S.state.settings.ann !== 'none' ? `<small>${esc(info(o).py)}</small>` : ''}</button>`).join(''); }
+      if (type === 'pic') { prompt = `<p class="q-t">Hình này là từ nào?</p>${A.pic(w, 'xxl')}${t.id === 'feelings' ? `<p class="q-vi">${esc(info(w).vi)}</p>` : ''}`; optHTML = opts.map(o => `<button class="opt-btn" data-o="${esc(o)}"><span class="ob-zh" lang="zh-Hant-TW">${esc(o)}</span><small class="opy">${C.ann2(info(o).py)}</small></button>`).join(''); }
       else if (type === 'listen') { prompt = `<p class="q-t">Nghe và chọn hình đúng</p><button class="btn primary big-play" data-say="${esc(w)}">${icon('play')} Nghe lại</button>`; optHTML = opts.map(o => `<button class="opt-btn pic-opt" data-o="${esc(o)}" aria-label="Lựa chọn">${A.pic(o, 'lg')}${t.id === 'feelings' ? `<small>${esc(info(o).vi)}</small>` : ''}</button>`).join(''); setTimeout(() => { if (box.isConnected && qs[k] === w) C.Speech.speak(w); }, 250); }
       else if (type === 'mean') { prompt = `<p class="q-t">Từ này nghĩa là gì?</p><div class="q-zh" lang="zh-Hant-TW">${esc(w)}</div>${A.say(w)}`; optHTML = opts.map(o => `<button class="opt-btn" data-o="${esc(o)}">${esc(info(o).vi)}</button>`).join(''); }
       else { prompt = `<p class="q-t">Chọn chữ Hán cho nghĩa:</p><p class="q-vi">${esc(info(w).vi)}</p>`; optHTML = opts.map(o => `<button class="opt-btn" data-o="${esc(o)}"><span class="ob-zh" lang="zh-Hant-TW">${esc(o)}</span></button>`).join(''); }
@@ -139,7 +139,7 @@
         else { combo = 0; b.classList.add('wrongopt'); missed.push(w); C.SRS.card(w); C.SRS.grade(w, 0); }
         S.save();
         const x = info(w);
-        $('.g-fb', box).innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}">${A.bear(ok ? 'yay' : 'oops', 'sm')}<div>${A.cheer(ok)}${A.pic(w, 'sm')} <b lang="zh-Hant-TW">${esc(w)}</b> <span class="d-py">${esc(x.py)}</span> · ${esc(x.vi)}${A.en(w, true)} ${A.say(w)}${ok ? '' : '<p class="small">Từ này đã được thêm vào thẻ ôn tập.</p>'}</div></div><div class="row center"><button class="btn primary" id="gNext">${k < qs.length - 1 ? 'Câu tiếp' : 'Xem kết quả'} ${icon('next')}</button></div>`;
+        $('.g-fb', box).innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}">${A.bear(ok ? 'yay' : 'oops', 'sm')}<div>${A.cheer(ok)}${A.pic(w, 'sm')} <b lang="zh-Hant-TW">${esc(w)}</b> ${A.py(x.py)} · ${esc(x.vi)}${A.en(w, true)} ${A.say(w)}${ok ? '' : '<p class="small">Từ này đã được thêm vào thẻ ôn tập.</p>'}</div></div><div class="row center"><button class="btn primary" id="gNext">${k < qs.length - 1 ? 'Câu tiếp' : 'Xem kết quả'} ${icon('next')}</button></div>`;
         $('#gNext').onclick = () => { k++; delete box.dataset.lock; next(); }; $('#gNext').focus();
       };
     }
@@ -149,7 +149,7 @@
       const stars = score >= 10 ? 3 : score >= 8 ? 2 : score >= 6 ? 1 : 0;
       box.innerHTML = `<div class="g-end"><div class="big-stars">${'★'.repeat(stars)}<span class="off">${'★'.repeat(3 - stars)}</span></div>${A.finish(score >= 6, `Đúng ${score}/10${record ? ' · kỷ lục mới!' : ''}`, `Bạn nhận được <b>${xp} XP</b>.`)}
         ${missed.length ? `<h4>Từ cần ôn thêm</h4><div class="miss">${Array.from(new Set(missed)).map(w => `<span class="miss-i">${A.pic(w, 'sm')}<b lang="zh-Hant-TW">${esc(w)}</b><small>${esc((INFO[w] || {}).vi || '')}</small></span>`).join('')}</div>` : '<p>Không sai câu nào. Tuyệt vời!</p>'}
-        <div class="row gap wrap center"><button class="btn primary" id="again">Chơi lại</button><button class="btn" id="toMatch">Chơi ghép cặp</button><a class="btn ghost" href="#review">Ôn thẻ từ</a></div></div>`;
+        ${A.after('topic-' + t.id, { again: 'again', againT: 'Chơi lại', more: '<button class="btn" id="toMatch">Chơi ghép cặp</button>' })}</div>`;
       if (score >= 8) A.party();
       $('#again').onclick = () => quiz(t); $('#toMatch').onclick = () => match(t);
     }
@@ -177,8 +177,8 @@
           clearInterval(timer); const sec = Math.round((Date.now() - t0) / 1000);
           const best = S.state.topicBest = S.state.topicBest || {}; const r = best[t.id] = best[t.id] || {}; const rec = !r.match || sec < r.match; if (rec) r.match = sec;
           A.addXP(miss ? 10 : 20); S.save();
-          $('.g-fb', box).innerHTML = `<div class="fb ok">${A.bear('yay', 'sm')}<div>${A.cheer(true)}<b>Hoàn thành trong ${sec} giây${rec ? ' · kỷ lục mới!' : ''}</b> Sai ${miss} lần. Thưởng thêm ${miss ? 10 : 20} XP.<div class="row gap wrap"><button class="btn primary" id="mAgain">Chơi lại</button><button class="btn" id="mQuiz">Trò chơi 10 câu</button></div></div></div>`;
-          A.party(); $('#mAgain').onclick = () => match(t); $('#mQuiz').onclick = () => quiz(t);
+          $('.g-fb', box).innerHTML = `<div class="fb ok">${A.bear('yay', 'sm')}<div>${A.cheer(true)}<b>Hoàn thành trong ${sec} giây${rec ? ' · kỷ lục mới!' : ''}</b> Sai ${miss} lần. Thưởng thêm ${miss ? 10 : 20} XP.</div></div>${A.after('topic-' + t.id, { again: 'mAgain', againT: 'Chơi lại', more: '<button class="btn" id="mQuiz">Trò chơi 10 câu</button>' })}`;
+          A.reveal($('.g-fb', box)); A.party(); $('#mAgain').onclick = () => match(t); $('#mQuiz').onclick = () => quiz(t);
         }
       } else {
         miss++; $('#mMiss').textContent = 'Sai: ' + miss;

@@ -109,8 +109,10 @@
     });
   };
   // Chạm đúp: lần chạm thứ hai rơi vào đáp án vừa hiện ra dưới ngón tay thì không tính (chưa ai kịp đọc trong 0,25 giây)
+  // Phiên âm đứng riêng (thẻ từ, lời giải): đổi kiểu và ẩn hiện theo nút Phiên âm, giống phiên âm trên đầu chữ
+  App.py = p => p ? `<span class="d-py p2">${C.ann2(p)}</span>` : '';
   App.hold = () => { held = performance.now(); };
-  document.addEventListener('click', ev => { if (ev.isTrusted && ev.detail && performance.now() - held < 250 && ev.target.closest('[data-o],[data-g],.pk')) { ev.preventDefault(); ev.stopImmediatePropagation(); } }, true);
+  document.addEventListener('click', ev => { if (ev.isTrusted && ev.detail && performance.now() - held < 250 && ev.target.closest('[data-o],[data-g],.pk,.aft a,.aft button')) { ev.preventDefault(); ev.stopImmediatePropagation(); } }, true);
 
   /* ---------- Hộp thoại ---------- */
   const drop = w => { if (w.className !== 'modal-wrap') return; w.className = 'modal-out'; w.setAttribute('aria-hidden', 'true'); setTimeout(() => w.remove(), 150); };
@@ -257,7 +259,7 @@
         <div class="feedback" aria-live="polite"></div>`;
     }
     function tileHTML(x, showRoles, inAns) {
-      return `<button type="button" class="tile${showRoles ? ' role-' + roleOf(x.r).c + ' show-role' : ''}" data-id="${x.id}" ${st.done ? 'disabled' : ''} aria-label="${esc(x.t)}${inAns ? ' (bấm để bỏ ra)' : ''}"><span lang="zh-Hant-TW">${esc(x.t)}</span>${C.Store.state.settings.ann !== 'none' ? `<small class="tpy">${esc(C.pinyinOf(x.t))}</small>` : ''}${showRoles ? `<em>${esc(roleOf(x.r).vi)}</em>` : ''}</button>`;
+      return `<button type="button" class="tile${showRoles ? ' role-' + roleOf(x.r).c + ' show-role' : ''}" data-id="${x.id}" ${st.done ? 'disabled' : ''} aria-label="${esc(x.t)}${inAns ? ' (bấm để bỏ ra)' : ''}"><span lang="zh-Hant-TW">${esc(x.t)}</span><small class="tpy">${C.ann2(C.pinyinOf(x.t))}</small>${showRoles ? `<em>${esc(roleOf(x.r).vi)}</em>` : ''}</button>`;
     }
     function feedback(res) {
       const fb = $('.feedback', el);
@@ -432,8 +434,18 @@
     window.scrollTo(0, y); if (y < 50) return; const t0 = Date.now(); let stop = false; const off = () => { stop = true; }; ['wheel', 'touchstart', 'keydown'].forEach(e => addEventListener(e, off, { once: true, passive: true }));
     const at = location.hash; (function again() { if (stop || location.hash !== at || Date.now() - t0 > 2000) return; if (Math.abs(scrollY - y) > 4) window.scrollTo(0, y); else if (Date.now() - t0 > 600) return; requestAnimationFrame(again); })();
   }
-  // Đang làm bài, ôn thẻ, chơi hoặc gõ dở thì không được vẽ lại trang
-  App.busy = () => { const v = view(), f = document.activeElement; return !!v && (!!C.Speech.job || !!$('[data-quit],.exam-top,.g-top,.ex-box,.rl-e,.wp', v) || !!(f && v.contains(f) && f.matches('input,textarea') && f.value) || !!$('.modal-wrap') || !!$$('textarea', v).some(t => t.value)); };
+  // Tiến độ từ máy khác về: chỉ các trang tổng hợp dưới đây được tự vẽ lại. Đang ở trong một bài, một từ, một bài đọc thì để yên, kẻo mất chỗ đang học
+  const FRESH = /^(home|path|review|vocab|topics|doi|doi-tuan|doi-nhan|trip|listen|read|write|pro|exam|noi|plan|errors|grammar|notes|thu|me|lop(-.+)?|sync|self|day)?$/;
+  App.busy = () => { const v = view(), f = document.activeElement; return !!v && (!FRESH.test(location.hash.slice(1)) || document.documentElement.classList.contains('focus') || !!C.Speech.job || !!$('[data-quit],.exam-top,.g-top,.ex-box,.rl-e,.wp,.learn-card,.aft,.q input:checked', v) || !!(f && v.contains(f) && f.matches('input,textarea') && f.value) || !!$('.modal-wrap') || !!$$('textarea', v).some(t => t.value)); };
+  /* ---------- Giữ chỗ ----------
+     Đang làm dở mà rời trang (tra một từ, bấm nhầm mục khác, lỡ tay bấm lui): cất nguyên phần đang làm, quay lại là đúng câu đó, chữ đang gõ vẫn còn.
+     Bấm “Thoát” là thoát thật nên không cất. Phần nào phải nối lại tiếng hay hoạt cảnh thì đặt App.onReturn lúc bắt đầu. */
+  let kept = null, shown = '', quitAt = -9e9; const ON = ['onclick', 'onchange', 'oninput', 'onsubmit', 'onkeydown'];
+  const midway = v => { const t = $('#timer', v); return (document.documentElement.classList.contains('focus') || !!$('[data-quit],.exam-top,.g-top,.learn-card,.q input:checked', v)) && !$('.aft,.lv-big,.rec-b.on', v) && (!t || !/^\s*(Còn|$)/.test(t.textContent)) && !/^#viet-/.test(shown); }; // thi thử có tính giờ thì đã có bài làm dở riêng
+  document.addEventListener('click', ev => { const t = ev.target; if (t.closest('.back,[data-quit]')) quitAt = performance.now(); const n = t.closest('.aft-n'); if (n && kept && n.getAttribute('href') === kept.hash) kept = null; }, true);
+  function paintKept() {
+    const b = $('#kept'); b.hidden = !kept; if (kept) $('b', b).textContent = kept.title;
+  }
   App.routes = {};
   function route(how) {
     how = typeof how === 'string' ? how : ''; const y0 = scrollY; if (!how) keep();
@@ -443,11 +455,13 @@
     const fn = App.routes[name] || App.routes.home;
     C.Speech.stop();
     $$('.modal-wrap').forEach(drop); const first = !key; let isBack = false;
-    App.repaint = null; const v = view(); v.innerHTML = ''; v.onclick = v.onchange = v.oninput = v.onsubmit = v.onkeydown = null;
+    const v = view(), at = location.hash || '#home', re = !how && kept && kept.hash === at ? kept : null; // re: quay lại phần đang làm dở
+    if (!how && !first && at !== shown && performance.now() - quitAt > 500 && midway(v)) { const l = S.state.last, nav = NAV.find(n => '#' + n[0] === shown.split('-')[0]); kept = { hash: shown, nodes: Array.from(v.childNodes), on: ON.map(k => v[k]), cls: v.className, focus: document.documentElement.classList.contains('focus'), y: lastY, title: l && '#' + l.route === shown ? l.title : nav ? nav[1] : 'Phần đang làm', back: App.onReturn }; } else if (kept && kept.hash === at) kept = null;
+    v.replaceChildren(); ON.forEach(k => { v[k] = null; }); shown = at; App.onReturn = null;
     const base = name.replace('-x', ''), hue = App.hueOf(base); v.style.cssText = ''; v.className = 'h-' + hue; v.dataset.h = hue; // màu riêng của từng mục
     document.body.classList.toggle('wide', name === 'rec-x'); App.focus(FOCUS.includes(name));
-    fn(arg);
-    if (!how && !arg) countUse(base);
+    if (re) { v.append(...re.nodes); ON.forEach((k, i) => { v[k] = re.on[i]; }); v.className = re.cls; App.focus(re.focus); App.onReturn = re.back; } else fn(arg);
+    paintKept(); if (!how && !arg) countUse(base);
     const UP = { basic: 'path', facts: 'day', check: 'path', sync: onClaude ? 'sync' : 'me' };
     const tabOf = { doi: 'path', noi: 'more', self: 'more', check: 'home', me: 'more', lop: 'more', trip: 'path', basic: 'path', day: 'home', thu: 'home', facts: 'home', listen: 'more', read: 'more', write: 'more', skills: 'more', grammar: 'more', vocab: 'more', pro: 'more', errors: 'more', prefs: 'more', more: 'more', notes: 'dict', w: 'dict', c: 'dict', lesson: 'path', topics: 'more', topic: 'more', sync: 'more', exam: 'more', plan: 'more', rec: 'more', viet: 'more', offline: 'more' }[base] || base;
     $$('.nav a').forEach(a => a.classList.toggle('active', a.dataset.r === base || (base === 'lesson' && a.dataset.r === 'path') || ((base === 'w' || base === 'c') && a.dataset.r === 'dict') || (base === 'topic' && a.dataset.r === 'topics') || a.dataset.r === UP[base])); const act = $('.nav a.active'), grp = act && act.closest('.nav-g.shut'); if (grp) grp.classList.add('peek'); $$('.nav-g.peek').forEach(x => { if (x !== grp) x.classList.remove('peek'); }); if (act && act.offsetParent) { const n = $('.nav'), r = act.getBoundingClientRect(), z = n.getBoundingClientRect(); if (r.top < z.top || r.bottom > z.bottom) n.scrollTop += r.top - z.top - z.height / 2; }
@@ -455,8 +469,9 @@
     if (how === 'keep') goTo(y0);
     else {
       let back = 0; try { const s = history.state; if (s && s.hn) { isBack = !how; key = s.hn; back = how ? 0 : pos[key] || 0; } else { key = C.uid(); history.replaceState({ hn: key }, ''); } } catch (e) { /* bỏ qua */ }
-      if (name === 'rec-x' && !how) { /* trang ghi âm tự về câu đang nghe */ window.scrollTo(0, 0); } else goTo(back);
+      if (name === 'rec-x' && !how) { /* trang ghi âm tự về câu đang nghe */ window.scrollTo(0, 0); } else goTo(re ? re.y : back);
     }
+    if (re) { const nx = $('.step-nav.auto #nx', v); if (nx && !nx.disabled) nx.click(); if (re.back) re.back(); }
     view().focus({ preventScroll: true }); if (how !== 'keep' && !first) App.enter(v, how ? 0 : isBack ? -1 : arg ? 1 : 0);
   }
   // Đang trong bài: điện thoại ẩn thanh dưới cho rộng chỗ và đỡ bấm nhầm; xong bài thì hiện lại
@@ -483,15 +498,16 @@
       </header>
       <nav class="nav" aria-label="Điều hướng chính">${GROUPS.map(([g, l]) => `<div class="nav-g${shut().includes(g) ? ' shut' : ''}">${g ? `<button type="button" class="nav-h" data-g="${g}" aria-expanded="${!shut().includes(g)}">${g}${icon('next')}</button>` : ''}${l.map(([r, t, i]) => `<a href="#${r}" class="h-${r}${r === 'pro' ? ' pro-l' : ''}" data-r="${r}" title="${t}">${icon(i)}<span class="n-l">${t}</span><span class="n-s" aria-hidden="true">${RAIL[r] || t}</span></a>`).join('')}</div>`).join('')}
         <p class="nav-foot">Mục tiêu dài hạn: TOCFL C2. Lộ trình giúp bạn tiến tới mục tiêu này, nhưng không thể bảo đảm kết quả thi.</p></nav>
+      <div class="kept" id="kept" hidden><button type="button" id="keptGo">${icon('back')}<span><small>Đang làm dở, quay lại</small><b></b></span></button><button type="button" class="icon-btn" id="keptX" aria-label="Bỏ, không làm tiếp">${icon('x')}</button></div>
       <main id="view" tabindex="-1"></main>
       <nav class="tabs" aria-label="Điều hướng nhanh">${TABS.map(([r, t, i]) => `<a href="#${r}" class="h-${r}" data-r="${r}">${icon(i)}<span>${t}</span></a>`).join('')}</nav>`;
+    $('#keptGo').addEventListener('click', () => { if (kept) location.hash = kept.hash; }); $('#keptX').addEventListener('click', () => { kept = null; paintKept(); });
     paintToggles(); App.watchHead(view()); $('.nav').addEventListener('click', ev => { const b = ev.target.closest('.nav-h'); if (b) fold(b); });
     $('.skip').addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); view().focus(); });
-    $('#annBtn').addEventListener('click', () => {
-      const order = ['pinyin', 'zhuyin', 'both', 'none']; const s = S.state.settings;
-      s.ann = order[(order.indexOf(s.ann) + 1) % order.length]; S.save(); paintToggles(); if (App.busy()) App.toast('Kiểu phiên âm mới áp dụng từ câu sau, để không mất bài đang làm.'); else if (App.repaint) App.repaint(); else route('keep');
-    });
-    $('#trBtn').addEventListener('click', () => { S.state.settings.showTrans = !S.state.settings.showTrans; S.save(); paintToggles(); });
+    // Hai nút này chỉ đổi cách hiện, không bao giờ vẽ lại trang: đang làm bài, đang nghe, đang gõ dở vẫn y nguyên
+    const unveil = () => $$('.shown,.reveal', view()).forEach(x => x.classList.remove('shown', 'reveal'));
+    $('#annBtn').addEventListener('click', () => { const order = ['pinyin', 'zhuyin', 'both', 'none'], s = S.state.settings; s.ann = order[(order.indexOf(s.ann) + 1) % order.length]; unveil(); S.save(); paintToggles(); });
+    $('#trBtn').addEventListener('click', () => { S.state.settings.showTrans = !S.state.settings.showTrans; unveil(); S.save(); paintToggles(); });
     $('#topSearch').addEventListener('submit', ev => { ev.preventDefault(); const q = $('#tq').value.trim(); if (q) { $('#tq').value = ''; App.topSearch(q); } });
   }
   function paintToggles() {
@@ -500,6 +516,7 @@
     $('#annBtn').innerHTML = `<span class="muted">Phiên âm:</span> ${lab}`;
     $('#trBtn').innerHTML = `Dịch<span class="tr-s">: ${s.showTrans ? 'hiện' : 'ẩn'}</span>`; $('#trBtn').classList.toggle('off', !s.showTrans); $('#trBtn').setAttribute('aria-label', `Bản dịch: ${s.showTrans ? 'hiện' : 'ẩn'}`);
     document.body.classList.toggle('hide-tr', !s.showTrans);
+    ['zhuyin', 'both'].forEach(k => document.body.classList.toggle('ann-' + k, s.ann === k)); if ($('#pAnn')) $('#pAnn').value = s.ann; if ($('#pTr')) $('#pTr').checked = s.showTrans;
     document.body.classList.toggle('hide-rt', s.ann === 'none'); document.body.classList.toggle('hide-en', s.en === false); document.body.classList.toggle('no-pro', !App.showPro());
     const st = $('#syncSt'); if (st) { st.textContent = S.full ? 'Chưa lưu được!' : App.syncLabel ? App.syncLabel() : 'Lưu trên trình duyệt này'; st.classList.toggle('bad-t', S.full); }
   }
@@ -512,6 +529,7 @@
   }, true);
   // Sự kiện toàn cục
   document.addEventListener('click', ev => {
+    if (document.body.classList.contains('hide-rt')) { const t = ev.target, p = t.closest('.p2') || (t.closest('.wchip') && $('.p2', t.closest('.wchip'))); if (p) p.classList.toggle('shown'); } // đang ẩn phiên âm: chạm để xem
     const s = ev.target.closest('[data-say]');
     if (s) { ev.preventDefault(); s.classList.add('playing'); (App.playEl ? App.playEl(s) : C.Speech.speak(s.dataset.say, s.dataset.rate ? +s.dataset.rate : undefined)).then(ok => { s.classList.remove('playing'); if (!ok && !s.dataset.clip && !C.Speech.available()) App.toast('Trình duyệt này chưa có giọng đọc tiếng Hoa.'); }); return; }
     // Bấm lại liên kết của trang đang mở (vd: đang ôn thẻ ở #vocab) thì tải lại trang đó
@@ -519,8 +537,11 @@
     const mb = ev.target.closest('[data-master]');
     if (mb) { ev.preventDefault(); ev.stopPropagation(); const w = mb.dataset.master; const on = !C.SRS.isMastered(w); App.setMastered([w], on); App.toast(on ? `Đã thuộc 「${w}」: từ này sẽ không vào ôn tập nữa.` : `Đã đưa 「${w}」 trở lại danh sách ôn tập.`); return; }
     const tr = ev.target.closest('.tr,.rl-vi,.rl-en'); if (tr && document.body.classList.contains('hide-tr')) { tr.classList.toggle('shown'); return; }
-    const z = ev.target.closest('.zh'); if (z && document.body.classList.contains('hide-rt') && !ev.target.closest('.w')) { z.classList.toggle('reveal'); }
+    // Chạm vào chữ: đang ẩn phiên âm thì hiện phiên âm của câu trước, chạm lần nữa mới mở nghĩa của từ. Mở trong hộp nhỏ nên không rời bài đang làm
+    const z = ev.target.closest('.zh'), w = ev.target.closest('.w'), hid = document.body.classList.contains('hide-rt'); if (z && hid && (!w || !z.classList.contains('reveal'))) { z.classList.toggle('reveal'); return; }
+    if (w && w.dataset.w && !w.closest('button,a,label')) App.wordModal(w.dataset.w);
   });
+  document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.matches && ev.target.matches('.w[data-w]')) App.wordModal(ev.target.dataset.w); });
 
   /* ---------- Tổng quan ---------- */
   const rankLv = id => window.LEVELS.findIndex(l => l.id === id);
@@ -651,7 +672,7 @@
         <ol class="stepper" aria-label="Các bước của bài">${steps.map((x, i) => `<li><button type="button" class="${i === cur ? 'cur' : ''} ${i < (p.max || 0) || p.done ? 'seen' : ''}" data-step="${i}" ${canGo(i) || p.done ? '' : 'disabled'} title="${STEP_LABEL[x.t]}${x.k !== undefined ? ' ' + (x.k + 1) : ''}"><span class="sr">${STEP_LABEL[x.t]}</span></button></li>`).join('')}</ol>
         <p class="step-label">Bước ${cur + 1}/${steps.length}: <b>${STEP_LABEL[s.t]}${s.k !== undefined ? ' ' + (s.k + 1) : ''}</b>${s.s && s.t !== 'intro' && s.t !== 'breakdown' && s.t !== 'examples' ? ` · <button class="linkish" data-show-s="${s.s}">Xem lại cấu trúc ${esc(G(s.s).zh)}</button>` : ''}</p>
         <section class="step" id="stepBody"></section>
-        <div class="step-nav"><button class="btn ghost" data-nav="prev" ${cur === 0 ? 'disabled' : ''}>${icon('back')} Bước trước</button><button class="btn primary" data-nav="next" ${cur >= steps.length - 1 ? 'hidden' : ''}>Tiếp tục ${icon('next')}</button></div>`;
+        ${s.t === 'summary' ? App.after('lesson-' + id) : `<div class="step-nav"><button class="btn ghost" data-nav="prev" ${cur === 0 ? 'disabled' : ''}>${icon('back')} Bước trước</button><button class="btn primary" data-nav="next">Tiếp tục ${icon('next')}</button></div>`}`;
       const body = $('#stepBody'); App.focus(s.t !== 'summary');
       STEP[s.t](body, s, l, p, unlockNext);
       const nextBtn = $('[data-nav="next"]');
@@ -827,12 +848,11 @@
       const okFirst = ids.filter(id => p.results[id] === 'ok').length;
       const errs = S.state.errors.filter(e => e.lesson === l.id && !e.resolved);
       const cats = {}; errs.forEach(e => (e.cats || []).forEach(c => { if (c !== 'note') cats[c] = (cats[c] || 0) + 1; }));
-      const idx = window.LESSONS.indexOf(l); const nxt = window.LESSONS[idx + 1];
       body.innerHTML = `${App.finish(true, 'Xong bài: ' + esc(l.title))}
         <div class="stats"><div class="stat"><b>${okFirst}<small>/${ids.length}</small></b><span>Đúng ngay lần đầu</span></div>${l.structures.map(id => `<div class="stat"><b>${App.mastery(id)}%</b><span lang="zh-Hant-TW">${esc(G(id).zh)}</span></div>`).join('')}</div>
-        ${Object.keys(cats).length ? `<h4>Lỗi trong bài này</h4><div class="chips">${Object.entries(cats).map(([c, n]) => `<span class="cat cat-${c}">${Gr.CAT[c]}: ${n}</span>`).join('')}</div><p class="muted small">Các câu sai đã được lưu vào Sổ lỗi và sẽ xuất hiện trong buổi ôn tập.</p>` : '<p>Bạn không mắc lỗi nào ở lần làm đầu tiên. Rất tốt!</p>'}
+        ${Object.keys(cats).length ? `<h4>Lỗi trong bài này</h4><div class="chips">${Object.entries(cats).map(([c, n]) => `<span class="cat cat-${c}">${Gr.CAT[c]}: ${n}</span>`).join('')}</div><p class="muted small">Các câu sai đã được lưu vào Sổ lỗi và sẽ xuất hiện trong buổi ôn tập.</p>` : ids.some(id => !p.results[id]) ? `<p>Còn ${ids.filter(id => !p.results[id]).length} câu chưa làm. Chạm vào các vạch ở đầu trang để quay lại làm nốt.</p>` : okFirst < ids.length ? '<p>Mấy câu từng sai trong bài này bạn đã sửa được hết.</p>' : '<p>Bạn không mắc lỗi nào ở lần làm đầu tiên. Rất tốt!</p>'}
         ${App.askHow(l, p)}
-        <div class="row gap wrap">${errs.length ? `<a class="btn primary" href="#review">Ôn lại lỗi của bài (${errs.length})</a>` : ''}${nxt ? `<a class="btn ${errs.length ? '' : 'primary'}" href="#lesson-${nxt.id}">Bài tiếp theo: ${esc(nxt.title)}</a>` : ''}<a class="btn" href="#noi-lesson-${l.id}">${icon('mic')} Luyện nói câu của bài</a><a class="btn ghost" href="#path">Về lộ trình</a></div>
+        <div class="row gap wrap">${errs.length ? `<a class="btn" href="#review">Ôn lại lỗi của bài (${errs.length})</a>` : ''}<a class="btn" href="#noi-lesson-${l.id}">${icon('mic')} Luyện nói câu của bài</a></div>
         ${App.doiAfter ? App.doiAfter(l.id) : ''}`;
       if (fresh) { App.party(); App.checkStamps(1200); }
     }

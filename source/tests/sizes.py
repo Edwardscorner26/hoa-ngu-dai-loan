@@ -30,7 +30,7 @@ with sync_playwright() as p:
                 if not g.evaluate('__adv()'): break
                 g.wait_for_timeout(230 if r=='self' else 12); chk(n+' '+str(i))
         g.evaluate("i=>{location.hash='exam-'+i}",ids[3]); g.wait_for_timeout(60); g.evaluate("document.querySelector('[data-start=practice]').click()"); chk('thi nghe'); g.evaluate("i=>{location.hash='exam-'+i}",ids[4]); g.wait_for_timeout(60); g.evaluate("document.querySelector('[data-start=exam]').click()"); chk('thi doc')
-        for m in('learn','quiz','match'): g.evaluate("([i,m])=>{location.hash='x';setTimeout(()=>{location.hash='topic-'+i;setTimeout(()=>document.querySelector('[data-mode='+m+']').click(),40)},0)}",[ids[5],m]); g.wait_for_timeout(330); chk('choi '+m)
+        for m in('learn','quiz','match'): g.evaluate("([i,m])=>{location.hash='x';setTimeout(()=>{document.querySelector('#keptX').click();location.hash='topic-'+i;setTimeout(()=>document.querySelector('[data-mode='+m+']').click(),40)},0)}",[ids[5],m]); g.wait_for_timeout(330); chk('choi '+m)
         g.evaluate("location.hash='review'"); g.wait_for_timeout(60); g.evaluate("document.querySelector('[data-sess=vocab]').click()"); chk('the tu'); g.evaluate("document.querySelector('[data-flip]').click()"); chk('the tu lat'); g.evaluate("location.hash='vocab'"); g.wait_for_timeout(80); g.evaluate("document.querySelector('.vrow').click()"); chk('hop thoai')
         out=list(dict.fromkeys(out)); bad+=len(out); print(f'{a:12} {"sach" if not out else str(len(out))+" cho vo"}'); [print('    ',x[:150]) for x in out[:int(os.environ.get("N",7))]]; c.close()
     print('TONG',bad); b.close()

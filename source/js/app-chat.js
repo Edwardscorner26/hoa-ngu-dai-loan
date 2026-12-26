@@ -38,7 +38,7 @@
       <section class="chat${open ? ' open' : ''}"><header class="ch-h">${face(c.who[0])}<div><b lang="zh-Hant-TW">${c.zh}${c.n ? ` (${c.n})` : ''}</b><small>${esc(c.goal).replace(/([㐀-鿿][㐀-鿿，、… ]*)/g, '<span lang="zh-Hant-TW">$1</span>')}</small></div></header><ol class="ch-l" id="cL" aria-live="polite"></ol><div class="ch-q" id="cQ"></div></section>`;
     const list = $('#cL'), q = $('#cQ'), on = () => list.isConnected, meter = () => { $('#tM i').style.width = i / c.m.length * 100 + '%'; };
     const nap = ms => new Promise(r => { const t = setTimeout(() => { hurry = null; r(); }, ms); hurry = () => { clearTimeout(t); hurry = null; r(); }; });
-    const detail = (z, vi, note) => `<div class="m-x"><div class="m-z">${zh(z)}${han(z) ? A.say(talk(z)) : ''}</div>${vi ? `<p class="m-v">${vz(vi)}</p>` : ''}${note ? `<p class="m-n">${vz(note)}</p>` : ''}</div>`;
+    const detail = (z, vi, note) => `<div class="m-x"><div class="m-z">${zh(z)}${han(z) ? A.say(talk(z)) : ''}</div>${vi ? `<p class="m-v tr">${vz(vi)}</p>` : ''}${note ? `<p class="m-n">${vz(note)}</p>` : ''}</div>`;
     const add = html => { const li = document.createElement('li'); li.className = html[0]; li.innerHTML = html[1]; list.append(li); A.enter(li, 1); if (li.getBoundingClientRect().bottom > innerHeight - 120) li.scrollIntoView({ block: 'center', behavior: 'smooth' }); return li; };
     let prev = '';
     const row = (who, inner) => { const same = prev === who; prev = who; return ['m n' + (same ? ' same' : ''), `${same ? '<span class="av gap"></span>' : face(who)}<div class="m-b">${same || c.who.length < 2 ? '' : `<small class="who" lang="zh-Hant-TW">${A.NPC[who].n}</small>`}${inner}</div>`]; };
@@ -47,7 +47,7 @@
     const mine = r => { prev = 'y'; const li = add(['m y', `<div class="m-b">${text(r[1], r[2], r[3])}<small class="seen" lang="zh-Hant-TW"></small></div>`]); li.classList.add('open'); setTimeout(() => { if (on()) $('.seen', li).textContent = c.n ? '已讀 ' + (c.n - 1) : '已讀'; }, 700); return li; };
     const goOn = label => { q.innerHTML = `<div class="stg-x"><button type="button" class="btn primary" id="cN">${label || 'Tiếp'} ${icon('next')}</button></div>`; const b = $('#cN'); b.onclick = () => { q.innerHTML = ''; step(); }; b.focus({ preventScroll: true }); A.reveal(q); };
     function ask(x) {
-      const first = { v: true }; asked++; const reply = x[0] === 'r', ops = C.shuffle(reply ? x[2].map((r, n) => ({ n, ok: r[0], h: `<span class="pk-z">${zh(r[1], {})}</span><small>${vz(r[2])}</small>`, why: r[3], r })) : [{ ok: 1, h: `<span>${vz(x[2])}</span>` }].concat(x[3].map(t => ({ ok: 0, h: `<span>${vz(t)}</span>` }))));
+      const first = { v: true }; asked++; const reply = x[0] === 'r', ops = C.shuffle(reply ? x[2].map((r, n) => ({ n, ok: r[0], h: `<span class="pk-z">${zh(r[1], {})}</span><small class="tr">${vz(r[2])}</small>`, why: r[3], r })) : [{ ok: 1, h: `<span>${vz(x[2])}</span>` }].concat(x[3].map(t => ({ ok: 0, h: `<span>${vz(t)}</span>` }))));
       q.innerHTML = `<p class="ask">${vz(x[1])}</p><div class="picks one${reply ? ' rep' : ''}">${ops.map((o, n) => `<button type="button" class="pk" data-n="${n}">${o.h}</button>`).join('')}</div><div class="hx" aria-live="polite"></div>`; A.enter(q, 1); A.hold(); A.reveal(q);
       q.onclick = ev => {
         const b = ev.target.closest('.pk'); if (!b || b.disabled) return; const o = ops[+b.dataset.n], h = $('.hx', q);
@@ -55,22 +55,24 @@
         q.onclick = null; if (first.v) { ok++; A.addXP(4, b); } if (reply) { q.innerHTML = ''; mine(o.r); goOn(); } else { $$('.pk', q).forEach((z, n) => { z.disabled = true; if (ops[n].ok) z.classList.add('yes'); }); h.innerHTML = `<div class="fb ok">${A.bear('yay', 'sm')}<div>${A.cheer(true)}<p>${vz(x[4])}</p></div></div><div class="stg-x"><button type="button" class="btn primary" id="cN">Tiếp ${icon('next')}</button></div>`; const n = $('#cN'); n.onclick = () => { q.innerHTML = ''; step(); }; n.focus({ preventScroll: true }); A.reveal(h); }
       };
     }
+    // Mỗi lượt chạy có số riêng: rời trang rồi quay lại thì lượt mới chạy tiếp từ đúng tin nhắn đang dở, lượt cũ thôi
+    let turn = 0; A.onReturn = () => { if (q.innerHTML.trim()) return; const t = $('.typ', list); if (t) { t.remove(); i--; } step(); };
     async function step() {
+      const me = ++turn, on = () => list.isConnected && me === turn;
       while (i < c.m.length) {
         const x = c.m[i++]; meter(); if (!on()) return;
         if (x[0] === '') { prev = ''; add(['m t', `<span lang="zh-Hant-TW">${esc(x[1])}</span>`]); await nap(260); if (!on()) return; continue; }
         if (x[0] === 'h' || x[0] === 'r') return ask(x);
         const st = x[0] === 's', who = st ? x[1] : x[0], keep = prev, t = add(['m n typ', `${face(who, prev === who ? 'gap' : '')}<div class="m-b"><span class="typing" aria-label="Đang nhắn"><i></i><i></i><i></i></span></div>`]); await nap(st ? 700 : Math.min(1300, 420 + x[1].length * 42)); if (!on()) return; t.remove(); prev = keep;
-        if (st) add(row(who, `<div class="stk">${A.bear(x[2])}<b lang="zh-Hant-TW">${esc(x[3])}</b></div><div class="m-x st-x"><p class="m-v">${vz(x[4])}</p></div>`)); else add(row(who, text(x[1], x[2], x[3])));
+        if (st) add(row(who, `<div class="stk">${A.bear(x[2])}<b lang="zh-Hant-TW">${esc(x[3])}</b></div><div class="m-x st-x"><p class="m-v tr">${vz(x[4])}</p></div>`)); else add(row(who, text(x[1], x[2], x[3])));
         const nx = c.m[i]; await nap(nx && (nx[0] === 'h' || nx[0] === 'r') ? 450 : 620); if (!on()) return;
       }
       meter(); goOn('Xong'); $('#cN').onclick = end;
     }
     function end() {
       A.focus(false); const p = ok / Q, st = p >= .85 ? 3 : p >= .5 ? 2 : 1, first = A.playSave('doi:nhan-' + c.id, st); A.addXP(first ? 20 : 5); if (A.markDaily) A.markDaily('lesson'); if (st > 1) A.party(); const k = c.words.filter(w => C.LEX.has(w[0])); k.forEach(w => C.SRS.card(w[0])); S.save();
-      const nx = D.chats[(D.chats.indexOf(c) + 1) % D.chats.length];
-      view().innerHTML = `<a class="back" href="#doi-nhan">${icon('back')} Tin nhắn</a><section class="step"><div class="big-stars center-t">${'★'.repeat(st)}<span class="off">${'★'.repeat(3 - st)}</span></div>${A.finish(st > 1, `Đúng ngay ${ok}/${Q} lần`, st === 3 ? 'Nhắn kiểu này thì không ai biết bạn mới sang.' : 'Đọc lại mấy lời nhận xét, rồi thử thêm lượt nữa.')}<div class="row gap wrap">${A.weekNext('nhan-' + c.id) || `<a class="btn primary" href="#doi-nhan-${nx.id}">Đọc tiếp: ${esc(nx.t)}</a>`}<button type="button" class="btn" id="cR">Làm lại</button><a class="btn ghost" href="#doi-nhan">Đoạn khác</a></div></section>
-        <section class="panel"><h2>Từ trong đoạn chat</h2>${k.length ? '<p class="muted small">Từ nào có trong từ điển đã được đưa vào thẻ ôn.</p>' : ''}<div class="wchips">${c.words.map(w => `<button type="button" class="wchip" data-say="${esc(han(w[0]) ? w[0] : talk(w[0]))}"><b lang="zh-Hant-TW">${esc(w[0])}</b><span class="d-py">${han(w[0]) ? esc(C.pinyinOf(w[0])) : ''}</span><small>${vz(w[1])}</small></button>`).join('')}</div></section>`; window.scrollTo(0, 0); A.enter(view(), 1); $('#cR').onclick = () => A.rerender();
+      view().innerHTML = `<a class="back" href="#doi-nhan">${icon('back')} Tin nhắn</a><section class="step"><div class="big-stars center-t">${'★'.repeat(st)}<span class="off">${'★'.repeat(3 - st)}</span></div>${A.finish(st > 1, `Đúng ngay ${ok}/${Q} lần`, st === 3 ? 'Nhắn kiểu này thì không ai biết bạn mới sang.' : 'Đọc lại mấy lời nhận xét, rồi thử thêm lượt nữa.')}${A.after('doi-nhan-' + c.id, { again: 'cR', out: 'doi-nhan' })}</section>
+        <section class="panel"><h2>Từ trong đoạn chat</h2>${k.length ? '<p class="muted small">Từ nào có trong từ điển đã được đưa vào thẻ ôn.</p>' : ''}<div class="wchips">${c.words.map(w => `<button type="button" class="wchip" data-say="${esc(han(w[0]) ? w[0] : talk(w[0]))}"><b lang="zh-Hant-TW">${esc(w[0])}</b>${han(w[0]) ? A.py(C.pinyinOf(w[0])) : '<span class="d-py"></span>'}<small>${vz(w[1])}</small></button>`).join('')}</div></section>`; window.scrollTo(0, 0); A.enter(view(), 1); $('#cR').onclick = () => A.rerender();
     }
     list.onclick = ev => { const b = ev.target.closest('.m-t'); if (b) { b.closest('.m').classList.add('open'); return; } if (hurry && !ev.target.closest('.m-x')) hurry(); };
     $('#cA').onclick = ev => { open = !open; C.local.set('hn-chat', open ? '1' : '0'); $('.chat').classList.toggle('open', open); if (!open) $$('.m.n.open', list).forEach(x => x.classList.remove('open')); ev.currentTarget.setAttribute('aria-pressed', open); };
@@ -79,7 +81,7 @@
 
   /* ---------- Đố nhanh ---------- */
   // Trang kết thúc chung của các bài đố: sao, điểm, nút sang phần kế tiếp
-  A.quizEnd = (id, ok, n, [bh, bt], good) => { A.focus(false); const st = ok >= n * .9 ? 3 : ok >= n * .7 ? 2 : 1; A.playSave('doi:' + id, st); A.addXP(ok * 3 + 5); if (A.markDaily) A.markDaily('game'); if (st > 1) A.party(); view().innerHTML = `<a class="back" href="#${bh}">${icon('back')} ${bt}</a><section class="step"><div class="big-stars center-t">${'★'.repeat(st)}<span class="off">${'★'.repeat(3 - st)}</span></div>${A.finish(st > 1, `Đúng ${ok}/${n}`, good)}<div class="row gap wrap">${A.weekNext(id)}<button type="button" class="btn${A.weekNext(id) ? '' : ' primary'}" id="eA">Làm lại</button><a class="btn" href="#${bh}">Về ${bt}</a></div></section>`; window.scrollTo(0, 0); A.enter(view(), 1); $('#eA').onclick = () => A.rerender(); };
+  A.quizEnd = (id, ok, n, [bh, bt], good) => { A.focus(false); const st = ok >= n * .9 ? 3 : ok >= n * .7 ? 2 : 1; A.playSave('doi:' + id, st); A.addXP(ok * 3 + 5); if (A.markDaily) A.markDaily('game'); if (st > 1) A.party(); view().innerHTML = `<a class="back" href="#${bh}">${icon('back')} ${bt}</a><section class="step"><div class="big-stars center-t">${'★'.repeat(st)}<span class="off">${'★'.repeat(3 - st)}</span></div>${A.finish(st > 1, `Đúng ${ok}/${n}`, good)}${A.after('doi-' + id, { again: 'eA', out: bh })}</section>`; window.scrollTo(0, 0); A.enter(view(), 1); $('#eA').onclick = () => A.rerender(); };
   function quizPage(id, title, back, intro, make, good) {
     A.setLast('doi-' + id, title); const [bh, bt] = back;
     view().innerHTML = `<a class="back" href="#${bh}">${icon('back')} ${bt}</a><section class="step"><h2>${title}</h2>${intro}<div class="stg-x"><button type="button" class="btn primary" id="eG">Đố nhanh ${icon('next')}</button></div></section>`;

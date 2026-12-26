@@ -73,7 +73,7 @@
     const st = { i: 0, ans: qs.map(() => null), plays: {}, mode, end: mode === 'exam' ? Date.now() + ex.minutes * 60000 : 0, done: false, playing: false };
     if (dr) Object.assign(st, { i: Math.min(dr.i || 0, qs.length - 1), ans: dr.ans.slice(), plays: dr.plays || {}, end: dr.end || 0 }); else putDraft(ex.id, null);
     const keep = () => { if (!st.done) putDraft(ex.id, { mode, i: st.i, ans: st.ans, plays: st.plays, end: st.end, t: Date.now() }); };
-    const ann = mode === 'exam' ? 'none' : (S.state.settings.ann || 'pinyin');
+    const ann = mode === 'exam' ? 'none' : ''; // thi thử thì không ghi phiên âm; luyện tập thì theo nút Phiên âm
     let timer = null; const token = A._examRun = (A._examRun || 0) + 1; const live = () => A._examRun === token && location.hash === '#exam-' + ex.id;
     const key = q => q.pi + ':' + q.ii;
     const box = view();
@@ -88,7 +88,7 @@
         stim = C.Speech.available() ? `<button class="btn primary" id="play" ${used >= max || st.playing ? 'disabled' : ''}>${icon('play')} ${st.playing ? 'Đang phát…' : used ? 'Nghe lại' : 'Nghe'}</button>${mode === 'exam' ? `<span class="muted small"> Còn ${Math.max(0, max - used)} lượt nghe</span>` : ''}`
           : `<div class="py-fallback">${audioLines(it, q).map(([sp, t]) => `<p>${sp ? `<b>${esc(sp)}：</b>` : ''}${esc(C.pinyinOf(t))}</p>`).join('')}</div>`;
         if (it.type === 'psg' && q.q) stim += `<p class="ex-q" lang="zh-Hant-TW">${C.ruby(q.q, { ann })}</p>`;
-        if (reveal) stim += `<div class="transcript"><h4>Lời thoại</h4>${audioLines(it, q).map(([sp, t]) => `<p>${sp ? `<b lang="zh-Hant-TW">${esc(sp)}：</b>` : ''}<span class="zh" lang="zh-Hant-TW">${C.ruby(t, { ann: S.state.settings.ann || 'pinyin' })}</span></p>`).join('')}<p class="small muted">${esc(it.vi || '')}</p></div>`;
+        if (reveal) stim += `<div class="transcript"><h4>Lời thoại</h4>${audioLines(it, q).map(([sp, t]) => `<p>${sp ? `<b lang="zh-Hant-TW">${esc(sp)}：</b>` : ''}<span class="zh" lang="zh-Hant-TW">${C.ruby(t)}</span></p>`).join('')}<p class="small muted">${esc(it.vi || '')}</p></div>`;
       } else {
         let text = it.text || '';
         let html = C.ruby(text, { ann });
@@ -137,14 +137,13 @@
       box.innerHTML = `<a class="back" href="#exam">${icon('back')} Luyện thi TOCFL</a><h1>Kết quả: ${esc(ex.title)}</h1>${A.finish(pct >= 60)}
         <div class="stats"><div class="stat"><b>${score}<small>/${qs.length}</small></b><span>Câu đúng (${pct}%)</span></div>${byPart.map(([n, s, t]) => `<div class="stat"><b>${s}<small>/${t}</small></b><span>${esc(n)}</span></div>`).join('')}</div>
         <div class="notice ${pct >= 60 ? '' : 'warn'}"><b>Ước lượng:</b> ${esc(est)} <span class="muted small">Chỉ là ước lượng theo tỉ lệ đúng trên đề mô phỏng ngắn, không phải thang điểm chính thức của TOCFL.</span></div>
-        <div class="row gap wrap"><a class="btn primary" href="#exam-${ex.id}">Làm lại đề này</a><a class="btn" href="#exam">Chọn đề khác</a></div>
         <h2>Xem lại từng câu</h2>
         ${qs.map((q, k) => { const it = q.it; const ok = st.ans[k] === q.a; const lines = ['pic', 'dlg', 'psg'].includes(it.type) ? audioLines(it, q) : null; return `<div class="review ${ok ? 'ok' : 'bad'}"><p><b>Câu ${k + 1}</b> · ${ok ? '<span class="ok-t">Đúng</span>' : `<span class="bad-t">Sai</span> (bạn chọn ${st.ans[k] === null ? 'không trả lời' : LET[st.ans[k]]}, đáp án ${LET[q.a]})`}</p>
           ${lines ? `<div class="transcript">${lines.map(([sp, t]) => `<p>${sp ? `<b lang="zh-Hant-TW">${esc(sp)}：</b>` : ''}<span class="zh" lang="zh-Hant-TW">${C.ruby(t)}</span></p>`).join('')}${A.say(lines.map(l => l[1]).join('。'))}</div>` : ''}
           ${q.q && it.type !== 'dlg' ? `<p class="zh" lang="zh-Hant-TW">${C.ruby(q.q)}</p>` : ''}${it.type === 'cloze' ? `<p class="small">Chỗ trống（${q.blank}）</p>` : ''}${it.type === 'gap' || it.type === 'rpic' ? `<p class="zh" lang="zh-Hant-TW">${C.ruby(it.text)}</p>` : ''}
           <p class="small">${['pic', 'rpic'].includes(it.type) ? `Đáp án đúng: ${A.picHTML(q.opts[q.a], 'sm')}` : `Đáp án đúng: <b lang="zh-Hant-TW">${esc(q.opts[q.a])}</b>`}</p>
-          <p class="small">${esc(q.why || '')}</p>${it.vi && (k === 0 || qs[k - 1].it !== it) ? `<p class="small muted">${esc(it.vi)}</p>` : ''}</div>`; }).join('')}`;
-      box.onclick = null; window.scrollTo(0, 0); if (pct >= 60) A.party();
+          <p class="small">${esc(q.why || '')}</p>${it.vi && (k === 0 || qs[k - 1].it !== it) ? `<p class="small muted">${esc(it.vi)}</p>` : ''}</div>`; }).join('')}${A.after('exam-' + ex.id, { again: 'xAg', againT: 'Làm lại đề này' })}`;
+      box.onclick = null; $('#xAg').onclick = () => A.rerender(); window.scrollTo(0, 0); if (pct >= 60) A.party();
     }
     box.onclick = ev => {
       if (st.done) return;

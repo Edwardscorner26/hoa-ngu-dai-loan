@@ -27,8 +27,8 @@ with sync_playwright() as p:
                 if not g.evaluate('__adv()'): break
                 g.wait_for_timeout(230 if r=='self' else 12); chk(n+' '+str(i))
         g.evaluate("i=>{location.hash='exam-'+i}",ids[3]); g.wait_for_timeout(70); g.evaluate("document.querySelector('[data-start=practice]').click()"); chk('de'); g.evaluate("document.querySelectorAll('.xopt')[1].click()"); chk('de da chon')
-        for m in('learn','quiz','match'): g.evaluate("([i,m])=>{location.hash='x';setTimeout(()=>{location.hash='topic-'+i;setTimeout(()=>document.querySelector('[data-mode='+m+']').click(),40)},0)}",[ids[4],m]); g.wait_for_timeout(300); chk(m)
-        g.evaluate("location.hash='home'"); g.wait_for_timeout(70); g.evaluate("i=>{location.hash='topic-'+i}",ids[4]); g.wait_for_timeout(90); g.evaluate("document.querySelector('[data-mode=quiz]').click()"); g.wait_for_timeout(260); g.evaluate("document.querySelector('[data-o]').click()"); chk('tra loi')
+        for m in('learn','quiz','match'): g.evaluate("([i,m])=>{location.hash='x';setTimeout(()=>{document.querySelector('#keptX').click();location.hash='topic-'+i;setTimeout(()=>document.querySelector('[data-mode='+m+']').click(),40)},0)}",[ids[4],m]); g.wait_for_timeout(300); chk(m)
+        g.evaluate("location.hash='home'"); g.wait_for_timeout(70); g.evaluate("i=>{document.querySelector('#keptX').click();location.hash='topic-'+i}",ids[4]); g.wait_for_timeout(90); g.evaluate("document.querySelector('[data-mode=quiz]').click()"); g.wait_for_timeout(260); g.evaluate("document.querySelector('[data-o]').click()"); chk('tra loi')
         for ok in('true','false'): g.evaluate("ok=>{document.querySelector('#gb').innerHTML=App.finish(ok,'Xong','Sub')+`<div class=\"fb ${ok?'ok':'bad'}\"><div>${App.cheer(ok)}</div></div>`}",ok=='true'); chk('ket thuc')
         g.evaluate("location.hash='review'"); g.wait_for_timeout(70); g.evaluate("document.querySelector('[data-sess=vocab]').click()"); chk('the'); g.evaluate("document.querySelector('[data-flip]').click()"); chk('the lat')
     for k,(r,t,n) in sorted(seen.items(),key=lambda x:float(x[1][0])): print(' ',r,k[:70],'|',t,'|',n)

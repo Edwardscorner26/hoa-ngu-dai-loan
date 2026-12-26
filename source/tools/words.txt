@@ -3062,3 +3062,5 @@ N通道|N tōng dào
 馬達|mǎ dá
 波形|bō xíng
 風扇|fēng shàn
+吊車尾|diào chē wěi
+重機|zhòng jī

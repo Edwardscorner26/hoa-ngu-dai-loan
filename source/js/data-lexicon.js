@@ -3001,4 +3001,6 @@ N通道|N tōng dào|kênh N
 先求有|xiān qiú yǒu|có đã rồi tính
 錫|xí|thiếc
 先量|xiān liáng|đo trước đã
+吊車尾|diào chē wěi|đội sổ, suýt trượt
+重機|zhòng jī|xe máy phân khối lớn
 `;

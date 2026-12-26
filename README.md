@@ -55,6 +55,8 @@ Xem `data/ATTRIBUTION.md` (CVDICT, Make Me a Hanzi, hanzi-writer-data, giọng �
 
 Thư mục `source/` chứa mã nguồn (`js/`, `css/`, `index.html`). Sau khi sửa, chạy `node source/tools/build.js` rồi chép nội dung `source/dist/site/` ra thư mục gốc của kho.
 
+Thêm từ mới: ghi mỗi dòng `từ|pinyin|nghĩa Việt|nghĩa Anh` vào một tệp rồi chạy `python source/tools/them-tu.py tệp.txt`. Thêm tiếng đọc: xem `source/tools/giong/README.md`.
+
 ## Dùng ở mọi nơi
 
 - **Mất mạng vẫn học được:** trang mở từ bộ nhớ máy, bản mới tải ngầm rồi mới hỏi tải lại. Vào **Học không cần mạng** để tải sẵn từ điển (khoảng 8 MB) và thứ tự nét chữ (khoảng 13 MB), hoặc cài lên máy như một ứng dụng.

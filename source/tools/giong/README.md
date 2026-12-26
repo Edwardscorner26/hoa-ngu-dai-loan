@@ -27,6 +27,8 @@ Giọng là giọng tổng hợp: mỗi vai một cách trộn các vectơ giọ
 
 `cat.py`, `cuu.py` chạy bằng Python của `ghi-am/.venv`; các bước khác chạy bằng môi trường ở mục trên.
 
+**Chỉ thêm vài câu:** cứ chạy đúng các bước trên. Câu nào đã có tiếng trên trang thì được bỏ qua lúc thu và lấy lại nguyên vẹn lúc đóng gói, nên chỉ mất vài phút. Muốn thu lại tất cả thì đặt `LAI=1` (khoảng ba tiếng).
+
 Máy chấm thế nào (`diem.py`, `cham.py`): so âm nghe được với âm phải đọc, trừ điểm khi lệch thanh điệu, khi cao độ lệch hẳn giọng của vai, khi nhanh hay chậm bất thường, và khi đầu hoặc đuôi bị cắt đột ngột. Câu nào quá 0,24 điểm thì không đóng gói, trang tự dùng giọng đọc của máy cho câu đó.
 
 Đổi nội dung thì **tăng số bản** khi chạy `mk.py` (1, 2, 3…): trình duyệt giữ tệp trong `data/` mãi, tên tệp phải khác thì mới tải bản mới.

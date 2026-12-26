@@ -1,6 +1,7 @@
-"""lap.py VONG [NGUONG] : lap cum cho cac cau chua co ban thu dat. Moi cum 3-5 cau cung vai, cau dai xen cau ngan de may cat dung; het cau dai thi muon cau moc (viec/moc.json)."""
+"""lap.py VONG [NGUONG] : lap cum cho cac cau chua co ban thu dat. Moi cum 3-5 cau cung vai, cau dai xen cau ngan de may cat dung; het cau dai thi muon cau moc (viec/moc.json).
+Cau da co tieng tren trang thi bo qua; dat LAI=1 de thu lai tat ca."""
 import sys,os,json,random; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from duong import *; from cham import *; rnd=int(sys.argv[1]); TH=float(sys.argv[2]) if len(sys.argv)>2 else .1
-best=lambda j:min([score(j,c) for c in K.get(j['k'],[])]+[9]); bad=[j for j in J if best(j)>TH]; R=random.Random(rnd); C=[]; by={}
+best=lambda j:min([score(j,c) for c in K.get(j['k'],[])]+[9]); bad=[j for j in J if best(j)>TH and j['k'] not in OLD['c']]; R=random.Random(rnd); C=[]; by={}
 for j in bad: by.setdefault(role(j),[]).append(j)
 MOC=['不好意思，今天比較忙，請你等我一下。','謝謝你喔，下次有空再來坐坐。','沒關係，慢慢來就好，不用緊張。','天氣這麼熱，記得要多喝水喔。','如果有問題，隨時都可以問我。','你先坐一下，我馬上就過去找你。']
 json.dump([{'k':f'moc{i}','r':'moc','g':'moc','p':s,'T':[{'c':c,'zy':''} for c in s]} for i,s in enumerate(MOC)],open(D('moc.json'),'w',encoding='utf-8'),ensure_ascii=False)

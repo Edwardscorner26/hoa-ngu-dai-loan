@@ -6,7 +6,14 @@ TO={'y':114,'t':120,'s':112,'a':112,'driver':108,'boss':106,'uncle':98,'senior':
 for j in J:
     for c in K.get(j['k'],[]):
         if c['e2']<=.12 and c['f0']: F.setdefault(role(j),[]).append(c['f0'])
-MED={r:float(np.median(f)) for r,f in F.items()}; SH={r:float(np.clip(TO[r]/m,.93,1.09)) for r,m in MED.items()}
+# cao do quen thuoc cua tung vai, do tu 1.300 cau da thu; thu them vai cau van can theo moc nay
+MED=json.load(open(os.path.join(HERE,'mau','cao_do.json'))) if os.path.exists(os.path.join(HERE,'mau','cao_do.json')) else {}
+MED.update({r:float(np.median(f)) for r,f in F.items() if r not in MED}); SH={r:float(np.clip(TO[r]/m,.93,1.09)) for r,m in MED.items()}
+# tieng dang dung tren trang: khoa -> [nhom, cho bat dau, do dai, toc do]; cau nao da co thi khong phai thu lai
+OLD=json.loads(open(os.path.join(REPO,'source','js','data-doi-clips.js'),encoding='utf-8').read().split('window.DOI_CLIPS = ')[1].rstrip().rstrip(';')) if os.environ.get('LAI')!='1' and '"c"' in open(os.path.join(REPO,'source','js','data-doi-clips.js'),encoding='utf-8').read() else {'v':0,'c':{}}
+def cu(k): # doan mp3 cua cau k trong bo dang dung
+    g,o,l,r=OLD['c'][k]; b=PK.get(g) or PK.setdefault(g,open(os.path.join(REPO,'data','doi',f"{g}-{OLD['v']}.mp3"),'rb').read()); return b[o:o+l],r
+PK={}
 import wave; ACT={}
 def act(f): # do dai phan co tieng, khoang lang dai chi tinh 0,25 giay
     if f in ACT: return ACT[f]

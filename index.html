@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="hn-version" content="ea6b0583e2">
+<meta name="hn-version" content="238f50a0d7">
 <meta name="description" content="Tự học tiếng Hoa phồn thể theo cách dùng tại Đài Loan cho người Việt: cấu trúc trước, luyện sau, hướng tới TOCFL.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13247,7 +13247,8 @@ C2|……，可見……|…, đủ thấy|可見|Rút ra kết luận từ sự
     const key = ev => { if (location.hash !== here || !card.isConnected) return document.removeEventListener('keydown', key); if (ev.key === ' ' && !ev.target.closest('button,a,input,select,textarea,summary,[tabindex="0"]') && !$('.modal-wrap')) { ev.preventDefault(); $('#nP').click(); } }; document.addEventListener('keydown', key);
     const video = () => { const N = $('#ytN'); if (!vid || !N) return; const no = t => { pl = null; N.innerHTML = `<div class="notice warn">${t} <a href="https://www.youtube.com/watch?v=${vid}" target="_blank" rel="noopener">Mở video trên YouTube</a>. Trong lúc đó bài này dùng giọng đọc của máy.</div>`; $('.nh-v').hidden = true; }; if (onClaude) return no('Bản trên claude.ai không mở được video YouTube. Hãy dùng trang web riêng.');
       yt().then(Y => { if (!card.isConnected) return; const P = new Y.Player('ytB', { videoId: vid, playerVars: { playsinline: 1, rel: 0, cc_load_policy: 0 }, events: { onReady: () => { pl = P; }, onError: e => no([101, 150].includes(e.data) ? 'Chủ video này không cho phát ở trang khác.' : 'Video này không mở được.') } }); }).catch(() => no('Không tải được trình phát YouTube, có thể do mất mạng hoặc bị chặn.')); };
-    A.onReturn = () => { on = false; state(''); paint(); if (vid) { const h = $('.nh-v'); h.hidden = false; h.innerHTML = '<div id="ytB"></div>'; $('#ytN').innerHTML = ''; pl = null; video(); } addEventListener('hashchange', off); document.addEventListener('keydown', key); };
+    A.onReturn = () => { on = false; state(''); paint(); if (M && !stream) M.checked = false; // rời trang là micro đã tắt
+      if (vid) { const h = $('.nh-v'); h.hidden = false; h.innerHTML = '<div id="ytB"></div>'; $('#ytN').innerHTML = ''; pl = null; video(); } addEventListener('hashchange', off); document.addEventListener('keydown', key); };
     draw(); paint(); video();
     if (own) { A.withDict && window.Dict.load().then(() => { if (card.isConnected && !on) draw(); }, () => { }); trans(); }
     // Dịch miễn phí bằng bộ dịch có sẵn trong Chrome trên máy tính; chữ không rời khỏi máy

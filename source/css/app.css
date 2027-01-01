@@ -429,7 +429,7 @@ details summary { cursor: pointer; }
 @media (min-width: 40.0625em) { .hw-cands { min-height: 10.5rem; } }
 @media (max-width: 40em) { .hw-side { display: contents; } .hw-cands { order: -1; flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; min-height: 3.5rem; align-items: center; } .hw-c { flex: none; } .hw-canvas-wrap { margin: 0 auto; } .hw { gap: .5rem; } }
 @media (orientation: landscape) and (max-height: 32.5em) { .wp-box { width: min(100%, calc(100vh - 6rem)); } .hw-canvas-wrap { width: min(18.75rem, 100%, calc(100vh - 7.5rem)); } .vw { align-items: start; margin-top: .375rem; } }
-.center-t { text-align: center; } .q-top + .center-t { margin-top: .5rem; } .center-t + .answer-zone, .center-t + textarea { margin-top: .9rem; }
+.center-t { text-align: center; } .q-top + .center-t { margin-top: .5rem; } .center-t + .answer-zone, .center-t + textarea { margin-top: .9rem; } .block > h2 + .dlist { margin-top: .5rem; }
 .char-info { min-width: 0; }
 .kv { border-collapse: collapse; width: 100%; margin: .5rem 0 .75rem; font-size: .94rem; }
 .kv th { text-align: left; color: var(--muted); font-weight: 500; padding: .4375rem .75rem .4375rem 0; width: 5.625rem; vertical-align: top; border-bottom: 1px solid var(--line); }

@@ -1,5 +1,5 @@
 /* Bộ nhớ đệm ngoại tuyến cho bản web riêng: mở trang từ máy ngay lập tức, bản mới tải ngầm; dữ liệu từ điển lưu lại sau lần tải đầu */
-const VERSION = 'a3c891d536', TIENG = '2', TUANH = 'anh-4.txt'; // TIENG: số bản của tiếng thu sẵn; TUANH: tên tệp từ điển Anh đang dùng
+const VERSION = '023437cb78', TIENG = '2', TUANH = 'anh-4.txt'; // TIENG: số bản của tiếng thu sẵn; TUANH: tên tệp từ điển Anh đang dùng
 const CORE = 'hn-core-' + VERSION, DATA = 'hn-data-v1', SHARE = 'hn-chia-se';
 const PRECACHE = ['manifest.webmanifest', 'icon-192.png', 'icon-512.png'], SAU = 'sau-' + VERSION + '.js', ANH = 'en-' + VERSION + '.js';
 self.addEventListener('install', e => {

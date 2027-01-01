@@ -13,6 +13,7 @@ Chạy sau khi dựng trang (`node source/tools/build.js`). Cần Python, `pip i
 | `BEN=en` trước `sizes.py`, `contrast.py`, `monkey.py` | Chạy ba bộ thử đó trên các trang tiếng Anh |
 | `mo.py` | Mở trang nhanh: phần tải sau đến trễ, không đến, sai tên; trang chủ và link thách đấu vẫn dùng được ngay |
 | `tudien.py` | Từ điển tải chậm: tra được ngay khi có phần từ thông dụng, tải đủ thì hiện thêm; đứt mạng giữa chừng, tải tiếp không trùng |
+| `link.py zh`, `link.py en` | Đi theo mọi link trong trang, báo link hỏng hoặc dẫn sai chỗ |
 | `timtu.py` | Ô tra từ tiếng Hoa tìm được cả kho từ của khóa học (chữ Hán, pinyin, Việt, Anh); link từ từ điển Anh sang đúng từ |
 | `doitep.py` | Từ điển Anh đổi tên tệp: máy đã lưu bản cũ tự tải bản mới rồi mới xóa bản cũ, mất mạng vẫn tra được |
 | `moi.py am`, `hv`, `dau`, `so`, `nhai`, `mau`, `in` | Kho mẫu câu, bảng âm và tập tai, Cầu Hán Việt, Đấu từ (kể cả link thách đấu, link hỏng), dán và chia sẻ bộ từ, Nhại theo (đọc lời YouTube, SRT), giấy tập viết |

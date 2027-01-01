@@ -74,6 +74,11 @@ with sync_playwright() as p:
         g.touchscreen.tap(*q); g.wait_for_timeout(600); t=J("(document.querySelector('.modal-wrap .ew')||{}).innerText||''"); J("document.querySelectorAll('.modal-wrap [data-close]').forEach(x=>x.click())"); g.wait_for_timeout(300); return t
     t=tapword('en-canh-hen','.ent','wondering'); ok('cham tu trong cau tieng Anh',len(t)>20 and 'wonder' in t,t[:200])
     t=tapword('grammar-liang','.t2[lang=en]','coffee'); ok('cham tu trong dong tieng Anh ben tieng Hoa','cà phê' in t,t[:200])
+    J("location.hash='en-dict'"); g.wait_for_selector('#eq')
+    def tim(q): g.fill('#eq',q); g.wait_for_timeout(280); return g.inner_text('#eR')
+    thieu=[x for x in J("[...En.own.values()].map(x=>x.en)") if not J("q=>{const r=En.dict.search(q,8);return !!r.hit&&r.hit.en.toLowerCase()===q.toLowerCase()||!!En.own.get(q.toLowerCase())}",x)]; ok('tu khoa nao cua bai cung tra duoc',not thieu,thieu[:6])
+    R2=[(q,w) for q,w in [('rush hour','giờ cao điểm'),('giờ cao điểm','rush hour'),('gio cao diem','rush hour'),('尖峰時間','rush hour'),('traffic li','traffic light'),('danh thiếp','business card'),('in terms of','In terms of cost'),('looking forward to','looking forward to')] if w not in tim(q)]; ok('cum tu cua bai tra duoc bang Anh, Viet, Trung; cum khac thi co cau vi du',not R2,R2)
+    t=tim('囧囧'); h=J("(document.querySelector('#eR .notice a')||{getAttribute(){}}).getAttribute('href')"); ok('khong co thi moi sang tu dien Hoa dung link',h=='#w-56e7-56e7',(h,t[:80]))
     ok('the da luu theo nghia moi cua tu dien',J("(()=>{En.add('flux');const c=Core.Store.state.evocab.flux;c.i=['x','nghĩa cũ','舊','flux'];return En.info('flux').vi.includes('từ thông')&&c.i[1].includes('từ thông')})()"),J("En.info('flux')"))
     J(go,'en-w-ripple'); ok('trang tu co vi du, luu duoc',J("document.querySelectorAll('.ew .ex-row').length>0&&(document.querySelector('[data-es]').click(),Core.ESRS.status('ripple')==='learning')")); J("document.querySelector('[data-es]').click()"); ok('bo luu',J("Core.ESRS.status('ripple')==='new'")); ok('khong loi script khi tra',not g.errs,g.errs[:5]); b.close()
   if 'doi' in T:

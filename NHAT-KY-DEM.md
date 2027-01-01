@@ -29,3 +29,8 @@ Vòng lặp: tìm lỗi → sửa → chạy thử lại → đưa lên mạng �
 - **Link hỏng:** “Mở … trong từ điển Trung” ở từ điển Anh trước dẫn về trang tra từ trống.
 - **Âm Hán Việt:** 計畫 là “kế hoạch” (trước ghi “kế hoạ”), 死區 là “tử khu” (trước ghi “tử âu”). 計畫 hiện nghĩa thay vì chỉ ghi “biến thể của 計劃”.
 - **Thêm 104 từ:** trường học, giấy tờ, mua bán, tiếng lóng, điện tử công suất (死區時間, 責任週期, 趨膚效應, 共模電感…).
+
+## Vòng 6: từ điển Anh tra được cụm từ, quét hết link
+- **Lỗi cùng loại với vòng 5:** 139/461 từ khóa của bài tiếng Anh không tra được (*rush hour*, *traffic light*, *business card*…). Giờ tra được bằng Anh, Việt, Trung; cụm khác (*in terms of*) hiện câu ví dụ trong bài.
+- **Link hỏng:** “Tra trong từ điển tiếng Hoa” khi không có kết quả.
+- **Bài thử mới:** `link.py` đi theo mọi link (khoảng 860 trang, 2.300 link), không còn link hỏng.

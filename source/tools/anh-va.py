@@ -1,7 +1,7 @@
 """Chép các nghĩa sửa tay trong anh-sua.txt vào từ điển Anh đang dùng, không cần tải lại nguồn 180 MB như anh.py.
     python source/tools/anh-va.py CŨ MỚI        ví dụ: anh-va.py anh-2.txt anh-3.txt
 Dựng lại từ nguồn bằng anh.py xong cũng chạy tệp này một lần để dọn rác.
-Tên tệp phải đổi mỗi lần sửa (trình duyệt giữ tệp cũ mãi): đổi cả trong js/en-tudien.js, js/app-offline.js, tools/anh.py, tools/en-ipa.py, tests/anh.py, site-src/sw.js."""
+Tên tệp phải đổi mỗi lần sửa (trình duyệt giữ tệp cũ mãi): đổi cả trong js/en-tudien.js, js/app-offline.js, tools/anh.py, tools/en-ipa.py, tests/anh.py."""
 import io, os, re, sys
 sys.stdout.reconfigure(encoding='utf-8'); H = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(H, '..', '..', 'data'); old, new = sys.argv[1:3]
 fix = {}

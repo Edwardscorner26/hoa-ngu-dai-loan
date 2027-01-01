@@ -73,6 +73,7 @@ with sync_playwright() as p:
         g.touchscreen.tap(*q); g.wait_for_timeout(600); t=J("(document.querySelector('.modal-wrap .ew')||{}).innerText||''"); J("document.querySelectorAll('.modal-wrap [data-close]').forEach(x=>x.click())"); g.wait_for_timeout(300); return t
     t=tapword('en-canh-hen','.ent','wondering'); ok('cham tu trong cau tieng Anh',len(t)>20 and 'wonder' in t,t[:200])
     t=tapword('grammar-liang','.t2[lang=en]','coffee'); ok('cham tu trong dong tieng Anh ben tieng Hoa','cà phê' in t,t[:200])
+    ok('the da luu theo nghia moi cua tu dien',J("(()=>{En.add('flux');const c=Core.Store.state.evocab.flux;c.i=['x','nghĩa cũ','舊','flux'];return En.info('flux').vi.includes('từ thông')&&c.i[1].includes('từ thông')})()"),J("En.info('flux')"))
     J(go,'en-w-ripple'); ok('trang tu co vi du, luu duoc',J("document.querySelectorAll('.ew .ex-row').length>0&&(document.querySelector('[data-es]').click(),Core.ESRS.status('ripple')==='learning')")); J("document.querySelector('[data-es]').click()"); ok('bo luu',J("Core.ESRS.status('ripple')==='new'")); ok('khong loi script khi tra',not g.errs,g.errs[:5]); b.close()
   if 'doi' in T:
     b,c,g=ctx(p,390,844,True); J=g.evaluate; rq=[]; g.on('request',lambda r:rq.append(r.url)); g.goto(U+'#topics'); g.wait_for_function("()=>!window.SAU&&document.querySelector('.topic-card')"); g.wait_for_timeout(200)

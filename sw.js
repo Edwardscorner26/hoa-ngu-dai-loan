@@ -1,5 +1,5 @@
 /* Bộ nhớ đệm ngoại tuyến cho bản web riêng: mở trang từ máy ngay lập tức, bản mới tải ngầm; dữ liệu từ điển lưu lại sau lần tải đầu */
-const VERSION = '3a62d14dbb', TIENG = '2'; // TIENG: số bản của tiếng thu sẵn
+const VERSION = 'e5add2ed50', TIENG = '2', TUANH = 'anh-4.txt'; // TIENG: số bản của tiếng thu sẵn; TUANH: tên tệp từ điển Anh đang dùng
 const CORE = 'hn-core-' + VERSION, DATA = 'hn-data-v1', SHARE = 'hn-chia-se';
 const PRECACHE = ['manifest.webmanifest', 'icon-192.png', 'icon-512.png'], SAU = 'sau-' + VERSION + '.js', ANH = 'en-' + VERSION + '.js';
 self.addEventListener('install', e => {
@@ -15,9 +15,14 @@ self.addEventListener('install', e => {
     await self.skipWaiting();
   })());
 });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('hn-core-') && k !== CORE).map(k => caches.delete(k)))).then(don).then(() => self.clients.claim())); });
-// Dọn tệp dữ liệu cũ: en.txt, anh-1.txt … anh-3.txt (đã thay bằng en-2.txt, anh-4.txt), tiếng thu của các bản trước, phông chữ Hán nặng không dùng nữa
-const don = () => caches.open(DATA).then(c => c.keys().then(ks => Promise.all(ks.filter(r => { const p = new URL(r.url).pathname, m = p.match(/\/data\/doi\/.*-(\d+)\.mp3$/); return /\/s\/(notosanstc|huninn|inter)\//.test(p) || /Noto\+Sans\+TC/.test(r.url) || /\/data\/(en|anh-[123])\.txt$/.test(p) || (m && m[1] !== TIENG); }).map(r => c.delete(r)))));
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('hn-core-') && k !== CORE).map(k => caches.delete(k)))).then(don).then(() => self.clients.claim()).then(doi)); });
+// Dọn tệp dữ liệu cũ: en.txt (đã thay bằng en-2.txt), tiếng thu của các bản trước, phông chữ Hán nặng không dùng nữa
+const don = () => caches.open(DATA).then(c => c.keys().then(ks => Promise.all(ks.filter(r => { const p = new URL(r.url).pathname, m = p.match(/\/data\/doi\/.*-(\d+)\.mp3$/); return /\/s\/(notosanstc|huninn|inter)\//.test(p) || /Noto\+Sans\+TC/.test(r.url) || /\/data\/en\.txt$/.test(p) || (m && m[1] !== TIENG); }).map(r => c.delete(r)))));
+// Từ điển Anh đổi bản: máy nào đã lưu bản cũ thì tải bản mới về trước rồi mới xóa bản cũ, để ai học không cần mạng không bị mất từ điển. Đang mất mạng thì lần mở trang sau thử lại
+let dang = null; const doi = () => dang || (dang = (async () => {
+  const c = await caches.open(DATA), cu = (await c.keys()).filter(r => /\/data\/anh-\d+\.txt$/.test(new URL(r.url).pathname) && !r.url.endsWith('/' + TUANH)); if (!cu.length) return;
+  const u = new URL('data/' + TUANH, self.registration.scope).href; if (!await c.match(u)) { const r = await fetch(u); if (!r.ok) return; await c.put(u, r); } await Promise.all(cu.map(r => c.delete(r)));
+})().catch(() => {}).finally(() => { dang = null; }));
 const keep = (req, opts) => caches.open(DATA).then(c => c.match(req).then(hit => hit || fetch(req).then(r => { if (r.ok || (opts && r.type === 'opaque')) c.put(req, r.clone()); return r; })));
 async function share(req) {
   try {
@@ -34,6 +39,7 @@ self.addEventListener('fetch', e => {
     if (/fonts\.(googleapis|gstatic)\.com|cdn\.jsdelivr\.net/.test(url.host)) e.respondWith(keep(req, true));
     return;
   }
+  if (req.mode === 'navigate') e.waitUntil(doi());
   if (url.pathname.includes('/data/')) { e.respondWith(keep(req)); return; }
   if (req.mode === 'navigate') { e.respondWith(caches.open(CORE).then(c => c.match('index.html')).then(hit => hit || fetch(req))); return; }
   e.respondWith(caches.open(CORE).then(c => c.match(req)).then(hit => hit || fetch(req)));

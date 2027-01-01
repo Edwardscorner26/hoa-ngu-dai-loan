@@ -14,3 +14,7 @@ Vòng lặp: tìm lỗi → sửa → chạy thử lại → đưa lên mạng �
 - **Đã sửa:** viết lại thêm khoảng 1.050 từ (*generator* “người sinh ra”, *default* “sự thiếu”, *bolt* “cái sàng”, *verb* “thiết bị điện tử”…), gồm khoảng 50 từ trước đó chưa có nghĩa Việt; dọn rác ký hiệu Wiktionary ở gần 40 từ khác.
 - **Giao diện:** nút “Nghe lại” không còn dính vào khung xếp câu.
 - Dữ liệu giờ là `data/anh-4.txt`.
+
+## Vòng 3: đổi bản từ điển mà không làm mất gì của người học
+- **Lỗi có từ trước:** mỗi lần từ điển Anh đổi tên tệp, máy đã tải sẵn để học ngoại tuyến bị xóa bản cũ mà không được tải bản mới. Giờ tải xong bản mới rồi mới xóa; đang mất mạng thì lần mở sau thử lại. Bài thử mới: `source/tests/doitep.py`.
+- **Thẻ ôn:** từ đã lưu giờ theo nghĩa mới của từ điển, không giữ nghĩa cũ lúc bấm lưu.

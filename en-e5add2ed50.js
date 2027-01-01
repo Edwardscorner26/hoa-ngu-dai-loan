@@ -784,11 +784,11 @@ window.EN_AM = {
 };
 
 ;
-/* Từ điển Anh – Việt – Trung: tải data/anh-3.txt (tools/anh.py), tra xuôi (tiếng Anh, mọi dạng chia) và tra ngược (tiếng Việt có dấu hay không dấu, tiếng Trung).
+/* Từ điển Anh – Việt – Trung: tải data/anh-4.txt (tools/anh.py), tra xuôi (tiếng Anh, mọi dạng chia) và tra ngược (tiếng Việt có dấu hay không dấu, tiếng Trung).
    Tệp xếp theo độ thông dụng, nên đọc được SOON từ đầu là tra được ngay, phần sau đọc tiếp phía sau. */
 (function () {
   'use strict';
-  const C = window.Core, E = window.En = window.En || {}, FILE = 'data/anh-3.txt', SOON = 4000, TOTAL = 25716; /* số từ trong tệp, tests/anh.py kiểm */
+  const C = window.Core, E = window.En = window.En || {}, FILE = 'data/anh-4.txt', SOON = 4000, TOTAL = 25716; /* số từ trong tệp, tests/anh.py kiểm */
   const D = E.dict = { W: [], I: [], V: [], Z: [], R: [], F: [], at: new Map(), form: new Map(), ready: false, full: false, error: '' };
   const tick = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); r(); }; c.port2.postMessage(0); });
   let whole = null, lines = 0, wait = [];
@@ -902,8 +902,8 @@ window.EN_AM = {
 
   /* ---------- Một từ: thông tin, lưu để ôn ---------- */
   E.info = w => {
-    const k = key(w), o = OWN.get(k); if (o) return o; const c = (S.state.evocab || {})[k]; if (c && c.i) return { en: c.i[3] || w, ipa: c.i[0], vi: c.i[1], zh: c.i[2] };
-    const d = D.ready && D.find(k); return d ? { en: d.en, ipa: d.ipa, vi: E.brief(d.vi, 3), zh: E.brief(d.zh, 3) } : { en: w, ipa: '', vi: '', zh: '' };
+    const k = key(w), o = OWN.get(k); if (o) return o; const c = (S.state.evocab || {})[k], d = D.ready && D.find(k), own1 = d && D.at.has(k); if (c && c.i && !own1) return { en: c.i[3] || w, ipa: c.i[0], vi: c.i[1], zh: c.i[2] };
+    if (!d) return { en: w, ipa: '', vi: '', zh: '' }; const r = { en: d.en, ipa: d.ipa, vi: E.brief(d.vi, 3), zh: E.brief(d.zh, 3) }; if (c && c.i && own1 && r.vi) c.i = [r.ipa, r.vi, r.zh, r.en]; return r; // từ điển sửa nghĩa thì thẻ đã lưu cũng theo nghĩa mới
   };
   E.add = w => { const k = key(w), o = E.info(k), c = R.card(k); if (!OWN.has(k) && !c.i) c.i = [o.ipa, o.vi, o.zh, o.en]; return c; };
   const has = E.has = w => !!(S.state.evocab || {})[key(w)];

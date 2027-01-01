@@ -1,5 +1,5 @@
 /* Bộ nhớ đệm ngoại tuyến cho bản web riêng: mở trang từ máy ngay lập tức, bản mới tải ngầm; dữ liệu từ điển lưu lại sau lần tải đầu */
-const VERSION = 'b3fc903340', TIENG = '2'; // TIENG: số bản của tiếng thu sẵn
+const VERSION = 'a1217cc9c9', TIENG = '2'; // TIENG: số bản của tiếng thu sẵn
 const CORE = 'hn-core-' + VERSION, DATA = 'hn-data-v1', SHARE = 'hn-chia-se';
 const PRECACHE = ['manifest.webmanifest', 'icon-192.png', 'icon-512.png'], SAU = 'sau-' + VERSION + '.js';
 self.addEventListener('install', e => {
@@ -16,8 +16,8 @@ self.addEventListener('install', e => {
   })());
 });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('hn-core-') && k !== CORE).map(k => caches.delete(k)))).then(don).then(() => self.clients.claim())); });
-// Dọn tệp dữ liệu cũ: en.txt (đã thay bằng en-2.txt) và tiếng thu của các bản trước
-const don = () => caches.open(DATA).then(c => c.keys().then(ks => Promise.all(ks.filter(r => { const p = new URL(r.url).pathname, m = p.match(/\/data\/doi\/.*-(\d+)\.mp3$/); return p.endsWith('/data/en.txt') || (m && m[1] !== TIENG); }).map(r => c.delete(r)))));
+// Dọn tệp dữ liệu cũ: en.txt (đã thay bằng en-2.txt), tiếng thu của các bản trước, phông chữ Hán nặng không dùng nữa
+const don = () => caches.open(DATA).then(c => c.keys().then(ks => Promise.all(ks.filter(r => { const p = new URL(r.url).pathname, m = p.match(/\/data\/doi\/.*-(\d+)\.mp3$/); return /\/s\/(notosanstc|huninn|inter)\//.test(p) || /Noto\+Sans\+TC/.test(r.url) || p.endsWith('/data/en.txt') || (m && m[1] !== TIENG); }).map(r => c.delete(r)))));
 const keep = (req, opts) => caches.open(DATA).then(c => c.match(req).then(hit => hit || fetch(req).then(r => { if (r.ok || (opts && r.type === 'opaque')) c.put(req, r.clone()); return r; })));
 async function share(req) {
   try {

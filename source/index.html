@@ -7,7 +7,19 @@
 <meta name="description" content="Tự học tiếng Hoa phồn thể theo cách dùng tại Đài Loan cho người Việt: cấu trúc trước, luyện sau, hướng tới TOCFL.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Huninn&family=Inter:wght@400;500&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@600;700&display=swap">
+<script>
+/* Phông chữ: nhẹ nhất có thể, và chỉ tải khi trang đã dùng được (lần sau đã có sẵn trong máy thì nạp ngay).
+   Chữ Hán trong bài dùng phông phồn thể có sẵn của máy. Huninn (chữ tròn của gấu, biển hiệu) và Inter (pinyin) chỉ lấy đúng những chữ cần:
+   thêm câu mới cho gấu, biển mới thì chạy mo.py, thiếu chữ nào nó báo chữ đó. Phông có chân chỉ tải trên máy tính. */
+window.PHONG = { ui: 'Baloo+2:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600;700', py: ['Inter', 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüê0123456789 .,;:!?\'’“”()/-–—·…+%→←↕×'],
+  hun: ['Huninn', '一丁三上下不並乖九了人今份休伯位你使來便信修候假停傘僅優先入兩公具再冰出分列利到刷剪加助動務勿包北午半南卡厲友取另台司吃名味員哲商嗎四回國團地圾垃基報場填境墾外多夜大天太套女奶好姓娘嬤子字學宅安完官室宮害察實寫寵對導小居山島左已市師席帳常幣平店座式強很恕息悠想慢成戶房所手承投捷插揪搖擲攤收放故效數料新方日早明時晚月朋服本材東林梨梯棒業樂機檬檯檸櫃次正步段民水油泉注流淡湖湯源溪溫潭澎灣火烤熊燈營牛物率玉珍珠現理環生用留畢登發看真碼礎票禁福租移程站端筊答節米精糕紀紅級統綠網繁美老肉腐自臭船花苦茶華蓮蔔藥蘿號蛋行裡計記設診試請證警護讚豆負費越跟車載轉辛辦送通週進遊運配酥醫里金錄錯鍋鐘鐵長門開間閣闆關阿限階障隨雄雞電音頭風颱飛飲飽餅養餐驗體高髮鬼魯鳳鹹麵黑點'] };
+window.taiPhong = function () {
+  var P = window.PHONG, d = document, add = function (f, t) { var l = d.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=' + f + (t ? '&text=' + encodeURIComponent(t) : '') + '&display=swap'; d.head.appendChild(l); };
+  if (!P || P.xong) return; P.xong = 1; add(P.ui); add(P.py[0], P.py[1]); add(P.hun[0], P.hun[1]);
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !(navigator.connection || {}).saveData) addEventListener('load', function () { setTimeout(function () { add('Noto+Serif+TC:wght@600'); }, 800); });
+};
+if (navigator.serviceWorker && navigator.serviceWorker.controller) taiPhong();
+</script>
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
@@ -77,6 +89,6 @@
 <script src="js/app-offline.js"></script>
 <script src="js/sync.js"></script>
 <script src="js/app-account.js"></script>
-<script>App.start();</script>
+<script>App.start(); taiPhong();</script>
 </body>
 </html>

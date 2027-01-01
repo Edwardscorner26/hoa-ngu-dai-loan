@@ -25,13 +25,11 @@ fs.rmSync(site, { recursive: true, force: true });
 fs.mkdirSync(site, { recursive: true });
 const version = crypto.createHash('sha256').update(html + JSON.stringify(acc) + fs.readFileSync(path.join(root, 'site-src/sw.js'), 'utf8') + fs.readFileSync(path.join(root, 'site-src/manifest.webmanifest'), 'utf8')).digest('hex').slice(0, 10);
 const inline = h => h.replace(/<script src="(js\/[^"]+)"><\/script>/g, (m, f) => '<script>\n' + fs.readFileSync(path.join(root, f), 'utf8').replace(/<\/script/gi, '<\\/script') + '\n</script>').replace(/<link rel="stylesheet" href="css\/app.css">/, () => '<style>\n' + fs.readFileSync(path.join(root, 'css/app.css'), 'utf8') + '\n</style>');
-const START = '<script>App.start();</script>'; if (src0.split(START).length !== 2) throw new Error('index.html: thiếu ' + START);
+const START = '<script>App.start(); taiPhong();</script>'; if (src0.split(START).length !== 2) throw new Error('index.html: thiếu ' + START);
 fs.writeFileSync(path.join(site, 'sau-' + version + '.js'), LATE.map(f => fs.readFileSync(path.join(root, f), 'utf8')).join('\n;\n') + '\n;App.late();\n');
-const siteHtml = inline(src0.replace(/<script src="js\/[^"]+" data-sau><\/script>\n?/g, '').replace(START, '<script>window.SAU = 1; App.start();</script>\n<script src="sau-' + version + '.js" onerror="App.lateFail()"></script>'))
+const siteHtml = inline(src0.replace(/<script src="js\/[^"]+" data-sau><\/script>\n?/g, '').replace(START, '<script>window.SAU = 1; App.start(); taiPhong();</script>\n<script src="sau-' + version + '.js" onerror="App.lateFail()"></script>'))
   .replace('window.CLOUD_CFG = null;', () => 'window.CLOUD_CFG = ' + (acc.apiKey ? JSON.stringify({ apiKey: acc.apiKey, authDomain: acc.authDomain, projectId: acc.projectId, google: acc.google }) : 'null') + ';')
   .replace('</title>', '</title>\n<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#0b5650">\n<link rel="icon" href="icon-192.png">\n<link rel="apple-touch-icon" href="icon-192.png">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="hn-version" content="' + version + '">')
-  // phông chữ tải sau, không chặn trang hiện ra
-  .replace(/<link rel="stylesheet" href="(https:\/\/fonts[^"]+)">/, '<link rel="stylesheet" href="$1" media="print" onload="this.media=\'all\'">')
   .replace('</body>', '<script>if (\'serviceWorker\' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register(\'sw.js\', { updateViaCache: \'none\' }).catch(() => {});</script>\n</body>');
 fs.writeFileSync(path.join(site, 'index.html'), siteHtml);
 for (const f of ['manifest.webmanifest', 'icon-192.png', 'icon-512.png']) fs.copyFileSync(path.join(root, 'site-src', f), path.join(site, f));

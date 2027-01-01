@@ -9,8 +9,8 @@
   --r-m: #4d5f7a; --r-c: #5f6d10; --r-k: #1c2826; --r-cl: #55605e; --r-d: #3f4fa0; --r-ag: #7a5530;
   --f-ui: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --f-d: "Baloo 2", "Be Vietnam Pro", system-ui, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-  --f-zh: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
-  --f-zh-serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  --f-zh: "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+  --f-zh-serif: "Noto Serif TC", "Songti TC", "Noto Serif CJK TC", "Microsoft JhengHei", serif;
   --f-py: "Inter", "Segoe UI", Roboto, sans-serif;
   --radius: .625rem; --nav-w: 14.75rem; --top-h: 3.5rem;
   --gut: clamp(.75rem, .35rem + 2.2vw, 2.25rem); --content: clamp(56.25rem, 38rem + 26vw, 78rem); /* lề hai bên; bề rộng tối đa của nội dung */

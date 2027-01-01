@@ -15,14 +15,15 @@
     Object.keys(window.EXTRA_PICS).forEach(w => { if (!PICMAP[w]) PICMAP[w] = window.EXTRA_PICS[w]; });
   };
   A.picKey = w => PICMAP[w] || '';
-  const svgOf = key => !key ? '' : key.startsWith('c:') ? (window.PICS_C[key.slice(2)] || '') : (window.PICS[key] || '');
-  A.picHTML = (keyOrWord, cls) => { const k = PICMAP[keyOrWord] || keyOrWord; const svg = svgOf(k); return svg ? `<span class="pic${cls ? ' ' + cls : ''}" aria-hidden="true">${svg}</span>` : ''; };
+  const svgOf = key => !key ? '' : key.startsWith('c:') ? (window.PICS_C[key.slice(2)] || '') : ((window.PICS || {})[key] || '');
+  A.picHTML = (keyOrWord, cls) => { const k = PICMAP[keyOrWord] || keyOrWord; const svg = svgOf(k); if (!svg && k && window.SAU && !k.startsWith('c:')) return `<span class="pic${cls ? ' ' + cls : ''}" aria-hidden="true" data-pk="${esc(k)}"></span>`; /* bộ hình còn đang tải: chừa chỗ, App.late điền vào sau */ return svg ? `<span class="pic${cls ? ' ' + cls : ''}" aria-hidden="true">${svg}</span>` : ''; };
+  A.fillPics = root => $$('.pic[data-pk]', root).forEach(e => { const s = svgOf(e.dataset.pk); if (s) { e.innerHTML = s; e.removeAttribute('data-pk'); } else e.remove(); });
   A.pic = (w, cls) => (PICMAP[w] ? A.picHTML(PICMAP[w], cls) : '');
   A.topicInfo = w => INFO[w];
   // Hai từ dễ lẫn khi đặt cạnh nhau (cùng hình, hoặc chung một nghĩa): không dùng làm đáp án nhiễu của nhau
   const bits = v => String(v || '').toLowerCase().replace(/\([^)]*\)/g, '').split(/[,;/]/).map(x => x.trim()).filter(Boolean), viOf = w => (INFO[w] || C.lookup(w) || {}).vi;
   A.clash = (a, b) => a !== b && !!((PICMAP[a] && PICMAP[a] === PICMAP[b]) || bits(viOf(a)).some(x => bits(viOf(b)).includes(x)));
-  A.decoys = (w, l, n) => { const out = []; for (const x of C.shuffle(l)) { if (out.length === n) break; if (x !== w && !out.includes(x) && !A.clash(x, w)) out.push(x); } return out; };
+  A.decoys = (w, l, n) => { const out = []; for (const x of C.shuffle(l)) { if (out.length === n) break; if (x !== w && !out.includes(x) && ![w].concat(out).some(y => A.clash(x, y))) out.push(x); } return out; }; // mấy đáp án nhiễu cũng không được trùng nghĩa nhau
 
   /* ---------- Điểm kinh nghiệm, chuỗi ngày ---------- */
   const today = () => C.day();

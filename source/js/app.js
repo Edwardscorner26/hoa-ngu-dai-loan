@@ -25,6 +25,7 @@
 
   /* ---------- Hiển thị chữ Hán ---------- */
   App.zh = (text, o) => { o = o || {}; return `<span class="zh${o.big ? ' big' : ''}${o.cls ? ' ' + o.cls : ''}" lang="zh-Hant-TW">${C.ruby(text, { gloss: o.gloss })}</span>`; };
+  App.vz = s => esc(s).replace(/([㐀-鿿㄀-ㄯ][㐀-鿿㄀-ㄯ，、… ～]*)/g, '<span lang="zh-Hant-TW">$1</span>'); // chữ Việt có chen chữ Hán: bọc phần chữ Hán để dùng đúng phông
   App.tr = (vi, o) => vi ? `<p class="tr${o && o.inline ? ' inline' : ''}" title="Nhấn để hiện/ẩn bản dịch">${esc(vi)}</p>` : '';
   // Nghĩa tiếng Anh (phụ, ẩn được trong Cài đặt)
   App.enOf = w => (window.LEX_EN && window.LEX_EN[w]) || (window.Dict && window.Dict.enFor ? window.Dict.enFor(w) : '');
@@ -444,11 +445,46 @@
      Bấm “Thoát” là thoát thật nên không cất. Phần nào phải nối lại tiếng hay hoạt cảnh thì đặt App.onReturn lúc bắt đầu. */
   let kept = null, shown = '', quitAt = -9e9; const ON = ['onclick', 'onchange', 'oninput', 'onsubmit', 'onkeydown'];
   const midway = v => { const t = $('#timer', v); return !!v.firstElementChild && (document.documentElement.classList.contains('focus') || !!$('[data-quit],.exam-top,.g-top,.learn-card,.q input:checked', v)) && !$('.aft,.lv-big,.rec-b.on', v) && (!t || !/^\s*(Còn|$)/.test(t.textContent)) && !/^#viet-/.test(shown); }; // trang rỗng: địa chỉ vừa bị chuyển sang trang khác, không có gì để giữ; thi thử có tính giờ thì đã có bài làm dở riêng
-  document.addEventListener('click', ev => { const t = ev.target; if (t.closest('.back,[data-quit]')) quitAt = performance.now(); const n = t.closest('.aft-n'); if (n && kept && n.getAttribute('href') === kept.hash) kept = null; }, true);
+  document.addEventListener('click', ev => { const t = ev.target; if (t.closest('.back,[data-quit]')) { quitAt = performance.now(); App.spot.clear(); } const n = t.closest('.aft-n'); if (n && kept && n.getAttribute('href') === kept.hash) kept = null; }, true);
+  /* Trang bị tải lại giữa chừng (điện thoại hay tự đóng thẻ khi chuyển sang ứng dụng khác): phần đang làm ghi lại bước của nó, mở lại là đi tiếp từ đó.
+     Bấm Thoát, bấm × trên dải vàng, hoặc làm xong thì xóa. Mỗi lúc chỉ nhớ một phần. */
+  const SPOT = 'hn-dang-lam';
+  App.spot = {
+    put(r, o) { try { C.local.set(SPOT, JSON.stringify(Object.assign({ r, t: Date.now() }, o))); } catch (e) { /* đầy bộ nhớ thì thôi */ } },
+    take(r) { let x = null; try { x = JSON.parse(C.local.get(SPOT)); } catch (e) { /* hỏng thì bỏ */ } if (!x || x.r !== r || !(Date.now() - x.t < 3 * C.DAY)) return null; App.toast('Tiếp tục từ chỗ bạn đang làm dở.'); return x; },
+    clear(r) { if (!r) return C.local.del(SPOT); try { if (JSON.parse(C.local.get(SPOT)).r === r) C.local.del(SPOT); } catch (e) { /* không có gì */ } }
+  };
   function paintKept() {
     const b = $('#kept'); b.hidden = !kept; if (kept) $('b', b).textContent = kept.title;
   }
   App.routes = {};
+  /* ---------- Mở trang nhanh ----------
+     Bản web riêng chia hai phần. Phần đầu nằm ngay trong index.html, đủ cho trang chủ của người mới và trận đấu từ mở bằng link.
+     Phần sau (sau-….js: hình, từ điển, đề thi, ghi âm…) tải tiếp ngay sau đó; trong lúc chờ thì window.SAU = 1. Bản claude.ai gồm một tệp nên không có bước này. */
+  const EARLY = new Set(['home', 'dau', 'dau-x']), todo = []; let holding = '', lost = false;
+  const hold = () => {
+    holding = location.hash || '#home'; App.focus(false);
+    view().innerHTML = lost ? `<div class="notice warn"><b>Chưa tải xong trang.</b> Mạng chập chờn hoặc vừa có bản mới. <button type="button" class="btn sm" id="ldA">Tải lại</button></div>` : `<section class="pre" role="status">${App.bear('tea')}<h1>Đang mở…</h1><p>Lần đầu nên phải tải thêm một chút.</p><span class="load-b"><i></i></span></section>`;
+    const b = $('#ldA'); if (b) b.onclick = () => location.reload();
+  };
+  App.soon = f => { if (window.SAU) todo.push(f); else f(); }; // việc cần phần sau: làm ngay nếu đã có, không thì xếp hàng
+  App.late = () => {
+    window.SAU = 0; try { sessionStorage.removeItem('hn-tai-lai'); } catch (e) { /* bỏ qua */ }
+    App.fillPics(); if (kept) kept.nodes.forEach(n => { if (n.querySelectorAll) App.fillPics(n); });
+    paintToggles(); const at = holding; holding = ''; if (at && at === (location.hash || '#home')) route('late'); todo.splice(0).forEach(f => f());
+  };
+  App.lateFail = () => { // tệp phần sau không tải được: thường là vừa có bản mới nên tên tệp đã đổi, tải lại trang một lần là xong
+    let n = '1'; try { n = sessionStorage.getItem('hn-tai-lai'); sessionStorage.setItem('hn-tai-lai', '1'); } catch (e) { /* bỏ qua */ } if (!n && navigator.onLine !== false) return location.reload(); lost = true; if (holding) hold(); else App.toast('Chưa tải xong trang. Hãy tải lại khi có mạng.');
+  };
+  /* Danh sách dài: sắp chữ có phiên âm tốn sức nhất, nên chỉ sắp ngay phần đầu (hơn một màn hình), phần sau sắp dần mỗi khung hình một ít.
+     Người học thấy trang liền, bấm gì cũng nhận ngay. Gọi sau khi vẽ: App.ease(phần vừa vẽ) */
+  const ROWS = '.dlist > *, .facts > *, .trips > *, .item-list > *, #mX > *, .vtable > *, .vocab-grid > *, .pair'; let easing = null;
+  App.ease = root => {
+    if (easing) easing(); const L = $$(ROWS, root).slice(innerWidth < 700 ? 7 : 14); if (L.length < 3) return; L.forEach(e => e.classList.add('later'));
+    let id = 0, n = 6; const all = () => { cancelAnimationFrame(id); easing = null; L.splice(0).forEach(e => e.classList.remove('later')); }; easing = all;
+    const step = () => { const t = performance.now(); L.splice(0, n).forEach(e => e.classList.remove('later')); void root.offsetHeight; const d = performance.now() - t; n = Math.max(4, Math.min(60, Math.round(n * (d < 5 ? 1.8 : d > 11 ? .6 : 1)))); if (L.length) id = requestAnimationFrame(step); else easing = null; };
+    id = requestAnimationFrame(() => { id = requestAnimationFrame(step); }); if (document.hidden) all();
+  };
   function route(how) {
     how = typeof how === 'string' ? how : ''; const y0 = scrollY; if (!how) keep();
     const h = (location.hash || '#home').slice(1) || 'home';
@@ -456,14 +492,14 @@
     const m = h.match(/^(lesson|grammar|listen|read|write|pro|w|c|topic|exam|rec|viet|lop|trip|basic|noi|doi|am|hv|dau|bo|in|nhai|mau)-(.+)$/); if (m) { name = m[1] + '-x'; arg = m[2]; }
     const fn = App.routes[name] || App.routes.home;
     C.Speech.stop();
-    $$('.modal-wrap').forEach(drop); const first = !key; let isBack = false;
+    const first = !key; if (!first && how !== 'late') $$('.modal-wrap').forEach(drop); /* lần vẽ đầu tiên, hoặc phần sau vừa tải xong: hộp “Ai đang học?” đang mở, để yên */ let isBack = false;
     const v = view(), at = location.hash || '#home', re = !how && kept && kept.hash === at ? kept : null; // re: quay lại phần đang làm dở
     if (!how && !first && at !== shown && performance.now() - quitAt > 500 && midway(v)) { const l = S.state.last, nav = NAV.find(n => '#' + n[0] === shown.split('-')[0]); kept = { hash: shown, nodes: Array.from(v.childNodes), on: ON.map(k => v[k]), cls: v.className, focus: document.documentElement.classList.contains('focus'), y: lastY, title: l && '#' + l.route === shown ? l.title : nav ? nav[1] : 'Phần đang làm', back: App.onReturn }; } else if (kept && kept.hash === at) kept = null;
-    v.replaceChildren(); ON.forEach(k => { v[k] = null; }); shown = at; App.onReturn = null;
+    if (easing) easing(); v.replaceChildren(); ON.forEach(k => { v[k] = null; }); shown = at; App.onReturn = null;
     const base = name.replace('-x', ''), hue = App.hueOf(base); v.style.cssText = ''; v.className = 'h-' + hue; v.dataset.h = hue; // màu riêng của từng mục
     document.body.classList.toggle('wide', name === 'rec-x'); App.focus(FOCUS.includes(name));
-    if (re) { v.append(...re.nodes); ON.forEach((k, i) => { v[k] = re.on[i]; }); v.className = re.cls; App.focus(re.focus); App.onReturn = re.back; } else fn(arg);
-    paintKept(); if (!how && !arg) countUse(base);
+    if (re) { v.append(...re.nodes); ON.forEach((k, i) => { v[k] = re.on[i]; }); v.className = re.cls; App.focus(re.focus); App.onReturn = re.back; } else if (window.SAU && !EARLY.has(name)) hold(); else { holding = ''; try { fn(arg); } catch (e) { if (!window.SAU) throw e; App.miss = String(e); hold(); } }
+    if (!re) App.ease(v); paintKept(); if (!how && !arg) countUse(base);
     const UP = { mau: 'grammar', bo: 'notes', in: 'viet', basic: 'path', facts: 'day', check: 'path', sync: onClaude ? 'sync' : 'me' };
     const tabOf = { mau: 'more', dau: 'more', bo: 'dict', in: 'more', nhai: 'more', am: 'more', hv: 'more', doi: 'path', noi: 'more', self: 'more', check: 'home', me: 'more', lop: 'more', trip: 'path', basic: 'path', day: 'home', thu: 'home', facts: 'home', listen: 'more', read: 'more', write: 'more', skills: 'more', grammar: 'more', vocab: 'more', pro: 'more', errors: 'more', prefs: 'more', more: 'more', notes: 'dict', w: 'dict', c: 'dict', lesson: 'path', topics: 'more', topic: 'more', sync: 'more', exam: 'more', plan: 'more', rec: 'more', viet: 'more', offline: 'more' }[base] || base;
     $$('.nav a').forEach(a => a.classList.toggle('active', a.dataset.r === base || (base === 'lesson' && a.dataset.r === 'path') || ((base === 'w' || base === 'c') && a.dataset.r === 'dict') || (base === 'topic' && a.dataset.r === 'topics') || a.dataset.r === UP[base])); const act = $('.nav a.active'), grp = act && act.closest('.nav-g.shut'); if (grp) grp.classList.add('peek'); $$('.nav-g.peek').forEach(x => { if (x !== grp) x.classList.remove('peek'); }); if (act && act.offsetParent) { const n = $('.nav'), r = act.getBoundingClientRect(), z = n.getBoundingClientRect(); if (r.top < z.top || r.bottom > z.bottom) n.scrollTop += r.top - z.top - z.height / 2; }
@@ -474,7 +510,7 @@
       if (name === 'rec-x' && !how) { /* trang ghi âm tự về câu đang nghe */ window.scrollTo(0, 0); } else goTo(re ? re.y : back);
     }
     if (re) { const nx = $('.step-nav.auto #nx', v); if (nx && !nx.disabled) nx.click(); if (re.back) re.back(); }
-    view().focus({ preventScroll: true }); if (how !== 'keep' && !first) App.enter(v, how ? 0 : isBack ? -1 : arg ? 1 : 0);
+    if (!$('.modal-wrap')) view().focus({ preventScroll: true }); if (how !== 'keep' && !first) App.enter(v, how ? 0 : isBack ? -1 : arg ? 1 : 0);
   }
   // Đang trong bài: điện thoại ẩn thanh dưới cho rộng chỗ và đỡ bấm nhầm; xong bài thì hiện lại
   const FOCUS = ['lesson-x', 'trip-x', 'basic-x', 'noi-x'];
@@ -490,7 +526,7 @@
       <a class="skip" href="#view">Bỏ qua điều hướng</a>
       <header class="topbar">
         <a class="brand" href="#home"><span class="seal" lang="zh-Hant-TW">華</span><span class="brand-t"><b>Học Hoa Ngữ</b><small>phồn thể · Đài Loan</small></span></a>
-        <form class="top-search" id="topSearch" role="search"><label class="sr" for="tq">Tra từ</label><input id="tq" type="search" autocomplete="off" placeholder="Tra từ: 漢字, pinyin, Hán Việt, tiếng Việt"></form>
+        <form class="top-search" id="topSearch" role="search"><label class="sr" for="tq">Tra từ</label><input id="tq" type="search" autocomplete="off" placeholder="Tra từ hoặc tìm bài: 漢字, pinyin, tiếng Việt"></form>
         <div class="top-tools">
           <button class="pill" id="annBtn" type="button" title="Đổi kiểu phiên âm"></button>
           <button class="pill" id="trBtn" type="button" title="Hiện/ẩn bản dịch"></button>
@@ -503,14 +539,14 @@
       <div class="kept" id="kept" hidden><button type="button" id="keptGo">${icon('back')}<span><small>Đang làm dở, quay lại</small><b></b></span></button><button type="button" class="icon-btn" id="keptX" aria-label="Bỏ, không làm tiếp">${icon('x')}</button></div>
       <main id="view" tabindex="-1"></main>
       <nav class="tabs" aria-label="Điều hướng nhanh">${TABS.map(([r, t, i]) => `<a href="#${r}" class="h-${r}" data-r="${r}">${icon(i)}<span>${t}</span></a>`).join('')}</nav>`;
-    $('#keptGo').addEventListener('click', () => { if (kept) location.hash = kept.hash; }); $('#keptX').addEventListener('click', () => { kept = null; paintKept(); });
+    $('#keptGo').addEventListener('click', () => { if (kept) location.hash = kept.hash; }); $('#keptX').addEventListener('click', () => { kept = null; App.spot.clear(); paintKept(); });
     paintToggles(); App.watchHead(view()); $('.nav').addEventListener('click', ev => { const b = ev.target.closest('.nav-h'); if (b) fold(b); });
     $('.skip').addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); view().focus(); });
     // Hai nút này chỉ đổi cách hiện, không bao giờ vẽ lại trang: đang làm bài, đang nghe, đang gõ dở vẫn y nguyên
     const unveil = () => $$('.shown,.reveal', view()).forEach(x => x.classList.remove('shown', 'reveal'));
     $('#annBtn').addEventListener('click', () => { const order = ['pinyin', 'zhuyin', 'both', 'none'], s = S.state.settings; s.ann = order[(order.indexOf(s.ann) + 1) % order.length]; unveil(); S.save(); paintToggles(); });
     $('#trBtn').addEventListener('click', () => { S.state.settings.showTrans = !S.state.settings.showTrans; unveil(); S.save(); paintToggles(); });
-    $('#topSearch').addEventListener('submit', ev => { ev.preventDefault(); const q = $('#tq').value.trim(); if (q) { $('#tq').value = ''; App.topSearch(q); } });
+    $('#topSearch').addEventListener('submit', ev => { ev.preventDefault(); const q = $('#tq').value.trim(); if (q) { $('#tq').value = ''; if (window.SAU) App.go('dict'); App.soon(() => App.topSearch(q)); } });
   }
   function paintToggles() {
     const s = S.state.settings;

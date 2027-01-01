@@ -17,27 +17,28 @@
   /* ---------- Khung chạy các màn ---------- */
   // screens: mỗi màn là hàm(box, xong) ; xong(đúng, tổng) thì sang màn sau
   function run(o) {
-    let i = -1, ok = 0, all = 0;
+    const sp = o.route && A.spot.take(o.route); let i = sp ? sp.i - 1 : -1, ok = sp ? sp.ok : 0, all = sp ? sp.all : 0;
     view().innerHTML = `<div class="lesson-head"><a class="back" href="#${o.back[0]}">${icon('back')} ${o.back[1]}</a><div><b>${esc(o.title)}</b></div></div><span class="meter" id="bM"><i></i></span><section class="step bs" id="bS"></section>`;
-    const go = (a, b) => { ok += a || 0; all += b || 0; i++; const box = $('#bS'); if (!box) return; $('#bM i').style.width = i / o.screens.length * 100 + '%'; box.onclick = null; C.Speech.stop(); if (i >= o.screens.length) return o.end(ok, all); o.screens[i](box, go); window.scrollTo(0, 0); A.enter(box, 1); };
+    const go = (a, b) => { ok += a || 0; all += b || 0; i++; const box = $('#bS'); if (!box) return; $('#bM i').style.width = i / o.screens.length * 100 + '%'; box.onclick = null; C.Speech.stop(); if (i >= o.screens.length) { if (o.route) A.spot.clear(o.route); return o.end(ok, all); } if (i && o.route) A.spot.put(o.route, { i, ok, all }); o.screens[i](box, go); window.scrollTo(0, 0); A.enter(box, 1); };
     go();
   }
   const nextBtn = t => `<div class="step-nav"><span></span><button class="btn primary" id="bN">${t || 'Tiếp'} ${icon('next')}</button></div>`;
   const wireNext = (box, fn) => { const b = $('#bN', box); if (b) { b.onclick = fn; b.focus({ preventScroll: true }); } };
   // Chuỗi câu hỏi nhanh trong một màn. qs: [{ html, ops: [{ t, ok }], say, why }]
   // q.play: tự phát tiếng (khu Ngoài đời dùng tiếng thu sẵn) thay cho q.say
-  // o: { pre: kết quả các câu trước đó, total: tổng số câu của cả lượt } để các chấm tròn chạy liền mạch qua nhiều phần
+  // o: { marks: kết quả những câu đã làm của chính chuỗi này (làm tiếp sau khi trang bị tải lại), save(marks): gọi sau mỗi câu,
+  //      pre: kết quả các câu trước đó, total: tổng số câu của cả lượt } để các chấm tròn chạy liền mạch qua nhiều phần
   const dots = (marks, total) => `<span class="dots" aria-label="Câu ${Math.min(total, marks.length + 1)} trên ${total}">${Array.from({ length: total }, (x, n) => `<i class="${n < marks.length ? (marks[n] ? 'ok' : 'no') : n === marks.length ? 'cur' : ''}"></i>`).join('')}</span>`;
   const snd = q => q.play ? q.play() : say(q.say, q.rate);
   function quiz(box, qs, done, head, o) {
-    let k = 0, ok = 0; const marks = [], pre = (o && o.pre) || [], total = (o && o.total) || qs.length;
+    const marks = ((o && o.marks) || []).slice(); let k = marks.length, ok = marks.reduce((a, b) => a + b, 0); const pre = (o && o.pre) || [], total = (o && o.total) || qs.length;
     const draw = () => {
       if (k >= qs.length) return done(ok, qs.length, marks); const q = qs[k], ops = q.keep ? q.ops : C.shuffle(q.ops); let first = true;
       box.innerHTML = `<div class="q-top"><p class="ask">${q.ask || head || ''}</p>${dots(pre.concat(marks), total)}</div><div class="q-body">${q.html || ''}</div><div class="picks ${q.cls || 'short'}">${ops.map((p, n) => `<button type="button" class="pk" data-n="${n}">${p.h || `<span>${esc(p.t)}</span>`}</button>`).join('')}</div><div class="hx" aria-live="polite"></div>`;
       A.enter([$('.q-body', box), $('.picks', box)], k ? 1 : 0); A.hold(); if (q.say || q.play) setTimeout(() => { if (box.isConnected && qs[k] === q && first) snd(q); }, 240);
       box.onclick = ev => {
         const b = ev.target.closest('.pk'); if (!b || b.disabled) return; const p = ops[+b.dataset.n];
-        if (!first) return; first = false; marks.push(p.ok ? 1 : 0); const dt = $$('.dots i', box)[pre.length + k]; if (dt) dt.className = p.ok ? 'ok' : 'no'; if (p.ok) { ok++; if (q.xp) A.addXP(q.xp, b); } $$('.pk', box).forEach((z, n) => { z.disabled = true; if (ops[n].ok) z.classList.add('yes'); }); if (!p.ok) b.classList.add('no'); if (q.say || q.play) snd(q); else if (q.after) say(q.after);
+        if (!first) return; first = false; marks.push(p.ok ? 1 : 0); if (o && o.save) o.save(marks); const dt = $$('.dots i', box)[pre.length + k]; if (dt) dt.className = p.ok ? 'ok' : 'no'; if (p.ok) { ok++; if (q.xp) A.addXP(q.xp, b); } $$('.pk', box).forEach((z, n) => { z.disabled = true; if (ops[n].ok) z.classList.add('yes'); }); if (!p.ok) b.classList.add('no'); if (q.say || q.play) snd(q); else if (q.after) say(q.after);
         $('.hx', box).innerHTML = `<div class="fb ${p.ok ? 'ok' : 'bad'}">${A.bear(p.ok ? 'yay' : 'oops', 'sm')}<div>${A.cheer(p.ok)}${q.why ? `<p>${q.why}</p>` : ''}</div></div><div class="stg-x"><button class="btn primary" id="bN">${k < qs.length - 1 ? 'Câu tiếp' : 'Tiếp'} ${icon('next')}</button></div>`; wireNext(box, () => { k++; draw(); }); A.reveal($('.hx', box));
       };
     };
@@ -74,7 +75,7 @@
 
   A.routes['basic-x'] = id => {
     const k = B.findIndex(x => x.id === id), b = B[k]; if (!b) return A.go('path'); A.setLast('basic-' + id, 'Nhập môn: ' + b.t);
-    run({ title: `Nhập môn ${k + 1}. ${b.t}`, back: ['path', 'Lộ trình'], screens: b.s.map(x => SCREEN[x.k](x)), end(ok, all) {
+    run({ route: 'basic-' + id, title: `Nhập môn ${k + 1}. ${b.t}`, back: ['path', 'Lộ trình'], screens: b.s.map(x => SCREEN[x.k](x)), end(ok, all) {
       A.focus(false); const st = starOf(ok, all), first = A.playSave('basic:' + id, st), xp = (first ? 15 : 5) + ok; A.addXP(xp); if (A.markDaily) A.markDaily('lesson'); if (st > 1) A.party();
       view().innerHTML = `<a class="back" href="#path">${icon('back')} Lộ trình</a><section class="step"><div class="big-stars center-t">${'★'.repeat(st)}<span class="off">${'★'.repeat(3 - st)}</span></div>${A.finish(st > 1, 'Xong: ' + esc(b.t), `${all ? `Đúng <b>${ok}/${all}</b> câu. ` : ''}Bạn nhận được <b>${xp} XP</b>.`)}${A.after('basic-' + id, { again: 'bA', more: id === 'first' ? `<a class="btn" href="#noi-first">${icon('mic')} Luyện nói 20 câu này</a>` : '' })}</section>`; window.scrollTo(0, 0); A.enter(view(), 1); $('#bA').onclick = () => A.rerender();
     } });

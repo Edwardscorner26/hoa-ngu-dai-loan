@@ -57,7 +57,7 @@
      r[k]: số giây trả lời câu k, âm là sai (hoặc hết giờ). m.w: các từ; m.foe.r: câu trả lời ghi sẵn của đối thủ */
   const TYPES = ['zv', 'nv', 'vz', 'zv', 'vz'];
   function fight(m) {
-    const n = m.w.length, r = rnd(m.seed), qs = m.w.map((w, k) => { const all = m.w.filter(z => z !== w && !A.clash(z, w) && info(z, m.x).vi.toLowerCase() !== info(w, m.x).vi.toLowerCase()); return { w, ty: TYPES[Math.floor(r() * TYPES.length)], ops: mix([w].concat(mix(all, r).slice(0, 3)), r) }; });
+    const n = m.w.length, r = rnd(m.seed), qs = m.w.map((w, k) => { const ty = TYPES[Math.floor(r() * TYPES.length)], no = [w], same = (a, b) => A.clash(a, b) || info(a, m.x).vi.toLowerCase() === info(b, m.x).vi.toLowerCase(); mix(m.w, r).forEach(z => { if (no.length < 4 && !no.some(y => y === z || same(y, z))) no.push(z); }); return { w, ty, ops: mix(no, r) }; });
     const me = A.me(), my = { hp: HP, r: [], row: 0, dmg: 0 }, fo = { hp: HP, row: 0, dmg: 0 }, miss = []; let k = 0, el = 0, last = 0, tick = 0, lock = true, over = false, foeIn = false, hold = 0;
     A.focus(true); view().onclick = null; window.scrollTo(0, 0);
     const side = (c, name, av, zh) => `<div class="ds ${c}">${A.face(av)}<div><b class="ds-n"${zh ? ' lang="zh-Hant-TW"' : ''}>${esc(name)}</b><span class="hp" role="img" aria-label="Máu"><i></i></span><small class="hp-n">${HP}</small></div><span class="ds-d" aria-hidden="true"></span></div>`;

@@ -8,14 +8,16 @@
   A.mauSets = () => LV.map(l => [l, `Mẫu câu cấp ${l}`]);
   let keepLv = '';
 
-  A.routes.mau = () => {
-    let lv = keepLv || (LV.includes(A.levelOf()) ? A.levelOf() : 'A1'), q = '';
+  const page = q => {
+    let lv = keepLv || (LV.includes(A.levelOf()) ? A.levelOf() : 'A1'); q = q || '';
     view().innerHTML = `<a class="back" href="#grammar">${icon('back')} Cấu trúc câu</a><h1>Kho mẫu câu</h1><p class="lead">${M.length} mẫu câu hay gặp, xếp theo cấp TOCFL. Tra khi đọc hoặc viết mà vướng; muốn nhớ thì bấm Luyện. Các cấu trúc học kỹ có trong <a href="#path">bài học</a>.</p>
       <form class="dsearch flow" id="mF"><label class="sr" for="mQ">Tìm mẫu câu</label><input id="mQ" type="search" autocomplete="off" placeholder="Tìm: 除非, chẳng lẽ, so sánh…"></form><div class="chips" id="mL">${LV.map(l => `<button type="button" class="chip-btn" data-l="${l}">${l} · ${of(l).length}</button>`).join('')}</div><div class="row gap wrap" id="mG"></div><div id="mX"></div>`;
     const card = x => `<details class="mau l-${x.lv}"><summary>${A.lvl(x.lv)}<span><b>${A.vz(x.p)}</b><small>${esc(x.vi)}</small></span>${icon('next')}</summary><p>${A.vz(x.n)}</p>${x.e.map(e => `<div class="ex-row"><div class="ex-main">${A.zh(e[0], { gloss: true })}${A.tr(e[1])}</div><div class="ex-act">${A.say(e[0])}</div></div>`).join('')}</details>`;
-    const draw = () => { const f = fold(q.trim()), L = f ? M.filter(x => fold(x.p + ' ' + x.vi + ' ' + x.k + ' ' + x.n).includes(f) || x.e.some(e => e[0].includes(q.trim()) || fold(e[1]).includes(f))) : of(lv); $$('#mL [data-l]').forEach(b => b.classList.toggle('on', !f && b.dataset.l === lv)); $('#mG').innerHTML = f ? `<p class="muted small">${L.length ? `${L.length} mẫu có “${esc(q.trim())}”, ở mọi cấp.` : ''}</p>` : `<a class="btn primary" href="#mau-${lv}">${icon('play')} Luyện 10 câu cấp ${lv}</a>${bestOf(lv) ? A.stars3(bestOf(lv)) : ''}`; $('#mX').innerHTML = L.length ? L.map(card).join('') : `<p class="muted">Chưa có mẫu nào khớp. Thử gõ chữ Hán trong mẫu, hoặc một từ tiếng Việt như “nếu”, “mặc dù”.</p>`; if (f && L.length < 4) $$('#mX details').forEach(d => { d.open = true; }); };
-    draw(); $('#mF').onsubmit = ev => ev.preventDefault(); $('#mQ').oninput = ev => { q = ev.target.value; draw(); }; $('#mL').onclick = ev => { const b = ev.target.closest('[data-l]'); if (!b) return; keepLv = lv = b.dataset.l; q = $('#mQ').value = ''; draw(); };
+    const draw = () => { const f = fold(q.trim()), L = f ? M.filter(x => fold(x.p + ' ' + x.vi + ' ' + x.k + ' ' + x.n).includes(f) || x.e.some(e => e[0].includes(q.trim()) || fold(e[1]).includes(f))) : of(lv); $$('#mL [data-l]').forEach(b => b.classList.toggle('on', !f && b.dataset.l === lv)); $('#mG').innerHTML = f ? `<p class="muted small">${L.length ? `${L.length} mẫu có “${esc(q.trim())}”, ở mọi cấp.` : ''}</p>` : `<a class="btn primary" href="#mau-${lv}">${icon('play')} Luyện 10 câu cấp ${lv}</a>${bestOf(lv) ? A.stars3(bestOf(lv)) : ''}`; $('#mX').innerHTML = L.length ? L.map(card).join('') : `<p class="muted">Chưa có mẫu nào khớp. Thử gõ chữ Hán trong mẫu, hoặc một từ tiếng Việt như “nếu”, “mặc dù”.</p>`; if (f && L.length < 4) $$('#mX details').forEach(d => { d.open = true; }); A.ease(view()); };
+    $('#mQ').value = q; draw(); $('#mF').onsubmit = ev => ev.preventDefault(); $('#mQ').oninput = ev => { q = ev.target.value; draw(); }; $('#mL').onclick = ev => { const b = ev.target.closest('[data-l]'); if (!b) return; keepLv = lv = b.dataset.l; q = $('#mQ').value = ''; draw(); };
   };
+
+  A.routes.mau = () => page();
 
   /* ---------- Luyện: câu để trống ---------- */
   // Chữ gần nghĩa nhau không đặt chung một câu hỏi, vì điền chữ nào cũng nghe xuôi
@@ -27,5 +29,5 @@
       return { ask: 'Điền chữ nào cho đúng nghĩa?', cls: 'short', after: zh, html: `<div class="mau-q">${j ? A.zh(zh.slice(0, j), { big: true }) : ''}<span class="gap-w" aria-label="chỗ trống">？</span>${A.zh(zh.slice(j + x.k.length), { big: true })}<p>${esc(vi)}</p></div>`, ops: [x.k].concat(no).map((t, i) => ({ t, ok: !i, h: `<b class="am-o" lang="zh-Hant-TW">${esc(t)}</b><small>${A.py(C.pinyinOf(t))}</small>` })), why: `${A.zh(zh, { gloss: true })}<br><b>${A.vz(x.p)}</b>: ${esc(x.vi)}. <span class="small">${A.vz(x.n)}</span>` };
     });
   }
-  A.routes['mau-x'] = lv => { if (!LV.includes(lv)) return A.go('mau'); keepLv = lv; A.drill({ route: 'mau-' + lv, title: 'Mẫu câu cấp ' + lv, back: ['mau', 'Kho mẫu câu'], key: 'mau:' + lv, qs: questions(lv), say: () => 'Mỗi lượt là mười mẫu khác nhau của cấp này.' }); };
+  A.routes['mau-x'] = lv => { if (lv.startsWith('q-')) { let t = ''; try { t = decodeURIComponent(lv.slice(2)); } catch (e) { /* địa chỉ hỏng */ } return page(t); } if (!LV.includes(lv)) return A.go('mau'); keepLv = lv; A.drill({ route: 'mau-' + lv, title: 'Mẫu câu cấp ' + lv, back: ['mau', 'Kho mẫu câu'], key: 'mau:' + lv, qs: questions(lv), say: () => 'Mỗi lượt là mười mẫu khác nhau của cấp này.' }); };
 })();

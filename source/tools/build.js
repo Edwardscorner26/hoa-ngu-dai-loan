@@ -3,7 +3,9 @@ const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
 let html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 html = html.replace(/<link rel="stylesheet" href="css\/app.css">/, () => '<style>\n' + fs.readFileSync(path.join(root, 'css/app.css'), 'utf8') + '\n</style>');
-html = html.replace(/<script src="(js\/[^"]+)"><\/script>/g, (m, f) => '<script>\n' + fs.readFileSync(path.join(root, f), 'utf8').replace(/<\/script/gi, '<\\/script') + '\n</script>');
+// Tệp có data-sau: bản một tệp thì nhúng như thường; bản web riêng gom lại thành sau-<bản>.js, tải sau khi trang đã hiện
+const LATE = Array.from(html.matchAll(/<script src="(js\/[^"]+)" data-sau><\/script>/g), m => m[1]), src0 = html;
+html = html.replace(/ data-sau>/g, '>').replace(/<script src="(js\/[^"]+)"><\/script>/g, (m, f) => '<script>\n' + fs.readFileSync(path.join(root, f), 'utf8').replace(/<\/script/gi, '<\\/script') + '\n</script>');
 // Cấu hình tài khoản: chủ trang dán vào tai-khoan.json ở gốc kho; bản claude.ai không dùng
 const accFile = path.join(root, '..', 'tai-khoan.json'); let acc = {}; try { acc = JSON.parse(fs.readFileSync(accFile, 'utf8')); } catch (e) { if (fs.existsSync(accFile)) throw new Error('tai-khoan.json sai định dạng: ' + e.message); }
 for (const f of fs.readdirSync(path.join(root, 'js'))) if (/\(\?<[=!](?!…)/.test(fs.readFileSync(path.join(root, 'js', f), 'utf8'))) throw new Error(f + ': có mẫu (?<= hoặc (?<!, iPhone/iPad trước iOS 16.4 sẽ mở ra trang trắng');
@@ -22,7 +24,10 @@ const site = path.join(root, 'dist/site');
 fs.rmSync(site, { recursive: true, force: true });
 fs.mkdirSync(site, { recursive: true });
 const version = crypto.createHash('sha256').update(html + JSON.stringify(acc) + fs.readFileSync(path.join(root, 'site-src/sw.js'), 'utf8') + fs.readFileSync(path.join(root, 'site-src/manifest.webmanifest'), 'utf8')).digest('hex').slice(0, 10);
-const siteHtml = html
+const inline = h => h.replace(/<script src="(js\/[^"]+)"><\/script>/g, (m, f) => '<script>\n' + fs.readFileSync(path.join(root, f), 'utf8').replace(/<\/script/gi, '<\\/script') + '\n</script>').replace(/<link rel="stylesheet" href="css\/app.css">/, () => '<style>\n' + fs.readFileSync(path.join(root, 'css/app.css'), 'utf8') + '\n</style>');
+const START = '<script>App.start();</script>'; if (src0.split(START).length !== 2) throw new Error('index.html: thiếu ' + START);
+fs.writeFileSync(path.join(site, 'sau-' + version + '.js'), LATE.map(f => fs.readFileSync(path.join(root, f), 'utf8')).join('\n;\n') + '\n;App.late();\n');
+const siteHtml = inline(src0.replace(/<script src="js\/[^"]+" data-sau><\/script>\n?/g, '').replace(START, '<script>window.SAU = 1; App.start();</script>\n<script src="sau-' + version + '.js" onerror="App.lateFail()"></script>'))
   .replace('window.CLOUD_CFG = null;', () => 'window.CLOUD_CFG = ' + (acc.apiKey ? JSON.stringify({ apiKey: acc.apiKey, authDomain: acc.authDomain, projectId: acc.projectId, google: acc.google }) : 'null') + ';')
   .replace('</title>', '</title>\n<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#0b5650">\n<link rel="icon" href="icon-192.png">\n<link rel="apple-touch-icon" href="icon-192.png">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="hn-version" content="' + version + '">')
   // phông chữ tải sau, không chặn trang hiện ra

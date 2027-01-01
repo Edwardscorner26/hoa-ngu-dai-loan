@@ -59,7 +59,7 @@ Xem `data/ATTRIBUTION.md` (CVDICT, Make Me a Hanzi, hanzi-writer-data, giọng �
 
 ## Mã nguồn
 
-Thư mục `source/` chứa mã nguồn (`js/`, `css/`, `index.html`). Sau khi sửa, chạy `node source/tools/build.js` rồi chép nội dung `source/dist/site/` ra thư mục gốc của kho.
+Thư mục `source/` chứa mã nguồn (`js/`, `css/`, `index.html`). Sau khi sửa, chạy `node source/tools/build.js` rồi chép nội dung `source/dist/site/` ra thư mục gốc của kho. Trang gồm hai phần: `index.html` (đủ để hiện trang chủ ngay) và `sau-<bản>.js` (phần còn lại, tải tiếp sau đó); khi đưa bản mới lên, giữ thêm tệp `sau-….js` của bản ngay trước để ai đang mở dở không bị thiếu tệp, các tệp cũ hơn thì xóa.
 
 Thêm từ mới: ghi mỗi dòng `từ|pinyin|nghĩa Việt|nghĩa Anh` vào một tệp rồi chạy `python source/tools/them-tu.py tệp.txt` và `python source/tools/am.py`. Thêm tiếng đọc: xem `source/tools/giong/README.md`.
 

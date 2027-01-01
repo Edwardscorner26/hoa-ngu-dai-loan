@@ -6,7 +6,7 @@
   const { $, $$ } = A, view = () => $('#view'), icon = A.icon, some = (l, n) => C.shuffle(l).slice(0, n);
   const bestOf = id => (A.playOf('doi:' + id) || {}).best || 0;
   // Chữ Hán nằm trong lời giải thích tiếng Việt: gắn mã ngôn ngữ để đúng phông và đúng giọng đọc màn hình
-  const vz = s => esc(s).replace(/([㐀-鿿㄀-ㄯ][㐀-鿿㄀-ㄯ，、… ～]*)/g, '<span lang="zh-Hant-TW">$1</span>'), han = s => /[㐀-鿿]/.test(s);
+  const vz = A.vz, han = s => /[㐀-鿿]/.test(s);
   const zh = (s, o) => `<span class="zh" lang="zh-Hant-TW">${C.ruby(s, o || { gloss: true })}</span>`;
   // Máy đọc: bỏ hình mặt, chữ tắt không đọc được
   const talk = s => s.replace(/\b(QQ|XD)\b/g, '').replace(/[～~]/g, '，').replace(/3Q/g, 'thank you').replace(/88/g, '掰掰').replace(/ㄎㄎ|ㄏㄏ/g, '呵呵');
@@ -90,7 +90,7 @@
       A.quickQuiz($('#bS'), make(), (ok, n) => A.quizEnd(id, ok, n, back, good));
     };
   }
-  A.quizPage = quizPage; A.vz = vz; A.zhT = zh;
+  A.quizPage = quizPage; A.zhT = zh;
   const mini = w => `<div class="mini"><div class="m n"><div class="m-b"><span class="m-t" lang="zh-Hant-TW">${esc(w[0])}</span><small>${vz(w[1])}</small></div></div><div class="m y"><div class="m-b"><span class="m-t" lang="zh-Hant-TW">${esc(w[2])}</span></div></div></div>`, HOT = [['🥶', 'Lạnh'], ['🌡️', 'Bình thường'], ['☀️', 'Ấm']];
   const warm = () => quizPage('lanh', 'Một chữ, mấy độ?', ['doi-nhan', 'Tin nhắn'], `<p class="lead">Nghĩa trong từ điển giống nhau, cảm giác khi đọc thì khác hẳn. Hai câu này cùng trả lời một tin:</p><div class="two">${mini(D.warm[0])}${mini(D.warm[1])}</div><p>Mẹo: thêm <span lang="zh-Hant-TW">啊, 喔, 啦</span> hoặc dấu ～ thì ấm lên; một chữ trơ trọi hoặc có dấu chấm cuối câu thì lạnh đi. Đây là cảm nhận chung, mỗi người mỗi khác.</p>`,
     () => some(D.warm, 10).map(w => ({ ask: 'Câu trả lời bên phải nghe thế nào?', cls: 'f3', keep: 1, html: mini(w), ops: HOT.map((h, n) => ({ h: `${A.picHTML(h[0])}<b>${h[1]}</b>`, ok: n === w[3] })), why: vz(w[4]) })), 'Từ giờ đọc tin nhắn, bạn nghe được cả giọng của họ.');

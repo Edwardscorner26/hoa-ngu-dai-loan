@@ -64,12 +64,12 @@
   }
   // Khung chung cho bài trắc nghiệm ngắn: bảng âm và Hán Việt dùng chung
   A.drill = o => {
-    const qs = o.qs; if (/-/.test(o.route)) A.setLast(o.route, o.title); A.focus(true); view().onclick = null;
+    const own = /-/.test(o.route), sp = own && A.spot.take(o.route), qs = sp ? sp.qs : o.qs; if (own) A.setLast(o.route, o.title); A.focus(true); view().onclick = null;
     view().innerHTML = `<div class="lesson-head"><a class="back" href="#${o.back[0]}">${icon('back')} ${o.back[1]}</a><div><b>${esc(o.title)}</b></div></div><section class="step bs" id="bS"></section>`;
     A.quickQuiz($('#bS'), qs, (ok, all) => {
-      A.focus(false); const st = ok >= all * .9 ? 3 : ok >= all * .7 ? 2 : 1, first = A.playSave(o.key, st); A.addXP(ok * 2 + (first ? 10 : 3)); if (A.markDaily) A.markDaily('game'); if (st > 1) A.party();
+      if (own) A.spot.clear(o.route); A.focus(false); const st = ok >= all * .9 ? 3 : ok >= all * .7 ? 2 : 1, first = A.playSave(o.key, st); A.addXP(ok * 2 + (first ? 10 : 3)); if (A.markDaily) A.markDaily('game'); if (st > 1) A.party();
       view().innerHTML = `<a class="back" href="#${o.back[0]}">${icon('back')} ${o.back[1]}</a><section class="step"><div class="big-stars center-t">${'★'.repeat(st)}<span class="off">${'★'.repeat(3 - st)}</span></div>${A.finish(st > 1, `Đúng ${ok}/${all} câu`, o.say ? o.say(st) : '')}${A.after(o.route, { again: 'dR', againT: 'Lượt nữa', more: o.more || '', next: o.next, out: o.out })}</section>`; window.scrollTo(0, 0); A.enter(view(), 1); $('#dR').onclick = o.redo || (() => A.rerender());
-    });
+    }, '', own ? { marks: sp ? sp.marks : [], save: marks => A.spot.put(o.route, { qs, marks }) } : null);
   };
   A.routes['am-x'] = id => {
     const S = SET.find(x => x.id === id); if (!S) return A.go('am');

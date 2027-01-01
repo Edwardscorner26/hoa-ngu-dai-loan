@@ -42,11 +42,12 @@
     view().innerHTML = `<div class="dict-head"><h1>Tra từ</h1><p class="muted small">Từ điển Trung–Việt phồn thể. Gõ chữ Hán, pinyin (<i>diannao</i>), âm Hán Việt (<i>điện não</i>), nghĩa tiếng Việt có dấu hoặc không dấu, hoặc tiếng Anh. Dán cả câu để phân tích từng từ.</p></div>
       <form class="dsearch" id="dform" role="search"><label class="sr" for="dq">Từ cần tra</label><input id="dq" type="search" autocomplete="off" lang="zh-Hant-TW" placeholder="Tra chữ Hán, pinyin, Hán Việt, tiếng Việt" value="${esc(A.dictQuery)}"><button type="button" class="icon-btn" id="hwBtn" aria-label="Viết tay" title="Viết tay">${icon('pen')}</button><button class="btn primary" type="submit">Tra</button></form>
       <div id="hwPad" hidden></div>
-      <div id="dres" aria-live="polite"></div>`;
+      <div id="dhit"></div><div id="dres" aria-live="polite"></div>`;
     const inp = $('#dq'); let tmr;
     const run = (save) => {
       const q = inp.value.trim(); A.dictQuery = q; try { C.local.set('tocfl-tw-dq', q); } catch (e) { /* bỏ qua */ }
       const lead = $('.dict-head p'); if (lead) lead.hidden = !!q && innerWidth < 700; // điện thoại: đang tra thì nhường chỗ cho kết quả
+      const H = $('#dhit'); if (H) H.innerHTML = q ? A.findHTML(q) : '';
       withDict($('#dres'), () => {
         if (q && !D.idx && !D.isHanQuery(q)) { $('#dres').innerHTML = loadingBox('Đang chuẩn bị tra cứu lần đầu…'); D.prepare(true).then(() => { if (inp.isConnected && inp.value.trim() === q) run(save); }); return; }
         renderResults(q); if (save) addHistory(q);
@@ -209,7 +210,7 @@
     const comps = D.compounds(w, 30);
     const lessons = window.LESSONS.filter(l => l.vocab.some(v => v[0] === w));
     $('#wbody').innerHTML = `
-      <header class="w-head">${A.pic ? A.pic(w, 'xl') : ''}<div class="w-big" lang="zh-Hant-TW">${esc(w)}</div>
+      <header class="w-head">${A.pic ? A.pic(w, 'xl') : ''}<div class="w-big" lang="zh-Hant-TW" role="heading" aria-level="1">${esc(w)}</div>
         <div class="w-meta">${simp ? `<p class="muted small">Giản thể: <span lang="zh-Hans">${esc(simp)}</span></p>` : ''}
           <div class="row gap wrap">${A.say(w, 'Nghe')}${A.saySlow(w)}</div>
           <div class="row gap wrap"><label class="sr" for="nbSel">Chọn sổ tay</label><select id="nbSel">${nbs.map(n => `<option value="${n.id}">${esc(n.name)}</option>`).join('')}</select><button class="btn ${inNb.length ? '' : 'primary'} sm" id="saveW">${inNb.length ? 'Đã lưu · lưu thêm' : 'Lưu vào sổ tay'}</button>${A.masterBtn(w, true)}</div>

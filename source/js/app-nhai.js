@@ -63,6 +63,7 @@
   A.routes['nhai-x'] = id => {
     const src = source(id); if (!src) return A.go('nhai'); A.setLast('nhai-' + id, 'Nhại theo: ' + src.t);
     const opt = Object.assign({ mode: 'nhai', rep: 1, rate: 1, hide: false, gap: 1 }, J(OPT, {})), L = src.lines, own = src.own, vid = own && own.vid, here = location.hash; let i = 0, run = 0, on = false, ph = '', pl = null, stream = null, url = '', far = 0;
+    const sp = A.spot.take('nhai-' + id); if (sp && sp.i < L.length) i = sp.i;
     if (src.load) src.load(); A.focus(true);
     view().innerHTML = `<div class="lesson-head"><a class="back" href="#nhai">${icon('back')} Nhại theo</a><div><b>${esc(src.t)}</b></div></div><section class="nh">${vid ? '<div class="nh-v"><div id="ytB"></div></div><div id="ytN"></div>' : ''}
       <div class="step nh-c" id="nC"></div>
@@ -74,7 +75,7 @@
     const card = $('#nC'), alive = me => me === run && card.isConnected, zhHTML = x => x.h ? x.h : own ? `<span class="zh big" lang="zh-Hant-TW">${A.tokens && window.Dict.ready ? A.tokens(x.zh).map(t => { if (!t.han) return esc(t.w); const c = Array.from(t.w), s = C.sylls(t.py); return `<span class="w" data-w="${esc(t.w)}" tabindex="0">${!t.py ? esc(t.w) : s.length === c.length ? c.map((z, n) => `<ruby>${esc(z)}${C.rt(s[n])}</ruby>`).join('') : `<ruby>${esc(t.w)}${C.rt(t.py)}</ruby>`}</span>`; }).join('') : C.ruby(x.zh, { gloss: true })}</span>` : A.zh(x.zh, { gloss: true, big: true });
     const WHAT = { nhai: 'Nghe hết câu, rồi nói lại khi thanh vàng chạy.', duoi: 'Tiếng chạy liền. Nói đè lên, chậm hơn họ nửa nhịp như cái bóng.' };
     const paint = () => { $$('.nh-o2 [data-k]').forEach(b => { const s = String(opt[b.dataset.k]) === b.dataset.v; b.classList.toggle('on', s); b.setAttribute('aria-pressed', s); }); $('#nR').value = opt.rate; $('#nH').checked = opt.hide; card.classList.toggle('hid', opt.hide); $('#nW').textContent = WHAT[opt.mode]; const P = $('#nP'), t = on ? 'Dừng' : i ? 'Chạy tiếp' : 'Bắt đầu'; if (P.dataset.t !== t) { P.dataset.t = t; P.innerHTML = (on ? '' : icon('play') + ' ') + t; } C.local.set(OPT, JSON.stringify(opt)); };
-    const draw = dx => { const x = L[i]; card.innerHTML = `<div class="nh-t"><span class="nh-w${x.me ? ' me' : ''}">${esc(x.who || '')}</span><span class="small muted">${i + 1}/${L.length}</span></div><div class="nh-z">${zhHTML(x)}${x.vi ? A.tr(x.vi) : ''}</div><p class="nh-s" id="nS"></p><div class="nh-g"><i id="nG"></i></div>`; if (dx !== undefined) A.enter($('.nh-z', card), dx); $$('#nL .on').forEach(b => b.classList.remove('on')); const b = $(`#nL [data-i="${i}"]`); if (b) b.classList.add('on'); state(ph); };
+    const draw = dx => { const x = L[i]; if (i) A.spot.put('nhai-' + id, { i }); card.innerHTML = `<div class="nh-t"><span class="nh-w${x.me ? ' me' : ''}">${esc(x.who || '')}</span><span class="small muted">${i + 1}/${L.length}</span></div><div class="nh-z">${zhHTML(x)}${x.vi ? A.tr(x.vi) : ''}</div><p class="nh-s" id="nS"></p><div class="nh-g"><i id="nG"></i></div>`; if (dx !== undefined) A.enter($('.nh-z', card), dx); $$('#nL .on').forEach(b => b.classList.remove('on')); const b = $(`#nL [data-i="${i}"]`); if (b) b.classList.add('on'); state(ph); };
     const state = p => { ph = p; card.dataset.p = p; const s = $('#nS'); if (s) s.textContent = { nghe: opt.mode === 'duoi' ? 'Nói đè lên nào' : 'Nghe…', noi: 'Đến lượt bạn', lai: 'Giọng của bạn', '': on ? '' : far ? 'Đang dừng' : 'Bấm Bắt đầu, hoặc chạm vào chữ để xem nghĩa' }[p] || ''; };
     const gapBar = ms => { const g = $('#nG'); if (g && g.animate) g.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: ms, easing: 'linear' }); };
     const stop = () => { run++; on = false; C.Speech.stop(); A.mic.quit(); if (pl && pl.pauseVideo) try { pl.pauseVideo(); } catch (e) { /* chưa sẵn sàng */ } state(''); paint(); };
@@ -95,6 +96,7 @@
     }
     function free() { if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; }
     function finish() {
+      A.spot.clear('nhai-' + id);
       run++; on = false; free(); if (pl && pl.destroy) try { pl.destroy(); } catch (e) { /* đã gỡ */ } pl = null; A.focus(false); A.onReturn = null; A.playSave('nhai:' + id, 2); const xp = Math.min(40, 5 + L.length); A.addXP(xp); if (A.markDaily) A.markDaily('lesson'); A.party();
       view().innerHTML = `<a class="back" href="#nhai">${icon('back')} Nhại theo</a><section class="step">${A.finish(true, `Nhại xong ${L.length} câu`, `Bạn nhận được <b>${xp} XP</b>. ${opt.hide ? 'Nghe không nhìn chữ mà theo kịp là giỏi lắm rồi.' : 'Lượt sau thử bật “Che chữ, chỉ nghe”.'}`)}${A.after('nhai-' + id, { again: 'nA', againT: 'Nhại lại', more: '<button type="button" class="btn" id="nA2">Nhại lại, che chữ</button>' })}</section>`; window.scrollTo(0, 0); A.enter(view(), 1);
       $('#nA').onclick = () => A.rerender(); $('#nA2').onclick = () => { C.local.set(OPT, JSON.stringify(Object.assign({}, opt, { hide: true }))); A.rerender(); };

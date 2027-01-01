@@ -1,15 +1,17 @@
 /* Bộ nhớ đệm ngoại tuyến cho bản web riêng: mở trang từ máy ngay lập tức, bản mới tải ngầm; dữ liệu từ điển lưu lại sau lần tải đầu */
 const VERSION = '__VERSION__', TIENG = '__TIENG__'; // TIENG: số bản của tiếng thu sẵn
 const CORE = 'hn-core-' + VERSION, DATA = 'hn-data-v1', SHARE = 'hn-chia-se';
-const PRECACHE = ['manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const PRECACHE = ['manifest.webmanifest', 'icon-192.png', 'icon-512.png'], SAU = 'sau-' + VERSION + '.js';
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const c = await caches.open(CORE);
     // Chỉ nhận đúng trang của bản này; máy chủ còn trả bản cũ thì bỏ, lần sau thử lại
-    const r = await fetch('index.html?v=' + VERSION, { cache: 'no-store' }); const t = await r.clone().text();
-    if (!r.ok || !t.includes('content="' + VERSION + '"')) { await caches.delete(CORE); throw new Error('chưa có bản mới'); }
+    // Trang vừa mở xong: hỏi lại máy chủ, chưa đổi thì dùng luôn bản trình duyệt vừa tải, khỏi tải hai lần
+    const ok = (r, t) => r.ok && t.includes('content="' + VERSION + '"'); let r = await fetch('./', { cache: 'no-cache' }), t = await r.text();
+    if (!ok(r, t)) { r = await fetch('index.html?v=' + VERSION, { cache: 'no-store' }); t = await r.text(); }
+    if (!ok(r, t)) { await caches.delete(CORE); throw new Error('chưa có bản mới'); }
     await c.put('index.html', new Response(t, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
-    await c.addAll(PRECACHE.map(u => new Request(u, { cache: 'reload' })));
+    await c.addAll(PRECACHE.map(u => new Request(u, { cache: 'reload' })).concat(SAU)); // tên tệp SAU đổi theo bản nên lấy từ bộ nhớ trình duyệt cũng đúng
     await self.skipWaiting();
   })());
 });

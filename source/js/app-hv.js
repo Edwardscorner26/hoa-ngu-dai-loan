@@ -46,7 +46,7 @@
   };
 
   // Ô từ dùng chung (ở đây, trang kết quả đấu từ): chạm là mở nghĩa tại chỗ
-  document.addEventListener('click', ev => { const b = ev.target.closest('.hv-w[data-w]'); if (b) A.wordModal(b.dataset.w); });
+  document.addEventListener('click', ev => { const b = ev.target.closest('.hv-w[data-w]'); if (b && A.wordModal) A.wordModal(b.dataset.w); });
 
   /* ---------- Câu hỏi luyện ---------- */
   const cut = a => { const n = a.normalize('NFD'), t = /\u0300/.test(n) ? 2 : /\u0301|\u0323/.test(n) ? 4 : /\u0309|\u0303/.test(n) ? 3 : 0, b = n.replace(/[\u0300\u0301\u0309\u0303\u0323]/g, '').normalize('NFC'), i = (/^(ngh|ng|nh|ch|tr|th|ph|kh|gh|gi|qu|[bcdđghklmnprstvx])/.exec(b) || [''])[0], e = (/(ng|nh|ch|[mnptc])$/.exec(b.slice(i.length)) || [''])[0]; return { t: t || (/^(m|n|nh|ng|ngh|l|v|d)$/.test(i) ? 2 : 1), i, e }; };

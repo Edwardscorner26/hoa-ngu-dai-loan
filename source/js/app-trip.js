@@ -53,7 +53,7 @@
   // Chạy một truyện. o: { back, onEnd(sao, xp, lần đầu), key }
   A.runTrip = (t, o) => {
     A.clip.load('tr-' + t.id);
-    let i = -1, miss = 0, xp = 0, lastLine = null, busy = false; const N = A.NPC[t.npc] || {}, tests = t.s.filter(x => 'qhop'.includes(x[0])).length;
+    const sp = t.id && A.spot.take('trip-' + t.id); let i = sp ? sp.i - 1 : -1, miss = sp ? sp.miss : 0, xp = sp ? sp.xp : 0, lastLine = null, busy = false; const N = A.NPC[t.npc] || {}, tests = t.s.filter(x => 'qhop'.includes(x[0])).length;
     view().innerHTML = `<div class="lesson-head"><a class="back" href="#${o.back}">${icon('back')} ${o.back === 'trip' ? 'Phiêu lưu' : o.back === 'home' ? 'Tổng quan' : 'Quay lại'}</a><div class="tr-h"><b lang="zh-Hant-TW">${t.zh}</b> ${esc(t.t)}</div></div><span class="meter" id="tM"><i></i></span>
       <section class="stage"><div class="stg-p">${A.scene(t.scene)}<div class="stg-b" id="sB">${A.bear('tea')}</div><div class="stg-n" id="sN">${A.npc(t.npc)}</div></div><div class="stg-s" id="sS" aria-live="polite"></div></section>`;
     const box = $('#sS'), tone = w => w === 'b' ? 2 : N.girl ? 0 : 1, say = (zh, r, w) => A.speakAs(A.voiceOf(w || 'y', t.npc), zh, r, w ? tone(w) : 0), mood = (who, m) => { if (who === 'n') $('#sN').innerHTML = A.npc(t.npc, m || ''); else $('#sB').innerHTML = A.bear(m || 'tea'); $('#sN').classList.toggle('dim', who !== 'n'); $('#sB').classList.toggle('dim', who !== 'b' && who !== 'y'); };
@@ -64,7 +64,7 @@
     const show = (html, ctx) => { box.innerHTML = (ctx && lastLine ? `<div class="ctx">${lastLine}</div>` : '') + html; busy = false; const x = $('#sX', box); if (x) { x.onclick = () => { if (!busy) { busy = true; go(); } }; x.focus({ preventScroll: true }); } A.enter(box, 1); };
     const ctx = (who, zh, vi) => { lastLine = `<b lang="zh-Hant-TW">${who === 'n' ? N.n : '阿熊'}：</b><span class="zh" lang="zh-Hant-TW">${C.ruby(zh)}</span> <span class="muted tr">${esc(vi)}</span>`; };
     function go() {
-      i++; box.onclick = null; $('#tM i').style.width = i / t.s.length * 100 + '%'; const x = t.s[i]; if (!x) return end(); ({ t: tell, n: talk, b: talk, q: choose, h: hear, o: order, p: point, f: fact })[x[0]](x);
+      i++; box.onclick = null; $('#tM i').style.width = i / t.s.length * 100 + '%'; const x = t.s[i]; if (!x) return end(); if (i && t.id) A.spot.put('trip-' + t.id, { i, miss, xp }); ({ t: tell, n: talk, b: talk, q: choose, h: hear, o: order, p: point, f: fact })[x[0]](x);
     }
     function tell(x) { hush(); C.Speech.stop(); show(`<p class="tell">${x[1].replace(/阿熊|小美/g, m => `<span lang="zh-Hant-TW">${m}</span>`)}</p>${next()}`); }
     function talk(x) { const w = x[0]; mood(w, x[3]); ctx(w, x[1], x[2]); show(line(w, x[1], x[2]) + next()); say(x[1], 0, w); }
@@ -106,7 +106,8 @@
       box.onclick = ev => { const b = ev.target.closest('.pk'); if (!b || busy || b.disabled) return; const v = b.dataset.w, ok = v === w, e = C.lookup(v) || {}; if (!ok) { bad(); first = false; b.disabled = true; b.classList.add('no'); $('.hx', box).innerHTML = `<p class="hm"><span>Đó là <b lang="zh-Hant-TW">${esc(v)}</b> ${A.py(e.py)}, ${esc(e.vi || '')}.</span></p>`; say(v); return; }
         if (first) good(); mood('b', 'yay'); b.classList.add('yes'); $$('.pk', box).forEach(z => { z.disabled = true; }); say(w); $('.hx', box).innerHTML = `<div class="ok-l"><b lang="zh-Hant-TW" class="v-w">${esc(w)}</b> ${A.py(e.py)} ${esc(e.vi || '')}</div>` + next(); const z = $('#sX', box); z.onclick = go; z.focus({ preventScroll: true }); A.reveal($('.hx', box)); };
     }
-    function end() { C.Speech.stop(); const st = miss === 0 ? 3 : miss <= Math.max(1, Math.round(tests / 4)) ? 2 : 1; if (o.onEnd) o.onEnd(st, xp); }
+    function end() { A.spot.clear('trip-' + t.id); C.Speech.stop(); const st = miss === 0 ? 3 : miss <= Math.max(1, Math.round(tests / 4)) ? 2 : 1; if (o.onEnd) o.onEnd(st, xp); }
+    if (sp) { const p = t.s.slice(0, sp.i).filter(x => 'nb'.includes(x[0])).pop(); if (p) ctx(p[0], p[1], p[2]); } // nhắc lại câu vừa nói trước khi trang bị tải lại
     go();
   };
   document.addEventListener('keydown', ev => { // 1–4 chọn câu

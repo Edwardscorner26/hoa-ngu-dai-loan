@@ -4,6 +4,7 @@
    dau   dau tu: thang, thua, ha guc, bong, link thach dau, link hong, dung dong ho khi khong nhin
    so    dan danh sach tu, doi gian the, chia se bo tu bang link, link doc hai
    nhai  doc loi YouTube, SRT, chu tron; nhai, noi duoi, che chu; bai tu tao; dich bang Chrome (gia)
+   tim   tim trong trang: go ten muc, ten bai, mau cau la ra loi vao; tra tu thuong thi khong chen gi
    mau   kho mau cau: du phan, du tu, cau luyen ghep lai dung cau goc, tim kiem
    in    giay tap viet: moi nguon tu, moi kieu o, tu ngoai khoa hoc, ban in khong lot menu"""
 from lib import *
@@ -66,6 +67,13 @@ with sync_playwright() as p:
         J("async()=>{window.Translator={availability:async()=>'available',create:async()=>({translate:async t=>'Dịch '+t})};App.rerender();await tap('#nTB');await till(()=>!$1('#nTB'))}"); ck('dich bang Chrome (gia)',J("$1('.nh-l').textContent").count('Dịch ')==2 and 'Dịch' in J("JSON.parse(Core.local.get('hn-nhai'))[0].lines[1].vi")); J("async()=>{await go('nhai')}"); ck('ten bai khong thanh ma',J("$$1('.nh-o b b').length")==0 and 'Bài <b>thử</b>' in J("$1('.nh-o').innerText")); J("async()=>{$1('[data-del]').click();await w(50)}"); ck('xoa phai bam hai lan',J("$$1('.nh-o').length")==1); J("async()=>{$1('[data-del]').click();await w(100)}"); ck('xoa xong',J("$$1('.nh-o').length")==0)
         b2=p.chromium.launch(channel='chrome',headless=True,args=['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--autoplay-policy=no-user-gesture-required','--mute-audio']); c2=b2.new_context(viewport={'width':390,'height':844},permissions=['microphone'],service_workers='block'); c2.add_init_script(MOCK); h=c2.new_page(); h.goto(u+'#nhai-l-a1'); h.wait_for_selector('#nM'); h.evaluate(TAPE); h.click('#nM'); h.wait_for_timeout(400)
         h.evaluate("()=>{window.__ph=[];setInterval(()=>{const p=document.querySelector('#nC')?.dataset.p;if(p!==__ph[__ph.length-1])__ph.push(p)},20)}"); h.click('#nP'); h.wait_for_timeout(6500); ck('thu giong: nghe, noi, nghe lai minh','nghe,noi,lai,nghe' in h.evaluate('__ph.join()'),h.evaluate('__ph')); h.evaluate("location.hash='home'"); h.wait_for_timeout(300); h.evaluate("location.hash='nhai-l-a1'"); h.wait_for_timeout(400); ck('roi trang roi quay lai: micro tat thi o cung bo dau',not h.is_checked('#nM')); b2.close()
+    if what=='tim':
+        F=lambda q: J("q=>App.find(q).map(x=>x.r)",q)
+        for q,r in (('đấu từ','dau'),('bang am','am'),('in giay','in'),('mặc dù','grammar-suiran'),('nếu','lesson-a2-7'),('taxi','doi-taxi2'),('把','grammar-ba'),('nen toi','prefs'),('youtube','nhai'),('so sánh','grammar-bi'),('trà sữa','trip-boba'),('thi','exam'),('mất mạng','offline')): ck('tim '+q,r in F(q),F(q))
+        ck('tu dien thuong: khong chen gi',all(F(q)==[] for q in ('a','nước','cảm ơn','電影','zzzz','')),[F(q) for q in ('a','nước','cảm ơn','電影','zzzz','')])
+        bad=J("()=>App.GROUPS.flatMap(g=>g[1]).filter(n=>n[0]!=='dict'&&n[0]!=='pro'&&!App.find(n[1]).some(x=>x.r===n[0])).map(n=>n[1])"); ck('go ten muc nao cung ra muc do',bad==[],bad)
+        bad=J("async()=>{const o=[];for(const q of ['除非','đấu từ','taxi','nếu','so sánh','trà sữa','in giấy'])for(const x of App.find(q)){await go(x.r);await w(60);const t=$1('#view').innerText;if(t.length<40||/^Đang mở/.test(t))o.push(x.r)}return o}"); ck('moi loi vao deu mo dung trang',bad==[],bad)
+        J("async()=>{await go('dict');const q=await till('#dq');q.value='mac du';q.dispatchEvent(new Event('input'));await till('.hits a');$1('.hits a').click();await w(200)}"); ck('bam tu trang tra tu',J("location.hash")!='#dict',J("location.hash"))
     if what=='mau':
         r=J('''()=>{const o=[],un=new Set();App.MAU.forEach(x=>{if(x.e.length!==2||!x.n||!x.vi||!x.k||!/^(A1|A2|B1|B2|C1|C2)$/.test(x.lv))o.push('thieu phan: '+x.p);x.e.forEach(e=>{if(!e[0].includes(x.k))o.push('khong co chu de trong: '+x.p+' '+e[0]);if(!e[1]||/[㐀-鿿]/.test(e[1]))o.push('nghia la: '+e.join('='));Core.segment(e[0]).forEach(t=>{if(t.han&&!t.known)un.add(t.w)});Grader.check(e[0]).filter(z=>z.cat!=='note').forEach(z=>o.push(e[0]+' '+z.msg))})});return [o,[...un],App.MAU.length,new Set(App.MAU.map(x=>x.p)).size]}'''); ck('noi dung mau cau',r[0]==[],r[0][:8]); ck('moi chu co trong tu dien khoa hoc',r[1]==[],r[1]); ck('khong trung mau',r[2]==r[3],r[2:])
         for lv in ('A1','A2','B1','B2','C1','C2'):

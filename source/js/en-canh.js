@@ -204,7 +204,7 @@ Y I'm afraid I have class at two. Would three thirty work for you? = Em e là ha
 N Three thirty works. My office? = Ba giờ rưỡi được. Ở văn phòng tôi nhé? = 三點半可以，在我辦公室？
 Y Yes, please. Should I send you anything beforehand? = Vâng ạ. Em có cần gửi trước gì cho thầy không? = 好的。需要先寄什麼給您嗎？
 N Just a short summary and your latest results. = Chỉ cần một bản tóm tắt ngắn và kết quả mới nhất. = 簡短的摘要和最新的結果就好。
-Y No problem. I'll email them to you by Tuesday night. = Không vấn đề gì ạ. Em sẽ gửi email cho thầy trước tối thứ Ba. = 沒問題，我星期二晚上之前寄給您。
+Y No problem. I'll email them to you by Tuesday night. = Không vấn đề gì ạ. Chậm nhất tối thứ Ba em sẽ gửi email cho thầy. = 沒問題，我星期二晚上之前寄給您。
 N Great. See you then. = Tốt. Hẹn gặp em lúc đó. = 好，到時候見。
 * “I was wondering if…” nghe như quá khứ nhưng là lời xin rất lịch sự ở hiện tại.
 * “by Tuesday” = trước hoặc đúng thứ Ba (hạn chót). “until Tuesday” = kéo dài tới thứ Ba.
@@ -297,7 +297,7 @@ Y Sorry about that. Is it better now? = Em xin lỗi. Giờ đỡ hơn chưa ạ
 N Much better. Go ahead. = Tốt hơn nhiều rồi. Bắt đầu đi. = 好多了，請開始。
 Y Sorry, you're breaking up. Could you repeat the question? = Xin lỗi, tiếng bị ngắt quãng. Nhắc lại câu hỏi được không ạ? = 抱歉，聲音斷斷續續的，可以再說一次問題嗎？
 N I said, when will the report be ready? = Tôi hỏi, bao giờ có báo cáo? = 我是說，報告什麼時候會好？
-Y By the end of this week. I'll send everyone a link. = Trước cuối tuần này. Em sẽ gửi link cho mọi người. = 這個週末之前，我會把連結傳給大家。
+Y By the end of this week. I'll send everyone a link. = Trong tuần này ạ. Em sẽ gửi link cho mọi người. = 這星期結束之前，我會把連結傳給大家。
 N Perfect. Anything else before we wrap up? = Tuyệt. Còn gì nữa trước khi kết thúc không? = 太好了。結束之前還有其他事嗎？
 Y No, that's all from me. = Không ạ, em chỉ có vậy thôi. = 沒有，我這邊就這樣。
 * “You're on mute” = bạn đang tắt tiếng. “You're breaking up” = tiếng bị ngắt quãng (không phải chia tay!).

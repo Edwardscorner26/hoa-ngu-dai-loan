@@ -1,0 +1,81 @@
+# Cách đọc giọng Mỹ của từ mà CMUdict không có: từ|IPA. anh.py và anh-va.py đều đọc tệp này
+inverter|ɪnˈvɝtɚ
+rectifier|ˈrɛktəˌfaɪɚ
+IGBT|ˌaɪ dʒi bi ˈti
+flyback|ˈflaɪˌbæk
+snubber|ˈsnʌbɚ
+interleaved|ˌɪntɚˈlivd
+GaN|ɡæn
+gallium|ˈɡæliəm
+nitride|ˈnaɪtraɪd
+PCB|ˌpi si ˈbi
+ferrite|ˈfɛraɪt
+litz|lɪts
+thermistor|θɚˈmɪstɚ
+varistor|vəˈrɪstɚ
+optocoupler|ˈɑptoʊˌkʌplɚ
+potentiometer|pəˌtɛnʃiˈɑmətɚ
+commutation|ˌkɑmjəˈteɪʃən
+commutate|ˈkɑmjəˌteɪt
+demodulate|diˈmɑdʒəˌleɪt
+feedforward|ˌfidˈfɔrwɚd
+closed-loop|ˌkloʊzd ˈlup
+open-loop|ˌoʊpən ˈlup
+EMI|ˌi ɛm ˈaɪ
+EMC|ˌi ɛm ˈsi
+emitter|ɪˈmɪtɚ
+cathode|ˈkæθoʊd
+triode|ˈtraɪoʊd
+thyristor|θaɪˈrɪstɚ
+busbar|ˈbʌsˌbɑr
+hysteresis|ˌhɪstəˈrisəs
+coreless|ˈkɔrləs
+quasi-resonant|ˌkwɑzi ˈrɛzənənt
+half-bridge|ˈhæf brɪdʒ
+full-bridge|ˈfʊl brɪdʒ
+push-pull|ˌpʊʃ ˈpʊl
+bootstrap|ˈbutˌstræp
+sinusoidal|ˌsaɪnəˈsɔɪdəl
+square-wave|ˈskwɛr weɪv
+creepage|ˈkripɪdʒ
+conductance|kənˈdʌktəns
+resistivity|ˌrizɪˈstɪvəti
+undershoot|ˌʌndɚˈʃut
+comparator|kəmˈpærətɚ
+op-amp|ˈɑp æmp
+oscillator|ˈɑsəˌleɪtɚ
+autotransformer|ˌɔtoʊtrænsˈfɔrmɚ
+stator|ˈsteɪtɚ
+armature|ˈɑrməˌtʃʊr
+brushless|ˈbrʌʃləs
+asynchronous|eɪˈsɪŋkrənəs
+microcontroller|ˌmaɪkroʊkənˈtroʊlɚ
+quantization|ˌkwɑntəˈzeɪʃən
+digital-to-analog|ˈdɪdʒətəl tu ˈænəˌlɔɡ
+multiplexer|ˈmʌltəˌplɛksɚ
+encoder|ɛnˈkoʊdɚ
+heatsink|ˈhitˌsɪŋk
+netlist|ˈnɛtˌlɪst
+reflow|ˈriˌfloʊ
+inrush|ˈɪnˌrʌʃ
+contactor|ˈkɑnˌtæktɚ
+ammeter|ˈæˌmitɚ
+voltmeter|ˈvoʊltˌmitɚ
+wattmeter|ˈwɑtˌmitɚ
+calorimeter|ˌkæləˈrɪmətɚ
+thermocouple|ˈθɝməˌkʌpəl
+overvoltage|ˌoʊvɚˈvoʊltɪdʒ
+undervoltage|ˌʌndɚˈvoʊltɪdʒ
+dielectric|ˌdaɪɪˈlɛktrɪk
+tantalum|ˈtæntələm
+supercapacitor|ˌsupɚkəˈpæsətɚ
+lithium-ion|ˌlɪθiəm ˈaɪən
+microgrid|ˈmaɪkroʊˌɡrɪd
+grid-connected|ˈɡrɪd kəˌnɛktəd
+powertrain|ˈpaʊɚˌtreɪn
+linearize|ˈlɪniəˌraɪz
+eigenvector|ˈaɪɡənˌvɛktɚ
+compensator|ˈkɑmpənˌseɪtɚ
+robustness|roʊˈbʌstnəs
+finite-element|ˌfaɪnaɪt ˈɛləmənt
+deadtime|ˈdɛdˌtaɪm

@@ -868,8 +868,6 @@ transistor|n. tranzito
 transformer|n. biến áp
 diode|n. đi-ốt
 converter|n. bộ biến đổi
-inverter|n. bộ nghịch lưu; cổng đảo
-rectifier|n. bộ chỉnh lưu
 circuit|n. mạch điện
 fuse|n. cầu chì / v. nối, hợp nhất
 solder|v. hàn (thiếc) / n. thiếc hàn
@@ -3068,3 +3066,2022 @@ january|n. tháng một|n. 一月
 february|n. tháng hai|n. 二月
 march|v. diễu hành / n. (March) tháng ba|v. 行進 / n. 三月
 may|v. có thể; được phép / n. (May) tháng năm|v. 可能、可以 / n. 五月
+# Đợt 02/01/2027: từ hạng khoảng 1.000–9.000 mà nghĩa lấy tự động bị cổ hoặc sai
+upon|prep. trên, lên (trang trọng của “on”); ngay khi|prep. 在…上（on 的正式說法）、一…就
+century|n. thế kỷ|n. 世紀
+thus|adv. do đó, vì vậy; như thế|adv. 因此、如此
+republican|n. người đảng Cộng hòa (Mỹ) / adj. cộng hòa|n. 共和黨人 / adj. 共和的
+cos|conj. vì (viết tắt thân mật của “because”)|conj. 因為（because 的口語）
+lord|n. lãnh chúa; huân tước; Chúa|n. 領主、勳爵、上帝
+concerned|adj. lo lắng; có liên quan|adj. 擔心的、有關的
+congress|n. quốc hội (Mỹ); đại hội|n. 國會、代表大會
+defense|n. sự phòng thủ, quốc phòng; lời bào chữa|n. 防禦、國防、辯護
+defence|n. sự phòng thủ, quốc phòng (cách viết của Anh)|n. 防禦、國防（英式拼法）
+labour|n. lao động (cách viết của Anh)|n. 勞動、勞工（英式拼法）
+whom|pron. ai, người mà (dạng tân ngữ của “who”)|pron. 誰（who 的受格）
+recognize|v. nhận ra; công nhận|v. 認出、承認
+task|n. nhiệm vụ, việc phải làm|n. 任務、工作
+ability|n. khả năng, năng lực|n. 能力
+provision|n. sự cung cấp; điều khoản (hợp đồng, luật)|n. 提供、條款
+county|n. hạt, quận (Mỹ, Anh); huyện (Đài Loan)|n. 郡、縣
+behaviour|n. hành vi, cách cư xử (cách viết của Anh)|n. 行為（英式拼法）
+style|n. phong cách, kiểu|n. 風格、樣式
+attack|v. tấn công / n. cuộc tấn công; cơn (bệnh)|v. 攻擊 / n. 攻擊、（疾病）發作
+science|n. khoa học|n. 科學
+television|n. ti vi, truyền hình|n. 電視
+announce|v. thông báo, công bố|v. 宣布
+feeling|n. cảm giác, cảm xúc|n. 感覺、感情
+everybody|pron. mọi người|pron. 大家、每個人
+hall|n. hội trường, sảnh; hành lang|n. 大廳、走廊
+physical|adj. thuộc cơ thể; thuộc vật chất, vật lý|adj. 身體的、實體的、物理的
+horse|n. con ngựa|n. 馬
+lay|v. đặt, để xuống; đẻ (trứng)|v. 放置、下（蛋）
+message|n. tin nhắn, lời nhắn; thông điệp / v. nhắn tin|n. 訊息、留言 / v. 傳訊息
+nor|conj. cũng không|conj. 也不
+sex|n. giới tính; tình dục|n. 性別、性
+investment|n. sự đầu tư, khoản đầu tư|n. 投資
+lawyer|n. luật sư|n. 律師
+army|n. quân đội, lục quân|n. 軍隊、陸軍
+suffer|v. chịu đựng, bị (đau, thiệt hại)|v. 受苦、遭受
+Christmas|n. lễ Giáng sinh|n. 聖誕節
+British|adj. thuộc nước Anh|adj. 英國的
+African|n. người châu Phi / adj. thuộc châu Phi|n. 非洲人 / adj. 非洲的
+content|n. nội dung / adj. hài lòng|n. 內容 / adj. 滿足的
+greatest|adj. lớn nhất, vĩ đại nhất|adj. 最大的、最偉大的
+whilst|conj. trong khi (Anh, trang trọng của “while”)|conj. 當…時、而（英式 while）
+presidential|adj. thuộc tổng thống|adj. 總統的
+jack|n. kích nâng xe; giắc cắm (âm thanh)|n. 千斤頂、插孔
+harry|(viết hoa) Harry, tên nam / v. quấy rối, làm phiền|（大寫）哈利（男子名） / v. 騷擾
+john|(thường viết hoa) John, tên nam / n. nhà vệ sinh (lóng Mỹ)|（大寫）約翰（男子名） / n. 廁所（俚語）
+tom|(viết hoa) Tom, tên nam|（大寫）湯姆（男子名）
+tony|(viết hoa) Tony, tên nam|（大寫）東尼（男子名）
+peter|(viết hoa) Peter, tên nam / v. peter out: cạn dần, yếu dần|（大寫）彼得（男子名） / v. 逐漸減弱
+henry|(viết hoa) Henry, tên nam / n. henry (đơn vị đo điện cảm, H)|（大寫）亨利（男子名） / n. 亨利（電感單位）
+mike|n. micro (thân mật) / (viết hoa) Mike, tên nam|n. 麥克風 / （大寫）麥克（男子名）
+ben|(viết hoa) Ben, tên nam / n. đỉnh núi (Scotland)|（大寫）班（男子名） / n. 山峰（蘇格蘭）
+bob|(viết hoa) Bob, tên nam / n. kiểu tóc ngắn ngang cằm / v. nhấp nhô|（大寫）鮑伯（男子名） / n. 鮑伯頭 / v. 上下擺動
+IBM|n. IBM, công ty máy tính của Mỹ|n. IBM（美國電腦公司）
+ooh|int. ồ, ôi (ngạc nhiên, thích thú)|int. 哇、喔
+ref|n. trọng tài (viết tắt của “referee”)|n. 裁判（referee 的縮寫）
+forever|adv. mãi mãi|adv. 永遠
+quantity|n. số lượng|n. 數量
+unknown|adj. chưa biết, không rõ / n. ẩn số|adj. 未知的 / n. 未知數
+naturally|adv. một cách tự nhiên; tất nhiên|adv. 自然地、當然
+proceed|v. tiếp tục, tiến hành|v. 繼續、進行
+preparation|n. sự chuẩn bị|n. 準備
+tension|n. sự căng thẳng; lực căng|n. 緊張、張力
+interpret|v. hiểu, giải thích; phiên dịch (nói)|v. 解讀、口譯
+depression|n. trầm cảm; suy thoái kinh tế|n. 憂鬱症、經濟蕭條
+incorporate|v. kết hợp, đưa vào|v. 納入、合併
+spiritual|adj. thuộc tinh thần, tâm linh|adj. 精神的、心靈的
+musical|adj. thuộc âm nhạc / n. nhạc kịch|adj. 音樂的 / n. 音樂劇
+prayer|n. lời cầu nguyện|n. 祈禱
+secondary|adj. thứ yếu, phụ; (trường) trung học; phía thứ cấp|adj. 次要的、中等的、二次側的
+metre|n. mét (cách viết của Anh)|n. 公尺（英式拼法）
+dismiss|v. gạt bỏ (ý kiến); sa thải; cho giải tán|v. 不予理會、解僱、解散
+suspect|n. nghi phạm / v. nghi ngờ / adj. đáng ngờ|n. 嫌疑犯 / v. 懷疑 / adj. 可疑的
+scholar|n. học giả|n. 學者
+climate|n. khí hậu|n. 氣候
+childhood|n. tuổi thơ|n. 童年
+subsequent|adj. tiếp theo, sau đó|adj. 隨後的
+currency|n. tiền tệ|n. 貨幣
+parliamentary|adj. thuộc nghị viện|adj. 議會的
+alright|adv. ổn, được (như “all right”)|adv. 沒問題、還可以
+emotion|n. cảm xúc|n. 情緒、情感
+scream|v. hét lên / n. tiếng hét|v. 尖叫 / n. 尖叫聲
+dramatic|adj. đột ngột, gây ấn tượng mạnh; thuộc kịch|adj. 劇烈的、戲劇性的
+universe|n. vũ trụ|n. 宇宙
+alter|v. thay đổi|v. 改變
+deeply|adv. sâu, sâu sắc|adv. 深深地
+rarely|adv. hiếm khi|adv. 很少
+extension|n. sự mở rộng, gia hạn; số máy lẻ|n. 延伸、延期、分機
+prosecutor|n. công tố viên|n. 檢察官
+prize|n. giải thưởng|n. 獎、獎品
+lucky|adj. may mắn|adj. 幸運的
+drag|v. kéo lê; kéo (chuột) / n. lực cản|v. 拖、拖曳 / n. 阻力
+mill|n. nhà máy xay, nhà máy; cối xay|n. 工廠、磨坊
+possess|v. sở hữu, có|v. 擁有
+agenda|n. chương trình họp|n. 議程
+arrest|v. bắt giữ / n. sự bắt giữ|v. 逮捕 / n. 逮捕
+primarily|adv. chủ yếu|adv. 主要地
+premise|n. tiền đề; (số nhiều) khu nhà, cơ sở|n. 前提、（複數）營業場所
+coat|n. áo khoác; lớp phủ / v. phủ một lớp|n. 外套、塗層 / v. 塗上
+involvement|n. sự tham gia, sự dính líu|n. 參與、牽涉
+manufacturing|n. ngành sản xuất, chế tạo|n. 製造業
+funding|n. kinh phí, tiền tài trợ|n. 經費、資金
+partnership|n. quan hệ đối tác|n. 合作關係
+analyse|v. phân tích (cách viết của Anh)|v. 分析（英式拼法）
+analyze|v. phân tích|v. 分析
+therapy|n. liệu pháp, sự trị liệu|n. 治療
+pollution|n. sự ô nhiễm|n. 污染
+constitution|n. hiến pháp; thể trạng|n. 憲法、體質
+implement|v. thực hiện, triển khai / n. dụng cụ|v. 實施 / n. 工具
+purchase|v. mua / n. món hàng đã mua|v. 購買 / n. 購買（的東西）
+steel|n. thép|n. 鋼
+regarding|prep. về, liên quan đến|prep. 關於
+visual|adj. thuộc thị giác, bằng hình ảnh|adj. 視覺的
+inch|n. inch (2,54 cm)|n. 英寸
+violent|adj. bạo lực; dữ dội|adj. 暴力的、猛烈的
+chip|n. chip, vi mạch; khoai tây chiên lát; mẩu vỡ|n. 晶片、洋芋片、碎片
+depth|n. độ sâu|n. 深度
+assist|v. giúp, hỗ trợ|v. 協助
+self|n. bản thân, cái tôi|n. 自我
+perceive|v. nhận thấy, cảm nhận|v. 察覺、認為
+command|n. lệnh; sự thông thạo / v. ra lệnh|n. 命令、指令、掌握 / v. 命令
+calculate|v. tính toán|v. 計算
+string|n. sợi dây; chuỗi (ký tự)|n. 細繩、字串
+quietly|adv. khẽ, lặng lẽ|adv. 安靜地
+holder|n. người giữ, chủ (thẻ, vé); giá đỡ|n. 持有人、支架
+resolve|v. giải quyết; quyết tâm|v. 解決、下定決心
+boot|n. ủng, bốt / v. khởi động (máy tính)|n. 靴子 / v. 開機
+wedding|n. đám cưới|n. 婚禮
+framework|n. khung, khuôn khổ|n. 架構、框架
+portion|n. phần; khẩu phần|n. 部分、一份
+advertising|n. quảng cáo, ngành quảng cáo|n. 廣告（業）
+poem|n. bài thơ|n. 詩
+obligation|n. nghĩa vụ|n. 義務
+extensive|adj. rộng, trên diện rộng|adj. 廣泛的
+glad|adj. vui, mừng|adj. 高興的
+transform|v. biến đổi hoàn toàn|v. 轉變、改造
+net|n. lưới / adj. thực, ròng (sau khi trừ)|n. 網 / adj. 淨的
+alcohol|n. rượu bia, cồn|n. 酒、酒精
+bend|v. uốn cong; cúi xuống / n. chỗ rẽ, khúc cong|v. 彎曲、彎腰 / n. 彎道
+unlike|prep. không giống như|prep. 不像
+desert|n. sa mạc / v. bỏ rơi, bỏ đi|n. 沙漠 / v. 拋棄
+maintenance|n. sự bảo trì, bảo dưỡng|n. 維修、保養
+cop|n. cảnh sát (thân mật)|n. 警察（口語）
+reckon|v. cho là, nghĩ là|v. 認為
+occasionally|adv. thỉnh thoảng|adv. 偶爾
+sand|n. cát|n. 沙子
+firmly|adv. chắc chắn, kiên quyết|adv. 堅定地、牢固地
+restrict|v. hạn chế|v. 限制
+recommendation|n. lời khuyên, sự giới thiệu|n. 推薦、建議
+preserve|v. bảo tồn, giữ gìn|v. 保存、維護
+transition|n. sự chuyển tiếp, chuyển đổi|n. 轉變、過渡
+participation|n. sự tham gia|n. 參加、參與
+album|n. album ảnh, album nhạc|n. 相簿、專輯
+restore|v. khôi phục|v. 恢復、修復
+gently|adv. nhẹ nhàng|adv. 輕輕地、溫柔地
+opposite|adj. ngược lại; đối diện / prep. đối diện với / n. điều trái ngược|adj. 相反的、對面的 / prep. 在…對面 / n. 相反
+cottage|n. nhà nhỏ ở vùng quê|n. 小屋
+consistent|adj. nhất quán, đều đặn; khớp với|adj. 一致的、穩定的
+principal|n. hiệu trưởng / adj. chính, chủ yếu|n. 校長 / adj. 主要的
+restriction|n. sự hạn chế|n. 限制
+discovery|n. sự khám phá, phát hiện|n. 發現
+exposure|n. sự tiếp xúc (với nắng, rủi ro…); sự phơi bày|n. 暴露、接觸、曝光
+protest|n. cuộc biểu tình, sự phản đối / v. phản đối, biểu tình|n. 抗議 / v. 抗議
+pose|v. gây ra (vấn đề); tạo dáng / n. tư thế|v. 造成（問題）、擺姿勢 / n. 姿勢
+specify|v. chỉ rõ, ghi rõ|v. 具體說明、指定
+stream|n. dòng suối; luồng (dữ liệu) / v. phát trực tuyến|n. 小溪、串流 / v. 串流播放
+reputation|n. danh tiếng|n. 名聲
+valuable|adj. quý giá, có ích|adj. 寶貴的、有價值的
+regularly|adv. thường xuyên, đều đặn|adv. 定期地、經常
+tale|n. câu chuyện|n. 故事
+knife|n. con dao|n. 刀子
+coalition|n. liên minh|n. 聯盟
+racial|adj. thuộc chủng tộc|adj. 種族的
+silver|n. bạc / adj. màu bạc, bằng bạc|n. 銀 / adj. 銀色的、銀製的
+joke|n. chuyện đùa / v. nói đùa|n. 笑話 / v. 開玩笑
+sudden|adj. đột ngột|adj. 突然的
+philosophy|n. triết học, triết lý|n. 哲學
+trading|n. việc mua bán, giao dịch|n. 貿易、交易
+relative|n. họ hàng / adj. tương đối|n. 親戚 / adj. 相對的
+recovery|n. sự hồi phục|n. 恢復、復原
+online|adj. trực tuyến / adv. trên mạng|adj. 線上的 / adv. 在網路上
+urge|v. thúc giục / n. sự thôi thúc|v. 催促 / n. 衝動
+dust|n. bụi / v. phủi bụi|n. 灰塵 / v. 撢灰塵
+voluntary|adj. tự nguyện|adj. 自願的
+breathe|v. thở|v. 呼吸
+distinguish|v. phân biệt|v. 區分、辨別
+investigator|n. người điều tra; nghiên cứu viên chính|n. 調查員、研究主持人
+inspector|n. thanh tra viên|n. 檢查員、督察
+creature|n. sinh vật|n. 生物
+constitute|v. tạo thành, được coi là|v. 構成
+pack|v. đóng gói, xếp đồ / n. gói; bầy|v. 打包 / n. 一包、一群
+recession|n. suy thoái kinh tế|n. 經濟衰退
+suicide|n. sự tự tử|n. 自殺
+numerous|adj. rất nhiều|adj. 許多的
+shareholder|n. cổ đông|n. 股東
+plaintiff|n. nguyên đơn|n. 原告
+substance|n. chất; nội dung cốt lõi|n. 物質、實質內容
+shortly|adv. sắp, chẳng bao lâu nữa|adv. 不久、馬上
+keen|adj. rất thích, hăng hái; nhạy bén|adj. 熱衷的、敏銳的
+arrival|n. sự đến nơi|n. 到達
+passion|n. niềm đam mê|n. 熱情
+volunteer|n. tình nguyện viên / v. xung phong, tình nguyện|n. 志工 / v. 自願
+essentially|adv. về cơ bản|adv. 基本上
+enforcement|n. sự thực thi (luật)|n. 執行（法律）
+initially|adv. ban đầu|adv. 起初
+sauce|n. nước xốt, nước chấm|n. 醬汁
+illness|n. bệnh|n. 疾病
+amazing|adj. tuyệt vời, đáng kinh ngạc|adj. 令人驚奇的、很棒的
+penalty|n. hình phạt, tiền phạt; phạt đền|n. 處罰、罰款、罰球
+eleven|num. mười một|num. 十一
+inspire|v. truyền cảm hứng|v. 啟發、激勵
+retire|v. nghỉ hưu|v. 退休
+uncle|n. chú, bác, cậu, dượng|n. 叔叔、伯伯、舅舅
+kiss|v. hôn / n. nụ hôn|v. 親吻 / n. 吻
+temporary|adj. tạm thời|adj. 暫時的
+visible|adj. nhìn thấy được|adj. 看得見的
+cap|n. mũ lưỡi trai; nắp / v. giới hạn mức trần|n. 鴨舌帽、蓋子 / v. 設上限
+competitive|adj. cạnh tranh; có sức cạnh tranh|adj. 競爭激烈的、有競爭力的
+frank|adj. thẳng thắn|adj. 坦率的
+drama|n. kịch, phim truyền hình|n. 戲劇、連續劇
+juice|n. nước ép|n. 果汁
+wealth|n. sự giàu có, của cải|n. 財富
+whenever|conj. bất cứ khi nào|conj. 每當、無論何時
+pale|adj. nhợt nhạt, xanh xao; nhạt (màu)|adj. 蒼白的、淡的
+disaster|n. thảm họa|n. 災難
+mood|n. tâm trạng|n. 心情
+bay|n. vịnh|n. 海灣
+mystery|n. điều bí ẩn|n. 謎、神祕
+poverty|n. sự nghèo đói|n. 貧窮
+promotion|n. sự thăng chức; khuyến mãi|n. 升職、促銷
+possession|n. sự sở hữu; (số nhiều) đồ đạc|n. 擁有、（複數）財物
+symbol|n. biểu tượng, ký hiệu|n. 象徵、符號
+custom|n. phong tục / adj. làm theo yêu cầu|n. 習俗 / adj. 客製的
+accomplish|v. hoàn thành, đạt được|v. 完成、達成
+angle|n. góc; góc nhìn|n. 角度
+monitor|n. màn hình máy tính / v. theo dõi, giám sát|n. 螢幕 / v. 監測、監控
+entertainment|n. sự giải trí|n. 娛樂
+Asian|adj. thuộc châu Á / n. người châu Á|adj. 亞洲的 / n. 亞洲人
+evaluation|n. sự đánh giá|n. 評估
+commander|n. chỉ huy|n. 指揮官
+dependent|adj. phụ thuộc / n. người phụ thuộc|adj. 依賴的 / n. 受扶養人
+digital|adj. kỹ thuật số|adj. 數位的
+subsequently|adv. sau đó|adv. 隨後
+bid|v. đấu thầu, trả giá / n. sự trả giá, hồ sơ thầu|v. 出價、投標 / n. 出價、投標
+expansion|n. sự mở rộng; giãn nở|n. 擴張、膨脹
+psychological|adj. thuộc tâm lý|adj. 心理的
+radical|adj. triệt để; cấp tiến / n. bộ thủ (chữ Hán)|adj. 徹底的、激進的 / n. 部首
+anger|n. sự tức giận|n. 憤怒
+missile|n. tên lửa|n. 飛彈
+disorder|n. rối loạn, bệnh; sự lộn xộn|n. 失調、疾病、混亂
+false|adj. sai; giả|adj. 錯誤的、假的
+sensitive|adj. nhạy cảm; nhạy|adj. 敏感的、靈敏的
+transportation|n. giao thông, sự vận chuyển|n. 交通運輸
+twin|n. trẻ sinh đôi / adj. đôi|n. 雙胞胎 / adj. 成對的
+tendency|n. xu hướng|n. 傾向、趨勢
+chamber|n. buồng, khoang; phòng họp|n. 腔室、會議廳
+honour|n. vinh dự, danh dự (cách viết của Anh)|n. 榮譽（英式拼法）
+luck|n. vận may|n. 運氣
+pure|adj. nguyên chất, thuần khiết|adj. 純的、純淨的
+acceptable|adj. chấp nhận được|adj. 可接受的
+clinic|n. phòng khám|n. 診所
+veteran|n. cựu chiến binh; người dày dạn kinh nghiệm|n. 退伍軍人、老手
+tourist|n. khách du lịch|n. 觀光客
+festival|n. lễ hội|n. 節日、慶典
+qualification|n. bằng cấp, trình độ; điều kiện cần có|n. 資格、學歷
+toss|v. ném, tung|v. 拋、扔
+adequate|adj. đủ, thỏa đáng|adj. 足夠的
+bury|v. chôn|v. 埋葬、掩埋
+pray|v. cầu nguyện|v. 祈禱
+butter|n. bơ|n. 奶油
+deficit|n. thâm hụt|n. 赤字
+ally|n. đồng minh|n. 盟友、盟國
+mixture|n. hỗn hợp|n. 混合物
+smoke|n. khói / v. hút thuốc; bốc khói|n. 煙 / v. 抽菸、冒煙
+confront|v. đối mặt, đương đầu|v. 面對、對抗
+surprising|adj. đáng ngạc nhiên|adj. 令人驚訝的
+toy|n. đồ chơi|n. 玩具
+dimension|n. kích thước; chiều; khía cạnh|n. 尺寸、維度、層面
+fellow|n. anh chàng; nghiên cứu viên / adj. cùng (lớp, nghề…)|n. 傢伙、研究員 / adj. 同伴的
+routine|n. thói quen hằng ngày / adj. thường lệ|n. 例行公事、日常作息 / adj. 例行的
+rough|adj. thô ráp; sơ bộ, áng chừng; khó khăn|adj. 粗糙的、粗略的、艱難的
+smooth|adj. mịn, nhẵn; suôn sẻ|adj. 平滑的、順利的
+remarkable|adj. đáng chú ý, phi thường|adj. 非凡的、值得注意的
+precisely|adv. chính xác|adv. 精確地、正是
+personnel|n. nhân sự, nhân viên|n. 人事、人員
+furniture|n. đồ nội thất|n. 傢俱
+brilliant|adj. xuất sắc, tài giỏi; rực rỡ|adj. 傑出的、燦爛的
+educator|n. nhà giáo dục|n. 教育工作者
+belt|n. thắt lưng; dây đai|n. 皮帶、傳動帶
+register|v. đăng ký / n. sổ đăng ký; thanh ghi|v. 登記、註冊 / n. 登記簿、暫存器
+immigration|n. sự nhập cư; khu làm thủ tục nhập cảnh|n. 移民、入境審查
+retirement|n. sự nghỉ hưu|n. 退休
+recording|n. bản ghi âm, ghi hình|n. 錄音、錄影
+pipe|n. ống; tẩu thuốc|n. 管子、菸斗
+mere|adj. chỉ là, chỉ vỏn vẹn|adj. 僅僅的
+teenager|n. thiếu niên (13–19 tuổi)|n. 青少年
+comprehensive|adj. toàn diện|adj. 全面的
+flag|n. lá cờ / v. đánh dấu để chú ý|n. 旗子 / v. 標記
+apple|n. quả táo|n. 蘋果
+whisper|v. thì thầm / n. tiếng thì thầm|v. 低聲說 / n. 耳語
+administrative|adj. thuộc hành chính|adj. 行政的
+corn|n. ngô, bắp|n. 玉米
+dealer|n. người buôn bán, đại lý; người chia bài|n. 經銷商、發牌員
+moon|n. mặt trăng|n. 月亮
+breach|n. sự vi phạm; lỗ hổng / v. vi phạm|n. 違反、漏洞 / v. 違反
+junior|adj. cấp dưới; ít tuổi hơn / n. sinh viên năm ba|adj. 資淺的、年紀較輕的 / n. 大三學生
+wooden|adj. bằng gỗ|adj. 木製的
+swing|v. đung đưa / n. xích đu; sự dao động|v. 搖擺 / n. 鞦韆、擺幅
+cheek|n. má|n. 臉頰
+dig|v. đào|v. 挖
+crop|n. cây trồng; vụ mùa / v. cắt bớt (ảnh)|n. 農作物、收成 / v. 裁切（照片）
+pace|n. tốc độ, nhịp độ; bước chân|n. 步調、速度、一步
+overcome|v. vượt qua|v. 克服
+rank|n. cấp bậc, thứ hạng / v. xếp hạng|n. 等級、排名 / v. 排名
+permission|n. sự cho phép|n. 許可
+literally|adv. theo nghĩa đen; thật sự là|adv. 照字面地、真的
+enquiry|n. sự hỏi thông tin; cuộc điều tra (Anh)|n. 詢問、調查（英式）
+embrace|v. ôm; đón nhận|v. 擁抱、欣然接受
+reserve|v. đặt trước; dành riêng / n. dự trữ|v. 預訂、保留 / n. 儲備
+viewer|n. người xem|n. 觀眾
+pan|n. chảo|n. 平底鍋
+consultant|n. chuyên gia tư vấn|n. 顧問
+allowance|n. tiền trợ cấp, tiền tiêu vặt; mức cho phép|n. 津貼、零用錢、容許量
+Rome|n. thành phố Rome|n. 羅馬
+mortgage|n. khoản vay mua nhà thế chấp|n. 房貸、抵押貸款
+administrator|n. người quản trị, quản lý|n. 管理員、行政人員
+mail|n. thư, bưu phẩm / v. gửi thư|n. 郵件 / v. 郵寄
+pink|n. màu hồng / adj. hồng|n. 粉紅色 / adj. 粉紅色的
+curtain|n. rèm cửa|n. 窗簾
+historic|adj. có ý nghĩa lịch sử|adj. 歷史性的
+grandmother|n. bà (nội, ngoại)|n. 祖母、外婆
+cricket|n. con dế; môn cricket|n. 蟋蟀、板球
+constantly|adv. liên tục, luôn luôn|adv. 不斷地
+successfully|adv. thành công|adv. 成功地
+favor|n. sự giúp đỡ, ân huệ / v. ưu ái, thích hơn|n. 幫忙、恩惠 / v. 偏好
+detect|v. phát hiện|v. 偵測、察覺
+consent|n. sự đồng ý / v. đồng ý|n. 同意 / v. 同意
+comprise|v. bao gồm|v. 包含
+weigh|v. cân; nặng (bao nhiêu); cân nhắc|v. 秤重、重達、權衡
+darkness|n. bóng tối|n. 黑暗
+recipe|n. công thức nấu ăn|n. 食譜
+elementary|adj. cơ bản, sơ cấp; tiểu học|adj. 基本的、初級的、小學的
+literary|adj. thuộc văn học|adj. 文學的
+thatcher|(viết hoa) Thatcher, cựu thủ tướng Anh / n. thợ lợp mái rơm|（大寫）柴契爾（英國前首相） / n. 蓋茅草屋頂的人
+aggressive|adj. hung hăng; quyết liệt|adj. 有攻擊性的、積極的
+concert|n. buổi hòa nhạc|n. 音樂會、演唱會
+guitar|n. đàn ghi-ta|n. 吉他
+disk|n. đĩa; ổ đĩa|n. 圓盤、磁碟
+DNA|n. ADN|n. 去氧核糖核酸（DNA）
+extreme|adj. cực đoan, cực độ / n. cực điểm|adj. 極端的 / n. 極端
+longer|adj. dài hơn / adv. lâu hơn (no longer: không còn nữa)|adj. 較長的 / adv. 更久（no longer：不再）
+presumably|adv. có lẽ, chắc là|adv. 大概、想必
+quit|v. bỏ, nghỉ (việc); thoát|v. 戒掉、辭職、退出
+genuine|adj. thật, chính hãng; chân thành|adj. 真正的、真誠的
+guarantee|v. bảo đảm / n. sự bảo đảm, bảo hành|v. 保證 / n. 保證、保固
+greatly|adv. rất, nhiều|adv. 大大地
+favourite|adj. yêu thích nhất (cách viết của Anh)|adj. 最喜愛的（英式拼法）
+jail|n. nhà tù|n. 監獄
+diversity|n. sự đa dạng|n. 多樣性
+sake|n. vì lợi ích (for the sake of); rượu sake Nhật|n. 緣故（for the sake of：為了）、日本清酒
+relax|v. thư giãn, nghỉ ngơi; nới lỏng|v. 放鬆
+essay|n. bài luận|n. 文章、短文
+edition|n. ấn bản, phiên bản|n. 版本
+respondent|n. người trả lời khảo sát|n. 受訪者、應答者
+giant|adj. khổng lồ / n. người khổng lồ; tập đoàn lớn|adj. 巨大的 / n. 巨人、大公司
+exciting|adj. thú vị, hào hứng|adj. 令人興奮的
+negotiate|v. đàm phán, thương lượng|v. 談判、協商
+clock|n. đồng hồ (treo, để bàn); xung nhịp|n. 時鐘、時脈
+pop|n. nhạc pop / v. nổ bốp; bật ra|n. 流行音樂 / v. 爆開、彈出
+demonstration|n. buổi trình diễn, làm mẫu; biểu tình|n. 示範、示威
+chemical|n. hóa chất / adj. thuộc hóa học|n. 化學物質 / adj. 化學的
+resign|v. từ chức|v. 辭職
+criticize|v. chỉ trích, phê bình|v. 批評
+bath|n. việc tắm bồn; bồn tắm|n. 洗澡、浴缸
+differ|v. khác|v. 不同
+adviser|n. cố vấn; giáo viên hướng dẫn|n. 顧問、指導教授
+advanced|adj. tiên tiến; nâng cao|adj. 先進的、進階的
+disability|n. khuyết tật|n. 身心障礙
+stupid|adj. ngu ngốc|adj. 愚蠢的
+defeat|v. đánh bại / n. sự thất bại|v. 擊敗 / n. 失敗
+shell|n. vỏ (trứng, sò, hạt)|n. 殼
+classical|adj. cổ điển|adj. 古典的
+pause|v. tạm dừng / n. khoảng dừng|v. 暫停 / n. 停頓
+acquisition|n. việc mua lại (công ty); sự thu được, tiếp thu|n. 收購、取得、習得
+onion|n. hành tây|n. 洋蔥
+brand|n. thương hiệu|n. 品牌
+commons|n. (viết hoa) Hạ viện Anh; đất chung|n. （大寫）英國下議院、公有地
+assure|v. cam đoan, trấn an|v. 保證、使放心
+mad|adj. tức giận; điên|adj. 生氣的、瘋狂的
+split|v. chia ra, tách ra / n. sự chia rẽ, vết nứt|v. 分開、分攤 / n. 分裂、裂縫
+criteria|n. tiêu chí (số nhiều của “criterion”)|n. 標準（criterion 的複數）
+remark|n. lời nhận xét / v. nhận xét|n. 評論 / v. 說、評論
+helpful|adj. có ích, hay giúp đỡ|adj. 有幫助的
+highway|n. đường cao tốc, quốc lộ|n. 公路
+clinical|adj. lâm sàng|adj. 臨床的
+survival|n. sự sống sót|n. 生存
+workshop|n. xưởng; buổi tập huấn|n. 工作坊、研習會
+lecture|n. bài giảng / v. giảng bài|n. 講課、演講 / v. 講課
+ingredient|n. nguyên liệu, thành phần|n. 材料、成分
+occupation|n. nghề nghiệp; sự chiếm đóng|n. 職業、佔領
+stake|n. phần góp vốn, lợi ích liên quan; cái cọc (at stake: đang bị đe dọa)|n. 股份、利害關係、木樁
+fiber|n. sợi; chất xơ|n. 纖維、膳食纖維
+mount|v. lắp, gắn; leo lên / n. núi (trong tên riêng)|v. 安裝、登上 / n. 山（用於山名）
+snap|v. gãy tách; búng tay; chụp ảnh nhanh|v. 啪地折斷、彈手指、拍照
+terrorism|n. chủ nghĩa khủng bố|n. 恐怖主義
+refugee|n. người tị nạn|n. 難民
+formula|n. công thức|n. 公式、配方
+guidance|n. sự hướng dẫn|n. 指導
+ultimate|adj. cuối cùng; tối thượng|adj. 最終的、極致的
+statistics|n. số liệu thống kê; môn thống kê|n. 統計數據、統計學
+hip|n. hông / adj. sành điệu|n. 臀部、髖部 / adj. 時髦的
+tail|n. đuôi|n. 尾巴
+gear|n. bánh răng; số (xe); đồ dùng, trang bị|n. 齒輪、排檔、裝備
+barrier|n. rào cản|n. 障礙、柵欄
+distinct|adj. khác biệt, rõ rệt|adj. 明顯不同的、清楚的
+assign|v. giao (việc), phân công|v. 指派、分配
+compensation|n. tiền bồi thường; sự bù|n. 賠償、補償
+gang|n. băng nhóm|n. 幫派
+classic|adj. kinh điển / n. tác phẩm kinh điển|adj. 經典的 / n. 經典作品
+earnings|n. thu nhập, lợi nhuận|n. 收入、收益
+widespread|adj. phổ biến, lan rộng|adj. 普遍的、廣泛的
+vacation|n. kỳ nghỉ|n. 假期
+advocate|v. ủng hộ, kêu gọi / n. người ủng hộ|v. 提倡 / n. 倡導者
+draft|n. bản nháp / v. soạn thảo|n. 草稿 / v. 起草
+extraordinary|adj. phi thường|adj. 非凡的
+sept|n. tháng Chín (viết tắt)|n. 九月（縮寫）
+oct|n. tháng Mười (viết tắt)|n. 十月（縮寫）
+heaven|n. thiên đường|n. 天堂
+yell|v. la hét|v. 大喊
+pregnant|adj. có thai|adj. 懷孕的
+anxious|adj. lo lắng, bồn chồn|adj. 焦慮的
+distant|adj. xa|adj. 遙遠的
+satellite|n. vệ tinh|n. 衛星
+conscious|adj. tỉnh táo; có ý thức về|adj. 清醒的、意識到的
+tackle|v. giải quyết, xử lý (việc khó)|v. 處理、應付
+ceiling|n. trần nhà; mức trần|n. 天花板、上限
+reasonably|adv. một cách hợp lý; khá|adv. 合理地、相當
+preference|n. sở thích, sự ưu tiên|n. 偏好
+universal|adj. phổ quát, chung cho tất cả|adj. 普遍的、通用的
+spin|v. quay, xoay|v. 旋轉
+pitch|n. cao độ; bài chào hàng; sân bóng / v. ném|n. 音高、推銷說詞、球場 / v. 投擲
+fence|n. hàng rào|n. 柵欄、籬笆
+given|prep. xét vì, với / adj. đã cho, nhất định|prep. 考慮到 / adj. 特定的、給定的
+portrait|n. ảnh, tranh chân dung|n. 肖像
+indication|n. dấu hiệu|n. 跡象
+roughly|adv. khoảng, xấp xỉ; thô bạo|adv. 大約、粗暴地
+bunch|n. bó, chùm; một đống (a bunch of)|n. 一束、一串、一堆
+concerning|prep. về, liên quan đến|prep. 關於
+awful|adj. kinh khủng, tệ hại|adj. 糟糕的、可怕的
+lawsuit|n. vụ kiện|n. 訴訟
+testimony|n. lời khai|n. 證詞
+distribute|v. phân phát, phân phối|v. 分發、分配
+inevitably|adv. chắc chắn sẽ, không tránh khỏi|adv. 不可避免地
+burden|n. gánh nặng|n. 負擔
+react|v. phản ứng|v. 反應
+disabled|adj. khuyết tật; bị tắt (tính năng)|adj. 身心障礙的、停用的
+communicate|v. giao tiếp, truyền đạt|v. 溝通
+practitioner|n. người hành nghề|n. 從業者
+profile|n. hồ sơ cá nhân; biên dạng|n. 個人檔案、輪廓
+enthusiasm|n. sự nhiệt tình|n. 熱忱
+cease|v. ngừng|v. 停止
+disagree|v. không đồng ý|v. 不同意
+satisfaction|n. sự hài lòng|n. 滿意
+resort|n. khu nghỉ dưỡng / v. resort to: đành phải dùng đến|n. 度假村 / v. 訴諸（resort to）
+qualify|v. đủ điều kiện|v. 符合資格
+emphasise|v. nhấn mạnh (cách viết của Anh)|v. 強調（英式拼法）
+tissue|n. khăn giấy; mô (sinh học)|n. 面紙、（生物）組織
+interval|n. khoảng cách, khoảng thời gian|n. 間隔
+pant|v. thở hổn hển / n. pants: quần dài|v. 喘氣 / n. pants：褲子
+stranger|n. người lạ|n. 陌生人
+confusion|n. sự nhầm lẫn, bối rối|n. 混淆、困惑
+provided|conj. miễn là, với điều kiện|conj. 只要、假如
+bet|v. cá cược; cá là|v. 打賭
+jean|n. jeans: quần bò|n. jeans：牛仔褲
+assistant|n. trợ lý|n. 助理
+catalogue|n. danh mục, ca-ta-lô|n. 目錄
+wipe|v. lau|v. 擦
+architecture|n. kiến trúc|n. 建築、架構
+encounter|v. gặp phải / n. cuộc gặp gỡ|v. 遇到 / n. 相遇
+cousin|n. anh chị em họ|n. 表（堂）兄弟姊妹
+outstanding|adj. xuất sắc; chưa giải quyết, chưa trả|adj. 傑出的、未解決的、未付的
+blind|adj. mù / n. rèm che|adj. 失明的 / n. 百葉窗
+genetic|adj. thuộc di truyền|adj. 遺傳的、基因的
+incentive|n. động lực, ưu đãi khuyến khích|n. 誘因、獎勵
+related|adj. có liên quan; có họ hàng|adj. 相關的、有親戚關係的
+ruth|(viết hoa) Ruth, tên nữ|（大寫）露絲（女子名）
+theoretical|adj. thuộc lý thuyết|adj. 理論的
+translate|v. dịch|v. 翻譯
+processing|n. sự xử lý|n. 處理
+terror|n. sự khiếp sợ; khủng bố|n. 恐懼、恐怖
+implementation|n. sự triển khai, thực hiện|n. 實施、實作
+elite|n. giới tinh hoa|n. 菁英
+alongside|prep. bên cạnh, cùng với|prep. 在…旁邊、與…一起
+bullet|n. viên đạn; dấu đầu dòng|n. 子彈、項目符號
+considerably|adv. đáng kể|adv. 相當地
+bible|n. Kinh Thánh|n. 聖經
+practise|v. luyện tập (cách viết của Anh)|v. 練習（英式拼法）
+strain|n. sự căng, áp lực; chủng (virus)|n. 壓力、拉傷、菌株
+leisure|n. thời gian rảnh|n. 休閒
+cheque|n. séc (cách viết của Anh)|n. 支票（英式拼法）
+strip|n. dải, mảnh dài / v. bóc, tước ra|n. 長條 / v. 剝除
+scenario|n. tình huống, kịch bản|n. 情境
+steam|n. hơi nước / v. hấp|n. 蒸汽 / v. 蒸
+import|v. nhập khẩu; nhập (dữ liệu) / n. hàng nhập|v. 進口、匯入 / n. 進口（品）
+reflection|n. hình phản chiếu; sự suy ngẫm|n. 倒影、反射、反思
+precise|adj. chính xác|adj. 精確的
+tournament|n. giải đấu|n. 錦標賽
+fiction|n. tiểu thuyết, truyện hư cấu|n. 小說、虛構
+plain|adj. đơn giản, trơn; dễ hiểu / n. đồng bằng|adj. 樸素的、清楚的 / n. 平原
+lover|n. người yêu, người tình; người mê (gì đó)|n. 情人、愛好者
+tremendous|adj. to lớn|adj. 巨大的
+tunnel|n. đường hầm|n. 隧道
+fabric|n. vải|n. 布料
+salad|n. rau trộn, xa-lát|n. 沙拉
+sustain|v. duy trì|v. 維持
+innocent|adj. vô tội; ngây thơ|adj. 無辜的、天真的
+satisfy|v. làm hài lòng; đáp ứng|v. 使滿意、滿足
+gentle|adj. dịu dàng, nhẹ nhàng|adj. 溫和的
+vessel|n. tàu thuyền; mạch máu; bình chứa|n. 船隻、血管、容器
+favour|n. sự giúp đỡ (cách viết của Anh)|n. 幫忙（英式拼法）
+bench|n. ghế dài; bàn thí nghiệm|n. 長椅、工作台
+secondly|adv. thứ hai là|adv. 第二
+deck|n. boong tàu; bộ bài; bộ slide|n. 甲板、一副牌、簡報
+determination|n. sự quyết tâm|n. 決心
+testify|v. làm chứng|v. 作證
+newly|adv. mới, vừa mới|adv. 新近
+residential|adj. để ở, khu dân cư|adj. 住宅的
+consultation|n. sự tư vấn, tham khảo ý kiến|n. 諮詢
+turnover|n. doanh thu; tỉ lệ nhân viên nghỉ việc|n. 營業額、人員流動率
+squad|n. đội, tổ|n. 小隊
+mutual|adj. lẫn nhau; chung|adj. 互相的、共同的
+bush|n. bụi cây|n. 灌木叢
+pride|n. niềm tự hào; lòng kiêu hãnh|n. 驕傲、自豪
+freeze|v. đóng băng; bị treo (máy); đứng im|v. 結冰、當機、不動
+sensible|adj. hợp lý, biết điều|adj. 明智的、合理的
+bake|v. nướng (bánh)|v. 烘烤
+diverse|adj. đa dạng|adj. 多樣的
+brick|n. gạch|n. 磚塊
+adapt|v. thích nghi; chỉnh sửa cho hợp|v. 適應、改編
+headquarters|n. trụ sở chính|n. 總部
+reward|n. phần thưởng / v. thưởng|n. 獎賞 / v. 獎勵
+conservation|n. sự bảo tồn|n. 保育、守恆
+evolve|v. tiến hóa, phát triển dần|v. 演化、逐步發展
+shooting|n. vụ nổ súng; việc quay phim, chụp ảnh|n. 槍擊、拍攝
+ban|v. cấm / n. lệnh cấm|v. 禁止 / n. 禁令
+announcement|n. thông báo|n. 公告、宣布
+consult|v. hỏi ý kiến; tra cứu|v. 諮詢、查閱
+comfort|n. sự thoải mái / v. an ủi|n. 舒適 / v. 安慰
+imagination|n. trí tưởng tượng|n. 想像力
+offense|n. hành vi phạm tội; sự xúc phạm|n. 犯罪、冒犯
+tongue|n. cái lưỡi; (mother tongue) tiếng mẹ đẻ|n. 舌頭、語言（mother tongue：母語）
+till|prep. cho đến khi / n. ngăn tiền, quầy tính tiền|prep. 直到 / n. 收銀機
+inevitable|adj. không thể tránh khỏi|adj. 不可避免的
+craft|n. nghề thủ công|n. 手工藝
+reinforce|v. củng cố, gia cố|v. 加強、強化
+conviction|n. niềm tin vững chắc; sự kết án|n. 堅定信念、定罪
+insight|n. hiểu biết sâu sắc|n. 洞察、見解
+tap|v. gõ nhẹ, chạm / n. vòi nước|v. 輕敲、點擊 / n. 水龍頭
+readily|adv. dễ dàng, sẵn sàng|adv. 容易地、樂意地
+tire|n. lốp xe / v. làm mệt|n. 輪胎 / v. 使疲倦
+loose|adj. lỏng, rộng; không chặt|adj. 鬆的、寬鬆的
+highlight|n. điểm nổi bật / v. làm nổi bật, tô sáng|n. 亮點、精彩部分 / v. 強調、標示
+prior|adj. trước, có trước (prior to: trước khi)|adj. 先前的（prior to：在…之前）
+intellectual|adj. thuộc trí tuệ / n. người trí thức|adj. 智力的 / n. 知識分子
+characterize|v. mô tả đặc điểm; là nét đặc trưng của|v. 描述…的特徵、以…為特徵
+assault|n. vụ hành hung, tấn công / v. hành hung|n. 襲擊 / v. 襲擊
+adventure|n. cuộc phiêu lưu|n. 冒險
+stair|n. bậc thang; (số nhiều) cầu thang|n. 階梯、（複數）樓梯
+amendment|n. sự sửa đổi (luật, hợp đồng)|n. 修正案、修訂
+shrug|v. nhún vai|v. 聳肩
+violation|n. sự vi phạm|n. 違反
+rid|v. get rid of: bỏ đi, tống khứ|v. 擺脫（get rid of）
+shelter|n. chỗ trú ẩn|n. 庇護所、避難處
+rub|v. chà, xoa|v. 摩擦、搓
+controversy|n. sự tranh cãi|n. 爭議
+sail|v. đi thuyền buồm, ra khơi / n. cánh buồm|v. 航行 / n. 帆
+absorb|v. hấp thụ; tiếp thu|v. 吸收
+fade|v. phai, mờ dần|v. 褪色、逐漸消失
+pit|n. hố; hạt (trong quả)|n. 坑、果核
+gesture|n. cử chỉ|n. 手勢、姿態
+tragedy|n. bi kịch, thảm kịch|n. 悲劇
+funeral|n. đám tang|n. 葬禮
+pretend|v. giả vờ|v. 假裝
+entitle|v. cho quyền được; đặt tên (sách)|v. 使有資格、命名
+grateful|adj. biết ơn|adj. 感激的
+venture|n. dự án kinh doanh mạo hiểm / v. mạo hiểm|n. 創業、冒險事業 / v. 冒險
+squeeze|v. bóp, vắt; chen vào|v. 擠、榨、塞入
+excitement|n. sự phấn khích|n. 興奮
+deaf|adj. điếc|adj. 聾的
+prominent|adj. nổi bật, nổi tiếng|adj. 顯著的、著名的
+confine|v. giới hạn; nhốt|v. 限制、關住
+acceptance|n. sự chấp nhận|n. 接受、錄取
+regardless|adv. bất kể (regardless of)|adv. 不管（regardless of）
+departure|n. sự khởi hành|n. 出發、離境
+detective|n. thám tử|n. 偵探
+summit|n. hội nghị thượng đỉnh; đỉnh núi|n. 高峰會、山頂
+violate|v. vi phạm|v. 違反
+composition|n. thành phần, cấu tạo; bài văn|n. 組成、作文
+pacific|n. (viết hoa) Thái Bình Dương|n. （大寫）太平洋
+emission|n. khí thải, sự phát ra|n. 排放、發射
+structural|adj. thuộc cấu trúc, kết cấu|adj. 結構的
+fate|n. số phận|n. 命運
+oven|n. lò nướng|n. 烤箱
+segment|n. phần, phân đoạn|n. 部分、區段
+nowhere|adv. không nơi nào|adv. 無處
+occasional|adj. thỉnh thoảng|adj. 偶爾的
+reception|n. quầy lễ tân; tiệc chiêu đãi; chất lượng bắt sóng|n. 接待處、招待會、收訊
+purely|adv. hoàn toàn, chỉ vì|adv. 純粹地
+shelf|n. kệ, giá|n. 架子
+objection|n. sự phản đối|n. 反對
+honey|n. mật ong; anh/em yêu|n. 蜂蜜、親愛的
+diary|n. nhật ký|n. 日記
+desperate|adj. tuyệt vọng; rất cần|adj. 絕望的、極需要的
+delighted|adj. rất vui|adj. 非常高興的
+repair|v. sửa chữa / n. sự sửa chữa|v. 修理 / n. 維修
+flee|v. chạy trốn|v. 逃跑
+leather|n. da thuộc|n. 皮革
+roger|int. đã rõ (bộ đàm) / (viết hoa) Roger, tên nam|int. 收到（無線電） / （大寫）羅傑（男子名）
+ward|n. khu phòng bệnh; phường|n. 病房、（行政）區
+lawn|n. bãi cỏ|n. 草坪
+surprisingly|adv. thật bất ngờ|adv. 令人驚訝地
+vulnerable|adj. dễ bị tổn thương|adj. 脆弱的、易受傷害的
+tin|n. thiếc; hộp thiếc|n. 錫、罐頭
+celebrity|n. người nổi tiếng|n. 名人
+virtue|n. đức tính tốt; ưu điểm|n. 美德、優點
+margin|n. lề (trang); biên độ, khoảng dự phòng; lợi nhuận|n. 頁邊、裕度、利潤
+fulfil|v. hoàn thành, đáp ứng (cách viết của Anh)|v. 履行、滿足（英式拼法）
+sufficiently|adv. đủ|adv. 充分地
+plot|n. cốt truyện; đồ thị; mảnh đất / v. vẽ đồ thị|n. 情節、圖、一塊地 / v. 繪製圖表
+ongoing|adj. đang diễn ra|adj. 進行中的
+timber|n. gỗ xây dựng|n. 木材
+seize|v. nắm lấy; tịch thu|v. 抓住、沒收
+evident|adj. rõ ràng|adj. 明顯的
+athletic|adj. thuộc thể thao; khỏe mạnh|adj. 運動的、體格健壯的
+uncertainty|n. sự không chắc chắn|n. 不確定性
+expertise|n. chuyên môn|n. 專業知識
+shade|n. bóng râm; sắc độ màu|n. 陰影處、色調
+constraint|n. sự ràng buộc, hạn chế|n. 限制條件、約束
+overseas|adj. ở nước ngoài / adv. ra nước ngoài|adj. 海外的 / adv. 到國外
+palm|n. lòng bàn tay; cây cọ|n. 手掌、棕櫚樹
+mummy|n. mẹ (trẻ con gọi, Anh); xác ướp|n. 媽咪（英式）、木乃伊
+convinced|adj. tin chắc|adj. 確信的
+pile|n. chồng, đống / v. chất đống|n. 一堆 / v. 堆疊
+alarm|n. báo động; chuông báo thức|n. 警報、鬧鐘
+nerve|n. dây thần kinh; sự gan dạ|n. 神經、膽量
+consume|v. tiêu thụ|v. 消耗、吃喝
+crack|n. vết nứt / v. nứt, vỡ|n. 裂縫 / v. 破裂
+burst|v. nổ, vỡ / n. đợt bùng lên; cụm xung|v. 爆裂 / n. 爆發、突波
+wealthy|adj. giàu có|adj. 富有的
+traveller|n. du khách (cách viết của Anh)|n. 旅客（英式拼法）
+privilege|n. đặc quyền|n. 特權
+sophisticated|adj. tinh vi; sành sỏi|adj. 精密的、老練的
+consequently|adv. do đó|adv. 因此
+incredible|adj. không thể tin nổi, tuyệt vời|adj. 令人難以置信的
+publicly|adv. công khai|adv. 公開地
+wander|v. đi lang thang|v. 漫步、閒逛
+van|n. xe tải nhỏ, xe van|n. 廂型車
+educate|v. giáo dục|v. 教育
+exploit|v. khai thác; bóc lột, lợi dụng|v. 利用、剝削
+painful|adj. đau đớn|adj. 疼痛的
+allocate|v. phân bổ|v. 分配
+flesh|n. thịt|n. 肉
+patch|n. miếng vá; bản vá / v. vá|n. 補丁、修補程式 / v. 修補
+porch|n. hiên nhà|n. 門廊
+uniform|n. đồng phục / adj. đồng đều|n. 制服 / adj. 均勻一致的
+scholarship|n. học bổng|n. 獎學金
+completion|n. sự hoàn thành|n. 完成
+mall|n. trung tâm thương mại|n. 購物中心
+terry|(viết hoa) Terry, tên người / n. vải khăn bông|（大寫）泰瑞（人名） / n. 毛巾布
+impress|v. gây ấn tượng|v. 使印象深刻
+humor|n. sự hài hước|n. 幽默
+resemble|v. giống với|v. 像
+undergo|v. trải qua|v. 經歷
+mate|n. bạn (thân mật); bạn đời|n. 夥伴、配偶
+privacy|n. sự riêng tư|n. 隱私
+charter|v. thuê nguyên chuyến / n. hiến chương|v. 包租 / n. 憲章
+upstairs|adv. trên lầu|adv. 在樓上
+trick|n. mẹo; trò lừa / v. lừa|n. 訣竅、把戲 / v. 欺騙
+organic|adj. hữu cơ|adj. 有機的
+specimen|n. mẫu vật|n. 樣本
+closure|n. sự đóng cửa|n. 關閉
+format|n. định dạng|n. 格式
+softly|adv. nhẹ nhàng, khẽ|adv. 輕柔地
+barrel|n. thùng; nòng súng|n. 桶、槍管
+sigh|v. thở dài|v. 嘆氣
+menu|n. thực đơn|n. 菜單、選單
+wise|adj. khôn ngoan|adj. 明智的
+sympathy|n. sự thông cảm|n. 同情
+strict|adj. nghiêm khắc, nghiêm ngặt|adj. 嚴格的
+bitter|adj. đắng; cay đắng|adj. 苦的、痛苦的
+outer|adj. bên ngoài|adj. 外部的
+machinery|n. máy móc|n. 機械
+modest|adj. khiêm tốn; vừa phải|adj. 謙虛的、適度的
+organ|n. cơ quan (trong cơ thể); đàn organ|n. 器官、風琴
+provider|n. nhà cung cấp|n. 供應者
+carriage|n. toa tàu; xe ngựa|n. 車廂、馬車
+anticipate|v. lường trước, mong đợi|v. 預期、預料
+explode|v. nổ|v. 爆炸
+attraction|n. sự hấp dẫn; điểm tham quan|n. 吸引力、景點
+stroke|n. đột quỵ; nét (chữ); cú đánh / v. vuốt ve|n. 中風、筆畫、一擊 / v. 撫摸
+frequent|adj. thường xuyên|adj. 頻繁的
+handful|n. một nắm; một số ít|n. 一把、少數
+curious|adj. tò mò|adj. 好奇的
+prompt|adj. nhanh chóng, đúng giờ / v. thúc đẩy; nhắc / n. lời nhắc, câu lệnh cho AI|adj. 迅速的 / v. 促使、提示 / n. 提示詞
+suspend|v. đình chỉ, tạm ngưng; treo|v. 暫停、停職、懸掛
+undoubtedly|adv. chắc chắn|adv. 無疑地
+slope|n. độ dốc; sườn dốc|n. 斜率、斜坡
+informal|adj. thân mật, không trang trọng|adj. 非正式的
+adjustment|n. sự điều chỉnh|n. 調整
+eager|adj. háo hức|adj. 熱切的
+motivation|n. động lực|n. 動機、動力
+assignment|n. bài tập, nhiệm vụ được giao|n. 作業、指派的任務
+compose|v. soạn, sáng tác; cấu thành|v. 撰寫、作曲、組成
+collective|adj. tập thể, chung|adj. 集體的
+assurance|n. sự bảo đảm, cam đoan|n. 保證
+auto|n. ô tô / adj. tự động|n. 汽車 / adj. 自動的
+registration|n. sự đăng ký|n. 登記、註冊
+sue|v. kiện|v. 控告
+overlook|v. bỏ sót; nhìn ra (cảnh)|v. 忽略、俯瞰
+float|v. nổi, trôi|v. 漂浮
+jet|n. máy bay phản lực; tia phun|n. 噴射機、噴流
+orange|n. quả cam; màu cam|n. 柳橙、橘色
+assert|v. khẳng định|v. 斷言、主張
+innovation|n. sự đổi mới, sáng kiến|n. 創新
+cabin|n. khoang (máy bay, tàu); nhà gỗ nhỏ|n. 機艙、船艙、小木屋
+notably|adv. đặc biệt là|adv. 尤其
+remedy|n. cách khắc phục; phương thuốc|n. 補救方法、療法
+applicant|n. người nộp đơn|n. 申請人
+chef|n. đầu bếp|n. 主廚
+offensive|adj. xúc phạm; tấn công|adj. 冒犯的、進攻的
+grin|v. cười toe toét|v. 咧嘴笑
+integration|n. sự tích hợp, hội nhập; tích phân|n. 整合、融合、積分
+boom|n. sự bùng nổ, tăng nhanh|n. 繁榮、激增
+vendor|n. nhà cung cấp, người bán|n. 廠商、攤販
+audit|n. kiểm toán / v. kiểm toán|n. 稽核 / v. 審計
+reverse|v. đảo ngược; lùi xe / adj. ngược|v. 反轉、倒車 / adj. 相反的
+generous|adj. hào phóng|adj. 慷慨的
+ambition|n. hoài bão, tham vọng|n. 抱負
+naked|adj. trần truồng|adj. 赤裸的
+nut|n. quả hạch (hạt dẻ, óc chó…); đai ốc|n. 堅果、螺帽
+harm|n. tác hại / v. làm hại|n. 傷害 / v. 傷害
+legacy|n. di sản / adj. (hệ thống) đời cũ|n. 遺產 / adj. 舊版的
+inspection|n. sự kiểm tra|n. 檢查
+legitimate|adj. chính đáng, hợp pháp|adj. 正當的、合法的
+bare|adj. trần, trống; vừa đủ|adj. 赤裸的、光禿的、僅有的
+orientation|n. buổi định hướng; hướng|n. 新生訓練、方向
+gross|adj. tổng (chưa trừ); ghê tởm (thân mật)|adj. 總共的、噁心的（口語）
+accordingly|adv. theo đó, cho phù hợp|adv. 相應地
+wherever|conj. bất cứ nơi đâu|conj. 無論何處
+wound|n. vết thương|n. 傷口
+depict|v. miêu tả|v. 描繪
+rubbish|n. rác (Anh); điều nhảm nhí|n. 垃圾（英式）、廢話
+dare|v. dám|v. 敢
+withdrawal|n. sự rút (tiền, quân)|n. 提款、撤退
+suspicion|n. sự nghi ngờ|n. 懷疑
+sanction|n. lệnh trừng phạt|n. 制裁
+inadequate|adj. không đủ, không thỏa đáng|adj. 不足的
+devise|v. nghĩ ra, đặt ra|v. 想出、設計
+grain|n. ngũ cốc; hạt; thớ gỗ|n. 穀物、顆粒、木紋
+condemn|v. lên án|v. 譴責
+swear|v. thề; chửi thề|v. 發誓、咒罵
+devote|v. dành hết (thời gian, công sức)|v. 奉獻
+declaration|n. lời tuyên bố; tờ khai|n. 宣言、申報單
+identification|n. sự nhận dạng; giấy tờ tùy thân|n. 識別、身分證件
+correspond|v. tương ứng với; trao đổi thư từ|v. 對應、通信
+gifted|adj. có năng khiếu|adj. 有天賦的
+odds|n. khả năng xảy ra, tỉ lệ cược|n. 機率、賠率
+frustration|n. sự bực bội, nản lòng|n. 挫折感
+rational|adj. hợp lý, có lý trí|adj. 理性的
+conception|n. quan niệm; sự thụ thai|n. 概念、受孕
+repeatedly|adv. nhiều lần|adv. 一再地
+attribute|n. thuộc tính / v. cho là do|n. 屬性 / v. 歸因於
+acute|adj. cấp tính; gay gắt; (góc) nhọn|adj. 急性的、嚴重的、（角）銳的
+dose|n. liều lượng|n. 劑量
+stimulus|n. tác nhân kích thích; gói kích cầu|n. 刺激、振興方案
+gaze|v. nhìn chăm chú|v. 凝視
+allocation|n. sự phân bổ|n. 分配
+ugly|adj. xấu xí|adj. 醜的
+moderate|adj. vừa phải / v. chủ trì (thảo luận)|adj. 適度的 / v. 主持
+interface|n. giao diện|n. 介面
+exact|adj. chính xác|adj. 確切的
+disturb|v. làm phiền|v. 打擾
+sole|adj. duy nhất / n. đế giày, lòng bàn chân|adj. 唯一的 / n. 鞋底、腳底
+admire|v. ngưỡng mộ|v. 欣賞、欽佩
+kit|n. bộ dụng cụ|n. 工具組、套件
+hesitate|v. do dự|v. 猶豫
+satisfactory|adj. đạt yêu cầu|adj. 令人滿意的
+distinctive|adj. đặc trưng, dễ nhận ra|adj. 獨特的
+tactic|n. chiến thuật|n. 策略
+swallow|v. nuốt / n. chim én|v. 吞嚥 / n. 燕子
+everyday|adj. hằng ngày, thường ngày|adj. 日常的
+turkey|n. gà tây / (viết hoa) nước Thổ Nhĩ Kỳ|n. 火雞 / （大寫）土耳其
+nonetheless|adv. tuy vậy|adv. 儘管如此
+intensity|n. cường độ|n. 強度
+liable|adj. chịu trách nhiệm pháp lý; dễ bị|adj. 有法律責任的、易於…的
+exhibit|v. trưng bày; thể hiện / n. vật trưng bày|v. 展出、表現出 / n. 展品
+removal|n. sự loại bỏ, tháo dỡ|n. 移除
+blanket|n. cái chăn|n. 毯子
+concrete|n. bê tông / adj. cụ thể|n. 混凝土 / adj. 具體的
+prescription|n. đơn thuốc|n. 處方
+recruit|v. tuyển dụng|v. 招募
+render|v. khiến cho; kết xuất (hình ảnh)|v. 使成為、算圖
+consensus|n. sự đồng thuận|n. 共識
+formally|adv. chính thức, trang trọng|adv. 正式地
+laughter|n. tiếng cười|n. 笑聲
+painter|n. họa sĩ; thợ sơn|n. 畫家、油漆工
+pie|n. bánh nướng có nhân|n. 派
+induce|v. gây ra; cảm ứng (điện)|v. 引起、感應
+clue|n. manh mối|n. 線索
+slice|n. lát, miếng mỏng / v. cắt lát|n. 一片 / v. 切片
+underlying|adj. cơ bản, nằm bên dưới|adj. 潛在的、根本的
+complexity|n. độ phức tạp|n. 複雜性
+sacred|adj. thiêng liêng|adj. 神聖的
+lamp|n. đèn|n. 燈
+cognitive|adj. thuộc nhận thức|adj. 認知的
+domain|n. lĩnh vực; miền; tên miền|n. 領域、定義域、網域
+namely|adv. cụ thể là|adv. 也就是
+knit|v. đan|v. 編織
+processor|n. bộ xử lý|n. 處理器
+integrate|v. tích hợp, hòa nhập|v. 整合、融入
+homeless|adj. vô gia cư|adj. 無家可歸的
+ruling|n. phán quyết|n. 裁決
+equity|n. vốn chủ sở hữu; sự công bằng|n. 股權、公平
+fitness|n. thể lực; sự phù hợp|n. 健身、體能
+lap|n. lòng (khi ngồi); vòng đua|n. 大腿上、（賽道）一圈
+toe|n. ngón chân|n. 腳趾
+container|n. hộp đựng; công-te-nơ|n. 容器、貨櫃
+marginal|adj. rất nhỏ, không đáng kể; cận biên|adj. 微小的、邊際的
+murmur|v. nói khẽ, rì rầm|v. 低聲說
+dramatically|adv. đột ngột, rất nhiều|adv. 大幅地
+unexpected|adj. bất ngờ|adj. 意外的
+sheer|adj. hoàn toàn, tuyệt đối; dốc đứng|adj. 純粹的、陡峭的
+bulk|n. phần lớn; số lượng lớn|n. 大部分、大量
+experienced|adj. có kinh nghiệm|adj. 有經驗的
+disappointed|adj. thất vọng|adj. 失望的
+trap|n. cái bẫy / v. mắc kẹt|n. 陷阱 / v. 困住
+anniversary|n. ngày kỷ niệm|n. 週年紀念
+necessity|n. sự cần thiết; nhu yếu phẩm|n. 必要性、必需品
+couch|n. ghế sofa|n. 沙發
+grip|v. nắm chặt / n. độ bám|v. 緊握 / n. 抓地力
+exclusive|adj. độc quyền, dành riêng|adj. 獨家的、專屬的
+marked|adj. rõ rệt; có đánh dấu|adj. 顯著的、有標記的
+mess|n. sự bừa bộn, mớ hỗn độn|n. 凌亂
+spell|v. đánh vần / n. câu thần chú|v. 拼字 / n. 咒語
+legend|n. truyền thuyết; chú giải (biểu đồ)|n. 傳說、圖例
+nursery|n. nhà trẻ; vườn ươm|n. 托兒所、苗圃
+illustration|n. hình minh họa|n. 插圖
+regulate|v. điều chỉnh, quản lý bằng quy định|v. 調節、管制
+superb|adj. tuyệt vời|adj. 極好的
+adolescent|n. thiếu niên|n. 青少年
+norm|n. chuẩn mực|n. 常態、規範
+upset|adj. buồn bực / v. làm buồn|adj. 難過的 / v. 使難過
+encouraging|adj. đáng khích lệ|adj. 令人鼓舞的
+delight|n. niềm vui thích|n. 高興
+lightly|adv. nhẹ|adv. 輕輕地
+frightened|adj. sợ hãi|adj. 害怕的
+invent|v. phát minh|v. 發明
+receiver|n. máy thu; người nhận|n. 接收器、收件人
+accommodate|v. đủ chỗ cho; đáp ứng|v. 容納、配合
+insect|n. côn trùng|n. 昆蟲
+motive|n. động cơ (của hành động)|n. 動機
+desirable|adj. đáng có, mong muốn|adj. 理想的、值得擁有的
+undermine|v. làm suy yếu|v. 削弱
+superior|adj. tốt hơn, cao hơn / n. cấp trên|adj. 較優的 / n. 上級
+stem|n. thân cây / v. stem from: bắt nguồn từ|n. 莖 / v. 源自（stem from）
+physics|n. vật lý học|n. 物理學
+initiate|v. khởi xướng, bắt đầu|v. 發起
+log|n. nhật ký (máy); khúc gỗ / v. ghi lại; log in: đăng nhập|n. 紀錄檔、原木 / v. 記錄、登入（log in）
+leap|v. nhảy vọt / n. bước nhảy vọt|v. 跳躍 / n. 躍進
+pill|n. viên thuốc|n. 藥丸
+compound|n. hợp chất; khu nhà có tường bao / adj. ghép; kép (lãi)|n. 化合物、院區 / adj. 複合的
+flour|n. bột mì|n. 麵粉
+subtle|adj. tinh tế, khó nhận ra|adj. 微妙的
+serving|n. khẩu phần|n. 一份
+comply|v. tuân thủ|v. 遵守
+pump|n. máy bơm / v. bơm|n. 幫浦 / v. 抽（水）
+candy|n. kẹo|n. 糖果
+evil|adj. độc ác, xấu xa|adj. 邪惡的
+temple|n. đền, chùa; thái dương|n. 寺廟、太陽穴
+beg|v. van xin|v. 乞求
+sponsor|n. nhà tài trợ / v. tài trợ|n. 贊助者 / v. 贊助
+ethical|adj. có đạo đức|adj. 道德的
+slam|v. đóng sầm|v. 砰地關上
+melt|v. tan chảy|v. 融化
+integrity|n. sự chính trực; tính toàn vẹn|n. 正直、完整性
+essence|n. bản chất|n. 本質
+oral|adj. bằng miệng, nói|adj. 口頭的、口服的
+closet|n. tủ quần áo|n. 衣櫃
+merger|n. sự sáp nhập|n. 合併
+effectiveness|n. hiệu quả|n. 效果
+retail|n. bán lẻ|n. 零售
+statistical|adj. thuộc thống kê|adj. 統計的
+mutter|v. lẩm bẩm|v. 喃喃自語
+snake|n. con rắn|n. 蛇
+straightforward|adj. đơn giản, dễ hiểu; thẳng thắn|adj. 簡單明瞭的、直率的
+hint|n. gợi ý|n. 提示
+fold|v. gấp, gập|v. 摺疊
+mixed|adj. pha trộn, lẫn lộn|adj. 混合的
+rumor|n. tin đồn|n. 謠言
+artificial|adj. nhân tạo|adj. 人工的
+flash|n. ánh chớp; đèn flash; bộ nhớ flash / v. lóe sáng|n. 閃光、閃光燈、快閃記憶體 / v. 閃爍
+correlation|n. sự tương quan|n. 相關性
+attendance|n. sự có mặt, số người dự|n. 出席（人數）
+developer|n. lập trình viên; nhà phát triển (bất động sản)|n. 開發者、建商
+heating|n. hệ thống sưởi; sự gia nhiệt|n. 暖氣、加熱
+fraction|n. phần nhỏ; phân số|n. 小部分、分數
+reluctant|adj. miễn cưỡng|adj. 不情願的
+elbow|n. khuỷu tay|n. 手肘
+strictly|adv. nghiêm ngặt|adv. 嚴格地
+confuse|v. làm bối rối; nhầm lẫn|v. 使困惑、混淆
+disadvantage|n. bất lợi|n. 缺點、不利條件
+airplane|n. máy bay|n. 飛機
+mud|n. bùn|n. 泥巴
+duck|n. con vịt / v. cúi né|n. 鴨子 / v. 閃避
+mechanical|adj. thuộc cơ khí|adj. 機械的
+desperately|adv. hết sức, tuyệt vọng|adv. 拚命地、極度
+lorry|n. xe tải (Anh)|n. 卡車（英式）
+plead|v. van nài; nhận (tội) trước tòa|v. 懇求、答辯
+mainstream|n. xu hướng chủ đạo|n. 主流
+dock|n. bến tàu; đế cắm|n. 碼頭、擴充座
+uncertain|adj. không chắc chắn|adj. 不確定的
+magnificent|adj. tráng lệ|adj. 壯麗的
+trunk|n. cốp xe; thân cây; vòi voi|n. 後車廂、樹幹、象鼻
+motivate|v. tạo động lực|v. 激勵
+required|adj. bắt buộc|adj. 必要的
+landing|n. sự hạ cánh|n. 降落
+seemingly|adv. có vẻ như|adv. 表面上、似乎
+lens|n. ống kính, thấu kính|n. 鏡頭、鏡片
+enforce|v. thực thi (luật)|v. 執行（法律）
+theft|n. tội trộm cắp|n. 竊盜
+toilet|n. bồn cầu, nhà vệ sinh|n. 馬桶、廁所
+cliff|n. vách đá|n. 懸崖
+fraud|n. sự lừa đảo, gian lận|n. 詐騙
+array|n. mảng; một loạt|n. 陣列、一系列
+chemistry|n. hóa học; sự hợp nhau|n. 化學、默契
+nail|n. móng tay; cái đinh|n. 指甲、釘子
+assemble|v. lắp ráp; tập hợp|v. 組裝、集合
+provoke|v. khiêu khích, gây ra|v. 激怒、引起
+loyalty|n. lòng trung thành|n. 忠誠
+stimulate|v. kích thích|v. 刺激
+refusal|n. sự từ chối|n. 拒絕
+functional|adj. hoạt động được; thuộc chức năng|adj. 能運作的、功能性的
+facilitate|v. tạo điều kiện|v. 促進
+whereby|adv. nhờ đó, theo đó|adv. 藉此
+obstacle|n. trở ngại|n. 障礙
+successor|n. người kế nhiệm|n. 繼任者
+established|adj. đã có uy tín, lâu năm|adj. 已確立的、知名的
+leaflet|n. tờ rơi|n. 傳單
+overwhelming|adj. choáng ngợp, áp đảo|adj. 壓倒性的、難以承受的
+rip|v. xé rách|v. 撕裂
+herb|n. thảo mộc, rau thơm|n. 香草、藥草
+indicator|n. chỉ báo, chỉ số|n. 指標
+spectrum|n. phổ; dải|n. 頻譜、範圍
+flood|n. lũ lụt / v. làm ngập|n. 洪水 / v. 淹沒
+formerly|adv. trước đây|adv. 以前
+nightmare|n. ác mộng|n. 惡夢
+supervisor|n. người giám sát; giáo sư hướng dẫn|n. 主管、指導教授
+skirt|n. váy|n. 裙子
+hierarchy|n. hệ thống cấp bậc|n. 階層
+diagnosis|n. sự chẩn đoán|n. 診斷
+consistently|adv. một cách nhất quán, luôn|adv. 一貫地
+flexibility|n. sự linh hoạt|n. 彈性
+basement|n. tầng hầm|n. 地下室
+productivity|n. năng suất|n. 生產力
+questionnaire|n. bảng câu hỏi|n. 問卷
+prediction|n. dự đoán|n. 預測
+graphics|n. đồ họa|n. 圖形
+infrastructure|n. cơ sở hạ tầng|n. 基礎設施
+outdoor|adj. ngoài trời|adj. 戶外的
+confused|adj. bối rối|adj. 困惑的
+broadcast|v. phát sóng / n. chương trình phát sóng|v. 播送 / n. 廣播節目
+spare|adj. dự phòng, rảnh / v. dành ra|adj. 備用的、空閒的 / v. 抽出（時間）
+suck|v. mút, hút; tệ hại (thân mật)|v. 吸、很爛（口語）
+random|adj. ngẫu nhiên|adj. 隨機的
+realistic|adj. thực tế|adj. 實際的、逼真的
+intelligent|adj. thông minh|adj. 聰明的
+wrist|n. cổ tay|n. 手腕
+unfair|adj. không công bằng|adj. 不公平的
+guilt|n. cảm giác tội lỗi; tội|n. 內疚、罪
+dump|v. đổ, vứt; chia tay (thân mật)|v. 傾倒、甩掉
+unnecessary|adj. không cần thiết|adj. 不必要的
+uncomfortable|adj. khó chịu, không thoải mái|adj. 不舒服的
+merit|n. giá trị, ưu điểm|n. 優點、價值
+execute|v. thực hiện, chạy (chương trình); xử tử|v. 執行、處決
+equip|v. trang bị|v. 配備
+spectacular|adj. ngoạn mục|adj. 壯觀的
+nasty|adj. khó chịu, tồi tệ|adj. 惡劣的、噁心的
+tune|n. giai điệu / v. chỉnh|n. 曲調 / v. 調整
+railroad|n. đường sắt (Mỹ)|n. 鐵路（美式）
+speculation|n. sự suy đoán; đầu cơ|n. 推測、投機
+endure|v. chịu đựng|v. 忍受
+hopefully|adv. hy vọng là|adv. 希望
+radiation|n. bức xạ|n. 輻射
+chronic|adj. mãn tính, kéo dài|adj. 慢性的
+copper|n. đồng (kim loại)|n. 銅
+fool|n. kẻ ngốc / v. lừa|n. 傻瓜 / v. 愚弄
+simultaneously|adv. đồng thời|adv. 同時地
+pad|n. miếng đệm; chân hàn (bo mạch); tập giấy|n. 墊子、焊墊、便條本
+transmission|n. sự truyền; hộp số|n. 傳輸、變速箱
+shame|n. sự xấu hổ; điều đáng tiếc|n. 羞恥、可惜的事
+spill|v. làm đổ, tràn|v. 灑出
+envelope|n. phong bì|n. 信封
+twist|v. xoắn, vặn|v. 扭轉
+adoption|n. sự áp dụng; nhận con nuôi|n. 採用、領養
+virtual|adj. ảo|adj. 虛擬的
+fluid|n. chất lỏng, chất lưu|n. 流體
+discretion|n. sự tùy ý quyết định; sự kín đáo|n. 酌情決定、謹慎
+collector|n. nhà sưu tập; cực thu|n. 收藏家、集極
+directory|n. danh bạ; thư mục|n. 通訊錄、目錄
+decent|adj. tử tế, khá ổn|adj. 像樣的、不錯的
+convey|v. truyền đạt|v. 傳達
+towel|n. khăn tắm|n. 毛巾
+fetch|v. đi lấy về|v. 去拿來
+bat|n. con dơi; gậy bóng chày|n. 蝙蝠、球棒
+cupboard|n. tủ chén|n. 櫥櫃
+faint|adj. mờ nhạt / v. ngất|adj. 微弱的 / v. 昏倒
+sweat|n. mồ hôi / v. đổ mồ hôi|n. 汗 / v. 流汗
+duration|n. khoảng thời gian kéo dài|n. 持續時間
+web|n. mạng, trang web; mạng nhện|n. 網路、蜘蛛網
+justification|n. lý do chính đáng|n. 正當理由
+probability|n. xác suất|n. 機率
+oxygen|n. ô-xy|n. 氧氣
+breed|n. giống (vật nuôi) / v. sinh sản|n. 品種 / v. 繁殖
+explicit|adj. rõ ràng|adj. 明確的
+seminar|n. hội thảo, buổi seminar|n. 研討會、專題討論
+chaos|n. sự hỗn loạn|n. 混亂
+delegate|v. ủy quyền, giao việc / n. đại biểu|v. 委派 / n. 代表
+portfolio|n. hồ sơ năng lực; danh mục đầu tư|n. 作品集、投資組合
+profound|adj. sâu sắc|adj. 深遠的
+abolish|v. bãi bỏ|v. 廢除
+lobby|n. sảnh / v. vận động hành lang|n. 大廳 / v. 遊說
+sensation|n. cảm giác; sự kiện gây chấn động|n. 感覺、轟動
+trait|n. nét tính cách, đặc điểm|n. 特徵
+beam|n. chùm tia; dầm|n. 光束、橫梁
+comparable|adj. tương đương, so sánh được|adj. 可比的、相當的
+premium|adj. cao cấp / n. phí bảo hiểm|adj. 優質的 / n. 保險費
+contractor|n. nhà thầu|n. 承包商
+availability|n. tình trạng sẵn có; thời gian rảnh|n. 可得性、有空的時間
+installation|n. sự lắp đặt, cài đặt|n. 安裝
+thumb|n. ngón cái|n. 大拇指
+horrible|adj. kinh khủng|adj. 可怕的
+modification|n. sự chỉnh sửa|n. 修改
+classification|n. sự phân loại|n. 分類
+scatter|v. rải rác, phân tán|v. 散布
+forum|n. diễn đàn|n. 論壇
+fork|n. cái nĩa; chỗ rẽ nhánh|n. 叉子、岔路
+frown|v. cau mày|v. 皺眉
+relieve|v. làm giảm bớt (đau, lo)|v. 減輕
+timing|n. thời điểm; định thời|n. 時機、時序
+interfere|v. can thiệp, gây cản trở|v. 干涉、干擾
+meaningful|adj. có ý nghĩa|adj. 有意義的
+mild|adj. nhẹ, ôn hòa|adj. 輕微的、溫和的
+delicate|adj. mỏng manh; tinh tế|adj. 脆弱的、精緻的
+spouse|n. vợ hoặc chồng|n. 配偶
+frozen|adj. đông lạnh, đóng băng|adj. 冷凍的、結冰的
+bonus|n. tiền thưởng|n. 獎金
+casual|adj. thoải mái, không trang trọng; tình cờ|adj. 休閒的、隨意的
+riot|n. cuộc bạo loạn|n. 暴動
+persist|v. tiếp diễn, kiên trì|v. 持續、堅持
+inherit|v. thừa kế|v. 繼承
+extract|v. trích xuất, nhổ / n. đoạn trích; tinh chất|v. 提取、拔出 / n. 摘錄、萃取物
+hook|n. cái móc / v. móc vào|n. 鉤子 / v. 鉤住
+bounce|v. nảy; (email) bị trả lại|v. 彈跳、（郵件）被退回
+steep|adj. dốc|adj. 陡峭的
+insert|v. chèn, cắm vào|v. 插入
+glory|n. vinh quang|n. 榮耀
+dedicate|v. cống hiến, dành cho|v. 奉獻
+dull|adj. nhàm chán; xỉn màu; cùn|adj. 無聊的、暗淡的、鈍的
+brave|adj. dũng cảm|adj. 勇敢的
+backwards|adv. về phía sau, ngược|adv. 向後、倒著
+carve|v. khắc, chạm|v. 雕刻
+pity|n. lòng thương hại; điều đáng tiếc|n. 同情、可惜
+belly|n. bụng|n. 肚子
+scare|v. làm sợ|v. 嚇
+skilled|adj. lành nghề|adj. 熟練的
+invisible|adj. vô hình, không nhìn thấy|adj. 看不見的
+engagement|n. sự đính hôn; sự tham gia, gắn kết|n. 訂婚、參與
+ankle|n. mắt cá chân|n. 腳踝
+rescue|v. cứu / n. sự giải cứu|v. 救援 / n. 救援
+severely|adv. nghiêm trọng|adv. 嚴重地
+instruct|v. hướng dẫn, chỉ thị|v. 指示、教導
+neat|adj. gọn gàng; hay (thân mật)|adj. 整齊的、很棒的
+opt|v. lựa chọn|v. 選擇
+intensive|adj. chuyên sâu, cường độ cao|adj. 密集的
+isolate|v. cách ly, cô lập|v. 隔離
+diagnose|v. chẩn đoán|v. 診斷
+elegant|adj. thanh lịch|adj. 優雅的
+poster|n. áp phích; poster báo cáo|n. 海報
+concession|n. sự nhượng bộ|n. 讓步
+crawl|v. bò|v. 爬行
+tutor|n. gia sư|n. 家教
+instinct|n. bản năng|n. 本能
+promising|adj. đầy hứa hẹn|adj. 有前途的
+damp|adj. ẩm / v. làm tắt dần (dao động)|adj. 潮濕的 / v. 阻尼
+donor|n. người hiến tặng|n. 捐贈者
+preliminary|adj. sơ bộ|adj. 初步的
+vertical|adj. thẳng đứng, dọc|adj. 垂直的
+hug|v. ôm / n. cái ôm|v. 擁抱 / n. 擁抱
+fancy|adj. sang trọng, cầu kỳ / v. thích (Anh)|adj. 高檔的、花俏的 / v. 想要（英式）
+ambulance|n. xe cứu thương|n. 救護車
+pavement|n. vỉa hè (Anh); mặt đường (Mỹ)|n. 人行道（英式）、路面（美式）
+punish|v. trừng phạt|v. 懲罰
+sphere|n. hình cầu; lĩnh vực|n. 球體、領域
+ray|n. tia|n. 光線
+nest|n. tổ|n. 巢
+influential|adj. có ảnh hưởng|adj. 有影響力的
+clash|v. xung đột; không hợp nhau|v. 衝突、不協調
+tropical|adj. thuộc nhiệt đới|adj. 熱帶的
+entity|n. thực thể|n. 實體
+gym|n. phòng tập|n. 健身房
+redundancy|n. sự dự phòng; sự cắt giảm nhân sự (Anh)|n. 冗餘、裁員（英式）
+alleged|adj. bị cho là (chưa chứng minh)|adj. 涉嫌的
+disclose|v. tiết lộ|v. 揭露
+fist|n. nắm đấm|n. 拳頭
+tray|n. cái khay|n. 托盤
+sunlight|n. ánh nắng|n. 陽光
+bold|adj. táo bạo; in đậm|adj. 大膽的、粗體的
+practically|adv. gần như; một cách thực tế|adv. 幾乎、實際上
+subsidiary|n. công ty con|n. 子公司
+parade|n. cuộc diễu hành|n. 遊行
+auditor|n. kiểm toán viên|n. 審計師
+blend|v. pha trộn / n. hỗn hợp|v. 混合 / n. 混合物
+recipient|n. người nhận|n. 收件人、接受者
+peel|v. bóc, gọt vỏ / n. vỏ|v. 剝皮 / n. 果皮
+lighting|n. ánh sáng, hệ thống đèn|n. 照明
+flip|v. lật|v. 翻轉
+bias|n. thiên kiến; phân cực (mạch)|n. 偏見、偏壓
+obliged|adj. bắt buộc phải; biết ơn|adj. 有義務的、感激的
+disappointment|n. sự thất vọng|n. 失望
+candle|n. nến|n. 蠟燭
+striking|adj. nổi bật, gây ấn tượng|adj. 引人注目的
+fascinating|adj. hấp dẫn, lôi cuốn|adj. 迷人的
+ton|n. tấn; rất nhiều (tons of)|n. 噸、大量（tons of）
+tribute|n. sự tưởng nhớ, tri ân|n. 致敬
+minimize|v. giảm thiểu; thu nhỏ (cửa sổ)|v. 使最小化
+edit|v. chỉnh sửa, biên tập|v. 編輯
+casualty|n. thương vong|n. 傷亡人員
+tightly|adv. chặt|adv. 緊緊地
+chin|n. cằm|n. 下巴
+vanish|v. biến mất|v. 消失
+confess|v. thú nhận|v. 坦承
+excessive|adj. quá mức|adj. 過度的
+starter|n. món khai vị; bộ khởi động|n. 開胃菜、啟動器
+remainder|n. phần còn lại; số dư|n. 剩餘部分、餘數
+intervene|v. can thiệp|v. 介入
+diminish|v. giảm bớt|v. 減少
+prevention|n. sự phòng ngừa|n. 預防
+intent|n. ý định|n. 意圖
+sensitivity|n. độ nhạy, sự nhạy cảm|n. 靈敏度、敏感
+chop|v. chặt, băm|v. 切、剁
+thief|n. kẻ trộm|n. 小偷
+flavour|n. hương vị (cách viết của Anh)|n. 味道（英式拼法）
+flavor|n. hương vị|n. 味道
+inventory|n. hàng tồn kho; bảng kiểm kê|n. 庫存、盤點清單
+surrounding|adj. xung quanh|adj. 周圍的
+exceptional|adj. xuất sắc, ngoại lệ|adj. 傑出的、例外的
+magnitude|n. độ lớn, biên độ|n. 大小、規模
+grasp|v. nắm lấy; hiểu rõ|v. 抓住、理解
+firstly|adv. thứ nhất|adv. 首先
+popularity|n. sự phổ biến, được ưa chuộng|n. 受歡迎程度
+supervision|n. sự giám sát|n. 監督
+dynamic|adj. năng động; động|adj. 有活力的、動態的
+translation|n. bản dịch, sự dịch|n. 翻譯
+memorial|n. đài tưởng niệm|n. 紀念碑
+execution|n. sự thực hiện; sự tử hình|n. 執行、處決
+offering|n. món đưa ra; đồ cúng|n. 提供的產品、供品
+precious|adj. quý giá|adj. 珍貴的
+prohibit|v. cấm|v. 禁止
+steadily|adv. đều đặn|adv. 穩定地
+conceal|v. che giấu|v. 隱藏
+enroll|v. đăng ký học|v. 註冊（課程）
+hidden|adj. bị ẩn, giấu|adj. 隱藏的
+compulsory|adj. bắt buộc|adj. 必修的、強制的
+similarity|n. sự giống nhau|n. 相似處
+jaw|n. hàm|n. 下顎
+stumble|v. vấp; tình cờ gặp (stumble upon)|v. 絆倒、偶然發現
+dawn|n. bình minh|n. 黎明
+progressive|adj. tiến bộ; tăng dần|adj. 進步的、逐漸的
+venue|n. địa điểm tổ chức|n. 場地
+terminal|n. nhà ga (sân bay); cực nối, đầu cực; cửa sổ lệnh|n. 航廈、端子、終端機
+incur|v. phải chịu (chi phí)|v. 招致、承擔（費用）
+cooperate|v. hợp tác|v. 合作
+pillow|n. cái gối|n. 枕頭
+relevance|n. sự liên quan|n. 相關性
+primitive|adj. nguyên thủy, thô sơ|adj. 原始的
+seal|v. bịt kín, niêm phong / n. con dấu; hải cẩu|v. 密封 / n. 印章、海豹
+annually|adv. hằng năm|adv. 每年
+scarcely|adv. hầu như không; vừa mới|adv. 幾乎不、才剛
+alternatively|adv. hoặc là, cách khác|adv. 或者
+operational|adj. đang hoạt động; thuộc vận hành|adj. 運作中的、營運的
+rear|n. phía sau / adj. ở phía sau|n. 後面 / adj. 後面的
+verbal|adj. bằng lời nói|adj. 口頭的
+exclusion|n. sự loại trừ|n. 排除
+systematic|adj. có hệ thống|adj. 有系統的
+credibility|n. độ tin cậy, uy tín|n. 可信度
+sentiment|n. tình cảm, tâm lý chung|n. 情緒、觀感
+monitoring|n. sự theo dõi, giám sát|n. 監控
+interim|adj. tạm thời, giữa kỳ|adj. 臨時的、期中的
+oversee|v. giám sát, phụ trách|v. 監督
+elder|adj. lớn tuổi hơn / n. người lớn tuổi|adj. 年長的 / n. 長輩
+inspiration|n. nguồn cảm hứng|n. 靈感
+pro|n. dân chuyên nghiệp; ưu điểm (pros and cons)|n. 專業人士、優點（pros and cons）
+trailer|n. đoạn giới thiệu phim; xe moóc|n. 預告片、拖車
+equilibrium|n. trạng thái cân bằng|n. 平衡
+matrix|n. ma trận|n. 矩陣
+premier|adj. hàng đầu / n. thủ tướng, thủ hiến|adj. 首要的 / n. 總理、省長
+sacrifice|v. hy sinh / n. sự hy sinh|v. 犧牲 / n. 犧牲
+dynamics|n. động lực học; sự tương tác (trong nhóm)|n. 動力學、（團體）互動
+broker|n. người môi giới|n. 仲介、經紀人
+unfortunate|adj. không may|adj. 不幸的
+tempt|v. cám dỗ|v. 誘惑
+talented|adj. tài năng|adj. 有才華的
+fortunately|adv. may mắn thay|adv. 幸好
+definite|adj. rõ ràng, chắc chắn|adj. 明確的
+extended|adj. kéo dài, mở rộng|adj. 延長的
+stiff|adj. cứng|adj. 僵硬的
+advertise|v. quảng cáo|v. 登廣告
+slap|v. tát / n. cái tát|v. 打耳光 / n. 耳光
+diabetes|n. bệnh tiểu đường|n. 糖尿病
+toxic|adj. độc hại|adj. 有毒的
+grief|n. nỗi đau buồn|n. 悲痛
+determined|adj. quyết tâm|adj. 有決心的
+mysterious|adj. bí ẩn|adj. 神祕的
+nowadays|adv. ngày nay|adv. 現今
+donate|v. quyên góp, hiến|v. 捐贈
+awkward|adj. ngượng ngùng, khó xử; vụng về|adj. 尷尬的、笨拙的
+bow|v. cúi chào / n. cái nơ; cây cung|v. 鞠躬 / n. 蝴蝶結、弓
+dignity|n. phẩm giá|n. 尊嚴
+dispose|v. dispose of: vứt bỏ, xử lý|v. 處理掉（dispose of）
+affection|n. tình cảm yêu mến|n. 喜愛、感情
+grace|n. vẻ duyên dáng; ân huệ|n. 優雅、恩典
+dissolve|v. hòa tan; giải thể|v. 溶解、解散
+buddy|n. bạn thân (thân mật)|n. 好友、哥兒們
+prejudice|n. định kiến|n. 偏見
+shield|n. lá chắn / v. che chắn|n. 盾牌、屏蔽 / v. 保護、屏蔽
+protective|adj. bảo vệ|adj. 保護的
+tuck|v. nhét vào, đắp chăn|v. 塞進、蓋好（被子）
+forthcoming|adj. sắp tới|adj. 即將到來的
+dilemma|n. thế tiến thoái lưỡng nan|n. 兩難
+hedge|n. hàng rào cây / v. phòng ngừa rủi ro|n. 樹籬 / v. 避險
+neutral|adj. trung lập, trung tính / n. dây trung tính; số mo|adj. 中立的、中性的 / n. 中性線、空檔
+mature|adj. trưởng thành, chín chắn|adj. 成熟的
+instantly|adv. ngay lập tức|adv. 立即
+shallow|adj. nông, cạn|adj. 淺的
+arrow|n. mũi tên|n. 箭頭
+dot|n. dấu chấm|n. 點
+coincide|v. trùng (thời gian), trùng khớp|v. 同時發生、一致
+lively|adj. sôi nổi, náo nhiệt|adj. 熱鬧的、活潑的
+optimistic|adj. lạc quan|adj. 樂觀的
+ruler|n. thước kẻ; người cai trị|n. 尺、統治者
+hostile|adj. thù địch|adj. 有敵意的
+formulate|v. xây dựng (kế hoạch), đề ra|v. 制定
+rack|n. giá, kệ|n. 架子、機架
+reproduce|v. tái tạo, làm lại được (kết quả); sinh sản|v. 重現、複製、繁殖
+correspondence|n. thư từ; sự tương ứng|n. 通信、對應
+costume|n. trang phục|n. 服裝
+supper|n. bữa tối|n. 晚餐
+cartoon|n. phim hoạt hình; tranh vui|n. 卡通、漫畫
+bug|n. con bọ; lỗi phần mềm|n. 蟲子、程式錯誤
+bless|v. ban phước (Bless you! nói khi ai hắt hơi)|v. 祝福（Bless you! 別人打噴嚏時說）
+accessible|adj. dễ tiếp cận|adj. 容易到達的、無障礙的
+deem|v. cho là, coi là|v. 視為
+classify|v. phân loại|v. 分類
+sleeve|n. tay áo; ống bọc|n. 袖子、套管
+vaccine|n. vắc-xin|n. 疫苗
+drawer|n. ngăn kéo|n. 抽屜
+opposed|adj. phản đối (opposed to)|adj. 反對的（opposed to）
+collaboration|n. sự hợp tác|n. 合作
+submission|n. sự nộp bài; bài nộp|n. 提交、投稿
+predecessor|n. người tiền nhiệm; phiên bản trước|n. 前任、前一代產品
+revelation|n. sự tiết lộ; điều vỡ lẽ|n. 揭露、驚人發現
+calm|adj. bình tĩnh / v. làm dịu (calm down)|adj. 冷靜的 / v. 使平靜（calm down）
+undertaking|n. công việc, dự án lớn; cam kết|n. 事業、任務、承諾
+broadly|adv. nói chung, rộng rãi|adv. 大致上、廣泛地
+notable|adj. đáng chú ý|adj. 值得注意的
+equality|n. sự bình đẳng|n. 平等
+ruin|v. phá hỏng / n. (số nhiều) tàn tích|v. 毀掉 / n. （複數）遺跡
+immune|adj. miễn nhiễm; miễn dịch|adj. 免疫的、不受影響的
+competence|n. năng lực|n. 能力
+exotic|adj. lạ, từ xứ xa|adj. 異國風情的
+discourage|v. làm nản lòng; ngăn cản|v. 使氣餒、勸阻
+trophy|n. cúp|n. 獎盃
+coordinator|n. điều phối viên|n. 協調人
+intimate|adj. thân mật; sâu sắc|adj. 親密的、深入的
+workforce|n. lực lượng lao động|n. 勞動力
+recruitment|n. sự tuyển dụng|n. 招募
+documentary|n. phim tài liệu|n. 紀錄片
+biology|n. sinh học|n. 生物學
+indirect|adj. gián tiếp|adj. 間接的
+terrific|adj. tuyệt vời|adj. 很棒的
+aluminum|n. nhôm|n. 鋁
+stitch|n. mũi khâu / v. khâu|n. 一針、縫線 / v. 縫
+manipulate|v. thao túng; điều khiển|v. 操縱、操作
+cooperative|adj. hợp tác / n. hợp tác xã|adj. 合作的 / n. 合作社
+debut|n. lần ra mắt đầu tiên|n. 首次亮相
+whip|v. đánh (trứng, kem) cho bông; quất|v. 攪打、鞭打
+puzzle|n. câu đố; trò xếp hình / v. làm khó hiểu|n. 謎題、拼圖 / v. 使困惑
+boil|v. đun sôi, luộc|v. 煮沸
+tragic|adj. bi thảm|adj. 悲慘的
+utilize|v. sử dụng, tận dụng|v. 利用
+worthwhile|adj. đáng làm|adj. 值得的
+vague|adj. mơ hồ|adj. 模糊的
+creativity|n. sự sáng tạo|n. 創造力
+depressed|adj. chán nản, trầm cảm|adj. 沮喪的、憂鬱的
+incredibly|adv. cực kỳ, khó tin|adv. 極其、令人難以置信地
+conscience|n. lương tâm|n. 良心
+sock|n. tất, vớ|n. 襪子
+sympathetic|adj. thông cảm|adj. 同情的
+spoil|v. làm hỏng; chiều hư; bị ôi|v. 破壞、寵壞、腐壞
+breeze|n. gió nhẹ|n. 微風
+certainty|n. sự chắc chắn|n. 確定性
+costly|adj. tốn kém|adj. 昂貴的
+inspect|v. kiểm tra, xem xét kỹ|v. 檢查
+ambitious|adj. có tham vọng|adj. 有抱負的
+distress|n. sự đau khổ; cảnh nguy cấp|n. 痛苦、危難
+rightly|adv. đúng đắn|adv. 正確地
+fortnight|n. hai tuần (Anh)|n. 兩週（英式）
+circulation|n. sự tuần hoàn; sự lưu thông; số phát hành|n. 循環、流通、發行量
+suite|n. phòng hạng sang; bộ (phần mềm)|n. 套房、（軟體）套件
+disturbance|n. sự xáo trộn, nhiễu loạn|n. 干擾、擾動
+tighten|v. siết chặt|v. 拴緊、收緊
+aesthetic|adj. thẩm mỹ|adj. 美學的
+gut|n. ruột; linh cảm (gut feeling)|n. 腸道、直覺（gut feeling）
+remarkably|adv. một cách đáng kinh ngạc|adv. 非常地、驚人地
+absent|adj. vắng mặt|adj. 缺席的
+booth|n. gian hàng; bốt|n. 攤位、亭子
+straw|n. ống hút; rơm|n. 吸管、稻草
+lump|n. cục, khối|n. 塊、腫塊
+waist|n. eo|n. 腰
+rejection|n. sự từ chối|n. 拒絕
+actively|adv. tích cực, chủ động|adv. 積極地、主動地
+handling|n. cách xử lý|n. 處理
+evidently|adv. rõ ràng là|adv. 顯然
+blank|adj. trống / n. chỗ trống|adj. 空白的 / n. 空格
+crush|v. nghiền nát / n. sự thầm thích (have a crush on)|v. 壓碎 / n. 暗戀（have a crush on）
+enclose|v. gửi kèm; bao quanh|v. 隨函附上、圍住
+minimal|adj. tối thiểu|adj. 最小的
+cord|n. dây (điện); dây thừng nhỏ|n. 電線、細繩
+commence|v. bắt đầu (trang trọng)|v. 開始（正式）
+tolerate|v. chịu đựng, khoan dung|v. 容忍
+hazard|n. mối nguy hiểm|n. 危險
+appreciation|n. sự biết ơn; sự trân trọng|n. 感謝、欣賞
+instructional|adj. để giảng dạy|adj. 教學的
+scramble|v. vội vã làm; xào (trứng)|v. 倉促行動、炒（蛋）
+seldom|adv. hiếm khi|adv. 很少
+qualified|adj. đủ trình độ, đủ điều kiện|adj. 合格的
+momentum|n. đà; động lượng|n. 動力、動量
+donation|n. tiền, đồ quyên góp|n. 捐款、捐贈
+sibling|n. anh chị em ruột|n. 兄弟姊妹
+irony|n. sự trớ trêu, mỉa mai|n. 諷刺
+spoon|n. cái thìa|n. 湯匙
+enquire|v. hỏi thông tin (Anh)|v. 詢問（英式）
+interact|v. tương tác|v. 互動
+charm|n. sức hút, vẻ duyên|n. 魅力
+punch|v. đấm / n. cú đấm|v. 用拳打 / n. 一拳
+smash|v. đập vỡ|v. 打碎
+omit|v. bỏ sót, lược bỏ|v. 省略
+halt|v. dừng lại / n. sự dừng|v. 停止 / n. 停止
+contradiction|n. sự mâu thuẫn|n. 矛盾
+icon|n. biểu tượng|n. 圖示、偶像
+suspension|n. sự đình chỉ; hệ thống treo|n. 停職、暫停、懸吊系統
+vein|n. tĩnh mạch|n. 靜脈
+shed|v. làm rụng, bỏ bớt / n. nhà kho nhỏ|v. 脫落、減少 / n. 棚子
+basin|n. chậu; lưu vực|n. 盆、流域
+franchise|n. nhượng quyền thương hiệu|n. 加盟權
+purse|n. túi xách nữ (Mỹ); ví (Anh)|n. 女用手提包（美式）、錢包（英式）
+foster|v. nuôi dưỡng, thúc đẩy|v. 培養、促進
+plea|n. lời khẩn cầu; lời nhận hay chối tội|n. 懇求、答辯
+commodity|n. hàng hóa|n. 商品
+cheat|v. gian lận, lừa|v. 作弊、欺騙
+auction|n. buổi đấu giá|n. 拍賣
+heal|v. lành lại, chữa lành|v. 癒合、治癒
+supplement|n. phần bổ sung; thực phẩm chức năng / v. bổ sung|n. 補充、保健食品 / v. 補充
+shove|v. xô, đẩy mạnh|v. 推擠
+backyard|n. sân sau|n. 後院
+alike|adj. giống nhau|adj. 相像的
+embassy|n. đại sứ quán|n. 大使館
+placement|n. sự sắp đặt; thực tập|n. 放置、佈局、實習
+custody|n. quyền nuôi con; sự giam giữ|n. 監護權、拘留
+reportedly|adv. theo như đưa tin|adv. 據報導
+handicap|n. trở ngại|n. 障礙
+outfit|n. bộ quần áo|n. 一套服裝
+unprecedented|adj. chưa từng có|adj. 史無前例的
+defect|n. lỗi, khuyết tật (sản phẩm)|n. 缺陷、瑕疵
+workout|n. buổi tập thể dục|n. 健身訓練
+patent|n. bằng sáng chế|n. 專利
+mobility|n. khả năng di chuyển|n. 移動性、遷移率
+shy|adj. nhút nhát|adj. 害羞的
+spine|n. cột sống; gáy sách|n. 脊椎、書背
+lounge|n. phòng chờ|n. 休息室
+imprisonment|n. sự bỏ tù|n. 監禁
+damn|int. chết tiệt|int. 該死
+frontier|n. biên giới; lĩnh vực tiên phong|n. 邊境、前沿
+spray|v. phun, xịt / n. bình xịt|v. 噴灑 / n. 噴霧
+magnetic|adj. có từ tính|adj. 磁性的
+caller|n. người gọi điện|n. 來電者
+notebook|n. quyển vở; máy tính xách tay|n. 筆記本、筆記型電腦
+beast|n. con thú|n. 野獸
+takeover|n. sự thâu tóm|n. 接管、收購
+tremble|v. run rẩy|v. 顫抖
+uncover|v. phát hiện, vạch trần|v. 揭露、發現
+behalf|n. on behalf of: thay mặt cho|n. 代表（on behalf of）
+innovative|adj. sáng tạo, đổi mới|adj. 創新的
+inequality|n. sự bất bình đẳng; bất đẳng thức|n. 不平等、不等式
+quid|n. bảng Anh (thân mật)|n. 英鎊（口語）
+tag|n. nhãn, thẻ / v. gắn thẻ|n. 標籤 / v. 標記
+empirical|adj. dựa trên thực nghiệm|adj. 經驗的、實證的
+compel|v. buộc phải|v. 迫使
+desktop|n. máy tính để bàn; màn hình chính|n. 桌上型電腦、桌面
+instant|adj. ngay lập tức; ăn liền / n. khoảnh khắc|adj. 立即的、即溶的 / n. 瞬間
+genuinely|adv. thật lòng, thật sự|adv. 真誠地
+meantime|n. in the meantime: trong lúc đó|n. 其間（in the meantime）
+weaken|v. làm yếu đi|v. 削弱
+relaxed|adj. thoải mái, thư thái|adj. 放鬆的
+scent|n. mùi hương|n. 香味
+loyal|adj. trung thành|adj. 忠誠的
+suspicious|adj. đáng ngờ; nghi ngờ|adj. 可疑的、懷疑的
+fatal|adj. chết người, nghiêm trọng|adj. 致命的
+compensate|v. bù đắp, bồi thường|v. 補償
+stack|n. chồng, ngăn xếp / v. xếp chồng|n. 一疊、堆疊 / v. 堆疊
+onwards|adv. trở đi|adv. 以後
+sack|n. bao tải / v. sa thải (Anh)|n. 麻袋 / v. 開除（英式）
+mobile|adj. di động / n. điện thoại di động (Anh)|adj. 行動的 / n. 手機（英式）
+pioneer|n. người tiên phong|n. 先驅
+shrink|v. co lại|v. 縮小
+rigid|adj. cứng, cứng nhắc|adj. 堅硬的、死板的
+peculiar|adj. kỳ lạ; đặc thù|adj. 奇怪的、特有的
+neglect|v. bỏ bê, bỏ qua|v. 忽視
+entertain|v. giải trí; tiếp đãi|v. 娛樂、招待
+fare|n. tiền vé|n. 車資
+embarrassment|n. sự xấu hổ|n. 尷尬
+circulate|v. lưu thông, lan truyền|v. 循環、流傳
+envision|v. hình dung|v. 想像、展望
+aisle|n. lối đi (giữa các hàng ghế, kệ)|n. 走道
+protocol|n. giao thức; quy trình|n. 協定、規程
+profitable|adj. có lãi|adj. 有利潤的
+deprive|v. tước đoạt|v. 剝奪
+marketplace|n. thị trường; sàn giao dịch|n. 市場、交易平台
+warehouse|n. nhà kho|n. 倉庫
+openly|adv. công khai, thẳng thắn|adv. 公開地
+drown|v. chết đuối; át đi|v. 溺水、淹沒
+bucket|n. cái xô|n. 水桶
+compact|adj. nhỏ gọn|adj. 小巧的、緊湊的
+deploy|v. triển khai|v. 部署
+embark|v. embark on: bắt tay vào|v. 著手（embark on）
+genre|n. thể loại|n. 類型
+depart|v. khởi hành|v. 出發
+distract|v. làm phân tâm|v. 使分心
+irrelevant|adj. không liên quan|adj. 無關的
+chunk|n. khúc, mảng lớn|n. 大塊
+crude|adj. thô, thô sơ|adj. 粗糙的、未加工的
+summon|v. triệu tập|v. 召喚、傳喚
+manufacture|v. sản xuất|v. 製造
+breathing|n. sự thở|n. 呼吸
+invade|v. xâm lược|v. 入侵
+retailer|n. nhà bán lẻ|n. 零售商
+passive|adj. thụ động|adj. 被動的
+curiosity|n. sự tò mò|n. 好奇心
+skip|v. bỏ qua|v. 跳過、略過
+supportive|adj. luôn ủng hộ, giúp đỡ|adj. 支持的
+widen|v. mở rộng|v. 加寬、擴大
+revive|v. hồi sinh, khôi phục|v. 復甦
+reassure|v. trấn an|v. 使安心
+likewise|adv. tương tự, cũng vậy|adv. 同樣地
+dip|v. nhúng; giảm nhẹ / n. nước chấm|v. 浸、下降 / n. 沾醬
+transmit|v. truyền, phát|v. 傳送
+stall|n. quầy hàng / v. chết máy; trì hoãn|n. 攤位 / v. 熄火、拖延
+boast|v. khoe khoang; tự hào có|v. 吹噓、擁有
+plunge|v. lao xuống, giảm mạnh|v. 驟降、跳入
+timetable|n. thời gian biểu, lịch tàu xe|n. 時刻表、課表
+excess|n. phần dư, sự quá mức / adj. dư thừa|n. 過量 / adj. 多餘的
+unfold|v. mở ra; diễn ra|v. 展開
+validity|n. tính hợp lệ, giá trị hiệu lực|n. 有效性
+activate|v. kích hoạt|v. 啟動
+suppress|v. kìm nén, triệt (nhiễu); đàn áp|v. 抑制、壓制
+immense|adj. vô cùng lớn|adj. 巨大的
+weed|n. cỏ dại|n. 雜草
+compliance|n. sự tuân thủ|n. 遵守、合規
+supposedly|adv. nghe nói là|adv. 據說
+specialty|n. chuyên môn; đặc sản|n. 專長、名產
+decoration|n. đồ trang trí|n. 裝飾
+charming|adj. duyên dáng, quyến rũ|adj. 迷人的
+glimpse|n. cái nhìn thoáng qua|n. 一瞥
+sneak|v. lẻn|v. 偷偷地走
+entail|v. đòi hỏi, kéo theo|v. 需要、牽涉
+motorway|n. đường cao tốc (Anh)|n. 高速公路（英式）
+mentor|n. người hướng dẫn, dìu dắt|n. 導師
+lightning|n. tia chớp, sét|n. 閃電
+strand|n. sợi; tao dây|n. 一股、一縷
+occurrence|n. sự việc xảy ra; sự xuất hiện|n. 發生、出現
+injection|n. mũi tiêm; sự phun|n. 注射、噴射
+compile|v. biên soạn; biên dịch (mã)|v. 彙編、編譯
+independently|adv. độc lập|adv. 獨立地
+thereafter|adv. sau đó|adv. 此後
+dreadful|adj. tồi tệ, kinh khủng|adj. 糟糕的
+debris|n. mảnh vụn|n. 碎片、殘骸
+beneficial|adj. có lợi|adj. 有益的
+cure|v. chữa khỏi / n. thuốc chữa|v. 治癒 / n. 療法
+thrust|v. đẩy mạnh / n. lực đẩy|v. 用力推 / n. 推力
+amend|v. sửa đổi|v. 修正
+comparative|adj. so sánh; tương đối|adj. 比較的、相對的
+albeit|conj. mặc dù|conj. 儘管
+harassment|n. sự quấy rối|n. 騷擾
+manuscript|n. bản thảo|n. 原稿、投稿論文
+likelihood|n. khả năng xảy ra|n. 可能性
+toll|n. phí cầu đường; số thương vong|n. 過路費、傷亡人數
+embarrassed|adj. ngượng, xấu hổ|adj. 尷尬的
+blink|v. chớp mắt; nhấp nháy|v. 眨眼、閃爍
+eligible|adj. đủ điều kiện|adj. 符合資格的
+diameter|n. đường kính|n. 直徑
+demographic|adj. thuộc nhân khẩu học / n. nhóm dân số|adj. 人口統計的 / n. 族群
+refuge|n. nơi ẩn náu|n. 避難所
+chill|v. làm lạnh; thư giãn (thân mật) / n. cái lạnh|v. 冷卻、放鬆（口語） / n. 寒意
+steer|v. lái, điều hướng|v. 駕駛、引導
+intact|adj. còn nguyên vẹn|adj. 完整無損的
+thrive|v. phát triển mạnh|v. 蓬勃發展
+applicable|adj. áp dụng được|adj. 適用的
+corresponding|adj. tương ứng|adj. 對應的
+elaborate|adj. công phu, chi tiết / v. nói rõ thêm|adj. 精心製作的 / v. 詳細說明
+chew|v. nhai|v. 咀嚼
+resulting|adj. do đó mà có|adj. 因此產生的
+awake|adj. tỉnh giấc|adj. 醒著的
+dumb|adj. ngốc (thân mật); câm|adj. 愚蠢的、啞的
+worthy|adj. xứng đáng|adj. 值得的
+doubtful|adj. nghi ngờ, không chắc|adj. 懷疑的、不確定的
+dictate|v. đọc cho viết; quyết định, chi phối|v. 口述、支配
+useless|adj. vô dụng|adj. 無用的
+forbid|v. cấm|v. 禁止
+tolerance|n. sự khoan dung; dung sai|n. 寬容、公差
+supervise|v. giám sát, hướng dẫn|v. 監督、指導
+misery|n. sự khốn khổ|n. 痛苦
+fortunate|adj. may mắn|adj. 幸運的
+temptation|n. sự cám dỗ|n. 誘惑
+inclined|adj. có chiều hướng, muốn|adj. 傾向於…的
+continually|adv. liên tục|adv. 不斷地
+underline|v. gạch chân; nhấn mạnh|v. 畫底線、強調
+merge|v. hợp nhất, gộp|v. 合併
+beard|n. râu quai nón, râu cằm|n. 鬍子
+brake|n. phanh / v. phanh|n. 煞車 / v. 煞車
+impulse|n. sự thôi thúc; xung|n. 衝動、脈衝
+width|n. chiều rộng|n. 寬度
+brutal|adj. tàn bạo; khắc nghiệt|adj. 殘忍的、嚴酷的
+positively|adv. một cách tích cực|adv. 正面地
+deliberate|adj. cố ý; thận trọng|adj. 故意的、慎重的
+persistent|adj. kiên trì; dai dẳng|adj. 堅持的、持續的
+neatly|adv. gọn gàng|adv. 整齊地
+utterly|adv. hoàn toàn|adv. 完全地
+slim|adj. mảnh mai; mỏng|adj. 苗條的、薄的
+circular|adj. hình tròn|adj. 圓形的
+thread|n. sợi chỉ; luồng (tin nhắn, chương trình); ren|n. 線、討論串、執行緒、螺紋
+landmark|n. địa danh, mốc quan trọng|n. 地標、里程碑
+fitting|adj. thích hợp / n. phụ kiện nối|adj. 合適的 / n. 接頭配件
+unpleasant|adj. khó chịu|adj. 不愉快的
+distinguished|adj. lỗi lạc|adj. 傑出的
+threshold|n. ngưỡng|n. 門檻、閾值
+varying|adj. thay đổi, khác nhau|adj. 不同的、變化的
+routinely|adv. thường xuyên|adv. 例行地
+regulator|n. cơ quan quản lý; bộ ổn áp|n. 監管機構、穩壓器
+terribly|adv. kinh khủng; rất|adv. 非常、糟糕地
+fragile|adj. dễ vỡ|adj. 易碎的
+shaft|n. trục (máy); hầm, giếng (thang máy)|n. 軸、（電梯）井
+exhaust|n. khí thải / v. làm kiệt sức; dùng hết|n. 廢氣 / v. 使筋疲力盡、用完
+furious|adj. tức giận dữ dội|adj. 大怒的
+globe|n. quả địa cầu; toàn cầu|n. 地球儀、全球
+prescribe|v. kê đơn; quy định|v. 開藥方、規定
+blast|n. vụ nổ; luồng mạnh|n. 爆炸、一陣強風
+overnight|adv. qua đêm; chỉ sau một đêm|adv. 整夜、一夕之間
+forwards|adv. về phía trước|adv. 向前
+rental|n. tiền thuê; việc cho thuê|n. 租金、出租
+varied|adj. đa dạng|adj. 多樣的
+despair|n. sự tuyệt vọng|n. 絕望
+fantastic|adj. tuyệt vời|adj. 太棒了、極好的
+screw|n. đinh vít / v. vặn vít|n. 螺絲 / v. 旋緊
+undergraduate|n. sinh viên đại học|n. 大學生
+invention|n. phát minh|n. 發明
+relaxation|n. sự thư giãn|n. 放鬆
+projection|n. dự đoán; sự chiếu|n. 預測、投影
+trainee|n. thực tập sinh|n. 實習生
+drill|n. máy khoan; bài tập lặp / v. khoan|n. 電鑽、練習 / v. 鑽孔
+contrary|n. on the contrary: trái lại|n. 相反（on the contrary）
+prospective|adj. tiềm năng, tương lai|adj. 潛在的、未來的
+authorize|v. cho phép, ủy quyền|v. 授權
+usage|n. cách dùng, mức sử dụng|n. 用法、使用量
+temper|n. tính khí; cơn giận|n. 脾氣
+confer|v. bàn bạc; trao (bằng)|v. 商議、授予
+arch|n. vòm|n. 拱門
+ego|n. cái tôi|n. 自我、自尊心
+regain|v. lấy lại|v. 恢復
+misleading|adj. gây hiểu lầm|adj. 誤導的
+tablet|n. viên thuốc; máy tính bảng|n. 藥片、平板電腦
+mist|n. sương mù nhẹ|n. 薄霧
+retreat|v. rút lui / n. kỳ nghỉ tĩnh dưỡng|v. 撤退 / n. 靜修
+minus|prep. trừ / n. dấu trừ|prep. 減 / n. 負號
+sweater|n. áo len|n. 毛衣
+favorable|adj. thuận lợi|adj. 有利的
+inappropriate|adj. không phù hợp|adj. 不恰當的
+insufficient|adj. không đủ|adj. 不足的
+rubber|n. cao su; cục tẩy (Anh)|n. 橡膠、橡皮擦（英式）
+conform|v. tuân theo, phù hợp với|v. 符合、遵守
+accountability|n. trách nhiệm giải trình|n. 問責
+vocabulary|n. từ vựng|n. 字彙
+reproduction|n. sự sinh sản; bản sao|n. 繁殖、複製品
+overwhelm|v. làm choáng ngợp, quá tải|v. 使不堪負荷
+spark|n. tia lửa / v. khơi mào|n. 火花 / v. 引發
+fatigue|n. sự mệt mỏi; mỏi vật liệu|n. 疲勞
+ironically|adv. trớ trêu thay|adv. 諷刺的是
+speculate|v. suy đoán; đầu cơ|v. 推測、投機
+surplus|n. phần thặng dư|n. 盈餘、剩餘
+archive|n. kho lưu trữ / v. lưu trữ|n. 檔案庫 / v. 封存
+technician|n. kỹ thuật viên|n. 技術員
+devastating|adj. tàn phá, rất đau buồn|adj. 毀滅性的
+soak|v. ngâm; làm ướt sũng|v. 浸泡、濕透
+harvest|n. vụ thu hoạch / v. thu hoạch|n. 收成 / v. 收割
+slot|n. khe cắm; khung giờ|n. 插槽、時段
+negligence|n. sự cẩu thả|n. 疏忽
+consecutive|adj. liên tiếp|adj. 連續的
+coordinate|v. phối hợp / n. tọa độ|v. 協調 / n. 座標
+lace|n. dây giày; ren|n. 鞋帶、蕾絲
+inherent|adj. vốn có|adj. 固有的
+selective|adj. có chọn lọc, kén chọn|adj. 選擇性的
+dependence|n. sự phụ thuộc|n. 依賴
+clutch|v. nắm chặt / n. côn (ly hợp)|v. 緊抓 / n. 離合器
+transit|n. sự vận chuyển, quá cảnh; giao thông công cộng|n. 運輸、過境、大眾運輸
+configuration|n. cấu hình|n. 組態、配置
+dense|adj. dày đặc|adj. 密集的
+intermediate|adj. trung cấp, trung gian|adj. 中級的、中間的
+articulate|adj. nói năng lưu loát / v. diễn đạt rõ|adj. 口齒清晰的 / v. 清楚表達
+swell|v. sưng, phồng lên|v. 腫脹
+soften|v. làm mềm|v. 使變軟
+cue|n. tín hiệu, gợi ý|n. 提示、信號
+straighten|v. làm thẳng, sắp ngay ngắn|v. 弄直、整理
+compelling|adj. thuyết phục, lôi cuốn|adj. 有說服力的、引人入勝的
+linear|adj. tuyến tính|adj. 線性的
+exemption|n. sự miễn trừ|n. 豁免
+balanced|adj. cân bằng|adj. 平衡的
+sustainable|adj. bền vững|adj. 永續的
+calcium|n. canxi|n. 鈣
+organized|adj. ngăn nắp, có tổ chức|adj. 有條理的
+node|n. nút|n. 節點
+fog|n. sương mù|n. 霧
+trim|v. cắt tỉa; tinh chỉnh|v. 修剪、微調
+presume|v. cho là, giả định|v. 假定
+divert|v. chuyển hướng|v. 轉移
+accelerate|v. tăng tốc|v. 加速
+convincing|adj. thuyết phục|adj. 有說服力的
+bargain|n. món hời / v. mặc cả|n. 便宜貨 / v. 討價還價
+ideally|adv. lý tưởng nhất là|adv. 理想情況下
+vacuum|n. chân không; máy hút bụi / v. hút bụi|n. 真空、吸塵器 / v. 吸塵
+renew|v. gia hạn, đổi mới|v. 續約、更新
+parcel|n. bưu kiện|n. 包裹
+stereotype|n. định kiến rập khuôn|n. 刻板印象
+revise|v. chỉnh sửa; ôn bài (Anh)|v. 修訂、複習（英式）
+apology|n. lời xin lỗi|n. 道歉
+sketch|n. bản phác thảo / v. phác thảo|n. 草圖 / v. 素描
+respectable|adj. đàng hoàng, đáng kính|adj. 體面的
+relieved|adj. nhẹ nhõm|adj. 鬆了一口氣的
+pronounce|v. phát âm; tuyên bố|v. 發音、宣布
+obey|v. tuân theo|v. 服從
+retrieve|v. lấy lại, truy xuất|v. 取回、擷取
+fond|adj. fond of: thích, mến|adj. 喜歡的（fond of）
+hammer|n. cái búa|n. 鐵鎚
+nominate|v. đề cử|v. 提名
+queue|n. hàng chờ / v. xếp hàng (Anh)|n. 隊伍、佇列 / v. 排隊（英式）
+anchor|n. mỏ neo; người dẫn bản tin|n. 錨、新聞主播
+skeptical|adj. hoài nghi|adj. 懷疑的
+alert|adj. cảnh giác, tỉnh táo / n. cảnh báo|adj. 警覺的 / n. 警示
+considering|prep. xét đến|prep. 考慮到
+redundant|adj. dư thừa; bị cắt giảm (Anh)|adj. 多餘的、被裁員的（英式）
+decisive|adj. quyết đoán; mang tính quyết định|adj. 果斷的、決定性的
+confirmation|n. sự xác nhận|n. 確認
+betray|v. phản bội|v. 背叛
+consistency|n. sự nhất quán|n. 一致性
+foolish|adj. dại dột|adj. 愚蠢的
+static|adj. tĩnh / n. nhiễu tĩnh điện|adj. 靜態的 / n. 靜電
+intake|n. lượng nạp vào|n. 攝取量
+challenging|adj. đầy thử thách|adj. 有挑戰性的
+complication|n. biến chứng; sự rắc rối|n. 併發症、複雜情況
+critique|n. bài phê bình, nhận xét|n. 評論
+unaware|adj. không biết|adj. 不知道的
+lengthy|adj. dài dòng, kéo dài|adj. 冗長的
+devoted|adj. tận tụy|adj. 忠誠的、投入的
+competent|adj. có năng lực|adj. 能勝任的
+accumulate|v. tích lũy|v. 累積
+authentic|adj. thật, đích thực|adj. 道地的、真正的
+editorial|adj. thuộc biên tập / n. bài xã luận|adj. 編輯的 / n. 社論
+locker|n. tủ khóa|n. 置物櫃
+surroundings|n. môi trường xung quanh|n. 周遭環境
+respective|adj. tương ứng của từng người|adj. 各自的
+probable|adj. có khả năng xảy ra|adj. 很可能的
+miserable|adj. khổ sở, tồi tệ|adj. 悲慘的
+dual|adj. kép, hai|adj. 雙重的
+backing|n. sự ủng hộ|n. 支持
+scar|n. vết sẹo|n. 疤痕
+unconscious|adj. bất tỉnh; vô thức|adj. 昏迷的、無意識的
+variance|n. phương sai; sự khác biệt|n. 變異數、差異
+multiply|v. nhân; tăng nhiều lần|v. 乘、倍增
+surge|n. sự tăng vọt; xung quá áp|n. 激增、突波
+amateur|adj. nghiệp dư / n. dân nghiệp dư|adj. 業餘的 / n. 業餘愛好者
+appraisal|n. sự đánh giá, định giá|n. 評估、考核
+commentary|n. lời bình luận, thuyết minh|n. 評論、解說
+chemist|n. nhà hóa học; hiệu thuốc (Anh)|n. 化學家、藥局（英式）
+penetrate|v. xuyên qua, thâm nhập|v. 穿透、滲透
+ranking|n. bảng xếp hạng|n. 排名
+outlook|n. triển vọng; quan điểm|n. 展望、觀點
+cheerful|adj. vui vẻ|adj. 開朗的
+hover|v. lơ lửng; rê chuột|v. 盤旋、（游標）停留
+attain|v. đạt được|v. 達到
+stunning|adj. đẹp lộng lẫy, gây kinh ngạc|adj. 令人驚豔的
+frighten|v. làm sợ hãi|v. 使害怕
+disagreement|n. sự bất đồng|n. 意見不合
+viable|adj. khả thi|adj. 可行的
+precision|n. độ chính xác, độ lặp lại|n. 精密度
+countless|adj. vô số|adj. 無數的
+selling|n. việc bán hàng|n. 銷售
+upcoming|adj. sắp tới|adj. 即將到來的
+exert|v. tác dụng (lực); nỗ lực|v. 施加、努力
+outbreak|n. sự bùng phát|n. 爆發
+knot|n. nút thắt|n. 結
+strive|v. phấn đấu|v. 努力
+tilt|v. nghiêng|v. 傾斜
+rob|v. cướp|v. 搶劫
+prosperity|n. sự thịnh vượng|n. 繁榮
+implicit|adj. ngầm hiểu|adj. 隱含的
+glow|v. phát sáng nhẹ / n. ánh sáng dịu|v. 發光 / n. 微光
+embody|v. thể hiện, là hiện thân của|v. 體現
+unacceptable|adj. không thể chấp nhận|adj. 無法接受的
+integral|adj. không thể thiếu / n. tích phân|adj. 不可或缺的 / n. 積分
+horizontal|adj. nằm ngang|adj. 水平的
+fake|adj. giả / v. giả vờ, làm giả|adj. 假的 / v. 假裝、偽造
+viewpoint|n. quan điểm|n. 觀點
+inhibit|v. ức chế, ngăn cản|v. 抑制
+inability|n. sự không thể, thiếu khả năng|n. 無法
+hopeful|adj. đầy hy vọng|adj. 抱有希望的
+mandatory|adj. bắt buộc|adj. 強制的、必須的
+adverse|adj. bất lợi, có hại|adj. 不利的
+soda|n. nước ngọt có ga|n. 汽水
+bass|n. âm trầm; đàn bass|n. 低音、貝斯
+shiny|adj. bóng loáng|adj. 閃亮的
+memo|n. bản ghi nhớ|n. 備忘錄
+junk|n. đồ bỏ đi|n. 垃圾、廢物
+stun|v. làm choáng|v. 使震驚
+poorly|adv. kém, tồi|adv. 差勁地
+compatible|adj. tương thích|adj. 相容的
+abruptly|adv. đột ngột|adv. 突然地
+silently|adv. lặng lẽ|adv. 默默地
+predominantly|adv. chủ yếu|adv. 主要地
+torch|n. đèn pin (Anh); ngọn đuốc|n. 手電筒（英式）、火炬
+documentation|n. tài liệu hướng dẫn|n. 說明文件
+inclusion|n. sự bao gồm, hòa nhập|n. 包含、融合
+booklet|n. cuốn sách nhỏ|n. 小冊子
+disclosure|n. sự tiết lộ, công bố|n. 揭露
+binding|adj. có tính ràng buộc|adj. 有約束力的
+fusion|n. sự hợp nhất; phản ứng nhiệt hạch|n. 融合、核融合
+leak|v. rò rỉ / n. chỗ rò|v. 洩漏 / n. 漏洞
+greenhouse|n. nhà kính|n. 溫室
+emergence|n. sự xuất hiện|n. 出現
+passionate|adj. đam mê, nồng nhiệt|adj. 熱情的
+pipeline|n. đường ống; quy trình nối tiếp|n. 管線、流程
+hood|n. mũ trùm; nắp ca-pô (Mỹ)|n. 帽兜、引擎蓋（美式）
+summarise|v. tóm tắt (cách viết của Anh)|v. 總結（英式拼法）
+tariff|n. thuế quan; biểu giá (điện)|n. 關稅、（電）費率
+subjective|adj. chủ quan|adj. 主觀的
+ending|n. kết thúc (truyện, phim)|n. 結局
+ink|n. mực|n. 墨水
+adaptation|n. sự thích nghi; bản chuyển thể|n. 適應、改編作品
+pledge|v. cam kết / n. lời cam kết|v. 承諾 / n. 誓言
+paradigm|n. mô hình, khuôn mẫu tư duy|n. 典範
+backward|adv. về phía sau / adj. lạc hậu|adv. 向後 / adj. 落後的
+offend|v. xúc phạm, làm phật lòng|v. 冒犯
+spatial|adj. thuộc không gian|adj. 空間的
+bleed|v. chảy máu|v. 流血
+choke|v. nghẹn, sặc / n. cuộn cảm chặn|v. 噎住 / n. 扼流圈
+polymer|n. polyme|n. 聚合物
+rotation|n. sự quay; sự luân phiên|n. 旋轉、輪替
+cautious|adj. thận trọng|adj. 謹慎的
+affordable|adj. giá phải chăng|adj. 負擔得起的
+luxury|n. sự xa xỉ|n. 奢侈（品）
+designate|v. chỉ định|v. 指定
+embarrassing|adj. đáng xấu hổ|adj. 令人尷尬的
+incidentally|adv. nhân tiện|adv. 順帶一提
+confidential|adj. bí mật, bảo mật|adj. 機密的
+bearing|n. ổ bi, vòng bi|n. 軸承
+worrying|adj. đáng lo|adj. 令人擔憂的
+thorough|adj. kỹ lưỡng|adj. 徹底的
+ignorance|n. sự thiếu hiểu biết|n. 無知
+rookie|n. người mới vào nghề|n. 新手
+individually|adv. riêng từng cái, từng người|adv. 個別地
+courtesy|n. sự lịch sự|n. 禮貌
+correlate|v. tương quan|v. 相關
+adequately|adv. thỏa đáng|adv. 充分地
+comic|n. truyện tranh / adj. hài hước|n. 漫畫 / adj. 滑稽的
+underground|adj. dưới lòng đất / n. tàu điện ngầm (Anh)|adj. 地下的 / n. 地鐵（英式）
+unclear|adj. không rõ ràng|adj. 不清楚的
+reside|v. cư trú|v. 居住
+query|n. câu hỏi, truy vấn|n. 疑問、查詢
+coherent|adj. mạch lạc|adj. 連貫的
+terminate|v. chấm dứt|v. 終止
+ashamed|adj. xấu hổ|adj. 羞愧的
+repetition|n. sự lặp lại|n. 重複
+dusty|adj. đầy bụi|adj. 布滿灰塵的
+nuisance|n. điều phiền toái|n. 麻煩事
+aging|n. sự lão hóa|n. 老化
+disrupt|v. làm gián đoạn|v. 打斷、擾亂
+breakthrough|n. bước đột phá|n. 突破
+specialized|adj. chuyên biệt|adj. 專門的
+odor|n. mùi|n. 氣味
+apologise|v. xin lỗi (cách viết của Anh)|v. 道歉（英式拼法）
+apparatus|n. thiết bị, dụng cụ|n. 儀器
+warrant|v. xứng đáng, cần đến / n. lệnh (khám, bắt)|v. 使有必要 / n. 搜索令、拘捕令
+gradual|adj. dần dần|adj. 逐漸的
+excite|v. làm phấn khích; kích từ|v. 使興奮、激發
+banner|n. biểu ngữ; băng quảng cáo|n. 橫幅
+bitterly|adv. cay đắng; (lạnh) buốt|adv. 痛苦地、刺骨地
+flock|n. đàn (chim, cừu)|n. 一群（鳥、羊）
+sincerely|adv. chân thành|adv. 真誠地
+efficiently|adv. một cách hiệu quả|adv. 有效率地
+payroll|n. bảng lương|n. 薪資（名冊）
+freshly|adv. vừa mới|adv. 剛剛、新鮮地
+grim|adj. ảm đạm|adj. 嚴峻的
+arbitrary|adj. tùy ý, tùy tiện|adj. 任意的、武斷的
+drought|n. hạn hán|n. 乾旱
+formidable|adj. đáng gờm|adj. 令人生畏的
+hazardous|adj. nguy hiểm, độc hại|adj. 危險的
+clarity|n. sự rõ ràng|n. 清晰
+unchanged|adj. không đổi|adj. 不變的
+dressing|n. nước xốt rau trộn; băng gạc|n. 沙拉醬、敷料
+wireless|adj. không dây|adj. 無線的
+proceedings|n. kỷ yếu hội nghị; thủ tục kiện tụng|n. 會議論文集、訴訟程序
+renewal|n. sự gia hạn|n. 更新、續約
+bin|n. thùng rác; thùng chứa|n. 垃圾桶、箱子
+grind|v. nghiền, mài|v. 磨碎、研磨
+graphic|adj. thuộc đồ họa; (miêu tả) rất chi tiết|adj. 圖像的、生動逼真的
+subway|n. tàu điện ngầm|n. 地鐵
+deficiency|n. sự thiếu hụt|n. 不足
+illuminate|v. chiếu sáng; làm sáng tỏ|v. 照亮、闡明
+adjacent|adj. kề bên|adj. 相鄰的
+analogy|n. phép so sánh tương tự|n. 類比
+flaw|n. lỗi, khiếm khuyết|n. 缺陷
+skinny|adj. gầy gò; bó sát|adj. 瘦的、緊身的
+regression|n. hồi quy (thống kê); sự thụt lùi|n. 迴歸、退步
+posture|n. tư thế|n. 姿勢
+ambiguity|n. sự mơ hồ|n. 模稜兩可
+flick|v. búng, gạt nhẹ|v. 輕彈
+rehearsal|n. buổi tập dượt|n. 排練
+discard|v. vứt bỏ|v. 丟棄
+flush|v. xả nước; đỏ mặt|v. 沖水、臉紅
+reservoir|n. hồ chứa nước|n. 水庫
+wardrobe|n. tủ quần áo|n. 衣櫃
+abundance|n. sự dồi dào|n. 豐富
+calf|n. bắp chân; con bê|n. 小腿、小牛
+attendant|n. nhân viên phục vụ (flight attendant: tiếp viên hàng không)|n. 服務員（flight attendant：空服員）
+fulfill|v. hoàn thành, đáp ứng|v. 履行、滿足
+loudly|adv. to, ầm ĩ|adv. 大聲地
+portable|adj. xách tay, dễ mang theo|adj. 可攜式的
+subscription|n. gói đăng ký trả phí định kỳ|n. 訂閱
+staircase|n. cầu thang|n. 樓梯
+moisture|n. độ ẩm, hơi ẩm|n. 濕氣
+ironic|adj. trớ trêu, mỉa mai|adj. 諷刺的
+inquire|v. hỏi thông tin|v. 詢問
+heater|n. máy sưởi, bộ gia nhiệt|n. 暖氣機、加熱器
+vest|n. áo gi-lê; áo ba lỗ (Anh)|n. 背心
+bust|n. tượng bán thân; vòng ngực / v. làm hỏng; bắt quả tang (thân mật)|n. 半身像、胸圍 / v. 弄壞、逮到（口語）
+vibration|n. sự rung|n. 振動
+elevation|n. độ cao|n. 海拔
+pragmatic|adj. thực tế, thực dụng|adj. 務實的
+inference|n. sự suy luận|n. 推論
+casually|adv. một cách thoải mái; tình cờ|adv. 隨意地
+vibrant|adj. sôi động; (màu) rực rỡ|adj. 充滿活力的、鮮豔的
+backdrop|n. phông nền; bối cảnh|n. 背景
+solemn|adj. trang nghiêm|adj. 嚴肅的
+informative|adj. cung cấp nhiều thông tin|adj. 資訊豐富的
+amaze|v. làm kinh ngạc|v. 使驚奇
+zoom|v. phóng to, thu nhỏ; lao vút / n. (viết hoa) Zoom, phần mềm họp|v. 縮放、疾馳 / n. （大寫）Zoom 視訊會議軟體
+entrepreneurial|adj. có tinh thần khởi nghiệp|adj. 創業的、有企業家精神的
+negligible|adj. không đáng kể|adj. 可忽略的
+sensational|adj. giật gân; tuyệt vời|adj. 轟動的、極好的
+repetitive|adj. lặp đi lặp lại|adj. 重複的
+seating|n. chỗ ngồi, cách xếp chỗ|n. 座位（安排）
+intruder|n. kẻ đột nhập|n. 入侵者
+entrepreneur|n. doanh nhân khởi nghiệp|n. 創業家
+frog|n. con ếch|n. 青蛙
+# Điện tử công suất: từ ECDICT thiếu (cách đọc ở anh-doc.txt) và từ chỉ có nghĩa đời thường
+inverter|n. bộ nghịch lưu, biến tần; cổng đảo (mạch số)|n. 逆變器、變頻器、反相器
+rectifier|n. bộ chỉnh lưu|n. 整流器
+IGBT|n. IGBT, transistor lưỡng cực cổng cách ly|n. 絕緣閘雙極性電晶體（IGBT）
+flyback|n. mạch flyback (nguồn cách ly công suất nhỏ)|n. 返馳式（轉換器）
+snubber|n. mạch snubber, mạch dập xung nhọn|n. 緩振電路、吸收電路
+interleaved|adj. xen kẽ (các pha chạy lệch nhau)|adj. 交錯式的
+GaN|n. gali nitrua (viết tắt), vật liệu bán dẫn|n. 氮化鎵（縮寫）
+gallium|n. gali|n. 鎵
+nitride|n. nitrua|n. 氮化物
+PCB|n. mạch in, bo mạch in|n. 印刷電路板
+ferrite|n. ferit (vật liệu lõi từ)|n. 鐵氧體
+litz|n. dây litz (nhiều sợi nhỏ bện lại)|n. 絞線、李茲線
+thermistor|n. điện trở nhiệt|n. 熱敏電阻
+varistor|n. điện trở phụ thuộc điện áp, MOV|n. 壓敏電阻
+optocoupler|n. bộ cách ly quang|n. 光耦合器
+potentiometer|n. biến trở, chiết áp|n. 電位器、可變電阻
+commutation|n. sự chuyển mạch dòng, đảo chiều dòng|n. 換向、換流
+commutate|v. chuyển dòng sang nhánh khác, đảo chiều|v. 換向、換流
+demodulate|v. giải điều chế|v. 解調
+feedforward|n. bù trước, truyền thẳng|n. 前饋
+closed-loop|adj. vòng kín|adj. 閉迴路的
+open-loop|adj. vòng hở|adj. 開迴路的
+EMI|n. nhiễu điện từ|n. 電磁干擾
+EMC|n. tương thích điện từ|n. 電磁相容
+emitter|n. cực phát; nguồn phát|n. 射極、發射器
+cathode|n. cực âm, ca-tốt|n. 陰極
+triode|n. đèn ba cực|n. 三極管
+thyristor|n. thyristor, SCR|n. 閘流體、矽控整流器
+busbar|n. thanh cái|n. 匯流排
+hysteresis|n. độ trễ, từ trễ|n. 遲滯、磁滯
+coreless|adj. không lõi|adj. 無鐵芯的
+quasi-resonant|adj. gần cộng hưởng|adj. 準諧振的
+half-bridge|n. nửa cầu|n. 半橋
+full-bridge|n. cầu đầy đủ, toàn cầu H|n. 全橋
+push-pull|adj. đẩy kéo|adj. 推挽式的
+bootstrap|n. mạch bootstrap (cấp nguồn cho cổng phía cao) / v. tự khởi động|n. 靴帶電路 / v. 自舉、自行啟動
+sinusoidal|adj. hình sin|adj. 正弦的
+square-wave|n. sóng vuông|n. 方波
+creepage|n. khoảng cách rò bề mặt|n. 沿面距離、爬電距離
+conductance|n. độ dẫn điện|n. 電導
+resistivity|n. điện trở suất|n. 電阻率
+undershoot|n. độ sụt quá mức (dưới giá trị đặt)|n. 下衝
+comparator|n. bộ so sánh|n. 比較器
+op-amp|n. khuếch đại thuật toán|n. 運算放大器
+oscillator|n. bộ dao động|n. 振盪器
+autotransformer|n. biến áp tự ngẫu|n. 自耦變壓器
+stator|n. stato, phần tĩnh của máy điện|n. 定子
+armature|n. phần ứng|n. 電樞
+brushless|adj. không chổi than|adj. 無刷的
+asynchronous|adj. không đồng bộ|adj. 非同步的
+microcontroller|n. vi điều khiển|n. 微控制器
+quantization|n. sự lượng tử hóa|n. 量化
+digital-to-analog|adj. số sang tương tự|adj. 數位轉類比的
+multiplexer|n. bộ ghép kênh, dồn kênh|n. 多工器
+encoder|n. bộ mã hóa|n. 編碼器
+heatsink|n. tản nhiệt|n. 散熱片
+netlist|n. danh sách kết nối mạch|n. 網路表、接線表
+reflow|n. hàn chảy lại (hàn linh kiện dán)|n. 回焊
+inrush|n. dòng khởi động, dòng xung kích lúc đóng điện|n. 突入電流、湧浪
+contactor|n. công-tắc-tơ|n. 電磁接觸器
+ammeter|n. ampe kế|n. 安培計
+voltmeter|n. vôn kế|n. 伏特計
+wattmeter|n. oát kế|n. 瓦特計
+calorimeter|n. nhiệt lượng kế|n. 量熱計
+thermocouple|n. cặp nhiệt điện|n. 熱電偶
+overvoltage|n. quá áp|n. 過電壓
+undervoltage|n. thấp áp|n. 低電壓、欠壓
+dielectric|n. chất điện môi|n. 介電質
+tantalum|n. tantan|n. 鉭
+supercapacitor|n. siêu tụ điện|n. 超級電容
+lithium-ion|adj. lithium-ion (pin)|adj. 鋰離子的
+microgrid|n. lưới điện nhỏ|n. 微電網
+grid-connected|adj. nối lưới|adj. 併網的
+powertrain|n. hệ truyền động (xe)|n. 動力系統
+linearize|v. tuyến tính hóa|v. 線性化
+eigenvector|n. vectơ riêng|n. 特徵向量
+compensator|n. bộ bù|n. 補償器
+robustness|n. độ bền vững (của hệ thống), độ chắc chắn|n. 強健性、穩固
+finite-element|adj. phần tử hữu hạn|adj. 有限元素的
+deadtime|n. thời gian chết (giữa hai lần đóng cắt)|n. 死區時間
+substrate|n. đế, chất nền|n. 基板、基底
+wafer|n. tấm bán dẫn mỏng; bánh quế|n. 晶圓、威化餅
+bobbin|n. khung quấn dây; ống chỉ|n. 線軸、繞線架
+permeability|n. độ từ thẩm; độ thấm|n. 導磁率、滲透性
+eddy|n. dòng xoáy (eddy current: dòng điện xoáy)|n. 漩渦（eddy current：渦電流）
+reluctance|n. sự miễn cưỡng; từ trở|n. 不情願、磁阻
+flux|n. từ thông, thông lượng; chất trợ hàn|n. 磁通、通量、助焊劑
+magnetize|v. từ hóa|v. 磁化
+demagnetize|v. khử từ|v. 去磁、消磁
+saturate|v. bão hòa; thấm đẫm|v. 飽和、浸透
+resonant|adj. cộng hưởng; âm vang|adj. 諧振的、共鳴的
+sine|n. hàm sin|n. 正弦
+triangular|adj. hình tam giác|adj. 三角形的
+harmonic|n. sóng hài, họa tần / adj. hài hòa|n. 諧波 / adj. 和諧的
+distortion|n. sự méo (dạng sóng); sự bóp méo|n. 失真、扭曲
+reactive|adj. phản kháng (công suất); phản ứng|adj. 無效的（功率）、反應的
+floating|adj. thả nổi (không nối đất); nổi|adj. 浮接的、漂浮的
+clearance|n. khoảng hở; sự cho phép; xả hàng|n. 間隙、許可、清倉
+parasitic|adj. ký sinh|adj. 寄生的
+impedance|n. trở kháng|n. 阻抗
+admittance|n. dẫn nạp (điện); quyền vào cửa|n. 導納、進入許可
+amplitude|n. biên độ|n. 振幅
+jitter|n. độ rung pha, sự dao động thời gian|n. 抖動
+latch|n. chốt; mạch chốt / v. cài chốt|n. 門閂、閂鎖器 / v. 閂上、鎖住
+amplifier|n. bộ khuếch đại, ampli|n. 放大器、擴大機
+rectification|n. sự chỉnh lưu; sự sửa cho đúng|n. 整流、改正
+rotor|n. rô-to, phần quay|n. 轉子
+synchronous|adj. đồng bộ|adj. 同步的
+sampling|n. sự lấy mẫu|n. 取樣、抽樣
+analog|adj. tương tự (không phải số)|adj. 類比的
+modulation|n. sự điều chế|n. 調變
+decoder|n. bộ giải mã|n. 解碼器
+timer|n. bộ định thời; đồng hồ hẹn giờ|n. 計時器
+epoxy|n. nhựa epoxy|n. 環氧樹脂
+footprint|n. dấu chân; chân đế linh kiện trên bo mạch|n. 足跡、（電路板）封裝
+stencil|n. khuôn quét kem hàn; khuôn tô chữ|n. 鋼板、模板
+crowbar|n. xà beng; mạch crowbar (chập bảo vệ quá áp)|n. 撬棍、過壓短路保護
+breaker|n. cầu dao, áp-tô-mát|n. 斷路器
+relay|n. rơ-le; cuộc chạy tiếp sức / v. chuyển tiếp|n. 繼電器、接力賽 / v. 轉達
+benchmark|n. chuẩn so sánh / v. so với chuẩn|n. 基準 / v. 對標、跑分
+overload|n. sự quá tải / v. làm quá tải|n. 過載 / v. 使過載
+conductor|n. vật dẫn điện; nhạc trưởng; người soát vé|n. 導體、指揮家、車掌
+insulator|n. chất cách điện|n. 絕緣體
+ceramic|n. gốm / adj. bằng gốm|n. 陶瓷 / adj. 陶瓷的
+recharge|v. sạc lại|v. 再充電
+photovoltaic|adj. quang điện|adj. 光伏的、太陽光電的
+traction|n. lực kéo; sức hút, sự quan tâm|n. 牽引力、關注度
+electrification|n. sự điện khí hóa|n. 電氣化
+bode|v. báo trước (điềm) / n. (viết hoa) đồ thị Bode|v. 預示 / n. （大寫）波德圖
+observer|n. người quan sát; bộ quan sát (điều khiển)|n. 觀察者、觀測器
+convergence|n. sự hội tụ|n. 收斂、匯集
+divergence|n. sự phân kỳ, sự khác nhau|n. 發散、分歧
+derivative|n. đạo hàm; chất dẫn xuất|n. 導數、衍生物
+tensor|n. tenxơ|n. 張量
+mesh|n. lưới (phần tử hữu hạn); mắt lưới|n. 網格、網眼
+solver|n. bộ giải (phần mềm)|n. 求解器

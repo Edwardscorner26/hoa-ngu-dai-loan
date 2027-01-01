@@ -1,8 +1,8 @@
-/* Từ điển Anh – Việt – Trung: tải data/anh-2.txt (tools/anh.py), tra xuôi (tiếng Anh, mọi dạng chia) và tra ngược (tiếng Việt có dấu hay không dấu, tiếng Trung).
+/* Từ điển Anh – Việt – Trung: tải data/anh-3.txt (tools/anh.py), tra xuôi (tiếng Anh, mọi dạng chia) và tra ngược (tiếng Việt có dấu hay không dấu, tiếng Trung).
    Tệp xếp theo độ thông dụng, nên đọc được SOON từ đầu là tra được ngay, phần sau đọc tiếp phía sau. */
 (function () {
   'use strict';
-  const C = window.Core, E = window.En = window.En || {}, FILE = 'data/anh-2.txt', SOON = 4000, TOTAL = 25636; /* số từ trong tệp, tests/anh.py kiểm */
+  const C = window.Core, E = window.En = window.En || {}, FILE = 'data/anh-3.txt', SOON = 4000, TOTAL = 25716; /* số từ trong tệp, tests/anh.py kiểm */
   const D = E.dict = { W: [], I: [], V: [], Z: [], R: [], F: [], at: new Map(), form: new Map(), ready: false, full: false, error: '' };
   const tick = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); r(); }; c.port2.postMessage(0); });
   let whole = null, lines = 0, wait = [];
@@ -63,6 +63,6 @@
     if (!o.hit && !o.en.length && !o.back.length && k.length > 3) { const z = []; for (let i = 0; i < Math.min(18000, D.W.length); i++) { const w = D.W[i].toLowerCase(); if (w[0] !== k[0] && w[1] !== k[1]) continue; const d = near(k, w, 2); if (d < 3) z.push([d * 20000 + i, i]); } o.like = z.sort((a, b) => a[0] - b[0]).slice(0, 8).map(x => row(x[1])); }
     return o;
   };
-  // Nghĩa ngắn để đặt vào đáp án, thẻ nhỏ: bỏ nhãn từ loại, lấy một hai nghĩa đầu
-  E.brief = (t, n) => { const p = bare(String(t || '').split(' / ')[0]).split(/[;、]/).map(x => x.trim()).filter(Boolean); return p.slice(0, n || 2).join(/[㐀-鿿]/.test(t || '') ? '、' : '; '); };
+  // Nghĩa ngắn để đặt vào đáp án, thẻ nhỏ: bỏ nhãn từ loại, lấy một hai nghĩa đầu, không cắt giữa ngoặc
+  E.brief = (t, n) => { const p = bare(String(t || '').split(' / ')[0]).split(/[;、](?![^(（]*[)）])/).map(x => x.trim()).filter(Boolean); return p.slice(0, n || 2).join(/[㐀-鿿]/.test(t || '') ? '、' : '; '); };
 })();

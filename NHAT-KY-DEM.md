@@ -34,3 +34,7 @@ Vòng lặp: tìm lỗi → sửa → chạy thử lại → đưa lên mạng �
 - **Lỗi cùng loại với vòng 5:** 139/461 từ khóa của bài tiếng Anh không tra được (*rush hour*, *traffic light*, *business card*…). Giờ tra được bằng Anh, Việt, Trung; cụm khác (*in terms of*) hiện câu ví dụ trong bài.
 - **Link hỏng:** “Tra trong từ điển tiếng Hoa” khi không có kết quả.
 - **Bài thử mới:** `link.py` đi theo mọi link (khoảng 860 trang, 2.300 link), không còn link hỏng.
+
+## Vòng 7: âm Hán Việt
+- Soát tay cả bảng 1.485 chữ: 6 chữ đang lấy âm Nôm hoặc âm sai (冷 lãnh, 籠 lung, 絲 ti, 獎 tưởng, 扛 giang, 旋 toàn). Từ điển lớn giờ cũng ưu tiên bảng đã soát này.
+- Bấm ngẫu nhiên hơn 1.500 lần trên 5 cỡ màn hình, cả hai khu: 0 lỗi.

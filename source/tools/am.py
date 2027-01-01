@@ -17,7 +17,7 @@ def num(s):
 HV = json.loads(rd(os.path.join(DATA, 'hanviet.json')))
 
 # ---------- Hán Việt ----------
-FIX = dict(x.split(':') for x in '喝:hát 讀:độc 更:cánh 幕:mạc 切:thiết 刷:loát 椰:gia 掰:bài 歹:đãi 圾:cấp 爬:bà 訝:nhạ 撐:sanh 藉:tạ 顆:khoả 潮:triều 箱:sương 句:cú 荷:hà 空:không 轉:chuyển 份:phận 斂:liễm 奧:áo 扶:phù 傅:phó 劃:hoạch 司:tư 唸:niệm 您:nâm 受:thụ'.split())
+FIX = dict(x.split(':') for x in '喝:hát 讀:độc 更:cánh 幕:mạc 切:thiết 刷:loát 椰:gia 掰:bài 歹:đãi 圾:cấp 爬:bà 訝:nhạ 撐:sanh 藉:tạ 顆:khoả 潮:triều 箱:sương 句:cú 荷:hà 空:không 轉:chuyển 份:phận 斂:liễm 奧:áo 扶:phù 傅:phó 劃:hoạch 司:tư 唸:niệm 您:nâm 受:thụ 冷:lãnh 籠:lung 絲:ti 獎:tưởng 扛:giang 旋:toàn'.split())
 RD = {('種', 'zhong4'): 'chúng', ('率', 'lv4'): 'suất', ('畫', 'hua4'): 'hoạ'}
 WORD = {'計畫': 'kế hoạch', '計劃': 'kế hoạch', '容易': 'dung dị', '好不容易': 'hảo bất dung dị', '簡易': 'giản dị', '小姐': 'tiểu thư', '林小姐': 'lâm tiểu thư', '意思': 'ý tứ', '有意思': 'hữu ý tứ', '不好意思': 'bất hảo ý tứ', '公司': 'công ty', '本公司': 'bản công ty', '貴公司': 'quý công ty', '上司': 'thượng ty', '判斷': 'phán đoán', '診斷': 'chẩn đoán', '計畫': 'kế hoạch', '玻璃': 'pha lê', '大使': 'đại sứ', '天使': 'thiên sứ'}
 MUTE = set('喔耶喂嗯欸哦啦嘛嗎呢吧啊呃咦哇呵哈哎呀齁咧嗨囉唷蛤')  # thán từ, trợ từ: âm Hán Việt không giúp gì

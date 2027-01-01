@@ -127,11 +127,14 @@
 
   /* ---------- Hán Việt ---------- */
   // Sửa âm Hán Việt theo cách dùng phổ biến (效率 hiệu suất, 頻率 tần suất, 功率 công suất)
-  const HV_FIX = { '率': { lv4: 'suất' } }, HOACH = /[計企規策筆擘]/; // 計畫 kế hoạch, khác 畫家 hoạ gia
+  let HV_SOAT = null; const HV_FIX = { '率': { lv4: 'suất' } }, HOACH = /[計企規策筆擘]/; // 計畫 kế hoạch, khác 畫家 hoạ gia
   D.hvChar = (ch, pyNum) => {
     const p = (pyNum || '').toLowerCase().replace(/ü/g, 'v');
     if (HV_FIX[ch] && HV_FIX[ch][p]) return HV_FIX[ch][p];
     const o = D.hv[ch]; if (!o) return '';
+    // chữ chỉ có một cách đọc: âm đã soát tay ở bảng của khóa học (data-hv.js) đứng trước, vì nguồn có khi để âm Nôm lên đầu (冷 lạnh, 絲 tơ)
+    if (!HV_SOAT) HV_SOAT = new Map(((window.HV || {}).c || '').split(' ').map(x => { const a = Array.from(x); return [a[0], a.slice(1).join('')]; }));
+    if (HV_SOAT.has(ch) && Object.keys(o).length === 1) { const m = HV_SOAT.get(ch); return [m].concat(Object.values(o)[0].split(',').filter(x => x !== m)).join(','); }
     return o[p] || o['*'] || o[p.replace(/5$/, '')] || Object.values(o)[0] || '';
   };
   D.hvWord = (w, py) => {

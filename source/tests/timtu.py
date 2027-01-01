@@ -16,5 +16,6 @@ with sync_playwright() as p:
     g.fill('#dq','zzqqx'); g.wait_for_timeout(300); ok('khong co thi noi khong thay','Không tìm thấy' in g.inner_text('#dres'),g.inner_text('#dres')[:100])
     g.click('#dq'); tra('ripple'); g.click('#dres .drow'); g.wait_for_timeout(500); ok('bam vao mo trang cua tu','漣波' in g.inner_text('#wbody'),g.inner_text('#view')[:120])
     en_ready(g); J("location.hash='en-w-current'"); g.wait_for_selector('.ew a[href^="#w-"]',timeout=15000); g.click('.ew a[href^="#w-"]'); g.wait_for_timeout(700); ok('link tu dien Anh sang tu dien Trung dung tu','電流' in (g.inner_text('#wbody') if g.query_selector('#wbody') else ''),J('location.hash'))
+    J("location.hash='dict'"); g.wait_for_selector('#dq'); r=[(q,h) for q,h in [('冷水','LÃNH THUỶ'),('絲綢','TI TRÙ'),('獎狀','TƯỞNG TRẠNG'),('長大','TRƯỞNG ĐẠI'),('銀行','NGÂN HÀNG'),('音樂','ÂM NHẠC')] if not any(x[0]==q and x[1].startswith(h) for x in tra(q))]; ok('am Han Viet: khong lay am Nom, chu nhieu am dung theo tu',not r,[(q,tra(q)[:1]) for q,_ in r])
     ok('khong loi script',not g.errs,g.errs[:4]); b.close()
 print('%d/%d'%(sum(R),len(R))); sys.exit(0 if all(R) else 1)

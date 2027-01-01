@@ -222,7 +222,7 @@ Y I'm afraid I have class at two. Would three thirty work for you? = Em e là ha
 N Three thirty works. My office? = Ba giờ rưỡi được. Ở văn phòng tôi nhé? = 三點半可以，在我辦公室？
 Y Yes, please. Should I send you anything beforehand? = Vâng ạ. Em có cần gửi trước gì cho thầy không? = 好的。需要先寄什麼給您嗎？
 N Just a short summary and your latest results. = Chỉ cần một bản tóm tắt ngắn và kết quả mới nhất. = 簡短的摘要和最新的結果就好。
-Y No problem. I'll email them to you by Tuesday night. = Không vấn đề gì ạ. Em sẽ gửi email cho thầy trước tối thứ Ba. = 沒問題，我星期二晚上之前寄給您。
+Y No problem. I'll email them to you by Tuesday night. = Không vấn đề gì ạ. Chậm nhất tối thứ Ba em sẽ gửi email cho thầy. = 沒問題，我星期二晚上之前寄給您。
 N Great. See you then. = Tốt. Hẹn gặp em lúc đó. = 好，到時候見。
 * “I was wondering if…” nghe như quá khứ nhưng là lời xin rất lịch sự ở hiện tại.
 * “by Tuesday” = trước hoặc đúng thứ Ba (hạn chót). “until Tuesday” = kéo dài tới thứ Ba.
@@ -315,7 +315,7 @@ Y Sorry about that. Is it better now? = Em xin lỗi. Giờ đỡ hơn chưa ạ
 N Much better. Go ahead. = Tốt hơn nhiều rồi. Bắt đầu đi. = 好多了，請開始。
 Y Sorry, you're breaking up. Could you repeat the question? = Xin lỗi, tiếng bị ngắt quãng. Nhắc lại câu hỏi được không ạ? = 抱歉，聲音斷斷續續的，可以再說一次問題嗎？
 N I said, when will the report be ready? = Tôi hỏi, bao giờ có báo cáo? = 我是說，報告什麼時候會好？
-Y By the end of this week. I'll send everyone a link. = Trước cuối tuần này. Em sẽ gửi link cho mọi người. = 這個週末之前，我會把連結傳給大家。
+Y By the end of this week. I'll send everyone a link. = Trong tuần này ạ. Em sẽ gửi link cho mọi người. = 這星期結束之前，我會把連結傳給大家。
 N Perfect. Anything else before we wrap up? = Tuyệt. Còn gì nữa trước khi kết thúc không? = 太好了。結束之前還有其他事嗎？
 Y No, that's all from me. = Không ạ, em chỉ có vậy thôi. = 沒有，我這邊就這樣。
 * “You're on mute” = bạn đang tắt tiếng. “You're breaking up” = tiếng bị ngắt quãng (không phải chia tay!).
@@ -544,7 +544,7 @@ A2|Would you mind + V-ing?|Phiền bạn… được không?|你介意…嗎？ 
 A2|How long does it take to…?|… mất bao lâu?|…要多久？|take|“Take” + thời gian: “It takes an hour” = mất một tiếng.|How long does it take to get there? = Đi tới đó mất bao lâu? = 到那裡要多久？|It takes about an hour by train. = Đi tàu mất khoảng một tiếng. = 搭火車大概要一個小時。
 A2|be going to + động từ|sẽ, định… (đã tính trước)|打算… / 要…|going to|Nói nhanh thành “gonna”: “I'm gonna call him”.|I'm going to visit my family next month. = Tháng sau tôi sẽ về thăm nhà. = 我下個月要回家看家人。|Are you going to join us? = Bạn có đi cùng chúng tôi không? = 你要跟我們一起去嗎？
 A2|I'm looking forward to…|Tôi mong chờ…|我很期待…|looking forward to|Sau “to” là danh từ hoặc V-ing: “to seeing you”. Câu kết email rất hay dùng.|I'm looking forward to the trip. = Tôi mong chuyến đi lắm. = 我很期待這次旅行。|I'm looking forward to hearing from you. = Tôi mong nhận được hồi âm của bạn. = 期待您的回覆。
-A2|make + người + động từ|khiến ai…|讓（某人）…|makes|Sau “make + người” là động từ nguyên mẫu, không có “to”.|This song makes me happy. = Bài này làm tôi vui. = 這首歌讓我很開心。|The noise makes it hard to sleep. = Tiếng ồn làm khó ngủ. = 噪音讓人很難睡。
+A2|make + người + động từ / tính từ|khiến ai…|讓（某人）…|makes|Sau “make + người” là động từ nguyên mẫu, không có “to”: “makes me laugh”; hoặc tính từ: “makes me happy”.|That joke always makes me laugh. = Câu đùa đó lúc nào cũng làm tôi cười. = 那個笑話每次都讓我笑出來。|This song makes me happy. = Bài này làm tôi vui. = 這首歌讓我很開心。
 B1|the more…, the more…|càng… càng…|越…越…|the more|Hai vế đều bắt đầu bằng “the + so sánh hơn”.|The more you practice, the more confident you feel. = Càng luyện bạn càng tự tin. = 你越練習就越有自信。|The more I read, the more questions I have. = Càng đọc tôi càng có nhiều câu hỏi. = 我越看問題越多。
 B1|not only… but also…|không những… mà còn…|不但…而且…|not only|Hai vế phải cùng loại từ: hai tính từ, hoặc hai động từ.|It's not only cheap but also reliable. = Nó không những rẻ mà còn bền. = 它不但便宜，而且很可靠。|She speaks not only English but also Chinese. = Cô ấy không những nói tiếng Anh mà còn nói tiếng Trung. = 她不但會說英文，而且會說中文。
 B1|so… that…|… đến mức…|…到… / 太…以至於…|so|So + tính từ + that; such + danh từ + that.|The film was so boring that I fell asleep. = Phim chán đến mức tôi ngủ gật. = 電影無聊到我睡著了。|It was so loud that we couldn't talk. = Ồn đến mức không nói chuyện được. = 吵到我們沒辦法說話。
@@ -552,7 +552,7 @@ B1|instead of + V-ing|thay vì…|而不是… / 與其…|instead of|Đứng cu
 B1|as soon as|ngay khi…|一…就…|as soon as|Nói tương lai vẫn dùng hiện tại sau “as soon as”.|I'll call you as soon as I arrive. = Tới nơi là tôi gọi bạn ngay. = 我一到就打給你。|Tell me as soon as you know. = Biết là báo tôi ngay nhé. = 你一知道就告訴我。
 B1|be supposed to|đáng lẽ phải… / theo quy định thì…|應該…（照理說）|supposed to|Thường ngụ ý thực tế không như vậy.|The package was supposed to arrive yesterday. = Đáng lẽ gói hàng phải đến hôm qua. = 包裹照理說昨天就該到了。|You're not supposed to park here. = Ở đây không được đậu xe. = 這裡不能停車。
 B1|I wish + quá khứ|Giá mà… (trái với bây giờ)|要是…就好了|wish|Nói về hiện tại nhưng lùi một thì: “I wish I had…”.|I wish I had more time. = Giá mà tôi có nhiều thời gian hơn. = 要是我有多一點時間就好了。|I wish I could speak like that. = Giá mà tôi nói được như thế. = 要是我能說得像那樣就好了。
-B1|If I were…, I would…|Nếu tôi là… thì tôi sẽ…|如果我是…，我會…|would|Giả định không có thật ở hiện tại. Dùng để khuyên rất khéo.|If I were you, I would talk to him. = Nếu tôi là bạn, tôi sẽ nói chuyện với anh ấy. = 如果我是你，我會去跟他談。|If we had more budget, we would buy a better one. = Nếu có thêm kinh phí, ta đã mua cái tốt hơn. = 如果預算多一點，我們就會買好一點的。
+B1|If I were…, I would…|Nếu tôi là… thì tôi sẽ…|如果我是…，我會…|would|Giả định không có thật ở hiện tại. Dùng để khuyên rất khéo.|If I were you, I would talk to him. = Nếu tôi là bạn, tôi sẽ nói chuyện với anh ấy. = 如果我是你，我會去跟他談。|If we had a bigger budget, we would buy a better one. = Nếu có nhiều kinh phí hơn, ta sẽ mua cái tốt hơn. = 如果預算多一點，我們就會買好一點的。
 B1|have / get something done|nhờ, thuê người khác làm…|請人…（把東西拿去…）|get|“I cut my hair” = tự cắt. Ra tiệm thì nói “I got my hair cut”.|I need to get my laptop fixed. = Tôi phải đem máy tính đi sửa. = 我得把筆電拿去修。|Where did you get your hair cut? = Bạn cắt tóc ở đâu thế? = 你的頭髮在哪裡剪的？
 B1|end up + V-ing|rốt cuộc lại…|結果… / 最後…|ended up|Kết quả ngoài dự định.|We got lost and ended up taking a taxi. = Chúng tôi lạc đường, rốt cuộc phải đi taxi. = 我們迷路了，結果搭了計程車。|I ended up staying until midnight. = Rốt cuộc tôi ở lại đến nửa đêm. = 我最後待到半夜。
 B1|It turns out (that)…|Hóa ra…|原來… / 結果…|turned out|Kể chuyện: “It turned out…”.|It turned out the cable was broken. = Hóa ra dây bị đứt. = 原來是線斷了。|It turned out we had met before. = Hóa ra chúng tôi đã gặp nhau rồi. = 原來我們以前見過。
@@ -784,11 +784,11 @@ window.EN_AM = {
 };
 
 ;
-/* Từ điển Anh – Việt – Trung: tải data/anh-2.txt (tools/anh.py), tra xuôi (tiếng Anh, mọi dạng chia) và tra ngược (tiếng Việt có dấu hay không dấu, tiếng Trung).
+/* Từ điển Anh – Việt – Trung: tải data/anh-4.txt (tools/anh.py), tra xuôi (tiếng Anh, mọi dạng chia) và tra ngược (tiếng Việt có dấu hay không dấu, tiếng Trung).
    Tệp xếp theo độ thông dụng, nên đọc được SOON từ đầu là tra được ngay, phần sau đọc tiếp phía sau. */
 (function () {
   'use strict';
-  const C = window.Core, E = window.En = window.En || {}, FILE = 'data/anh-2.txt', SOON = 4000, TOTAL = 25636; /* số từ trong tệp, tests/anh.py kiểm */
+  const C = window.Core, E = window.En = window.En || {}, FILE = 'data/anh-4.txt', SOON = 4000, TOTAL = 25716; /* số từ trong tệp, tests/anh.py kiểm */
   const D = E.dict = { W: [], I: [], V: [], Z: [], R: [], F: [], at: new Map(), form: new Map(), ready: false, full: false, error: '' };
   const tick = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); r(); }; c.port2.postMessage(0); });
   let whole = null, lines = 0, wait = [];
@@ -849,8 +849,8 @@ window.EN_AM = {
     if (!o.hit && !o.en.length && !o.back.length && k.length > 3) { const z = []; for (let i = 0; i < Math.min(18000, D.W.length); i++) { const w = D.W[i].toLowerCase(); if (w[0] !== k[0] && w[1] !== k[1]) continue; const d = near(k, w, 2); if (d < 3) z.push([d * 20000 + i, i]); } o.like = z.sort((a, b) => a[0] - b[0]).slice(0, 8).map(x => row(x[1])); }
     return o;
   };
-  // Nghĩa ngắn để đặt vào đáp án, thẻ nhỏ: bỏ nhãn từ loại, lấy một hai nghĩa đầu
-  E.brief = (t, n) => { const p = bare(String(t || '').split(' / ')[0]).split(/[;、]/).map(x => x.trim()).filter(Boolean); return p.slice(0, n || 2).join(/[㐀-鿿]/.test(t || '') ? '、' : '; '); };
+  // Nghĩa ngắn để đặt vào đáp án, thẻ nhỏ: bỏ nhãn từ loại, lấy một hai nghĩa đầu, không cắt giữa ngoặc
+  E.brief = (t, n) => { const p = bare(String(t || '').split(' / ')[0]).split(/[;、](?![^(（]*[)）])/).map(x => x.trim()).filter(Boolean); return p.slice(0, n || 2).join(/[㐀-鿿]/.test(t || '') ? '、' : '; '); };
 })();
 
 ;

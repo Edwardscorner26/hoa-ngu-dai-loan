@@ -1,14 +1,14 @@
-"""Dựng từ điển Anh – Việt – Trung cho khu Tiếng Anh: data/anh-3.txt
+"""Dựng từ điển Anh – Việt – Trung cho khu Tiếng Anh: data/anh-4.txt
     python source/tools/anh.py THƯ_MỤC     (thư mục chứa ecdict.csv, lemma.txt, cmu.dict, vi.jsonl; cần pip install opencc-python-reimplemented)
 Nguồn, tải về trước:
   ecdict.csv, lemma.en.txt   https://github.com/skywind3000/ECDICT (MIT): nghĩa tiếng Trung, thứ hạng tần suất, biến thể
   cmudict.dict               https://github.com/cmusphinx/cmudict (giấy phép kiểu BSD): cách đọc giọng Mỹ, đổi sang IPA ở đây
   vi.jsonl                   https://kaikki.org/viwiktionary/ mục Tiếng Anh (CC BY-SA 4.0): nghĩa tiếng Việt từ Wiktionary tiếng Việt
 Mỗi dòng: từ \\t IPA \\t nghĩa Việt \\t nghĩa Trung (phồn thể) \\t hạng tần suất \\t biến thể cách nhau bằng dấu phẩy. Xếp theo độ thông dụng.
-Sửa nội dung thì đổi tên tệp (anh-4.txt) ở đây, trong js/en-tudien.js, js/app-offline.js và tools/en-ipa.py, vì trình duyệt giữ tệp cũ mãi."""
+Sửa nội dung thì đổi tên tệp (anh-5.txt) ở đây, trong js/en-tudien.js, js/app-offline.js và tools/en-ipa.py, vì trình duyệt giữ tệp cũ mãi."""
 import collections, csv, io, json, os, re, sys
 from opencc import OpenCC
-SRC = sys.argv[1]; OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data', 'anh-3.txt'); csv.field_size_limit(10**7)
+SRC = sys.argv[1]; OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data', 'anh-4.txt'); csv.field_size_limit(10**7)
 sys.stdout.reconfigure(encoding='utf-8'); cc = OpenCC('s2twp'); P = lambda f: os.path.join(SRC, f)
 # ---------- ARPABET → IPA giọng Mỹ ----------
 V = {'AA': 'ɑ', 'AE': 'æ', 'AH': 'ʌ', 'AO': 'ɔ', 'AW': 'aʊ', 'AY': 'aɪ', 'EH': 'ɛ', 'ER': 'ɝ', 'EY': 'eɪ', 'IH': 'ɪ', 'IY': 'i', 'OW': 'oʊ', 'OY': 'ɔɪ', 'UH': 'ʊ', 'UW': 'u'}

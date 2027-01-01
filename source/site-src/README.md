@@ -72,7 +72,7 @@ Thư mục `source/` chứa mã nguồn (`js/`, `css/`, `index.html`). Sau khi s
 
 Thêm từ mới: ghi mỗi dòng `từ|pinyin|nghĩa Việt|nghĩa Anh` vào một tệp rồi chạy `python source/tools/them-tu.py tệp.txt` và `python source/tools/am.py`. Thêm tiếng đọc: xem `source/tools/giong/README.md`.
 
-Nội dung tiếng Anh nằm ở `source/js/en-canh.js` (hội thoại), `en-mau.js` (mẫu câu), `en-nganh.js` (kỹ thuật), `en-tu.js` (từ có hình), `en-am.js` (phát âm); thêm từ khóa mới thì chạy `python source/tools/en-ipa.py`. Bản tiếng Anh của câu tiếng Hoa: `source/tools/sen.json` rồi chạy `python source/tools/sen.py`. Dựng lại từ điển Anh: `source/tools/anh.py`, sửa nghĩa ở `source/tools/anh-sua.txt`.
+Nội dung tiếng Anh nằm ở `source/js/en-canh.js` (hội thoại), `en-mau.js` (mẫu câu), `en-nganh.js` (kỹ thuật), `en-tu.js` (từ có hình), `en-am.js` (phát âm); thêm từ khóa mới thì chạy `python source/tools/en-ipa.py`. Bản tiếng Anh của câu tiếng Hoa: `source/tools/sen.json` rồi chạy `python source/tools/sen.py`. Dựng lại từ điển Anh: `source/tools/anh.py`, sửa nghĩa ở `source/tools/anh-sua.txt` rồi chạy `python source/tools/anh-va.py TỆP-CŨ TỆP-MỚI` (không cần tải lại nguồn).
 
 ## Dùng ở mọi nơi
 

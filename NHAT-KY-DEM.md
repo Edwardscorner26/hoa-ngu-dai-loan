@@ -8,3 +8,9 @@ Vòng lặp: tìm lỗi → sửa → chạy thử lại → đưa lên mạng �
 - **Đã sửa:** viết lại nghĩa Việt và Trung cho khoảng 1.930 từ; thêm 80 thuật ngữ điện tử công suất mà từ điển thiếu (rectifier, IGBT, snubber, flyback, optocoupler…).
 - **Nội dung bài:** mẫu “make + người + động từ” có hai ví dụ đều không có động từ; câu “If we had…” dịch sai thì; hai câu dịch lệch hạn chót (“by Tuesday night”, “by the end of this week”).
 - **Khác:** nghĩa ngắn không còn bị cắt giữa ngoặc. Dữ liệu đổi tên thành `data/anh-3.txt`; `source/tools/anh-va.py` chép bản sửa tay vào từ điển mà không cần tải lại nguồn.
+
+## Vòng 2: nốt phần còn lại của từ điển Anh, đi trọn một bài như người học
+- **Khám:** mở từng màn của bài “Họp báo cáo tuần” trên khổ điện thoại; đọc nghĩa của toàn bộ từ tới hạng khoảng 9.000.
+- **Đã sửa:** viết lại thêm khoảng 1.050 từ (*generator* “người sinh ra”, *default* “sự thiếu”, *bolt* “cái sàng”, *verb* “thiết bị điện tử”…), gồm khoảng 50 từ trước đó chưa có nghĩa Việt; dọn rác ký hiệu Wiktionary ở gần 40 từ khác.
+- **Giao diện:** nút “Nghe lại” không còn dính vào khung xếp câu.
+- Dữ liệu giờ là `data/anh-4.txt`.

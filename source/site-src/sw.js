@@ -16,8 +16,8 @@ self.addEventListener('install', e => {
   })());
 });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('hn-core-') && k !== CORE).map(k => caches.delete(k)))).then(don).then(() => self.clients.claim())); });
-// Dọn tệp dữ liệu cũ: en.txt, anh-1.txt, anh-2.txt (đã thay bằng en-2.txt, anh-3.txt), tiếng thu của các bản trước, phông chữ Hán nặng không dùng nữa
-const don = () => caches.open(DATA).then(c => c.keys().then(ks => Promise.all(ks.filter(r => { const p = new URL(r.url).pathname, m = p.match(/\/data\/doi\/.*-(\d+)\.mp3$/); return /\/s\/(notosanstc|huninn|inter)\//.test(p) || /Noto\+Sans\+TC/.test(r.url) || /\/data\/(en|anh-[12])\.txt$/.test(p) || (m && m[1] !== TIENG); }).map(r => c.delete(r)))));
+// Dọn tệp dữ liệu cũ: en.txt, anh-1.txt … anh-3.txt (đã thay bằng en-2.txt, anh-4.txt), tiếng thu của các bản trước, phông chữ Hán nặng không dùng nữa
+const don = () => caches.open(DATA).then(c => c.keys().then(ks => Promise.all(ks.filter(r => { const p = new URL(r.url).pathname, m = p.match(/\/data\/doi\/.*-(\d+)\.mp3$/); return /\/s\/(notosanstc|huninn|inter)\//.test(p) || /Noto\+Sans\+TC/.test(r.url) || /\/data\/(en|anh-[123])\.txt$/.test(p) || (m && m[1] !== TIENG); }).map(r => c.delete(r)))));
 const keep = (req, opts) => caches.open(DATA).then(c => c.match(req).then(hit => hit || fetch(req).then(r => { if (r.ok || (opts && r.type === 'opaque')) c.put(req, r.clone()); return r; })));
 async function share(req) {
   try {

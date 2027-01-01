@@ -3267,4 +3267,108 @@ N通道|N tōng dào|kênh N
 詢問|xún wèn|hỏi thông tin
 窗戶|chuāng hù|cửa sổ
 草稿|cǎo gǎo|bản nháp
+計畫|jì huà|kế hoạch; đề án nghiên cứu
+計劃|jì huà|lên kế hoạch, dự định
+學姊|xué jiě|đàn chị khóa trên
+學妹|xué mèi|đàn em nữ khóa dưới
+導師|dǎo shī|giáo viên chủ nhiệm, cố vấn
+系辦|xì bàn|văn phòng khoa
+助理|zhù lǐ|trợ lý
+學程|xué chéng|chương trình học
+碩士班|shuò shì bān|chương trình thạc sĩ
+博士班|bó shì bān|chương trình tiến sĩ
+加退選|jiā tuì xuǎn|đăng ký thêm, rút bớt môn học
+獎助金|jiǎng zhù jīn|tiền trợ cấp nghiên cứu, học tập
+論文題目|lùn wén tí mù|đề tài luận văn
+口試委員|kǒu shì wěi yuán|thành viên hội đồng bảo vệ
+學位考試|xué wèi kǎo shì|kỳ bảo vệ luận văn
+會議紀錄|huì yì jì lù|biên bản họp
+進度報告|jìn dù bào gào|báo cáo tiến độ
+影響係數|yǐng xiǎng xì shù|chỉ số ảnh hưởng (tạp chí)
+接受函|jiē shòu hán|thư chấp nhận đăng bài
+小修|xiǎo xiū|sửa nhỏ (bài báo)
+大修|dà xiū|sửa lớn (bài báo); đại tu
+拒稿|jù gǎo|từ chối đăng bài
+國科會|guó kē huì|Hội đồng Khoa học và Công nghệ Quốc gia (Đài Loan)
+產學合作|chǎn xué hé zuò|hợp tác giữa trường và doanh nghiệp
+請購單|qǐng gòu dān|phiếu đề nghị mua
+估價單|gū jià dān|bảng báo giá
+延簽|yán qiān|gia hạn visa
+工作證|gōng zuò zhèng|giấy phép lao động
+台鐵|tái tiě|đường sắt Đài Loan (tàu thường)
+公車站|gōng chē zhàn|trạm xe buýt
+租屋|zū wū|thuê nhà
+網路費|wǎng lù fèi|tiền mạng
+停水|tíng shuǐ|cắt nước
+烘衣機|hōng yī jī|máy sấy quần áo
+曬衣服|shài yī fú|phơi quần áo
+看醫生|kàn yī shēng|đi khám bệnh
+領藥|lǐng yào|lấy thuốc (ở quầy)
+處方箋|chǔ fāng jiān|đơn thuốc
+集點|jí diǎn|tích điểm
+行動支付|xíng dòng zhī fù|thanh toán bằng điện thoại
+外送員|wài sòng yuán|người giao đồ ăn
+現場候位|xiàn chǎng hòu wèi|chờ bàn tại chỗ
+薪資|xīn zī|tiền lương
+超扯|chāo chě|quá vô lý, không tin nổi (lóng)
+超讚|chāo zàn|siêu đỉnh (lóng)
+很瞎|hěn xiā|vớ vẩn, khó tin (lóng)
+水喔|shuǐ o|đỉnh quá, đẹp quá (lóng, gốc tiếng Đài)
+靠么|kào yāo|chết tiệt; than vãn hoài (thô, gốc tiếng Đài)
+廢文|fèi wén|bài đăng nhảm
+盧小小|lú xiǎo xiǎo|mè nheo, nói dai (lóng)
+已讀不回|yǐ dú bù huí|xem tin nhắn mà không trả lời
+加賴|jiā lài|kết bạn trên LINE (lóng)
+限動|xiàn dòng|story trên mạng xã hội
+人生勝利組|rén shēng shèng lì zǔ|người thành công mọi mặt (lóng)
+材料行|cái liào háng|tiệm bán linh kiện
+洗板|xǐ bǎn|gửi làm mạch in
+打樣|dǎ yàng|làm mẫu thử
+回焊|huí hàn|hàn chảy lại (linh kiện dán)
+阻焊|zǔ hàn|lớp phủ chống hàn
+絲印|sī yìn|chữ in trên mạch
+佈線|bù xiàn|đi dây (mạch in)
+走線|zǒu xiàn|đường mạch in; đi dây
+鋪銅|pū tóng|phủ đồng
+過孔|guò kǒng|lỗ via
+接地面|jiē dì miàn|mặt phẳng nối đất
+爬電距離|pá diàn jù lí|khoảng cách rò bề mặt
+安規|ān guī|tiêu chuẩn an toàn điện
+漏電流|lòu diàn liú|dòng rò
+湧浪電流|yǒng làng diàn liú|dòng xung kích lúc đóng điện
+陶瓷電容|táo cí diàn róng|tụ gốm
+薄膜電容|bó mó diàn róng|tụ phim
+共模電感|gòng mó diàn gǎn|cuộn cảm chống nhiễu chế độ chung
+匝數|zā shù|số vòng dây
+鐵氧體|tiě yǎng tǐ|ferit
+激磁電感|jī cí diàn gǎn|điện cảm từ hóa
+磁滯損|cí zhì sǔn|tổn hao từ trễ
+渦流損|wō liú sǔn|tổn hao dòng xoáy
+趨膚效應|qū fū xiào yìng|hiệu ứng bề mặt
+鄰近效應|lín jìn xiào yìng|hiệu ứng lân cận
+切換損失|qiē huàn sǔn shī|tổn hao chuyển mạch
+導通損失|dǎo tōng sǔn shī|tổn hao dẫn
+死區時間|sǐ qū shí jiān|thời gian chết
+責任週期|zé rèn zhōu qí|chu kỳ làm việc
+軟切換|ruǎn qiē huàn|chuyển mạch mềm
+零電壓切換|líng diàn yā qiē huàn|chuyển mạch điện áp không (ZVS)
+補償器|bǔ cháng qì|bộ bù
+相位裕度|xiàng wèi yù dù|độ dự trữ pha
+閉迴路|bì huí lù|vòng kín
+開迴路|kāi huí lù|vòng hở
+暫存器|zhàn cún qì|thanh ghi
+脈波寬度調變|mài bō kuān dù tiáo biàn|điều chế độ rộng xung (PWM)
+絕緣閘雙極性電晶體|jué yuán zhá shuāng jí xìng diàn jīng tǐ|IGBT
+導熱膠|dǎo rè jiāo|keo tản nhiệt
+效率曲線|xiào lǜ qū xiàn|đường cong hiệu suất
+功率因數|gōng lǜ yīn shù|hệ số công suất
+功率密度|gōng lǜ mì dù|mật độ công suất
+三相|sān xiàng|ba pha
+單相|dān xiàng|một pha
+感應馬達|gǎn yìng mǎ dá|động cơ cảm ứng
+信號產生器|xìn hào chǎn shēng qì|máy phát tín hiệu
+熱像儀|rè xiàng yí|máy ảnh nhiệt
+吸錫器|xī xí qì|dụng cụ hút thiếc
+杜邦線|dù bāng xiàn|dây cắm breadboard
+麵包板|miàn bāo bǎn|bảng cắm thử mạch
 `;

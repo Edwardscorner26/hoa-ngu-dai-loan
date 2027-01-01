@@ -127,7 +127,7 @@
 
   /* ---------- Hán Việt ---------- */
   // Sửa âm Hán Việt theo cách dùng phổ biến (效率 hiệu suất, 頻率 tần suất, 功率 công suất)
-  const HV_FIX = { '率': { lv4: 'suất' } };
+  const HV_FIX = { '率': { lv4: 'suất' } }, HOACH = /[計企規策筆擘]/; // 計畫 kế hoạch, khác 畫家 hoạ gia
   D.hvChar = (ch, pyNum) => {
     const p = (pyNum || '').toLowerCase().replace(/ü/g, 'v');
     if (HV_FIX[ch] && HV_FIX[ch][p]) return HV_FIX[ch][p];
@@ -136,7 +136,7 @@
   };
   D.hvWord = (w, py) => {
     const chars = Array.from(w); const ss = (py || '').split(' ');
-    return chars.map((c, k) => /[\u3400-\u9fff]/.test(c) ? (D.hvChar(c, ss[k] || '').split(',')[0] || '_') : c).join(' ');
+    return chars.map((c, k) => c === '畫' && k && HOACH.test(chars[k - 1]) ? 'hoạch' : /[\u3400-\u9fff]/.test(c) ? (D.hvChar(c, ss[k] || '').split(',')[0] || '_') : c).join(' ');
   };
   const noTone = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
   D.noTone = noTone;
@@ -171,7 +171,7 @@
     for (let i = 0; i < N; i++) {
       const p = D.P[i].toLowerCase(), ss = p.split(' '), key = p.replace(/[^a-zv]/g, ''); push(py, key, i); const tn = twNum(i); if (tn) { const k2 = keyOf(tn.replace(/u:/g, 'v')); if (k2 !== key) push(py, k2, i); D.twN.set(i, numKey(tn.replace(/u:/g, 'v'))); }
       for (const s of ss) { const k = s.replace(/[1-5]/, ''); if (!D.sylls.has(k) && /^[a-zv]+$/.test(k)) D.sylls.add(k); }
-      if (D.T[i].length <= 4) { let h = ''; const w = D.T[i]; let k = 0; for (const c of w) { h += (k ? ' ' : '') + one(c, ss[k] || ''); k++; } push(hv, h.replace(/\s+/g, ' '), i); }
+      if (D.T[i].length <= 4) { let h = ''; const w = D.T[i]; let k = 0; if (w.includes('畫')) h = noTone(D.hvWord(w, p)); else for (const c of w) { h += (k ? ' ' : '') + one(c, ss[k] || ''); k++; } push(hv, h.replace(/\s+/g, ' '), i); }
       if (!(i & 127)) await pause();
     }
     for (let a = 0; a < N; a += BLOCK) { const b = block(a + BLOCK > N ? D.M.slice(0, N) : D.M, a); await pause(); b.f = flatten(b.s); out.push(b); await pause(); }

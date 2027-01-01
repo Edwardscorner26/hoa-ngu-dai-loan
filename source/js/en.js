@@ -73,7 +73,7 @@
     return `<div class="ew-h">${o && o.pic ? A.picHTML(o.pic, 'lg') : ''}<div><p class="ew-w"><b lang="en" class="no-tap">${esc(en)}</b> ${E.ipa((o && o.ipa) || (d && d.ipa))}</p><div class="row gap wrap">${A.sayEn(en, 'Nghe')}${A.sayEn(en, 'Chậm', 1)}</div></div></div>
       ${d && d.via && key(d.via) !== key(en) ? `<p class="small muted"><b lang="en">${esc(d.via)}</b> là một dạng của <b lang="en">${esc(en)}</b>.</p>` : ''}
       ${d && d.base ? `<p class="small muted">Cũng là một dạng của <b lang="en">${esc(d.base)}</b>.</p>` : ''}
-      <ul class="ew-m">${o && !(d && d.vi.toLowerCase().includes(o.vi.toLowerCase())) ? `<li><span>${esc(o.vi)}</span></li>` : ''}${d && d.vi ? senses(d.vi) : ''}</ul><ul class="ew-m z">${o && !(d && d.zh.includes(o.zh)) ? `<li>${A.zh(o.zh, { gloss: true })}</li>` : ''}${d && d.zh ? senses(d.zh, 1) : ''}</ul>${k ? `<p class="small"><a href="#w-${encodeURIComponent(k)}">Mở <span lang="zh-Hant-TW">${esc(k)}</span> trong từ điển Trung</a></p>` : ''}
+      <ul class="ew-m">${o && !(d && d.vi.toLowerCase().includes(o.vi.toLowerCase())) ? `<li><span>${esc(o.vi)}</span></li>` : ''}${d && d.vi ? senses(d.vi) : ''}</ul><ul class="ew-m z">${o && !(d && d.zh.includes(o.zh)) ? `<li>${A.zh(o.zh, { gloss: true })}</li>` : ''}${d && d.zh ? senses(d.zh, 1) : ''}</ul>${k ? `<p class="small"><a href="#w-${Array.from(k).map(c => c.codePointAt(0).toString(16)).join('-')}">Mở <span lang="zh-Hant-TW">${esc(k)}</span> trong từ điển Trung</a></p>` : ''}
       ${forms(d).length ? `<p class="small muted">Các dạng: ${forms(d).map(f => `<span lang="en">${esc(f)}</span>`).join(', ')}</p>` : ''}
       <div class="row gap wrap">${E.saveBtn(en)}</div>${ex.length ? `<h4>Trong câu</h4>${ex.map(x => E.row(x)).join('')}` : ''}`;
   };

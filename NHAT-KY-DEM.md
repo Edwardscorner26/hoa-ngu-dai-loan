@@ -23,3 +23,9 @@ Vòng lặp: tìm lỗi → sửa → chạy thử lại → đưa lên mạng �
 - **Bài mới (21 → 28 bài):** Mua quần áo, Kể về gia đình và sở thích (A1); Đi taxi (A2); Bắt chuyện giờ giải lao hội nghị (B1); Đứng poster, Cùng gỡ lỗi bo mạch (B2); Trả giá với nhà cung cấp (C1). Cấp A1 trước chỉ có 3 bài.
 - **Lỗi có từ trước:** 88 cụm chữ Hán trong khu tiếng Anh hiện ra không có pinyin (高興, 烤鮭魚, 精神…), vài chữ đọc sai (重現). Đã thêm 94 từ vào kho từ; `anh.py noi` giờ kiểm việc này.
 - **Công cụ:** `en-ipa.py` chạy lại không còn làm mất cách đọc của các dạng chia khi thiếu `cmu.dict`.
+
+## Vòng 5: ô tra từ tiếng Hoa
+- **Lỗi có từ trước:** kho hơn 3.400 từ của khóa học (từ kiểu Đài Loan, thuật ngữ, tiếng lóng) không tìm được bằng pinyin hay nghĩa. “chu kỳ làm việc” không ra gì, “ripple” ra tiền ảo Ripple. Giờ có mục “Trong kho từ khóa học” đứng đầu kết quả. Bài thử mới: `source/tests/timtu.py`.
+- **Link hỏng:** “Mở … trong từ điển Trung” ở từ điển Anh trước dẫn về trang tra từ trống.
+- **Âm Hán Việt:** 計畫 là “kế hoạch” (trước ghi “kế hoạ”), 死區 là “tử khu” (trước ghi “tử âu”). 計畫 hiện nghĩa thay vì chỉ ghi “biến thể của 計劃”.
+- **Thêm 104 từ:** trường học, giấy tờ, mua bán, tiếng lóng, điện tử công suất (死區時間, 責任週期, 趨膚效應, 共模電感…).

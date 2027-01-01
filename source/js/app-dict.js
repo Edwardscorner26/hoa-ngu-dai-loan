@@ -32,12 +32,28 @@
     items.forEach(i => { const t = D.T[i]; if (seen.has(t)) { seen.get(t).push(i); return; } const g = [i]; seen.set(t, g); out.push(g); });
     return out;
   }
+  const rowVi = (w, vi) => C.LEX.has(w) && (!vi || /^(biến thể|dạng cũ)/.test(vi)) ? C.LEX.get(w)[0].vi : vi; // 計畫: nói nghĩa, đừng chỉ nói “biến thể của 計劃”
+  /* Kho từ của khóa học (từ Đài Loan, chuyên ngành, tiếng lóng) có nhiều từ mà từ điển lớn không có, hoặc có mà nghĩa khác: tìm thêm ở đó */
+  const bare = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd'), pyKey = s => bare(String(s || '').toLowerCase().normalize('NFD').replace(/u\u0308/g, 'v')).replace(/[^a-z]/g, '');
+  const TONED = /[à-ỹăâđêôơư]/i, cutv = s => { const o = s.replace(/\([^)]*\)/g, ' ').split(/[;,/]/).map(x => x.trim().replace(/\s+/g, ' ')).filter(Boolean); (s.match(/\([^)]*\)/g) || []).forEach(x => o.push('~ ' + x.slice(1, -1) + ' ~')); return o; }; let LI = null;
+  const lexIdx = () => LI || (LI = Array.from(C.LEX, ([w, a]) => { const vi = a[0].vi.toLowerCase(), hv = ((A.hv && A.hv(w)) || '').toLowerCase(), en = ((window.LEX_EN || {})[w] || '').toLowerCase(); return { w, e: a[0], pk: a.map(x => pyKey(x.py)), vi: cutv(vi), vf: cutv(bare(vi)), hv, hf: bare(hv), en: cutv(en).map(x => x.replace(/^to /, '')) }; }));
+  const part = (l, q) => { let s = 0; for (const x of l) { if (x === q) return l.length === 1 ? 4.5 : 4; if (x.startsWith(q + ' ')) s = 3; else if (!s && (' ' + x + ' ').includes(' ' + q + ' ')) s = 2; } return s; };
+  A.lexFind = (q0, have) => {
+    const q = q0.trim().toLowerCase(), o = []; if (!q) return o;
+    if (D.isHanQuery(q)) { const h = q.replace(/[\s，。！？、；：,.!?]/g, ''); for (const x of lexIdx()) if (x.w.includes(h) && !D.byW.has(x.w)) o.push([x.w === h ? 4 : x.w.startsWith(h) ? 3 : 2, x]); }
+    else if (q.length > 1) {
+      const tone = TONED.test(q), b = bare(q), k = !tone && /^[a-zü\s'1-5]+$/.test(q) ? pyKey(q) : '';
+      for (const x of lexIdx()) { let s = tone ? part(x.vi, q) : Math.max(part(x.vf, b), part(x.en, q)); if (k && s < 4) s = Math.max(s, x.pk.includes(k) ? 4 : k.length > 3 && x.pk.some(y => y.startsWith(k)) ? 2 : 0); if (s < 3 && (tone ? x.hv === q : x.hf === b)) s = 3; if (s && !(have && have.has(x.w))) o.push([s, x]); }
+    }
+    const top = o.reduce((m, x) => Math.max(m, x[0]), 0); return o.filter(x => x[0] >= Math.max(2, top - 1)).sort((a, c) => c[0] - a[0] || a[1].w.length - c[1].w.length).slice(0, 12).map(x => x[1]);
+  };
+  const rowLex = x => `<a class="drow" href="${A.wordHref(x.w)}"><span class="d-w" lang="zh-Hant-TW">${esc(x.w)}</span><span class="d-mid"><span class="d-py">${esc(x.e.py)}</span><span class="d-hv">${esc(x.hv.toUpperCase())}</span></span><span class="d-vi">${esc(x.e.vi)}${A.enOf(x.w) ? `<span class="en d-en" lang="en">${esc(A.enOf(x.w))}</span>` : ''}</span><span class="tag pro">Khóa học</span></a>`;
   function rowHTML(g) {
     const i = g[0]; const w = D.T[i];
     const pys = Array.from(new Set(g.map(k => D.twPy(k).py))).slice(0, 3).join(', ');
     const hv = D.hvWord(w, D.P[i]);
     const tw = g.some(k => D.parseMeaning(k).twOnly);
-    return `<a class="drow" href="${A.wordHref(w)}"><span class="d-w" lang="zh-Hant-TW">${esc(w)}</span><span class="d-mid"><span class="d-py">${esc(pys)}</span><span class="d-hv">${esc(hv.toUpperCase())}</span></span><span class="d-vi">${esc(g.map(k => D.short(k)).filter(Boolean).slice(0, 2).join(' · '))}${D.enShort(i) ? `<span class="en d-en" lang="en">${esc(D.enShort(i))}</span>` : ''}</span>${C.LEX.has(w) ? '<span class="tag pro">Khóa học</span>' : ''}${tw ? '<span class="tag">Đài Loan</span>' : ''}</a>`;
+    return `<a class="drow" href="${A.wordHref(w)}"><span class="d-w" lang="zh-Hant-TW">${esc(w)}</span><span class="d-mid"><span class="d-py">${esc(pys)}</span><span class="d-hv">${esc(hv.toUpperCase())}</span></span><span class="d-vi">${esc(rowVi(w, g.map(k => D.short(k)).filter(Boolean).slice(0, 2).join(' · ')))}${D.enShort(i) ? `<span class="en d-en" lang="en">${esc(D.enShort(i))}</span>` : ''}</span>${C.LEX.has(w) ? '<span class="tag pro">Khóa học</span>' : ''}${tw ? '<span class="tag">Đài Loan</span>' : ''}</a>`;
   }
 
   /* ---------- Trang tra từ ---------- */
@@ -68,11 +84,13 @@
     const box = $('#dres');
     if (!q) return renderHome(box);
     const r = D.search(q);
+    const have = new Set(); r.sections.slice(0, 1).forEach(s => groupRows(s.items).slice(0, 6).forEach(g => have.add(D.T[g[0]]))); const lx = A.lexFind(q, have), one = r.sentence && r.sentence.length === 1 && lx.length && lx[0].w === r.sentence[0].w; // cả ô là đúng một từ của khóa học thì khỏi tách câu
     let html = '';
-    if (r.sentence) html += sentenceHTML(r.sentence, q);
+    if (r.sentence && !one) html += sentenceHTML(r.sentence, q);
+    if (lx.length) html += `<section class="dsec"><h2 class="dsec-t">Trong kho từ khóa học <span class="muted small">${lx.length}</span></h2><div class="dlist">${lx.map(rowLex).join('')}</div></section>`;
     if (!D.isHanQuery(q) && q.split(/\s+/).length >= 3) html += `<div class="ai-only" ${Gr.AI.mode() ? '' : 'hidden'}><button class="btn" id="trVi">Dịch câu này sang tiếng Hoa (Đài Loan) bằng Claude</button><div id="trOut"></div></div>`;
-    if (!r.sections.length && !r.sentence) html += `<p class="muted">Không tìm thấy “${esc(q)}”. Thử gõ pinyin không dấu, âm Hán Việt hoặc một nghĩa ngắn hơn.</p>`;
-    if (!D.full && (r.sentence || !r.sections.length) && Array.from(q).length < 8) html = `<p class="muted dict-none">Chưa thấy “${esc(q)}” trong phần từ thông dụng đã tải.</p>` + html.replace(/<p class="muted">Không tìm thấy[^]*?<\/p>/, '');
+    if (!r.sections.length && !r.sentence && !lx.length) html += `<p class="muted">Không tìm thấy “${esc(q)}”. Thử gõ pinyin không dấu, âm Hán Việt hoặc một nghĩa ngắn hơn.</p>`;
+    if (!D.full && !lx.length && (r.sentence || !r.sections.length) && Array.from(q).length < 8) html = `<p class="muted dict-none">Chưa thấy “${esc(q)}” trong phần từ thông dụng đã tải.</p>` + html.replace(/<p class="muted">Không tìm thấy[^]*?<\/p>/, '');
     if (!D.full) html += `<p class="muted small dict-more">${D.error ? 'Chưa tải hết từ điển vì mất mạng, nên từ ít gặp có thể thiếu.' : `Đang tải nốt từ điển <b class="dict-pc">${D.part()}%</b>. Từ ít gặp sẽ hiện thêm khi tải xong.`}</p>`;
     r.sections.forEach(s => { const rows = groupRows(s.items); html += `<section class="dsec"><h2 class="dsec-t">${esc(s.title)} <span class="muted small">${rows.length}</span></h2><div class="dlist">${rows.slice(0, 50).map(rowHTML).join('')}</div></section>`; });
     box.innerHTML = html;
@@ -86,7 +104,7 @@
       const i = t.idx[0]; const core = C.LEX.get(t.w);
       const py = core ? core[0].py : i !== undefined ? D.twPy(i).py : '';
       const vi = core ? core[0].vi : i !== undefined ? D.short(i) : '';
-      return `<a class="seg-w" href="${A.wordHref(t.w)}"><span class="sw-py">${esc(py)}</span><b lang="zh-Hant-TW">${esc(t.w)}</b><span class="sw-hv">${esc(D.hvWord(t.w, i !== undefined ? D.P[i] : '').toUpperCase())}</span><span class="sw-vi">${esc(vi.split(';')[0].slice(0, 40))}</span></a>`;
+      return `<a class="seg-w" href="${A.wordHref(t.w)}"><span class="sw-py">${esc(py)}</span><b lang="zh-Hant-TW">${esc(t.w)}</b><span class="sw-hv">${esc((i !== undefined ? D.hvWord(t.w, D.P[i]) : (A.hv && A.hv(t.w)) || D.hvWord(t.w, '')).toUpperCase())}</span><span class="sw-vi">${esc(vi.split(';')[0].slice(0, 40))}</span></a>`;
     }).join('')}</div>
     <div class="row gap wrap">${A.say(q)}${A.saySlow(q)}<button class="btn sm ai-only" id="trZh" ${Gr.AI.mode() ? '' : 'hidden'}>Dịch cả câu bằng Claude</button></div><div id="trOut2"></div>
     <p class="muted small">Câu được tách tự động theo từ điển (khớp từ dài nhất), có thể chưa đúng ở một số chỗ.</p></section>`;

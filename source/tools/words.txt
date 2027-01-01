@@ -3328,3 +3328,107 @@ N通道|N tōng dào
 詢問|xún wèn
 窗戶|chuāng hù
 草稿|cǎo gǎo
+計畫|jì huà
+計劃|jì huà
+學姊|xué jiě
+學妹|xué mèi
+導師|dǎo shī
+系辦|xì bàn
+助理|zhù lǐ
+學程|xué chéng
+碩士班|shuò shì bān
+博士班|bó shì bān
+加退選|jiā tuì xuǎn
+獎助金|jiǎng zhù jīn
+論文題目|lùn wén tí mù
+口試委員|kǒu shì wěi yuán
+學位考試|xué wèi kǎo shì
+會議紀錄|huì yì jì lù
+進度報告|jìn dù bào gào
+影響係數|yǐng xiǎng xì shù
+接受函|jiē shòu hán
+小修|xiǎo xiū
+大修|dà xiū
+拒稿|jù gǎo
+國科會|guó kē huì
+產學合作|chǎn xué hé zuò
+請購單|qǐng gòu dān
+估價單|gū jià dān
+延簽|yán qiān
+工作證|gōng zuò zhèng
+台鐵|tái tiě
+公車站|gōng chē zhàn
+租屋|zū wū
+網路費|wǎng lù fèi
+停水|tíng shuǐ
+烘衣機|hōng yī jī
+曬衣服|shài yī fú
+看醫生|kàn yī shēng
+領藥|lǐng yào
+處方箋|chǔ fāng jiān
+集點|jí diǎn
+行動支付|xíng dòng zhī fù
+外送員|wài sòng yuán
+現場候位|xiàn chǎng hòu wèi
+薪資|xīn zī
+超扯|chāo chě
+超讚|chāo zàn
+很瞎|hěn xiā
+水喔|shuǐ o
+靠么|kào yāo
+廢文|fèi wén
+盧小小|lú xiǎo xiǎo
+已讀不回|yǐ dú bù huí
+加賴|jiā lài
+限動|xiàn dòng
+人生勝利組|rén shēng shèng lì zǔ
+材料行|cái liào háng
+洗板|xǐ bǎn
+打樣|dǎ yàng
+回焊|huí hàn
+阻焊|zǔ hàn
+絲印|sī yìn
+佈線|bù xiàn
+走線|zǒu xiàn
+鋪銅|pū tóng
+過孔|guò kǒng
+接地面|jiē dì miàn
+爬電距離|pá diàn jù lí
+安規|ān guī
+漏電流|lòu diàn liú
+湧浪電流|yǒng làng diàn liú
+陶瓷電容|táo cí diàn róng
+薄膜電容|bó mó diàn róng
+共模電感|gòng mó diàn gǎn
+匝數|zā shù
+鐵氧體|tiě yǎng tǐ
+激磁電感|jī cí diàn gǎn
+磁滯損|cí zhì sǔn
+渦流損|wō liú sǔn
+趨膚效應|qū fū xiào yìng
+鄰近效應|lín jìn xiào yìng
+切換損失|qiē huàn sǔn shī
+導通損失|dǎo tōng sǔn shī
+死區時間|sǐ qū shí jiān
+責任週期|zé rèn zhōu qí
+軟切換|ruǎn qiē huàn
+零電壓切換|líng diàn yā qiē huàn
+補償器|bǔ cháng qì
+相位裕度|xiàng wèi yù dù
+閉迴路|bì huí lù
+開迴路|kāi huí lù
+暫存器|zhàn cún qì
+脈波寬度調變|mài bō kuān dù tiáo biàn
+絕緣閘雙極性電晶體|jué yuán zhá shuāng jí xìng diàn jīng tǐ
+導熱膠|dǎo rè jiāo
+效率曲線|xiào lǜ qū xiàn
+功率因數|gōng lǜ yīn shù
+功率密度|gōng lǜ mì dù
+三相|sān xiàng
+單相|dān xiàng
+感應馬達|gǎn yìng mǎ dá
+信號產生器|xìn hào chǎn shēng qì
+熱像儀|rè xiàng yí
+吸錫器|xī xí qì
+杜邦線|dù bāng xiàn
+麵包板|miàn bāo bǎn

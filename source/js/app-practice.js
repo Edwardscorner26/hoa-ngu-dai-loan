@@ -183,6 +183,7 @@
   /* ---------- Thư viện cấu trúc ---------- */
   A.routes.grammar = () => {
     view().innerHTML = `<h1>Cấu trúc câu</h1><p class="lead">Tất cả cấu trúc trong khóa học. Cấu trúc đã học mới xuất hiện trong bài ôn và bài luyện tự do; bạn vẫn có thể đọc trước cấu trúc chưa học.</p>
+      <a class="mau-l" href="#mau">${icon('search')}<span><b>Kho mẫu câu: ${A.MAU.length} mẫu tra nhanh</b><small>Xếp theo cấp TOCFL, tìm bằng chữ Hán hoặc tiếng Việt, có bài luyện</small></span>${icon('next')}</a>
       ${window.LEVELS.map(lv => { const gs = window.GRAMMAR.filter(g => g.level === lv.id); return gs.length ? `<section class="level l-${lv.id}"><h2>${window.App.lvl(lv.id)} ${esc(lv.name)}</h2><div class="g-list">${gs.map(g => `<a class="g-card" href="#grammar-${g.id}"><span class="g-zh" lang="zh-Hant-TW">${esc(g.zh)}</span><b>${esc(g.name)}</b>${g.pro ? '<span class="tag pro">Chuyên ngành</span>' : ''}<span class="g-st">${A.introduced(g.id) ? `<span class="meter sm"><i style="width:${A.mastery(g.id)}%"></i></span><small>${A.mastery(g.id)}% thành thạo</small>` : '<small class="muted">Chưa học</small>'}</span></a>`).join('')}</div></section>` : ''; }).join('')}`;
   };
   A.routes['grammar-x'] = id => {

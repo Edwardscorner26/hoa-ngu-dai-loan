@@ -13,6 +13,7 @@ Mở trang: <https://edwardscorner26.github.io/hoa-ngu-dai-loan/>
 - **Lộ trình:** 8 chặng nhập môn phát âm, rồi 24 bài từ A1 đến C2, thêm 4 bài chuyên ngành điện tử công suất (bật trong Cài đặt). Mỗi bài mở đầu bằng một mẩu chuyện, có kiểm nhanh ở giữa và hỏi lại khó hay dễ ở cuối.
 - **Luyện:** nghe, nói theo mẫu và nghe lại giọng mình, đọc, viết chữ bằng tay, viết bài, đề TOCFL mô phỏng.
 - **Cầu Hán Việt:** mọi thẻ từ đều kèm âm Hán Việt (電影 → điện ảnh), và một trang dạy cách đi từ âm Hán Việt sang pinyin, kèm số liệu đếm trên chính các chữ của khóa học, danh sách “bạn giả” nghe quen mà nghĩa khác.
+- **Kho mẫu câu:** 145 mẫu câu xếp theo cấp TOCFL từ A1 đến C2, tìm bằng chữ Hán hoặc tiếng Việt (không dấu cũng được), luyện bằng câu để trống.
 - **Bảng âm:** 390 âm, mỗi thanh một chữ thật để nghe, kèm 8 bài tập tai cho cặp âm dễ lẫn.
 - **Đấu từ:** đua 20 từ với gấu, với lượt hay nhất của chính mình, hoặc thách bạn bè bằng một đường link (không cần tài khoản, không cần máy chủ).
 - **Nhại theo:** nghe một câu, nói lại ngay trong khoảng trống; dùng hội thoại có sẵn, đoạn chữ bất kỳ, hoặc video YouTube kèm lời thoại bạn dán vào.

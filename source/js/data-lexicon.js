@@ -3017,4 +3017,160 @@ N通道|N tōng dào|kênh N
 對手|duì shǒu|đối thủ
 比賽|bǐ sài|thi đấu, trận đấu
 贏|yíng|thắng
+忍不住|rěn bú zhù|không nhịn được
+到底|dào dǐ|rốt cuộc, tóm lại là
+優惠|yōu huì|ưu đãi, giảm giá
+全身|quán shēn|toàn thân
+即使|jí shǐ|cho dù
+晴天|qíng tiān|trời nắng
+雨天|yǔ tiān|ngày mưa
+原諒|yuán liàng|tha thứ
+竟然|jìng rán|không ngờ lại
+居然|jū rán|không ngờ lại
+畢竟|bì jìng|suy cho cùng
+受傷|shòu shāng|bị thương
+恐怕|kǒng pà|e rằng
+多虧|duō kuī|nhờ có
+趁|chèn|nhân lúc
+趁熱|chèn rè|lúc còn nóng
+聰明|cōng míng|thông minh
+航班|háng bān|chuyến bay
+所謂|suǒ wèi|cái gọi là
+鑑於|jiàn yú|xét thấy, do
+暫停|zhàn tíng|tạm dừng
+技術|jì shù|kỹ thuật, công nghệ
+睡眠|shuì mián|giấc ngủ
+放棄|fàng qì|từ bỏ
+壽命|shòu mìng|tuổi thọ
+不外乎|bú wài hū|không ngoài, chẳng qua là
+親眼|qīn yǎn|tận mắt
+誠然|chéng rán|quả thật
+簡化|jiǎn huà|đơn giản hóa
+縱使|zòng shǐ|cho dù
+酒|jiǔ|rượu, bia
+喝酒|hē jiǔ|uống rượu
+淋濕|lín shī|bị ướt (mưa)
+要不然|yào bù rán|nếu không thì
+難怪|nán guài|thảo nào, hèn gì
+差一點|chā yì diǎn|suýt nữa
+從來|cóng lái|từ trước đến nay
+好不容易|hǎo bù róng yì|mãi mới, vất vả lắm mới
+懶得|lǎn de|lười, chẳng buồn
+反正|fǎn zhèng|dù sao thì
+說不定|shuō bú dìng|không chừng, biết đâu
+結果|jié guǒ|kết quả; rốt cuộc
+除非|chú fēi|trừ khi
+否則|fǒu zé|nếu không thì
+至於|zhì yú|còn về
+對於|duì yú|đối với
+按照|àn zhào|theo (quy định, kế hoạch)
+以免|yǐ miǎn|để khỏi, kẻo
+以便|yǐ biàn|để tiện
+不得不|bù dé bù|buộc phải
+不可|bù kě|không được
+難道|nán dào|chẳng lẽ
+何必|hé bì|việc gì phải
+自從|zì cóng|kể từ khi
+總之|zǒng zhī|tóm lại
+之所以|zhī suǒ yǐ|sở dĩ
+進而|jìn ér|từ đó mà, tiến tới
+在於|zài yú|nằm ở, là ở chỗ
+有助於|yǒu zhù yú|có ích cho, giúp
+取決於|qǔ jué yú|phụ thuộc vào
+何況|hé kuàng|huống chi
+足以|zú yǐ|đủ để
+一方面|yì fāng miàn|một mặt
+若非|ruò fēi|nếu không phải
+不如說|bù rú shuō|đúng hơn phải nói là
+無非|wú fēi|chẳng qua chỉ là
+以致|yǐ zhì|đến nỗi, dẫn đến
+從而|cóng ér|nhờ đó mà
+不免|bù miǎn|khó tránh khỏi
+可見|kě jiàn|đủ thấy
+有鑑於此|yǒu jiàn yú cǐ|xét điều này, vì lẽ đó
+停車位|tíng chē wèi|chỗ đậu xe
+加熱|jiā rè|hâm nóng
+南部人|nán bù rén|người miền Nam
+新人|xīn rén|người mới
+上台|shàng tái|lên sân khấu
+家人|jiā rén|người nhà
+想念|xiǎng niàn|nhớ
+合作|hé zuò|hợp tác
+流程|liú chéng|quy trình
+出錯|chū cuò|bị sai, bị lỗi
+機會|jī huì|cơ hội
+體積|tǐ jī|thể tích, kích thước
+優點|yōu diǎn|ưu điểm
+延長|yán cháng|kéo dài
+減重|jiǎn zhòng|giảm cân
+管理|guǎn lǐ|quản lý
+成功|chéng gōng|thành công
+理想|lǐ xiǎng|lý tưởng, như ý
+提出|tí chū|đưa ra, nêu ra
+考量|kǎo liáng|cân nhắc
+有限|yǒu xiàn|có hạn
+重點|zhòng diǎn|trọng điểm, điểm chính
+案子|àn zi|dự án, vụ việc
+主持|zhǔ chí|chủ trì
+急事|jí shì|việc gấp
+題目|tí mù|đề bài, câu hỏi
+費用|fèi yòng|chi phí
+滿意|mǎn yì|hài lòng
+提早|tí zǎo|sớm hơn
+留下|liú xià|để lại
+接受|jiē shòu|chấp nhận
+客氣|kè qì|khách sáo
+年輕|nián qīng|trẻ
+方法|fāng fǎ|phương pháp, cách
+餓肚子|è dù zi|nhịn đói
+負責|fù zé|phụ trách, chịu trách nhiệm
+實驗|shí yàn|thí nghiệm
+回答|huí dá|trả lời
+同意|tóng yì|đồng ý
+發音|fā yīn|phát âm
+價錢|jià qián|giá tiền
+認真|rèn zhēn|nghiêm túc, chăm chú
+日本人|rì běn rén|người Nhật
+說明|shuō míng|giải thích
+放假|fàng jià|nghỉ lễ, được nghỉ
+進步|jìn bù|tiến bộ
+相信|xiāng xìn|tin
+騎車|qí chē|đi xe (máy, đạp)
+大小|dà xiǎo|độ lớn, kích cỡ
+原因|yuán yīn|nguyên nhân
+大人|dà rén|người lớn
+證據|zhèng jù|bằng chứng
+省錢|shěng qián|tiết kiệm tiền
+保持|bǎo chí|giữ, duy trì
+離開|lí kāi|rời khỏi
+本來|běn lái|ban đầu, vốn dĩ
+後來|hòu lái|về sau
+原來|yuán lái|hóa ra, thì ra
+不但|bú dàn|không những
+不管|bù guǎn|bất kể
+差不多|chā bù duō|gần như, khoảng
+有興趣|yǒu xìng qù|có hứng thú
+有一點|yǒu yì diǎn|hơi
+有沒有|yǒu méi yǒu|có … không
+對不對|duì bú duì|đúng không
+的時候|de shí hòu|lúc, khi
+或是|huò shì|hoặc
+起來|qǐ lái|(đứng) dậy; có vẻ
+下去|xià qù|(đi) xuống; tiếp tục
+出來|chū lái|(đi) ra
+不了|bù liǎo|không … nổi
+來說|lái shuō|(đối với …) mà nói
+方面|fāng miàn|mặt, phương diện
+聽起來|tīng qǐ lái|nghe có vẻ
+二樓|èr lóu|tầng hai
+奶茶|nǎi chá|trà sữa
+站著|zhàn zhe|đứng
+星期日|xīng qí rì|Chủ nhật
+不錯|bú cuò|khá tốt
+運氣|yùn qì|vận may
+吃藥|chī yào|uống thuốc
+一步一步|yí bù yí bù|từng bước một
+顯示|xiǎn shì|hiển thị, cho thấy
+天天|tiān tiān|ngày ngày
+前面|qián miàn|phía trước
 `;

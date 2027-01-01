@@ -414,7 +414,7 @@
     ['', [['dict', 'Tra từ', 'search', 'Trung – Việt – Anh, viết tay để tra'], ['home', 'Tổng quan', 'home', 'Việc hôm nay, chuỗi ngày, tem']]],
     ['Học', [['path', 'Lộ trình', 'path', 'Nhập môn và bài học từ A1 đến C2'], ['trip', 'Phiêu lưu', 'map', '12 truyện tương tác vòng quanh Đài Loan'], ['doi', 'Ngoài đời', 'chat', 'Người ta nói thật thế nào, đáp lại ngay'], ['topics', 'Chủ đề có hình', 'image', 'Từ vựng theo chủ đề, trò chơi'], ['dau', 'Đấu từ', 'swords', 'Đua 20 từ với gấu, với bạn bè'], ['day', 'Đố vui mỗi ngày', 'gift', 'Năm câu mỗi ngày, ai cũng cùng đề']]],
     ['Luyện', [['review', 'Ôn tập', 'review', 'Thẻ từ đến hạn, câu từng làm sai'], ['listen', 'Nghe', 'ear', 'Hội thoại, bản tin, chép chính tả'], ['noi', 'Nói', 'mic', 'Nói theo mẫu, nghe lại giọng mình'], ['nhai', 'Nhại theo', 'echo', 'Nói đuổi từng câu, cả video YouTube'], ['read', 'Đọc', 'read', 'Tin nhắn, email, tin tức'], ['viet', 'Luyện viết chữ', 'brush', 'Viết từng nét bằng tay, chấm ngay'], ['write', 'Viết bài', 'pen', 'Từ câu đến báo cáo, có chữa bài'], ['exam', 'Luyện thi TOCFL', 'flag', 'Đề nghe, đọc, thi thử tính giờ']]],
-    ['Kho của tôi', [['notes', 'Sổ tay', 'star', 'Từ đã lưu khi tra cứu'], ['vocab', 'Từ vựng', 'vocab', 'Danh sách và thẻ ôn'], ['grammar', 'Cấu trúc câu', 'grammar', 'Thư viện cấu trúc'], ['am', 'Bảng âm', 'wave', 'Mọi âm, bốn thanh, tập tai'], ['hv', 'Cầu Hán Việt', 'bridge', 'Từ âm Hán Việt đoán ra pinyin'], ['errors', 'Sổ lỗi', 'alert', 'Lỗi theo loại, làm lại'], ['rec', 'Học từ ghi âm', 'rec', 'Chép lời, dịch, lọc từ mới từ bản ghi âm'], ['pro', 'Chuyên ngành', 'bolt', 'Điện tử công suất']]],
+    ['Kho của tôi', [['notes', 'Sổ tay', 'star', 'Từ đã lưu khi tra cứu'], ['vocab', 'Từ vựng', 'vocab', 'Danh sách và thẻ ôn'], ['grammar', 'Cấu trúc câu', 'grammar', 'Cấu trúc học kỹ, kho mẫu câu tra nhanh'], ['am', 'Bảng âm', 'wave', 'Mọi âm, bốn thanh, tập tai'], ['hv', 'Cầu Hán Việt', 'bridge', 'Từ âm Hán Việt đoán ra pinyin'], ['errors', 'Sổ lỗi', 'alert', 'Lỗi theo loại, làm lại'], ['rec', 'Học từ ghi âm', 'rec', 'Chép lời, dịch, lọc từ mới từ bản ghi âm'], ['pro', 'Chuyên ngành', 'bolt', 'Điện tử công suất']]],
     ['Cá nhân', [['self', 'Tự đánh giá', 'eye', 'Một phút mỗi tuần, biết nên luyện gì'], ['plan', 'Kế hoạch & nhắc học', 'bell', 'Lộ trình theo tuần, nhắc qua lịch']].concat(onClaude ? [['sync', 'Đồng bộ', 'review', 'Laptop và điện thoại, hai tài khoản']] : [['lop', 'Lớp học', 'users', 'Rủ bạn bè, xem điểm tuần'], ['me', 'Tài khoản', 'user', 'Đăng nhập, đổi người học'], ['offline', 'Học không cần mạng', 'down', 'Cài lên máy, tải sẵn từ điển']], [['prefs', 'Cài đặt', 'gear', 'Phiên âm, giọng đọc, sao lưu']])]
   ];
   const NAV = GROUPS.flatMap(g => g[1]);
@@ -453,7 +453,7 @@
     how = typeof how === 'string' ? how : ''; const y0 = scrollY; if (!how) keep();
     const h = (location.hash || '#home').slice(1) || 'home';
     let name = h, arg = '';
-    const m = h.match(/^(lesson|grammar|listen|read|write|pro|w|c|topic|exam|rec|viet|lop|trip|basic|noi|doi|am|hv|dau|bo|in|nhai)-(.+)$/); if (m) { name = m[1] + '-x'; arg = m[2]; }
+    const m = h.match(/^(lesson|grammar|listen|read|write|pro|w|c|topic|exam|rec|viet|lop|trip|basic|noi|doi|am|hv|dau|bo|in|nhai|mau)-(.+)$/); if (m) { name = m[1] + '-x'; arg = m[2]; }
     const fn = App.routes[name] || App.routes.home;
     C.Speech.stop();
     $$('.modal-wrap').forEach(drop); const first = !key; let isBack = false;
@@ -464,8 +464,8 @@
     document.body.classList.toggle('wide', name === 'rec-x'); App.focus(FOCUS.includes(name));
     if (re) { v.append(...re.nodes); ON.forEach((k, i) => { v[k] = re.on[i]; }); v.className = re.cls; App.focus(re.focus); App.onReturn = re.back; } else fn(arg);
     paintKept(); if (!how && !arg) countUse(base);
-    const UP = { bo: 'notes', in: 'viet', basic: 'path', facts: 'day', check: 'path', sync: onClaude ? 'sync' : 'me' };
-    const tabOf = { dau: 'more', bo: 'dict', in: 'more', nhai: 'more', am: 'more', hv: 'more', doi: 'path', noi: 'more', self: 'more', check: 'home', me: 'more', lop: 'more', trip: 'path', basic: 'path', day: 'home', thu: 'home', facts: 'home', listen: 'more', read: 'more', write: 'more', skills: 'more', grammar: 'more', vocab: 'more', pro: 'more', errors: 'more', prefs: 'more', more: 'more', notes: 'dict', w: 'dict', c: 'dict', lesson: 'path', topics: 'more', topic: 'more', sync: 'more', exam: 'more', plan: 'more', rec: 'more', viet: 'more', offline: 'more' }[base] || base;
+    const UP = { mau: 'grammar', bo: 'notes', in: 'viet', basic: 'path', facts: 'day', check: 'path', sync: onClaude ? 'sync' : 'me' };
+    const tabOf = { mau: 'more', dau: 'more', bo: 'dict', in: 'more', nhai: 'more', am: 'more', hv: 'more', doi: 'path', noi: 'more', self: 'more', check: 'home', me: 'more', lop: 'more', trip: 'path', basic: 'path', day: 'home', thu: 'home', facts: 'home', listen: 'more', read: 'more', write: 'more', skills: 'more', grammar: 'more', vocab: 'more', pro: 'more', errors: 'more', prefs: 'more', more: 'more', notes: 'dict', w: 'dict', c: 'dict', lesson: 'path', topics: 'more', topic: 'more', sync: 'more', exam: 'more', plan: 'more', rec: 'more', viet: 'more', offline: 'more' }[base] || base;
     $$('.nav a').forEach(a => a.classList.toggle('active', a.dataset.r === base || (base === 'lesson' && a.dataset.r === 'path') || ((base === 'w' || base === 'c') && a.dataset.r === 'dict') || (base === 'topic' && a.dataset.r === 'topics') || a.dataset.r === UP[base])); const act = $('.nav a.active'), grp = act && act.closest('.nav-g.shut'); if (grp) grp.classList.add('peek'); $$('.nav-g.peek').forEach(x => { if (x !== grp) x.classList.remove('peek'); }); if (act && act.offsetParent) { const n = $('.nav'), r = act.getBoundingClientRect(), z = n.getBoundingClientRect(); if (r.top < z.top || r.bottom > z.bottom) n.scrollTop += r.top - z.top - z.height / 2; }
     $$('.tabs a').forEach(a => a.classList.toggle('active', a.dataset.r === tabOf));
     if (how === 'keep') goTo(y0);
@@ -556,7 +556,7 @@
     if (k === 'lesson' && (st.lessons[id] || {}).done) return { was: x.title, next: L1() };
     if (k === 'basic' && App.playOf('basic:' + id)) return { was: x.title, next: B1() || L1() };
     if (k === 'doi' && App.playOf('doi:' + id)) { const s = window.DOI.scenes, n = s.find(z => !App.playOf('doi:' + z.id)); return { was: x.title, next: n ? { href: 'doi-' + n.id, t: n.t } : B1() || L1() }; }
-    if (['hv', 'am', 'nhai'].includes(k) && App.playOf(k + ':' + id)) { const n = App.nextOf(x.route); return { was: x.title, next: n && !App.playOf(n.r.replace('-', ':')) ? { href: n.r, t: n.t } : B1() || L1() }; }
+    if (['hv', 'am', 'nhai', 'mau'].includes(k) && App.playOf(k + ':' + id)) { const n = App.nextOf(x.route); return { was: x.title, next: n && !App.playOf(n.r.replace('-', ':')) ? { href: n.r, t: n.t } : B1() || L1() }; }
     if (k === 'noi' && App.playOf('noi:' + id)) return { was: x.title, next: B1() || L1() };
     if (k === 'trip' && App.playOf('trip:' + id)) { const n = App.tripNext(); return { was: x.title, next: n ? { href: 'trip-' + n.id, t: `Đi tiếp tới ${n.place}` } : L1() }; }
     return { now: x };

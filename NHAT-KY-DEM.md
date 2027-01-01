@@ -38,3 +38,10 @@ Vòng lặp: tìm lỗi → sửa → chạy thử lại → đưa lên mạng �
 ## Vòng 7: âm Hán Việt
 - Soát tay cả bảng 1.485 chữ: 6 chữ đang lấy âm Nôm hoặc âm sai (冷 lãnh, 籠 lung, 絲 ti, 獎 tưởng, 扛 giang, 旋 toàn). Từ điển lớn giờ cũng ưu tiên bảng đã soát này.
 - Bấm ngẫu nhiên hơn 1.500 lần trên 5 cỡ màn hình, cả hai khu: 0 lỗi.
+
+## Vòng 8: hướng tới cấp C2 (theo yêu cầu của người dùng)
+- **Đánh giá:** nội dung tự có chưa đủ đưa tới C2. Khoảng 3.500 từ so với mốc trên 8.000; bài đọc và bài nghe cấp C rất ít; viết và nói không có người sửa.
+- **Kho 10.000 từ** (`#kho`): đo vốn từ tiếng Hoa, sáu dải từ A1 tới C2, mỗi lượt sàng ra 20 từ chưa biết, học, kiểm tra, vào thẻ ôn.
+- **Phòng đọc** (`#docbai`): dán bài bất kỳ, chạm từ ra nghĩa, pinyin chỉ hiện ở từ chưa biết, ước lượng cỡ bài, lọc từ đáng học, cộng dồn số chữ đã đọc.
+- **Nội dung cấp C:** thêm 1 bài đọc C1, 2 bài đọc C2, 1 bài nghe C2 (trước chưa có), 46 từ và thành ngữ văn viết.
+- Bài thử mới: `source/tests/kho.py`.

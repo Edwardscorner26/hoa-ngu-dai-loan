@@ -3371,4 +3371,50 @@ N通道|N tōng dào|kênh N
 吸錫器|xī xí qì|dụng cụ hút thiếc
 杜邦線|dù bāng xiàn|dây cắm breadboard
 麵包板|miàn bāo bǎn|bảng cắm thử mạch
+究竟|jiù jìng|rốt cuộc
+看似|kàn sì|trông như, tưởng như
+賽跑|sài pǎo|chạy đua
+本身|běn shēn|bản thân nó
+某些|mǒu xiē|một số, vài
+昂貴|áng guì|đắt đỏ
+故鄉|gù xiāng|quê hương
+剝落|bō luò|bong tróc
+磚牆|zhuān qiáng|tường gạch
+粉刷|fěn shuā|sơn, quét tường
+凌亂|líng luàn|lộn xộn
+埋|mái|chôn
+絡繹不絕|luò yì bù jué|nườm nượp không dứt
+一樁|yì zhuāng|một (việc, chuyện)
+慶賀|qìng hè|ăn mừng
+阿婆|ā pó|bà cụ
+建築|jiàn zhù|kiến trúc, công trình
+悄悄|qiǎo qiǎo|lặng lẽ
+布景|bù jǐng|phông cảnh sân khấu
+胸襟|xiōng jīn|tấm lòng, sự rộng lượng
+遺憾|yí hàn|đáng tiếc, nuối tiếc
+浪潮|làng cháo|làn sóng (xu hướng)
+比比皆是|bǐ bǐ jiē shì|đâu đâu cũng có
+偏鄉|piān xiāng|vùng xa, vùng quê hẻo lánh
+倘若|tǎng ruò|nếu như (văn viết)
+跳脫|tiào tuō|thoát khỏi (lối nghĩ cũ)
+框架|kuāng jià|khuôn khổ, khung
+未曾|wèi céng|chưa từng
+歸咎於|guī jiù yú|đổ lỗi cho
+犯錯|fàn cuò|mắc lỗi
+犯的錯|fàn de cuò|lỗi đã mắc
+犯了|fàn le|đã mắc, đã phạm
+敢不敢|gǎn bù gǎn|có dám hay không
+藏|cáng|giấu
+美其名曰|měi qí míng yuē|gọi cho đẹp là
+坦承|tǎn chéng|thừa nhận
+大同小異|dà tóng xiǎo yì|na ná nhau
+取而代之|qǔ ér dài zhī|thay vào đó
+心照不宣|xīn zhào bù xuān|ngầm hiểu mà không nói
+說穿了|shuō chuān le|nói trắng ra
+談何容易|tán hé róng yì|nói thì dễ, làm đâu có dễ
+照理說|zhào lǐ shuō|lẽ ra, theo lẽ thường
+時有所聞|shí yǒu suǒ wén|thỉnh thoảng lại nghe nói
+少子化|shǎo zǐ huà|tình trạng ít sinh con
+退場|tuì chǎng|rút lui, rời sân khấu
+違反直覺|wéi fǎn zhí jué|trái với trực giác
 `;

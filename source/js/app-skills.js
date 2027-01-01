@@ -33,7 +33,7 @@
   };
   let bed = ''; // tiếng nền vừa chọn
   // Mỗi nhân vật một giọng thu sẵn (tên giọng như ở khu Ngoài đời). Thiếu tiếng thu thì đọc bằng giọng của máy.
-  const CAST = { 'l-a1': { '林': 'senior', '明': 'y' }, 'l-a2': { '美玲': 'mei', '明': 'y' }, 'l-b1': { '王經理': 'prof', '明': 'y' }, 'l-b2': { '主播': 'l' }, 'l-c1': { '主持人': 'r', '陳教授': 'prof' }, 'l-pe1': { '明': 'y', '張工程師': 'senior' }, 'l-pe2': { '採購': 'officer', '供應商': 'courier', '工程師': 'doctor' }, 'l-a1-b': { '老闆娘': 'seller', '客人': 'y' }, 'l-a1-c': { '小陳': 'waiter', '阿玲': 'mei' }, 'l-a1-d': { '司機': 'driver', '客人': 'y' }, 'l-a2-b': { '醫生': 'doctor', '病人': 't' }, 'l-a2-c': { '廣播': 'l' }, 'l-a2-d': { '房東': 'landlord', '阿明': 'y' }, 'l-b1-b': { '店員': 'clerk', '阮小姐': 'r' }, 'l-b2-b': { '主持人': 't', '來賓': 'm' } };
+  const CAST = { 'l-a1': { '林': 'senior', '明': 'y' }, 'l-a2': { '美玲': 'mei', '明': 'y' }, 'l-b1': { '王經理': 'prof', '明': 'y' }, 'l-b2': { '主播': 'l' }, 'l-c1': { '主持人': 'r', '陳教授': 'prof' }, 'l-c2': { '林博士': 'prof' }, 'l-pe1': { '明': 'y', '張工程師': 'senior' }, 'l-pe2': { '採購': 'officer', '供應商': 'courier', '工程師': 'doctor' }, 'l-a1-b': { '老闆娘': 'seller', '客人': 'y' }, 'l-a1-c': { '小陳': 'waiter', '阿玲': 'mei' }, 'l-a1-d': { '司機': 'driver', '客人': 'y' }, 'l-a2-b': { '醫生': 'doctor', '病人': 't' }, 'l-a2-c': { '廣播': 'l' }, 'l-a2-d': { '房東': 'landlord', '阿明': 'y' }, 'l-b1-b': { '店員': 'clerk', '阮小姐': 'r' }, 'l-b2-b': { '主持人': 't', '來賓': 'm' } };
   A.listenRole = (id, who) => 'v:' + ((CAST[id] || {})[who] || 'r');
   A.listenLines = () => window.LISTENING.flatMap(l => l.lines.map(x => ['ng-' + l.id, 'v:' + ((CAST[l.id] || {})[x[0]] || 'r'), x[1]]));
   let lastRate = 0; // tốc độ vừa chọn ở bài nghe, giữ cho các bài sau trong lần mở trang này

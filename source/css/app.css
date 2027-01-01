@@ -655,7 +655,7 @@ button, a, label, select, summary { touch-action: manipulation; -webkit-tap-high
 
 /* ---------- Màu sắc, nhân vật, tem ----------
    --c: màu của mục hoặc cấp đang xem; chữ trắng trên --c luôn đủ rõ. Chế độ tối trộn thêm trắng (--cm) để chữ màu vẫn đọc được. */
-.h-dict, .h-more, .h-home { --c: #00766b; } .h-notes { --c: #b34d00; } .h-path { --c: #0a66b5; } .h-topics { --c: #c24300; } .h-review { --c: #7443c2; } .h-grammar { --c: #2861d0; } .h-vocab { --c: #1d7f3f; }
+.h-dict, .h-more, .h-home { --c: #00766b; } .h-notes { --c: #b34d00; } .h-path { --c: #0a66b5; } .h-topics { --c: #c24300; } .h-review { --c: #7443c2; } .h-grammar { --c: #2861d0; } .h-vocab { --c: #1d7f3f; } .h-kho { --c: #0f766e; } .h-docbai { --c: #6d4bb8; }
 .h-listen { --c: #b92a78; } .h-rec { --c: #c2264e; } .h-read { --c: #00749a; } .h-viet { --c: #a0461f; } .h-write { --c: #4a4fc9; } .h-pro { --c: #8a5a00; } .h-exam { --c: #c0322b; } .h-plan { --c: #00788f; } .h-errors { --c: #b03a2e; }
 .h-sync { --c: #3d6a8f; } .h-prefs { --c: #566270; } .h-offline { --c: #3f7a1f; }
 .l-A1 { --c: #1d7f3f; } .l-A2 { --c: #00788f; } .l-B1 { --c: #2861d0; } .l-B2 { --c: #7a45c4; } .l-C1 { --c: #b8500a; } .l-C2 { --c: #c2264e; } .b-A { --c: #1d7f3f; } .b-B { --c: #2861d0; } .b-C { --c: #c2264e; }
@@ -1086,3 +1086,7 @@ body.only-vi .t2, body.only-x .t1:not(.solo) { display: none !important; } body.
 @media (max-width: 56em) { .tr-s, .brand-t { display: none; } } @media (max-width: 14em) { #annBtn { display: none; } .who-btn .face { width: 1.9rem; } } .en-day .say, .en-day .say .ic { color: #00514a; }
 .en-day > span:nth-child(2) { grid-template-columns: minmax(0, 1fr); } .f-w.en-w { font-family: var(--f-d); font-weight: 600; overflow-wrap: anywhere; } @media (max-width: 14em) { .en-day .day-i { display: none; } .ip, .en-pp { grid-template-columns: minmax(0, 1fr); } .ipa { white-space: normal; } .f-w.en-w { font-size: 1.6rem; } }
 .task-vi .t2 { font-size: .95em; font-style: italic; font-weight: 400; color: var(--muted); } body.only-x .task-vi .t2 { font-style: normal; font-weight: inherit; color: inherit; } #hL { margin-top: 1rem; } .greet b[lang="en"] { font-family: var(--f-d); font-weight: 700; } .bub .who b:not([lang]) { font-family: var(--f-ui); font-weight: 600; font-size: .95rem; }
+
+/* ---------- Kho 10.000 từ, Phòng đọc ---------- */
+.pd { font-size: 1.3rem; line-height: 2.1; } .pd p { margin: 0 0 1rem; } .pd rt { font-size: .5em; font-family: Inter, sans-serif; } .pd-w { cursor: pointer; border-radius: .25rem; } .pd-w:hover, .pd-w:focus-visible { background: var(--accent-soft); } .pd-w.nw { border-bottom: 2px solid var(--accent); }
+.q-zh.big { font-size: clamp(2.4rem, 10vw, 3.4rem); margin: .75rem 0; } #pdT { width: 100%; font-size: 1.1rem; margin: .5rem 0 .75rem; } .kh-b { margin: 1rem 0; } #kB .drow .meter { min-width: 6rem; }

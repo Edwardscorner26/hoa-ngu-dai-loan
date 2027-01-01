@@ -19,6 +19,8 @@ Mở trang: <https://edwardscorner26.github.io/hoa-ngu-dai-loan/>
 - **Nhại theo:** nghe một câu, nói lại ngay trong khoảng trống; dùng hội thoại có sẵn, đoạn chữ bất kỳ, hoặc video YouTube kèm lời thoại bạn dán vào.
 - **Bộ từ của riêng bạn:** dán danh sách từ của giáo trình vào Sổ tay để ôn thẻ, chơi, đấu, chia sẻ bằng link, và in giấy tập viết khổ A4 có thứ tự nét.
 - **Đố vui mỗi ngày:** năm câu, ai cũng cùng một đề.
+- **Kho 10.000 từ:** đo vốn từ tiếng Hoa, rồi học mỗi lượt 20 từ chưa biết, xếp theo độ thông dụng tới mốc cấp C.
+- **Phòng đọc:** dán bài báo bất kỳ, chạm từ nào ra nghĩa từ đó, pinyin chỉ hiện ở từ chưa biết, lọc từ đáng học đưa vào thẻ ôn.
 - **Tự đánh giá:** mỗi tuần một phút, trang so với lần trước và gợi ý ba việc nên luyện.
 - **Từ điển** Trung – Việt – Anh, từ vựng có hình, học từ bản ghi âm.
 

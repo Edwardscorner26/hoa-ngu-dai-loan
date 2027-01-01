@@ -83,6 +83,25 @@ window.LISTENING = [
     ]
   },
   {
+    id: "l-c2", level: "C2", title: "Bài nói: giá trị của sai lầm", kind: "Bài giảng", speakers: {"主持人": "Người dẫn chương trình", "林博士": "Tiến sĩ Lâm"},
+    lines: [
+      ["主持人", "林博士，您在書中提到，團隊犯的錯越多，表現反而越好，這聽起來有點違反直覺。", "Thưa tiến sĩ Lâm, trong sách ông nói nhóm càng mắc nhiều lỗi thì kết quả lại càng tốt, nghe có vẻ trái với trực giác."],
+      ["林博士", "我當初看到數據時，也以為自己算錯了。", "Hồi đầu nhìn số liệu, tôi cũng tưởng mình tính sai."],
+      ["林博士", "後來才發現，關鍵不在於犯了多少錯，而在於敢不敢說出來。", "Sau này mới phát hiện, mấu chốt không phải là mắc bao nhiêu lỗi, mà là có dám nói ra hay không."],
+      ["林博士", "表現差的團隊並非沒有犯錯，只是大家心照不宣，把問題藏了起來。", "Nhóm kết quả kém không phải là không mắc lỗi, chỉ là ai cũng ngầm hiểu với nhau mà giấu vấn đề đi."],
+      ["主持人", "那麼，主管應該鼓勵大家多犯錯嗎？", "Vậy người quản lý có nên khuyến khích mọi người mắc lỗi nhiều hơn không?"],
+      ["林博士", "這話只說對了一半。重複同樣的錯誤，就不能美其名曰學習。", "Câu đó chỉ đúng một nửa. Lặp lại cùng một lỗi thì không thể gọi cho đẹp là học hỏi được."],
+      ["林博士", "主管真正該做的，是在有人坦承錯誤時，先問「我們學到了什麼」，而不是「這是誰的責任」。", "Điều người quản lý thật sự nên làm là khi có người thừa nhận lỗi, hãy hỏi trước “ta học được gì”, chứ không phải “đây là trách nhiệm của ai”."],
+      ["林博士", "說穿了，一個團隊怎麼對待壞消息，就決定了它能走多遠。", "Nói trắng ra, cách một nhóm đối xử với tin xấu quyết định nó đi được bao xa."]
+    ],
+    questions: [
+      {"t": "main", "q": "Ý chính của tiến sĩ Lâm là gì?", "o": ["Nhóm giỏi là nhóm dám nói ra lỗi và học từ đó", "Nên mắc càng nhiều lỗi càng tốt", "Phải phạt người mắc lỗi"], "a": 0, "why": "關鍵不在於犯了多少錯，而在於敢不敢說出來."},
+      {"t": "detail", "q": "Nhóm kết quả kém thật ra thế nào?", "o": ["Có lỗi nhưng cùng nhau giấu đi", "Không mắc lỗi nào", "Báo lỗi quá nhiều"], "a": 0, "why": "大家心照不宣，把問題藏了起來."},
+      {"t": "infer", "q": "“美其名曰學習” cho thấy thái độ gì?", "o": ["Chê việc dùng tên đẹp để che chuyện không hay", "Khen tinh thần học hỏi", "Trung lập"], "a": 0, "why": "美其名曰… = gọi cho đẹp là…, có ý châm biếm."},
+      {"t": "infer", "q": "“說穿了” báo hiệu người nói sắp làm gì?", "o": ["Nói thẳng điều cốt lõi", "Đổi chủ đề", "Xin lỗi"], "a": 0, "why": "說穿了 = nói trắng ra."}
+    ]
+  },
+  {
     id: 'l-pe1', level: 'B1', pro: 'measure', title: 'Đo hiệu suất trong phòng lab', kind: 'Chuyên ngành', speakers: { 明: 'Minh', 張工程師: 'Kỹ sư Trương (đàn anh)' },
     lines: [
       ['明', '學長，這是新版降壓轉換器的量測結果。', 'Anh ơi, đây là kết quả đo của bộ hạ áp phiên bản mới.'],
@@ -185,6 +204,39 @@ window.READING = [
       { t: 'nuance', q: '“未免把這份工作看得太窄了” thể hiện thái độ gì?', o: ['Phê phán nhẹ nhàng: như thế là nhìn công việc quá hẹp', 'Khen ngợi', 'Hoàn toàn trung lập'], a: 0, why: '未免…了 = “e là hơi…”, phê bình có chừng mực.' },
       { t: 'intent', q: 'Các câu hỏi “客戶要的是…還是…？” dùng để làm gì?', o: ['Minh họa những đánh đổi mà thuật toán không tự quyết được', 'Khảo sát ý kiến người đọc', 'Giới thiệu sản phẩm'], a: 0, why: 'Câu hỏi tu từ dẫn đến kết luận 並非單憑演算法就能決定.' },
       { t: 'content', q: 'Tác giả đề xuất phân công thế nào?', o: ['Máy quét tham số và bố trí sơ bộ; người định nghĩa vấn đề, kiểm chứng và chịu trách nhiệm', 'Con người làm tất cả', 'Máy làm tất cả'], a: 0, why: 'Đoạn cuối.' }
+    ]
+  },
+  {
+    id: "r-c3", level: "C1", genre: "Tản văn", title: "Cái giá của sự tiện lợi",
+    paras: ["便利的代價", "深夜十一點，只要在手機上點幾下，熱騰騰的宵夜半小時內就會送到門口。我們早已習慣這樣的生活，以致於很少去想，這份便利究竟是誰在承擔。", "對消費者而言，外送省下的是時間；對店家而言，平台帶來了訂單，卻也抽走了將近三成的收入。至於外送員，他們看似自由，實際上卻得跟時間賽跑，萬一在路上發生意外，往往只能自行負責。", "當然，沒有人主張回到沒有外送的年代。問題不在於科技本身，而在於規則是否跟得上改變的速度。如果便利必須建立在某些人的風險之上，那麼它恐怕比我們想像的還要昂貴。"],
+    vi: ["Cái giá của sự tiện lợi", "Mười một giờ khuya, chỉ cần chạm vài cái trên điện thoại, bữa khuya nóng hổi sẽ tới tận cửa trong nửa tiếng. Ta đã quen với cuộc sống ấy từ lâu, đến mức hiếm khi nghĩ xem rốt cuộc ai đang gánh sự tiện lợi này.", "Với người tiêu dùng, giao đồ ăn tiết kiệm thời gian; với cửa hàng, nền tảng mang lại đơn hàng nhưng cũng lấy đi gần ba mươi phần trăm thu nhập. Còn người giao hàng trông thì tự do, thực ra phải chạy đua với thời gian, lỡ gặp tai nạn trên đường thì thường chỉ có thể tự chịu.", "Tất nhiên không ai chủ trương quay lại thời chưa có giao đồ ăn. Vấn đề không nằm ở bản thân công nghệ, mà ở chỗ luật lệ có theo kịp tốc độ thay đổi hay không. Nếu sự tiện lợi phải xây trên rủi ro của một số người, thì e rằng nó đắt hơn ta tưởng."],
+    questions: [
+      {"t": "argument", "q": "Tác giả cho rằng vấn đề nằm ở đâu?", "o": ["Luật lệ chưa theo kịp thay đổi", "Bản thân công nghệ", "Người tiêu dùng quá lười"], "a": 0, "why": "問題不在於科技本身，而在於規則是否跟得上改變的速度."},
+      {"t": "content", "q": "Nền tảng lấy của cửa hàng khoảng bao nhiêu?", "o": ["Gần ba mươi phần trăm thu nhập", "Gần một nửa thu nhập", "Không lấy gì"], "a": 0, "why": "抽走了將近三成的收入."},
+      {"t": "nuance", "q": "“看似自由，實際上卻…” cho thấy điều gì?", "o": ["Bề ngoài và thực tế trái ngược nhau", "Người giao hàng rất tự do", "Tác giả ghen tị"], "a": 0, "why": "看似…，實際上卻… = trông thì…, thực ra lại…."},
+      {"t": "intent", "q": "Câu cuối nói tiện lợi “昂貴” là ý gì?", "o": ["Có người khác đang trả giá thay cho ta", "Phí giao hàng sẽ tăng", "Đồ ăn khuya không ngon"], "a": 0, "why": "昂貴 ở đây là cái giá xã hội, không phải giá tiền."}
+    ]
+  },
+  {
+    id: "r-c4", level: "C2", genre: "Tiểu luận", title: "Con phố cũ sau khi sửa",
+    paras: ["老街整修之後", "故鄉的老街去年完成了整修。剝落的磚牆被重新粉刷，凌亂的電線也埋進了地下，假日時遊客絡繹不絕，照理說，這該是一樁值得慶賀的美事。", "然而，每次走在其中，我總覺得少了些什麼。賣了四十年豆花的阿婆搬走了，取而代之的是一間又一間大同小異的伴手禮店。建築保存了下來，生活卻悄悄退場；留下的與其說是老街，不如說是老街的布景。", "保存一個地方，究竟是保存它的外表，還是保存人們在那裡生活的方式？前者只需要經費，後者卻需要耐心，以及願意為「不夠賺錢的事」留一點空間的胸襟。遺憾的是，耐心從來不會出現在預算表上。"],
+    vi: ["Sau khi con phố cũ được tu sửa", "Con phố cũ ở quê tôi đã tu sửa xong năm ngoái. Bức tường gạch bong tróc được sơn lại, dây điện lộn xộn cũng được chôn xuống đất, ngày nghỉ du khách nườm nượp; lẽ ra đây phải là một chuyện đẹp đáng mừng.", "Thế nhưng mỗi lần đi trong đó, tôi luôn thấy thiếu một điều gì. Bà cụ bán tào phớ bốn mươi năm đã dọn đi, thay vào đó là hết tiệm quà lưu niệm này đến tiệm khác na ná nhau. Kiến trúc thì giữ lại được, còn đời sống đã lặng lẽ rút lui; cái còn lại, nói là phố cũ thì chẳng bằng nói là phông cảnh của phố cũ.", "Bảo tồn một nơi chốn, rốt cuộc là bảo tồn vẻ ngoài của nó, hay bảo tồn cách con người sống ở đó? Cái trước chỉ cần kinh phí, cái sau lại cần kiên nhẫn, và một tấm lòng chịu chừa chút chỗ cho “những việc không đủ lời”. Đáng tiếc là sự kiên nhẫn chưa bao giờ xuất hiện trong bảng dự toán."],
+    questions: [
+      {"t": "argument", "q": "Theo tác giả, việc tu sửa đã đánh mất điều gì?", "o": ["Đời sống thật của người dân ở đó", "Những bức tường gạch", "Khách du lịch"], "a": 0, "why": "建築保存了下來，生活卻悄悄退場."},
+      {"t": "nuance", "q": "“與其說是老街，不如說是老街的布景” mang ý gì?", "o": ["Giống phông cảnh dựng lên hơn là một con phố sống", "Con phố rất đẹp", "Nên xây thêm sân khấu"], "a": 0, "why": "與其說是 A，不如說是 B = nói là A thì chẳng bằng nói là B."},
+      {"t": "intent", "q": "“照理說” ở đoạn hai báo trước điều gì?", "o": ["Sắp có ý trái với điều đáng lẽ phải thế", "Tác giả hoàn toàn hài lòng", "Sắp nêu số liệu"], "a": 0, "why": "照理說… thường đi trước 然而…."},
+      {"t": "intent", "q": "Câu cuối “耐心從來不會出現在預算表上” là kiểu nói gì?", "o": ["Mỉa nhẹ: điều quan trọng nhất lại không ai tính tới", "Lời khuyên về kế toán", "Lời khen chính quyền"], "a": 0, "why": "Giọng châm biếm nhẹ, kết lại ý ở đoạn cuối."}
+    ]
+  },
+  {
+    id: "r-c5", level: "C2", genre: "Xã luận", title: "Trường đại học trong thời ít trẻ em",
+    paras: ["少子化浪潮下的大學", "少子化的衝擊早已不是預言，而是現實。近年來，私立大學停辦的消息時有所聞，招生不足的科系更是比比皆是。面對此一困境，有人主張加速退場，讓資源集中於體質良好的學校；也有人憂心，偏鄉學生的受教權將因此受到損害。", "兩種立場看似對立，其實都預設了同一件事：大學的任務是教十八歲到二十二歲的年輕人。倘若跳脫這個框架，空出來的教室未必是負擔，也可能是轉機。在職進修、高齡學習，乃至來自海外的學生，都是過去未曾被認真看待的需求。", "誠然，轉型談何容易。然而，與其把問題歸咎於出生率，不如反問：除了文憑以外，大學還能給人什麼？答得出這個問題的學校，自然不必擔心沒有學生。"],
+    vi: ["Trường đại học giữa làn sóng ít sinh con", "Cú sốc ít sinh con từ lâu đã không còn là lời dự báo mà là hiện thực. Những năm gần đây, thỉnh thoảng lại nghe tin trường tư đóng cửa, các khoa tuyển không đủ sinh viên thì đâu đâu cũng có. Trước cảnh khó này, có người chủ trương đẩy nhanh việc rút lui để dồn nguồn lực cho trường còn khỏe; cũng có người lo rằng quyền được học của sinh viên vùng xa sẽ vì thế mà bị tổn hại.", "Hai lập trường trông như đối lập, thật ra đều ngầm định cùng một điều: nhiệm vụ của đại học là dạy thanh niên từ mười tám đến hai mươi hai tuổi. Nếu thoát ra khỏi khung ấy, những phòng học bỏ trống chưa chắc là gánh nặng, cũng có thể là cơ hội xoay chuyển. Học thêm khi đang đi làm, người cao tuổi đi học, cho đến sinh viên từ nước ngoài đều là những nhu cầu trước đây chưa từng được nhìn nhận nghiêm túc.", "Đành rằng chuyển mình đâu có dễ. Nhưng thay vì đổ lỗi cho tỉ lệ sinh, chi bằng hỏi ngược lại: ngoài tấm bằng ra, đại học còn cho người ta được gì? Trường nào trả lời được câu hỏi đó thì tự nhiên chẳng phải lo thiếu sinh viên."],
+    questions: [
+      {"t": "argument", "q": "Theo bài, hai lập trường đối lập có chung ngầm định nào?", "o": ["Đại học chỉ dành cho người mười tám đến hai mươi hai tuổi", "Mọi trường tư đều nên đóng cửa", "Tỉ lệ sinh sẽ tăng lại"], "a": 0, "why": "都預設了同一件事：大學的任務是教十八歲到二十二歲的年輕人."},
+      {"t": "content", "q": "Bài nêu những nhóm người học nào từng bị bỏ qua?", "o": ["Người đi làm, người cao tuổi, sinh viên nước ngoài", "Học sinh tiểu học", "Giáo viên về hưu"], "a": 0, "why": "在職進修、高齡學習，乃至來自海外的學生."},
+      {"t": "nuance", "q": "“談何容易” nghĩa là gì?", "o": ["Nói thì dễ, làm đâu có dễ", "Rất dễ làm", "Không cần bàn"], "a": 0, "why": "談何容易 là câu hỏi tu từ: đâu có dễ."},
+      {"t": "intent", "q": "Vì sao tác giả kết bài bằng một câu hỏi dành cho các trường?", "o": ["Chuyển trách nhiệm từ tỉ lệ sinh sang giá trị của chính trường học", "Khảo sát ý kiến sinh viên", "Quảng cáo tuyển sinh"], "a": 0, "why": "與其把問題歸咎於出生率，不如反問…."}
     ]
   },
   {

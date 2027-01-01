@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="hn-version" content="663dec0c21">
+<meta name="hn-version" content="805484996b">
 <meta name="description" content="Tự học tiếng Hoa phồn thể theo cách dùng tại Đài Loan cho người Việt: cấu trúc trước, luyện sau, hướng tới TOCFL.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -761,6 +761,7 @@ body::before { background: var(--brand); } .topbar { background: var(--brand); b
 /* Việc hôm nay, lối tắt, thẻ mục */
 .tasks { gap: .5rem; } .tasks li { padding: 0; border-radius: .9rem; background: var(--accent-soft); } @supports (color: color-mix(in srgb, red, blue)) { .tasks li { background: color-mix(in srgb, var(--c) var(--ct), var(--surface)); } } .tasks li a { flex: 1; display: flex; align-items: center; gap: .75rem; padding: .5rem .75rem .5rem .5rem; } .tasks li a span { flex: 1; min-width: 0; font-weight: 500; }
 .tasks li a .ic:first-child { width: 2.3rem; height: 2.3rem; padding: .5rem; border-radius: .7rem; background: var(--c); color: #fff; } .tasks li a .ic:last-child { color: var(--accent); } .tasks li.done { background: var(--ok-soft); } .tasks li.done a .ic:first-child { background: #1d7f3f; } .tasks li.done a span { text-decoration: line-through; } .tasks li.done a .ic:last-child { display: none; }
+@media (max-width: 13em) { .quick { grid-template-columns: repeat(2, minmax(0, 1fr)); } } /* màn nhỏ mà chữ phóng rất to */
 .quick a { border: 0; background: var(--c); color: #fff; font-weight: 600; font-size: .86rem; border-radius: 1rem; min-height: 4.75rem; } .quick .ic { width: 1.8em; height: 1.8em; color: #fff; } .quick a:active { background: var(--c); }
 .hub-card { padding: 1rem; border-radius: 1.1rem; } .hub-card .ic { width: 2.7rem; height: 2.7rem; padding: .6rem; border-radius: .85rem; background: var(--c); color: #fff; } .hub-card b { font-size: 1.15rem; line-height: 1.2; }
 .stats .stat { border: 0; border-radius: 1.1rem; background: var(--k1); color: var(--ink); } .stats .stat:nth-child(4n+2) { background: var(--k2); } .stats .stat:nth-child(4n+3) { background: var(--k3); } .stats .stat:nth-child(4n) { background: var(--k4); } .stat b { font-size: 2.1rem; line-height: 1; } .stat b small, .stat span { color: inherit; opacity: .85; } .stat.attn b { color: var(--bad); }
@@ -10012,7 +10013,7 @@ window.FACTS = [
 
 </script>
 <script>window.SAU = 1; App.start(); taiPhong();</script>
-<script src="sau-663dec0c21.js" onerror="App.lateFail()"></script>
+<script src="sau-805484996b.js" onerror="App.lateFail()"></script>
 <script>if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});</script>
 </body>
 </html>

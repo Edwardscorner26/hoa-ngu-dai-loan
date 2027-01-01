@@ -20,6 +20,7 @@ with sync_playwright() as p:
         def chk(n):
             g.evaluate("document.getAnimations().forEach(a=>{try{a.finish()}catch(e){}})")
             for x in g.evaluate(CHK): out.append(n+': '+x)
+        g.evaluate("()=>{const S=Core.Store.state;for(let i=0;i<9;i++)S.errors.push({id:'e'+i,t:Date.now(),count:1,box:0,due:1,resolved:false,kind:'order',ref:Object.keys(App.EX)[i],cats:['order','vocab','particle'].slice(0,1+i%3),msgs:[]});App.rerender()}"); g.wait_for_timeout(250); chk('home nguoi da hoc')
         for r in R: g.evaluate("h=>{location.hash=h}",r); g.wait_for_timeout(420 if r[1]=='-' else 45); chk(r)
         for k in range(g.evaluate("App.buildSteps(LESSONS[4]).length")):
             g.evaluate("k=>{location.hash='x';setTimeout(()=>{Core.Store.state.lessons[LESSONS[4].id].step=k;location.hash='lesson-'+LESSONS[4].id},0)}",k); g.wait_for_timeout(60); chk('buoc%d'%k)

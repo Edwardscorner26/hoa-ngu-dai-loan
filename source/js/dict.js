@@ -4,7 +4,7 @@
   const C = window.Core;
   const BASE = 'data/';
   const D = window.Dict = {
-    ready: false, loading: null, error: '',
+    ready: false, error: '',
     T: [], S: [], P: [], M: [], R: [], hv: {}, byW: new Map(), byS: new Map(),
     pyIdx: null, hvIdx: null, sylls: new Set(), chars: null, shards: {}, hwData: null
   };
@@ -15,30 +15,52 @@
   const now = () => performance.now();
   const tick = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); r(); }; c.port2.postMessage(0); });
   const idle = () => new Promise(r => window.requestIdleCallback ? requestIdleCallback(() => r(), { timeout: 200 }) : setTimeout(r, 12));
-  D.load = () => {
-    if (D.ready) return Promise.resolve();
-    if (D.loading) return D.loading;
-    const en = C.Store.state.settings.en !== false ? D.loadEn() : null;
-    D.loading = Promise.all([getText('dict.txt'), getText('hanviet.json')]).then(async ([txt, hv]) => {
-      D.hv = JSON.parse(hv);
+  /* Tệp từ điển nặng hơn 4 MB dù đã nén, nhưng xếp theo độ thông dụng. Nên vừa tải vừa đọc: đủ SOON từ thông dụng nhất là mở cho tra (D.ready),
+     phần còn lại đọc tiếp phía sau, xong hết thì D.full. Đã có sẵn trong máy thì cả tệp xong trong chưa đầy một giây, không qua bước giữa.
+     D.load(): chờ tới lúc tra được · D.whole(): chờ đủ cả từ điển · D.onPart: báo mỗi khi có thêm */
+  const SOON = 20000, TOTAL = 122596; /* số mục của dict.txt, tudien.py kiểm */ let whole = null, lines = 0, openers = [];
+  D.full = false; D.part = () => Math.min(99, Math.floor((D.ready ? D.T.length / TOTAL : D.T.length / SOON) * 100));
+  const inBox = async f => { try { return !!(await (await caches.open('hn-data-v1')).match(BASE + f)); } catch (e) { return false; } };
+  const open1 = () => { arrange(D.byW); arrange(D.byS); D.ready = true; openers.splice(0).forEach(f => f()); };
+  async function read() {
+    const t00 = now(), useEn = C.Store.state.settings.en !== false; let en = null; if (useEn && await inBox('en-2.txt')) en = D.loadEn();
+    if (!Object.keys(D.hv).length) D.hv = JSON.parse(await getText('hanviet.json'));
+    const r = await fetch(BASE + 'dict.txt'); if (!r.ok) throw new Error('HTTP ' + r.status); const skip = lines; let n = 0; // skip: lần trước đứt mạng giữa chừng thì đọc tiếp, không nạp trùng
+    const feed = async txt => {
       let p = 0, t0 = now();
       while (p < txt.length) {
         let e = txt.indexOf('\n', p); if (e < 0) e = txt.length;
-        if (e > p && txt.charCodeAt(p) !== 35) {
-          const c = txt.slice(p, e).split('\t'); const i = D.T.length;
-          D.T.push(c[0]); D.S.push(c[1] || c[0]); D.P.push(c[2]); D.M.push(c[3]); D.R.push(+c[4] || 0);
-          push(D.byW, c[0], i); if (c[1]) push(D.byS, c[1], i);
-          if (!(i & 255) && now() - t0 > 14) { await tick(); t0 = now(); }
+        if (n++ >= skip) {
+          if (e > p && txt.charCodeAt(p) !== 35) {
+            const c = txt.slice(p, e).split('\t'), i = D.T.length;
+            D.T.push(c[0]); D.S.push(c[1] || c[0]); D.P.push(c[2]); D.M.push(c[3]); D.R.push(+c[4] || 0);
+            push(D.byW, c[0], i); if (c[1]) push(D.byS, c[1], i);
+          }
+          lines = n;
         }
-        p = e + 1;
+        p = e + 1; if (!(n & 255) && now() - t0 > 14) { await tick(); t0 = now(); }
       }
-      arrange(D.byW); await tick(); arrange(D.byS);
-      D.ready = true;
-      if (en) await Promise.race([en, new Promise(r => setTimeout(r, 300))]); // nghĩa tiếng Anh đến sau cũng được
-      setTimeout(() => D.prepare(), 400);
-    }).catch(e => { D.error = location.protocol === 'file:' ? 'Từ điển cần được mở qua máy chủ web (xem README) hoặc trên claude.ai.' : navigator.onLine === false ? 'Đang không có mạng và từ điển chưa được tải về máy này. Khi có mạng, hãy vào “Học không cần mạng” để tải sẵn.' : 'Không tải được dữ liệu từ điển (' + e.message + ').'; D.loading = null; D.T.length = D.S.length = D.P.length = D.M.length = D.R.length = 0; D.byW.clear(); D.byS.clear(); throw e; });
-    return D.loading;
-  };
+    };
+    if (r.body && r.body.getReader && window.TextDecoder) {
+      const rd = r.body.getReader(), dec = new TextDecoder(); let buf = '';
+      for (;;) {
+        const { done, value } = await rd.read(); buf += done ? dec.decode() : dec.decode(value, { stream: true }); const cut = done ? buf.length : buf.lastIndexOf('\n') + 1;
+        if (cut) { await feed(buf.slice(0, cut)); buf = buf.slice(cut); } if (done) break;
+        if (!D.ready && D.T.length >= SOON && now() - t00 > 700) { open1(); D.prepare(true); } if (D.onPart) D.onPart();
+      }
+    } else await feed(await r.text());
+    // Có trình duyệt (Firefox) đứt mạng giữa chừng mà vẫn báo là tải xong: đếm lại, thiếu thì bỏ bản lỗi trong bộ nhớ đệm và coi như chưa xong
+    if (D.T.length < TOTAL - 300) { try { await (await caches.open('hn-data-v1')).delete(BASE + 'dict.txt'); } catch (e) { /* không có bộ nhớ đệm */ } throw new Error('tải chưa trọn'); }
+    TWC = null; arrange(D.byW); await tick(); arrange(D.byS); const late = D.ready; if (!late) D.full = true;
+    if (useEn) { en = en || D.loadEn(); if (!late) await Promise.race([en, new Promise(z => setTimeout(z, 300))]); } // nghĩa tiếng Anh đến sau cũng được
+    if (late) prep = (prep || Promise.resolve()).then(build); else setTimeout(() => D.prepare(), 400);
+    if (!late) open1(); else { await prep; D.full = true; } if (D.onPart) D.onPart();
+  }
+  D.whole = () => D.full && !whole ? Promise.resolve() : whole || (whole = read().then(() => { D.error = ''; }, e => {
+    D.error = location.protocol === 'file:' ? 'Từ điển cần được mở qua máy chủ web (xem README) hoặc trên claude.ai.' : navigator.onLine === false ? 'Đang không có mạng và từ điển chưa được tải về máy này. Khi có mạng, hãy vào “Học không cần mạng” để tải sẵn.' : 'Không tải được dữ liệu từ điển (' + e.message + ').';
+    whole = null; throw e;
+  }));
+  D.load = () => D.ready ? Promise.resolve() : new Promise((res, rej) => { openers.push(res); D.whole().then(res, rej); });
   // Từ có nhiều cách đọc: tệp từ điển xếp theo chữ cái, nên phải đưa cách đọc thông dụng lên đầu (還 hái trước họ Huán, 結果 jié guǒ trước jiē guǒ)
   const FIRST = new Map(('嗎ma5 要yao4 說shuo1 吧ba5 啊a5 看kan4 著zhe5 祇zhi3 衹zhi3 哦o2 為wei4 爲wei4 麼me5 更geng4 打da3 行xing2 幾ji3 正zheng4 弄nong4 啦la5 跑pao3 號hao4 場chang3 塲chang3 結果jie2guo3 令ling4 待dai4 倒dao4 處chu4 重zhong4 強qiang2 彊qiang2 讀du2 片pian4 作zuo4 剋ke4 底di3 混hun4 嚇xia4 藉jie4 差cha4 追zhui1 約yue1 數shu4 累lei4 圈quan1 背bei4 落luo4 炸zha4 結jie2 趟tang4 刺ci4 合he2 閤he2 奇qi2 稱cheng1 騎qi2 匹pi3 疋pi3 露lu4 闆ban3 胖pang4 重點zhong4dian3 扇shan4 覺jue2 氓mang2 頁ye4 泡pao4 繫xi4 湯tang1 載zai4 惏lan2 便宜pian2yi5 劃hua4 占zhan4 掙zheng1 矇meng2 蒙meng2 石shi2 答da2 校xiao4 散san4 熬ao2 檔dang4 仔zai3 縫feng4 紥zha1 紮zha1 足zu2 尺chi3 柜gui4 裳shang5 翹qiao4 抹mo3 隆long2 伯bo2 禁jin4 芫yan2 拽zhuai1 單子dan1zi5 折zhe2 忪song1 創chuang4 楂zha1 悶men4 槑mei2 唄bei5 肚du4 哄hong3 剝bo1 玢bin1 趄ju1 淺qian3 苕shao2 炮pao4 看好kan4hao3 咳ke2 上頭shang4tou5 調頭diao4tou2 拾shi2 涌yong3 削xue1 行頭xing2tou5 扛kang2 空地kong4di4 摟lou3 崗gang3 漸jian4 攢zan3 絡luo4 盛sheng4 喪sang4 熨yun4 唫yin2 憎惡zeng1wu4 失調shi1tiao2 啞ya3 倒車dao4che1 陸lu4 銾gong3 予yu3 繆mou2 蛤ha2 雀que4 屏ping2 落空luo4kong1 軋ya4 剎sha1 剳zha2 劄zha2 委wei3 供養gong4yang3 刨pao2 桔ju2 倔jue2 褶zhe3 散落san4luo4 蘋ping2 所長suo3zhang3 吭keng1 蝦子xia1zi5 鐺dang1 拓tuo4 造化zao4hua4 糜mi2 渦wo1 枸gou3 禁用jin4yong4 準頭zhun3tou5 麵糊mian4hu4 悄qiao1 綽chuo4 朝陽zhao1yang2 脯pu2 粘連zhan1lian2 瀑pu4 玟wen2 喇la3 螫shi4 馱tuo2 襢tan3 豁huo1 暠hao4 伺ci4 桁heng2 嘬chuai4 潵sa3 綜zong1 剿jiao3 勦jiao3 蕃fan1 下調xia4tiao2 埔pu3 檻kan3 篹zuan3 殷yin1 嘅kai3 琢zuo2 孱can4 杓biao1 難兄難弟nan4xiong1nan4di4 嶃zhan3 厚薄hou4bo2 盡數jin4shu4 齦ken3 搵wen4 薺ji4 厶si1 峙zhi4 謚shi4 硐dong4 楷kai3 螞ma3 好學hao4xue2 保長bao3zhang3 長牙zhang3ya2 樘tang2 莞guan3 鋪面pu4mian4 懟dui4 測度ce4duo2 菸yan1 渠qu2 告訴gao4su5 東西dong1xi5 地方di4fang5 故事gu4shi5 妻子qi1zi5 多少duo1shao5 好處hao3chu5 生意sheng1yi5 人家ren2jia5 大夫dai4fu5 說法shuo1fa5 本事ben3shi5 下場xia4chang5 差事chai1shi5 得罪de2zui5 大方da4fang5 結實jie1shi5 琢磨zuo2mo5 得de5 調tiao2 相xiang4 正當zheng4dang4 摻chan1 靚liang4 喔o5 咯lo5 嗯en5').split(' ').map(x => { const m = x.match(/^([^a-z]+)(.+)$/); return [m[1], m[2]]; }));
   const RARE = /^\(?(biến thể|xem |dùng trong|cách phát âm|họ \[|tên cũ|\(cũ\)|\(cổ\)|\(văn học\)|\(tiếng địa phương\))/;
@@ -145,13 +167,14 @@
     const py = new Map(), hv = new Map(), hvc = new Map(), out = []; let t0 = now();
     const pause = async () => { if (now() - t0 > (urgent ? 30 : 7)) { await (urgent ? tick() : idle()); t0 = now(); } };
     const one = (c, p) => { const k = c + p; let x = hvc.get(k); if (x === undefined) hvc.set(k, x = noTone(/[\u3400-\u9fff]/.test(c) ? (D.hvChar(c, p).split(',')[0] || '_') : c)); return x; };
-    for (let i = 0; i < D.T.length; i++) {
+    const N = D.T.length; // từ điển có thể còn đang tải thêm: chỉ dựng cho phần đã có, tải xong thì dựng lại
+    for (let i = 0; i < N; i++) {
       const p = D.P[i].toLowerCase(), ss = p.split(' '), key = p.replace(/[^a-zv]/g, ''); push(py, key, i); const tn = twNum(i); if (tn) { const k2 = keyOf(tn.replace(/u:/g, 'v')); if (k2 !== key) push(py, k2, i); D.twN.set(i, numKey(tn.replace(/u:/g, 'v'))); }
       for (const s of ss) { const k = s.replace(/[1-5]/, ''); if (!D.sylls.has(k) && /^[a-zv]+$/.test(k)) D.sylls.add(k); }
       if (D.T[i].length <= 4) { let h = ''; const w = D.T[i]; let k = 0; for (const c of w) { h += (k ? ' ' : '') + one(c, ss[k] || ''); k++; } push(hv, h.replace(/\s+/g, ' '), i); }
       if (!(i & 127)) await pause();
     }
-    for (let a = 0; a < D.M.length; a += BLOCK) { const b = block(D.M, a); await pause(); b.f = flatten(b.s); out.push(b); await pause(); }
+    for (let a = 0; a < N; a += BLOCK) { const b = block(a + BLOCK > N ? D.M.slice(0, N) : D.M, a); await pause(); b.f = flatten(b.s); out.push(b); await pause(); }
     D.pyIdx = py; D.hvIdx = hv; D.viB = out; D.idx = true; buildEn();
   }
   D.prepare = now1 => { if (now1) urgent = true; return prep || (prep = build()); };

@@ -196,9 +196,9 @@ body.hide-tr .tr:not(.shown) { filter: blur(5px); cursor: pointer; user-select: 
 .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: .875rem 1rem; display: flex; flex-direction: column; gap: 2px; }
 .stat b { font-size: 1.6rem; font-variant-numeric: tabular-nums; line-height: 1.1; } .stat b small { font-size: .9rem; color: var(--muted); font-weight: 400; }
 .stat span { font-size: .82rem; color: var(--muted); } .stat.attn { border-color: var(--seal); } .stat.attn b { color: var(--seal); }
-.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.125rem; } @media (max-width: 47.5em) { .grid2 { grid-template-columns: 1fr; } }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.125rem; } @media (max-width: 47.5em) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
 .bars { display: flex; flex-direction: column; gap: .5rem; margin-bottom: .75rem; }
-.bar-row { display: grid; grid-template-columns: 9.375rem 1fr 1.875rem; align-items: center; gap: .5rem; color: var(--ink); text-decoration: none; font-size: .88rem; }
+.bar-row { display: grid; grid-template-columns: minmax(4rem, 9.375rem) minmax(1.5rem, 1fr) minmax(1.875rem, auto); align-items: center; gap: .5rem; color: var(--ink); text-decoration: none; font-size: .88rem; }
 .bar { height: .625rem; background: var(--surface-2); border-radius: 999px; overflow: hidden; } .bar i { display: block; height: 100%; border-radius: inherit; }
 .bar-row b { text-align: right; font-variant-numeric: tabular-nums; }
 .spark { display: grid; grid-template-columns: repeat(14, 1fr); gap: .25rem; height: 5.625rem; align-items: end; margin: .5rem 0; border-bottom: 1px solid var(--line); }

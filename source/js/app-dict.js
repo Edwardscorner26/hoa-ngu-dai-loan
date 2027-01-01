@@ -15,11 +15,14 @@
     const h = S.state.history = (S.state.history || []).filter(x => x.q !== q);
     h.unshift({ q, t: Date.now() }); if (h.length > 60) h.length = 60; S.save();
   }
-  function loadingBox(msg) { return `<div class="dict-loading"><span class="spinner" aria-hidden="true"></span>${esc(msg || 'Đang tải từ điển (122.000 mục)…')}</div>`; }
+  function loadingBox(msg) { return `<div class="dict-loading"><span class="spinner" aria-hidden="true"></span>${esc(msg || 'Đang tải từ điển, chỉ lần đầu mới phải chờ…')}${msg ? '' : ` <b class="dict-pc">${D.part()}%</b>`}</div>`; }
+  D.onPart = () => { const b = $('.dict-pc'); if (b) b.textContent = D.part() + '%'; };
   function withDict(el, fn) {
-    if (!el) return; if (D.ready) return fn();
+    // Từ điển mới về một phần: cho xem ngay, về đủ thì gọi lại fn(true) để bổ sung
+    const rest = () => { if (!D.full) D.whole().then(() => { if (el.isConnected) fn(true); }, () => { if (el.isConnected) fn(true); }); };
+    if (!el) return; if (D.ready) { fn(); return rest(); }
     el.innerHTML = loadingBox();
-    const ok = () => { if (el.isConnected) fn(); }; // người dùng đã sang trang khác thì thôi
+    const ok = () => { if (el.isConnected) { fn(); rest(); } }; // người dùng đã sang trang khác thì thôi
     D.load().then(ok, () => { if (el.isConnected) { el.innerHTML = `<div class="notice warn">${esc(D.error)} Các phần học khác vẫn dùng được. <button class="btn sm" data-again>Thử lại</button></div>`; $('[data-again]', el).onclick = () => withDict(el, fn); } });
   }
 
@@ -48,7 +51,8 @@
       const q = inp.value.trim(); A.dictQuery = q; try { C.local.set('tocfl-tw-dq', q); } catch (e) { /* bỏ qua */ }
       const lead = $('.dict-head p'); if (lead) lead.hidden = !!q && innerWidth < 700; // điện thoại: đang tra thì nhường chỗ cho kết quả
       const H = $('#dhit'); if (H) H.innerHTML = q ? A.findHTML(q) : '';
-      withDict($('#dres'), () => {
+      withDict($('#dres'), again => {
+        if (again && (inp.value.trim() !== q || (scrollY > 80 && !$('.dict-none')))) { const m = $('.dict-more'); if (m) m.remove(); return; } // đang đọc dở kết quả thì để yên
         if (q && !D.idx && !D.isHanQuery(q)) { $('#dres').innerHTML = loadingBox('Đang chuẩn bị tra cứu lần đầu…'); D.prepare(true).then(() => { if (inp.isConnected && inp.value.trim() === q) run(save); }); return; }
         renderResults(q); if (save) addHistory(q);
       });
@@ -68,6 +72,8 @@
     if (r.sentence) html += sentenceHTML(r.sentence, q);
     if (!D.isHanQuery(q) && q.split(/\s+/).length >= 3) html += `<div class="ai-only" ${Gr.AI.mode() ? '' : 'hidden'}><button class="btn" id="trVi">Dịch câu này sang tiếng Hoa (Đài Loan) bằng Claude</button><div id="trOut"></div></div>`;
     if (!r.sections.length && !r.sentence) html += `<p class="muted">Không tìm thấy “${esc(q)}”. Thử gõ pinyin không dấu, âm Hán Việt hoặc một nghĩa ngắn hơn.</p>`;
+    if (!D.full && (r.sentence || !r.sections.length) && Array.from(q).length < 8) html = `<p class="muted dict-none">Chưa thấy “${esc(q)}” trong phần từ thông dụng đã tải.</p>` + html.replace(/<p class="muted">Không tìm thấy[^]*?<\/p>/, '');
+    if (!D.full) html += `<p class="muted small dict-more">${D.error ? 'Chưa tải hết từ điển vì mất mạng, nên từ ít gặp có thể thiếu.' : `Đang tải nốt từ điển <b class="dict-pc">${D.part()}%</b>. Từ ít gặp sẽ hiện thêm khi tải xong.`}</p>`;
     r.sections.forEach(s => { const rows = groupRows(s.items); html += `<section class="dsec"><h2 class="dsec-t">${esc(s.title)} <span class="muted small">${rows.length}</span></h2><div class="dlist">${rows.slice(0, 50).map(rowHTML).join('')}</div></section>`; });
     box.innerHTML = html;
     const tv = $('#trVi'); if (tv) tv.onclick = () => aiTranslate(q, 'vi2zh', $('#trOut'));
@@ -193,11 +199,12 @@
   A.routes['w-x'] = hex => {
     const w = decW(hex); if (!w) return A.go('dict');
     view().innerHTML = `<a class="back" href="#dict">${icon('back')} Tra từ</a><div id="wbody"></div>`;
-    withDict($('#wbody'), () => renderWord(w));
+    withDict($('#wbody'), again => { if (!again || scrollY < 80 || $('.dict-loading')) renderWord(w); });
   };
   function renderWord(w) {
     const ids = D.entries(w); const core = C.LEX.get(w);
     const chars = Array.from(w).filter(c => /[㐀-鿿豈-﫿]/.test(c));
+    if (!ids.length && !core && !D.full && !D.error) { $('#wbody').innerHTML = loadingBox(); return; }
     if (!ids.length && !core) { $('#wbody').innerHTML = `<h1 lang="zh-Hant-TW">${esc(w)}</h1><p class="muted">Từ này chưa có trong từ điển. Xem từng chữ:</p><div class="chips">${chars.map(c => `<a class="chip-btn" href="${A.charHref(c)}" lang="zh-Hant-TW">${esc(c)}</a>`).join('')}</div>`; return; }
     const simp = ids.length && D.S[ids[0]] !== w ? D.S[ids[0]] : '';
     const nbs = S.state.notebooks; const inNb = nbs.filter(n => n.words.some(x => x.w === w));

@@ -8,6 +8,8 @@ const LATE = Array.from(html.matchAll(/<script src="(js\/[^"]+)" data-sau><\/scr
 html = html.replace(/ data-sau>/g, '>').replace(/<script src="(js\/[^"]+)"><\/script>/g, (m, f) => '<script>\n' + fs.readFileSync(path.join(root, f), 'utf8').replace(/<\/script/gi, '<\\/script') + '\n</script>');
 // Cấu hình tài khoản: chủ trang dán vào tai-khoan.json ở gốc kho; bản claude.ai không dùng
 const accFile = path.join(root, '..', 'tai-khoan.json'); let acc = {}; try { acc = JSON.parse(fs.readFileSync(accFile, 'utf8')); } catch (e) { if (fs.existsSync(accFile)) throw new Error('tai-khoan.json sai định dạng: ' + e.message); }
+// Một tệp sai cú pháp là cả trang đứng im, nên kiểm từng tệp trước khi gom
+for (const f of fs.readdirSync(path.join(root, 'js'))) new (require('vm').Script)(fs.readFileSync(path.join(root, 'js', f), 'utf8'), { filename: f });
 for (const f of fs.readdirSync(path.join(root, 'js'))) if (/\(\?<[=!](?!…)/.test(fs.readFileSync(path.join(root, 'js', f), 'utf8'))) throw new Error(f + ': có mẫu (?<= hoặc (?<!, iPhone/iPad trước iOS 16.4 sẽ mở ra trang trắng');
 fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
 fs.writeFileSync(path.join(root, 'dist/hoa-ngu-dai-loan.html'), html);

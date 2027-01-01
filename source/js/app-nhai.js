@@ -116,7 +116,7 @@
     A.onReturn = () => { on = false; state(''); paint(); if (M && !stream) M.checked = false; // rời trang là micro đã tắt
       if (vid) { const h = $('.nh-v'); h.hidden = false; h.innerHTML = '<div id="ytB"></div>'; $('#ytN').innerHTML = ''; pl = null; video(); } addEventListener('hashchange', off); document.addEventListener('keydown', key); };
     draw(); paint(); video();
-    if (own) { A.withDict && window.Dict.load().then(() => { if (card.isConnected && !on) draw(); }, () => { }); trans(); }
+    if (own) { A.withDict && ['load', 'whole'].forEach(k => window.Dict[k]().then(() => { if (card.isConnected && !on) draw(); }, () => { })); trans(); }
     // Dịch miễn phí bằng bộ dịch có sẵn trong Chrome trên máy tính; chữ không rời khỏi máy
     async function trans() {
       const box = $('#nTr'), T = window.Translator; if (!box) return; const pair = { sourceLanguage: 'zh-Hant', targetLanguage: 'vi' }; let st = ''; try { st = T ? await T.availability(pair) : ''; } catch (e) { /* không có */ } if (!box.isConnected || !st || st === 'unavailable') return;

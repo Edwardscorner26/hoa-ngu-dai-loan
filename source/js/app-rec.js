@@ -379,7 +379,7 @@
     let rec, au; try { rec = await DB.get('recs', id); au = await DB.get('audio', id); } catch (e) { /* báo bên dưới */ }
     if (location.hash !== here) return;
     if (!rec || !rec.lines.length) { box.innerHTML = `<a class="back" href="#rec">${icon('back')} Học từ ghi âm</a><p>Không có bài này trong trình duyệt. Nếu bài đang được chép, hãy đợi ở trang danh sách; nếu bài ở máy khác, hãy xuất tệp bài học và mở tại đây.</p>`; return; }
-    try { await D.load(); } catch (e) { if (location.hash === here) box.innerHTML = `<div class="notice warn">${esc(D.error || 'Không tải được từ điển.')}</div>`; return; }
+    try { await D.whole(); } catch (e) { if (location.hash === here) box.innerHTML = `<div class="notice warn">${esc(D.error || 'Không tải được từ điển.')}</div>`; return; }
     if (location.hash !== here) return;
     open(rec, au && au.blob, here);
   };

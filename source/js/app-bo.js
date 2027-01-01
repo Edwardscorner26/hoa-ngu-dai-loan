@@ -41,7 +41,7 @@
       const l = parseList($('#bX', m.el).value), M = $('#bM', m.el); if (!l.length) { M.className = 'small bad-t'; M.textContent = 'Chưa thấy từ tiếng Hoa nào. Mỗi từ dài tối đa 8 chữ.'; return; } M.className = 'small'; M.textContent = 'Đang tra từ điển…';
       const show = () => { if (!m.el.isConnected) return; const rows = fill(l), good = rows.filter(x => x.ok).length; $('#bP', m.el).innerHTML = `<p><b>${good} từ</b> sẽ vào sổ “${esc(nb.name)}”${rows.length - good ? `, ${rows.length - good} từ không tra được nghĩa` : ''}.</p><ul class="bo-l">${rowsHTML(rows)}</ul><label class="check"><input type="checkbox" id="bS" ${good <= 20 ? 'checked' : ''}> Đưa luôn vào thẻ ôn hằng ngày${good > 20 ? ` (${good} thẻ sẽ đến hạn cùng lúc)` : ''}</label><div class="row gap wrap"><button type="button" class="btn primary" id="bY" ${good ? '' : 'disabled'}>Lưu ${good} từ</button><button type="button" class="btn ghost" id="bN">Sửa danh sách</button></div>`;
         $('#bY', m.el).onclick = () => { const n = put(nb, rows, $('#bS', m.el).checked); m.close(); A.toast(n ? `Đã thêm ${n} từ vào “${nb.name}”.` : 'Các từ này đã có sẵn trong sổ.'); done && done(); }; $('#bN', m.el).onclick = () => { m.close(); A.pasteWords(nbId, done); setTimeout(() => { const t = $('#bX'); if (t) t.value = l.map(x => [x.w, x.py, x.vi].filter(Boolean).join('  ')).join('\n'); }, 0); }; };
-      window.Dict.load().then(show, show);
+      const D = window.Dict; D.load().then(() => l.every(x => C.LEX.has(x.w) || D.byW.has(x.w)) ? 0 : D.whole()).then(show, show); // có từ chưa tra ra thì chờ đủ từ điển
     };
     setTimeout(() => { const t = $('#bX', m.el); if (t) t.focus(); }, 60);
   };

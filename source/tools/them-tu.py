@@ -2,7 +2,7 @@
 Mỗi dòng một từ:  chữ phồn thể|pinyin theo cách đọc Đài Loan, cách nhau từng âm|nghĩa tiếng Việt|nghĩa tiếng Anh
     洗板子|xǐ bǎn zi|gửi làm mạch in|to have a circuit board fabricated
 Ghi vào: js/data-lexicon.js, js/data-en.js, tools/words.txt, tools/en-extra.json. Từ đã có (cùng chữ, cùng pinyin) thì chỉ sửa nghĩa tiếng Anh nếu có ghi.
-Xong thì dựng lại trang (build.js) rồi chạy content.py, read1.py."""
+Xong thì chạy am.py (âm Hán Việt), dựng lại trang (build.js) rồi chạy content.py, read1.py."""
 import io, json, os, re, sys, unicodedata
 R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); P = lambda *a: os.path.join(R, *a)
 rd = lambda f: io.open(f, encoding='utf-8').read().replace('\r\n', '\n')
@@ -29,3 +29,4 @@ if new:
 wr(P('js', 'data-en.js'), en[:i] + json.dumps(E, ensure_ascii=False, separators=(',', ':')) + en[j:])
 wr(P('tools', 'en-extra.json'), '{\n' + ',\n'.join(json.dumps(k, ensure_ascii=False) + ': ' + json.dumps(v, ensure_ascii=False) for k, v in extra.items()) + '\n}\n')
 print('thêm', len(new), 'từ; đã có sẵn', fix)
+if new: print('Chạy tiếp: python source/tools/am.py  (âm Hán Việt của từ mới)')

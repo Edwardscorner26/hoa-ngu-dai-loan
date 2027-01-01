@@ -34,6 +34,7 @@
   let bed = ''; // tiếng nền vừa chọn
   // Mỗi nhân vật một giọng thu sẵn (tên giọng như ở khu Ngoài đời). Thiếu tiếng thu thì đọc bằng giọng của máy.
   const CAST = { 'l-a1': { '林': 'senior', '明': 'y' }, 'l-a2': { '美玲': 'mei', '明': 'y' }, 'l-b1': { '王經理': 'prof', '明': 'y' }, 'l-b2': { '主播': 'l' }, 'l-c1': { '主持人': 'r', '陳教授': 'prof' }, 'l-pe1': { '明': 'y', '張工程師': 'senior' }, 'l-pe2': { '採購': 'officer', '供應商': 'courier', '工程師': 'doctor' }, 'l-a1-b': { '老闆娘': 'seller', '客人': 'y' }, 'l-a1-c': { '小陳': 'waiter', '阿玲': 'mei' }, 'l-a1-d': { '司機': 'driver', '客人': 'y' }, 'l-a2-b': { '醫生': 'doctor', '病人': 't' }, 'l-a2-c': { '廣播': 'l' }, 'l-a2-d': { '房東': 'landlord', '阿明': 'y' }, 'l-b1-b': { '店員': 'clerk', '阮小姐': 'r' }, 'l-b2-b': { '主持人': 't', '來賓': 'm' } };
+  A.listenRole = (id, who) => 'v:' + ((CAST[id] || {})[who] || 'r');
   A.listenLines = () => window.LISTENING.flatMap(l => l.lines.map(x => ['ng-' + l.id, 'v:' + ((CAST[l.id] || {})[x[0]] || 'r'), x[1]]));
   let lastRate = 0; // tốc độ vừa chọn ở bài nghe, giữ cho các bài sau trong lần mở trang này
   A.routes['listen-x'] = id => {
@@ -270,6 +271,7 @@
     view().innerHTML = `<h1>Cài đặt</h1>
       <section class="panel"><h2>Hiển thị</h2>
         <label class="field">Phiên âm<select id="pAnn"><option value="pinyin">Pinyin (Hanyu Pinyin, cách đọc Đài Loan)</option><option value="zhuyin">Chú âm ㄅㄆㄇㄈ</option><option value="both">Pinyin + chú âm</option><option value="none">Ẩn (bấm vào câu để xem)</option></select></label>
+        <label class="check"><input type="checkbox" id="pHv" ${s.hv !== false ? 'checked' : ''}> Hiện âm Hán Việt trên thẻ từ (電影 → điện ảnh), giúp đoán nghĩa và nhớ chữ</label>
         <label class="check"><input type="checkbox" id="pEn" ${s.en !== false ? 'checked' : ''}> Hiện nghĩa tiếng Anh bên dưới nghĩa tiếng Việt (chữ nhỏ, để học thêm tiếng Anh)</label>
         <label class="check"><input type="checkbox" id="pTr" ${s.showTrans ? 'checked' : ''}> Hiện bản dịch tiếng Việt (tắt để tự kiểm tra; bấm vào bản dịch bị che để xem)</label>
         <label class="check"><input type="checkbox" id="pPro" ${A.showPro() ? 'checked' : ''}> Hiện phần chuyên ngành điện tử công suất</label>
@@ -303,6 +305,7 @@
       const id = ev.target.id;
       if (id === 'pAnn') { s.ann = ev.target.value; }
       if (id === 'pTr') s.showTrans = ev.target.checked;
+      if (id === 'pHv') s.hv = ev.target.checked;
       if (id === 'pEn') { s.en = ev.target.checked; if (s.en && window.Dict && window.Dict.ready) window.Dict.loadEn(); }
       if (id === 'pPro') s.pro = ev.target.checked;
       if (id === 'pHint') s.hints = ev.target.value;

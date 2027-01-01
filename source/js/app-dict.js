@@ -144,25 +144,28 @@
     return (S.state.wordInfo || {})[w] || { py: '', vi: '' };
   }
   function saveInfo(w) { const inf = wordInfo(w); if (!C.LEX.has(w) && inf.py) { S.state.wordInfo = S.state.wordInfo || {}; S.state.wordInfo[w] = inf; } return inf; }
-  A.wordInfo = wordInfo; A.decW = decW; A.vietHref = w => '#viet-' + enc(w); A.withDict = withDict;
+  A.wordInfo = wordInfo; A.saveInfo = saveInfo; A.decW = decW; A.vietHref = w => '#viet-' + enc(w); A.withDict = withDict;
   A.addToNotebook = (w, nbId) => {
     const nb = (S.state.notebooks || []).find(n => n.id === nbId) || S.state.notebooks[0];
     if (!nb.words.some(x => x.w === w)) nb.words.unshift({ w, t: Date.now() });
     saveInfo(w); C.SRS.card(w); S.save(); return nb;
   };
   A.routes.notes = () => {
-    let cur = (S.state.notebooks[0] || {}).id;
+    let cur = A.openNb || (S.state.notebooks[0] || {}).id; A.openNb = '';
     function draw() {
       const nbs = S.state.notebooks; const nb = nbs.find(n => n.id === cur) || nbs[0];
-      view().innerHTML = `<h1>Sổ tay từ vựng</h1><p class="lead">Lưu từ khi tra cứu, chia thành nhiều sổ và ôn bằng thẻ. Từ trong sổ cũng được đưa vào thẻ ôn tập lặp lại ngắt quãng.</p>
+      view().innerHTML = `<h1>Sổ tay từ vựng</h1><p class="lead">Lưu từ khi tra cứu, hoặc dán cả danh sách từ mới của giáo trình, của lớp vào. Mỗi sổ là một bộ từ riêng để ôn thẻ, chơi, đấu, in ra tập viết.</p>
         <div class="chips">${nbs.map(n => `<button class="chip-btn ${n.id === nb.id ? 'on' : ''}" data-nb="${n.id}">${esc(n.name)} · ${n.words.length}</button>`).join('')}<button class="chip-btn" id="nbNew">+ Sổ mới</button></div>
         <div id="nbForm"></div>
-        <div class="row gap wrap"><button class="btn primary" id="nbStudy" ${nb.words.length ? '' : 'disabled'}>Ôn sổ này bằng thẻ</button><button class="btn ghost" id="nbRen">Đổi tên</button>${nbs.length > 1 ? '<button class="btn ghost danger" id="nbDel">Xóa sổ</button>' : ''}</div>
-        <div class="dlist nb-list">${nb.words.length ? nb.words.map(x => { const inf = wordInfo(x.w); return `<div class="drow nbrow"><a class="d-w" href="${A.wordHref(x.w)}" lang="zh-Hant-TW">${esc(x.w)}</a><span class="d-mid"><span class="d-py">${esc(inf.py)}</span></span><span class="d-vi">${esc(inf.vi)}${A.en(x.w, true)}</span>${A.masterBtn(x.w, true)}<button class="icon-btn" data-rm="${esc(x.w)}" aria-label="Bỏ khỏi sổ">${icon('x')}</button></div>`; }).join('') : '<p class="muted">Sổ này chưa có từ nào. Mở <a href="#dict">Tra từ</a>, tra một từ rồi bấm “Lưu vào sổ tay”.</p>'}</div>`;
+        <div class="row gap wrap"><button class="btn primary" id="nbStudy" ${nb.words.length ? '' : 'disabled'}>Ôn sổ này bằng thẻ</button><button class="btn${nb.words.length ? '' : ' primary'}" id="nbPaste">${icon('plus')} Dán danh sách từ</button></div>
+        ${nb.words.length > 3 ? `<div class="nb-do"><button type="button" class="chip-btn" id="nbPlay">${icon('star')} Trò chơi 10 câu</button>${nb.words.length >= 12 ? `<button type="button" class="chip-btn" id="nbDuel">${icon('swords')} Đấu từ</button>` : ''}<a class="chip-btn" href="#in-so-${esc(nb.id)}">${icon('print')} In giấy tập viết</a><button type="button" class="chip-btn" id="nbShare">${icon('share')} Gửi sổ cho bạn bè</button><button type="button" class="chip-btn" id="nbCopy">${icon('down')} Chép ra Excel</button></div>` : ''}
+        <div class="row gap wrap"><button class="btn ghost" id="nbRen">Đổi tên</button>${nbs.length > 1 ? '<button class="btn ghost danger" id="nbDel">Xóa sổ</button>' : ''}</div>
+        <div class="dlist nb-list">${nb.words.length ? nb.words.map(x => { const inf = wordInfo(x.w); return `<div class="drow nbrow"><a class="d-w" href="${A.wordHref(x.w)}" lang="zh-Hant-TW">${esc(x.w)}</a><span class="d-mid"><span class="d-py">${esc(inf.py)}</span>${A.hvTag(x.w)}</span><span class="d-vi">${esc(inf.vi)}${A.en(x.w, true)}</span>${A.masterBtn(x.w, true)}<button class="icon-btn" data-rm="${esc(x.w)}" aria-label="Bỏ khỏi sổ">${icon('x')}</button></div>`; }).join('') : '<p class="muted">Sổ này chưa có từ nào. Dán danh sách từ mới vào bằng nút ở trên, hoặc mở <a href="#dict">Tra từ</a>, tra một từ rồi bấm “Lưu vào sổ tay”.</p>'}</div>`;
       view().onclick = ev => {
         const t = ev.target.closest('[data-nb]'); if (t) { cur = t.dataset.nb; draw(); return; }
         const rm = ev.target.closest('[data-rm]'); if (rm) { S.forget('w|' + nb.id + '|' + rm.dataset.rm); nb.words = nb.words.filter(x => x.w !== rm.dataset.rm); S.save(); draw(); return; }
-        const id = ev.target.id;
+        const id = (ev.target.closest('button') || ev.target).id, list = nb.words.map(x => x.w);
+        if (id === 'nbPaste') return A.pasteWords(nb.id, draw); if (id === 'nbPlay') return A.playWords(list, nb.name, ['notes', 'Sổ tay'], 'notes', nb.id); if (id === 'nbDuel') return A.duel('so:' + nb.id); if (id === 'nbShare') return void A.shareWords(nb.name, list); if (id === 'nbCopy') return A.copyWords(list);
         if (id === 'nbNew' || id === 'nbRen') {
           $('#nbForm').innerHTML = `<form class="row gap wrap" id="nbF"><label class="sr" for="nbName">Tên sổ</label><input id="nbName" type="text" maxlength="40" placeholder="Tên sổ, vd: Linh kiện" value="${id === 'nbRen' ? esc(nb.name) : ''}"><button class="btn primary sm">${id === 'nbNew' ? 'Tạo sổ' : 'Lưu tên'}</button></form>`;
           $('#nbName').focus();

@@ -12,6 +12,11 @@ Mở trang: <https://edwardscorner26.github.io/hoa-ngu-dai-loan/>
 - **Từ và câu ngoài sách:** tiếng lóng của dân lab điện tử công suất, tiếng Đài và tiếng Nhật chen vào tiếng Hoa, nghe rồi tự ghi số điện thoại, giờ hẹn, địa chỉ, số đo.
 - **Lộ trình:** 8 chặng nhập môn phát âm, rồi 24 bài từ A1 đến C2, thêm 4 bài chuyên ngành điện tử công suất (bật trong Cài đặt). Mỗi bài mở đầu bằng một mẩu chuyện, có kiểm nhanh ở giữa và hỏi lại khó hay dễ ở cuối.
 - **Luyện:** nghe, nói theo mẫu và nghe lại giọng mình, đọc, viết chữ bằng tay, viết bài, đề TOCFL mô phỏng.
+- **Cầu Hán Việt:** mọi thẻ từ đều kèm âm Hán Việt (電影 → điện ảnh), và một trang dạy cách đi từ âm Hán Việt sang pinyin, kèm số liệu đếm trên chính các chữ của khóa học, danh sách “bạn giả” nghe quen mà nghĩa khác.
+- **Bảng âm:** 390 âm, mỗi thanh một chữ thật để nghe, kèm 8 bài tập tai cho cặp âm dễ lẫn.
+- **Đấu từ:** đua 20 từ với gấu, với lượt hay nhất của chính mình, hoặc thách bạn bè bằng một đường link (không cần tài khoản, không cần máy chủ).
+- **Nhại theo:** nghe một câu, nói lại ngay trong khoảng trống; dùng hội thoại có sẵn, đoạn chữ bất kỳ, hoặc video YouTube kèm lời thoại bạn dán vào.
+- **Bộ từ của riêng bạn:** dán danh sách từ của giáo trình vào Sổ tay để ôn thẻ, chơi, đấu, chia sẻ bằng link, và in giấy tập viết khổ A4 có thứ tự nét.
 - **Đố vui mỗi ngày:** năm câu, ai cũng cùng một đề.
 - **Tự đánh giá:** mỗi tuần một phút, trang so với lần trước và gợi ý ba việc nên luyện.
 - **Từ điển** Trung – Việt – Anh, từ vựng có hình, học từ bản ghi âm.
@@ -55,7 +60,7 @@ Xem `data/ATTRIBUTION.md` (CVDICT, Make Me a Hanzi, hanzi-writer-data, giọng �
 
 Thư mục `source/` chứa mã nguồn (`js/`, `css/`, `index.html`). Sau khi sửa, chạy `node source/tools/build.js` rồi chép nội dung `source/dist/site/` ra thư mục gốc của kho.
 
-Thêm từ mới: ghi mỗi dòng `từ|pinyin|nghĩa Việt|nghĩa Anh` vào một tệp rồi chạy `python source/tools/them-tu.py tệp.txt`. Thêm tiếng đọc: xem `source/tools/giong/README.md`.
+Thêm từ mới: ghi mỗi dòng `từ|pinyin|nghĩa Việt|nghĩa Anh` vào một tệp rồi chạy `python source/tools/them-tu.py tệp.txt` và `python source/tools/am.py`. Thêm tiếng đọc: xem `source/tools/giong/README.md`.
 
 ## Dùng ở mọi nơi
 

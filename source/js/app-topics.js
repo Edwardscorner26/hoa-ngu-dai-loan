@@ -77,12 +77,13 @@
         <button class="mode" data-mode="learn">${A.picHTML('📖')}<b>Học thẻ có hình</b><span>Xem hình, nghe, đọc câu ví dụ</span></button>
         <button class="mode" data-mode="quiz">${A.picHTML('🎯')}<b>Trò chơi 10 câu</b><span>Nhìn hình, nghe, chọn nghĩa${p.best.quiz !== undefined ? ` · kỷ lục ${p.best.quiz}/10` : ''}</span></button>
         <button class="mode" data-mode="match">${A.picHTML('🧩')}<b>Ghép cặp</b><span>Nối hình với chữ, tính giờ${p.best.match ? ` · nhanh nhất ${p.best.match} giây` : ''}</span></button>
+        <button class="mode" data-mode="duel">${A.face(0)}<b>Đấu từ</b><span>Đua 20 từ với gấu <span lang="zh-Hant-TW">阿熊</span></span></button>
       </div>
       <h2>Các từ trong chủ đề</h2>
-      <div class="row gap wrap vocab-tools"><span class="small"><b>${t.words.filter(x => C.SRS.isMastered(x[0])).length}/${t.words.length}</b> từ đã thuộc</span><button class="btn sm" id="allM">Tôi đã thuộc cả chủ đề</button></div>
+      <div class="row gap wrap vocab-tools"><span class="small"><b>${t.words.filter(x => C.SRS.isMastered(x[0])).length}/${t.words.length}</b> từ đã thuộc</span><button class="btn sm" id="allM">Tôi đã thuộc cả chủ đề</button><a class="btn sm" href="#in-tp-${t.id}">${icon('print')} In giấy tập viết</a></div>
       <div class="vocab-grid">${t.words.map(x => A.vocabCard(x[0], x[4], x[5], x[6])).join('')}</div>`;
     view().onclick = ev => {
-      const m = ev.target.closest('[data-mode]'); if (m) return ({ learn, quiz, match })[m.dataset.mode](t);
+      const m = ev.target.closest('[data-mode]'); if (m) return m.dataset.mode === 'duel' ? A.duel('tp:' + t.id) : ({ learn, quiz, match })[m.dataset.mode](t);
       if (ev.target.id === 'allM') { A.setMastered(t.words.map(x => x[0]), true); A.rerender(); }
     };
   };
@@ -101,7 +102,7 @@
       box.innerHTML = `<div class="learn-card">${A.pic(w, 'xxl')}
         <div class="lc-word" lang="zh-Hant-TW">${esc(w)}</div>
         <div class="v-py big">${esc(x[1])} <span class="zy">${esc(C.toZhuyin(x[1]))}</span></div>
-        <div class="lc-vi">${esc(x[2])}</div>
+        ${A.hvTag(w)}<div class="lc-vi">${esc(x[2])}</div>
         <div class="row gap wrap center">${A.say(w, 'Nghe từ')}${A.saySlow(w)}${A.masterBtn(w)}</div>
         <div class="lc-ex">${A.zh(x[4])} ${A.say(x[4])}${A.tr(x[5])}</div>
         ${x[6] ? `<p class="v-note">${esc(x[6])}</p>` : ''}</div>
@@ -139,7 +140,7 @@
         else { combo = 0; b.classList.add('wrongopt'); missed.push(w); C.SRS.card(w); C.SRS.grade(w, 0); }
         S.save();
         const x = info(w);
-        $('.g-fb', box).innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}">${A.bear(ok ? 'yay' : 'oops', 'sm')}<div>${A.cheer(ok)}${A.pic(w, 'sm')} <b lang="zh-Hant-TW">${esc(w)}</b> ${A.py(x.py)} · ${esc(x.vi)}${A.en(w, true)} ${A.say(w)}${ok ? '' : '<p class="small">Từ này đã được thêm vào thẻ ôn tập.</p>'}</div></div><div class="row center"><button class="btn primary" id="gNext">${k < qs.length - 1 ? 'Câu tiếp' : 'Xem kết quả'} ${icon('next')}</button></div>`;
+        $('.g-fb', box).innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}">${A.bear(ok ? 'yay' : 'oops', 'sm')}<div>${A.cheer(ok)}${A.pic(w, 'sm')} <b lang="zh-Hant-TW">${esc(w)}</b> ${A.py(x.py)} ${A.hvTag(w)} · ${esc(x.vi)}${A.en(w, true)} ${A.say(w)}${ok ? '' : '<p class="small">Từ này đã được thêm vào thẻ ôn tập.</p>'}</div></div><div class="row center"><button class="btn primary" id="gNext">${k < qs.length - 1 ? 'Câu tiếp' : 'Xem kết quả'} ${icon('next')}</button></div>`;
         $('#gNext').onclick = () => { k++; delete box.dataset.lock; next(); }; $('#gNext').focus();
       };
     }

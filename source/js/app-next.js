@@ -26,6 +26,9 @@
     noi: { k: 'Bộ câu tiếp theo', out: 'noi', l: r => {
       const doi = W.DOI.scenes.map(s => ['noi-doi-' + s.id, s.t, play('noi:doi-' + s.id)]);
       return r.startsWith('noi-lesson-') ? lessons().map(l => ['noi-lesson-' + l.id, l.title, play('noi:lesson-' + l.id)]) : r.startsWith('noi-trip-') ? W.TRIPS.map(t => ['noi-trip-' + t.id, t.place, play('noi:trip-' + t.id)]) : r === 'noi-first' ? [['noi-first', '20 câu sống còn', 1]].concat(doi) : doi; } },
+    am: { k: 'Bài tai tiếp theo', out: 'am', l: () => A.amSets().map(s => ['am-' + s.id, s.t, play('am:' + s.id)]) },
+    hv: { k: 'Phần tiếp theo', seq: 1, out: 'hv', l: () => A.hvParts().map(s => ['hv-' + s.id, s.t]), then: () => ({ r: 'dau', t: 'Đấu từ với 阿熊', k: 'Xong Hán Việt rồi, giờ thì' }) },
+    nhai: { k: 'Bài nhại tiếp theo', out: 'nhai', l: () => A.nhaiList().map(x => ['nhai-' + x[0], x[1], play('nhai:' + x[0])]) },
     // Khu Ngoài đời: tình huống, rồi tin nhắn, đọc chữ, tập tai, từ và câu
     doi: { k: 'Phần tiếp theo', out: 'doi', l: () => W.DOI.scenes.map(s => s.id).concat(W.CHATS.chats.map(c => 'nhan-' + c.id), ['lanh', 'tat', 'bien'], A.doiEars(), ['cap', 'mach', 'dai']).map(id => ['doi-' + id, NAME[id] || A.doiItem(id).t, play('doi:' + id)]) }
   };

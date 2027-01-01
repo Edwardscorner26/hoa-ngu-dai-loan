@@ -134,6 +134,7 @@
     }
     return inContext(out);
   }
+  A.tokens = tokens; // trang Nhại theo dùng chung bộ tách từ này (cần từ điển đã tải)
   // Chữ đứng một mình có nhiều cách đọc: chọn theo từ bên cạnh
   const AGAIN = /^(新|做|畫|測|量|跑|設|開|接|焊|繞|寫|來|算|試|驗|啟|組|裝|改|選|整|調|拉|佈|看|講|說)/;
   function inContext(ts) {

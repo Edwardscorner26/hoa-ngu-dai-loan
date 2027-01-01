@@ -19,6 +19,7 @@
     window.LESSONS.slice(0, 60).forEach(x => add('bai-' + x.id, x.level + ' · ' + x.title, x.vocab.map(y => y[0])));
     return l;
   }
+  A.writeSets = sets;
   let picked = '';
   // Viết liền mạch: hết 10 từ thì tới 10 từ kế của bộ, hết bộ thì sang bộ sau
   function chunk(s, ws, off) {
@@ -36,7 +37,7 @@
       view().innerHTML = `<h1>Luyện viết chữ</h1><p class="lead">Viết từng nét bằng ngón tay, bút cảm ứng hoặc chuột. Mỗi lượt ${PER} từ.</p>
         ${quick.length ? `<div class="chips">${quick.map(x => `<button class="chip-btn ${x.id === picked ? 'on' : ''}" data-set="${esc(x.id)}">${esc(x.t)} · ${x.ws.length}</button>`).join('')}</div>` : ''}
         <label class="field" for="vBai">Hoặc theo bài học<select id="vBai"><option value="">Chọn bài…</option>${les.map(x => `<option value="${esc(x.id)}" ${x.id === picked ? 'selected' : ''}>${esc(x.t)} (${x.ws.length} từ)</option>`).join('')}</select></label>
-        <section class="panel"><p class="v-prev" lang="zh-Hant-TW">${s.ws.slice(0, PER).map(esc).join('　')}${s.ws.length > PER ? ' …' : ''}</p><button class="btn primary" id="vGo">${icon('pen')} Bắt đầu viết</button></section>
+        <section class="panel"><p class="v-prev" lang="zh-Hant-TW">${s.ws.slice(0, PER).map(esc).join('　')}${s.ws.length > PER ? ' …' : ''}</p><button class="btn primary" id="vGo">${icon('pen')} Bắt đầu viết</button> <a class="btn" href="#in-${esc(s.id)}">${icon('print')} In giấy tập viết</a></section>
         <form class="dsearch" id="vForm"><label class="sr" for="vIn">Từ muốn viết</label><input id="vIn" type="text" lang="zh-Hant-TW" autocomplete="off" placeholder="Hoặc dán chữ muốn luyện, vd: 變壓器"><button class="btn">Viết</button></form>
         ${n ? `<p class="muted small">Bạn đã luyện ${n} chữ, trong đó ${mem} chữ viết đúng từ trí nhớ.</p>` : ''}`;
       $('#vBai').onchange = ev => { if (ev.target.value) { picked = ev.target.value; draw(); } };

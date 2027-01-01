@@ -3,8 +3,10 @@ from playwright.sync_api import sync_playwright
 ROOT=os.environ.get('SITE',os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','dist','site'))
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
+class Sv(http.server.ThreadingHTTPServer):
+    def handle_error(self,*a): pass # trinh duyet cat ket noi giua chung khi roi trang: khong phai loi
 def serve():
-    s=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=ROOT)); threading.Thread(target=s.serve_forever,daemon=True).start(); return 'http://127.0.0.1:%d/'%s.server_address[1]
+    s=Sv(('127.0.0.1',0),functools.partial(H,directory=ROOT)); threading.Thread(target=s.serve_forever,daemon=True).start(); return 'http://127.0.0.1:%d/'%s.server_address[1]
 MOCK='''(()=>{const log=window.__say=[];let q=[],cur=null,t=0;
 class U{constructor(x){this.text=x;this.rate=1;this.lang='';this.voice=null}}
 window.SpeechSynthesisUtterance=U;

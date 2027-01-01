@@ -60,9 +60,15 @@ window.MID={
  'cau truc: cuon giua trang':async()=>{await go('grammar-'+GRAMMAR[2].id);await till('.s-card');scrollTo(0,400);await w(200)},
  'tuan dau: cuon giua trang':async()=>{await go('doi-tuan');await till('.wk-i');scrollTo(0,900);await w(200)},
  'cai dat':async()=>{await go('prefs');await till('#pAnn');await w(200)},
+ 'dau tu':async()=>{await go('dau');await tap('[data-b=gau1]');await till('.opt-btn');await w(200)},
+ 'bang am: dang mo mot am':async()=>{await go('am');(await till('[data-s=ma]')).click();await w(700)},
+ 'bang am: tap tai':async()=>{await go('am-ng');(await till('.pk')).click();await w(300)},
+ 'han viet: luyen':async()=>{await go('hv-dau');await tap('#hvG');(await till('.pk')).click();await w(300)},
+ 'nhai: dang dung':async()=>{await go('nhai-l-a1');await tap('[data-n="1"]');await tap('[data-n="1"]');await w(300)},
+ 'so tay: tro choi':async()=>{const n=Core.Store.state.notebooks[0];n.words='禮物 學生 老師 朋友 咖啡 電腦 手機 天氣 今天 明天 時間 公司 工作'.split(' ').map(w=>({w,t:1}));await go('notes');await tap('#nbPlay');(await till('.pk')).click();await w(300)},
  'xong bai: man tong ket':doLesson('summary')};
 // Phan chay theo gio: chi can khung khong bi dung lai tu dau
-window.LIVE={'dung canh nghe ca doan':['.ov',async()=>{window.__ms=60;await go('doi-bus');await tap('[data-m=all]');await till(()=>$$('#oL li').length>=2,15000)}],'chay that':['.stage.doi',async()=>{window.__ms=60;await go('doi-taxi2');await tap('[data-m=live]');await w(400);const m=$('#lvM');if(m)m.click();await till('.lv-big.go',12000)}],'nhan tin dang chay':['.chat',async()=>{await go('doi-nhan-lab');await till('.m.n .m-t',9000)}],'nghe ca bai':['.lines',async()=>{window.__ms=60;await go('listen-'+LISTENING[2].id);await tap('#playAll');await till('.line.cur')}]}}'''
+window.LIVE={'nhai dang chay':['.nh',async()=>{window.__ms=60;await go('nhai-l-a1');await tap('#nP');await w(500)}],'dung canh nghe ca doan':['.ov',async()=>{window.__ms=60;await go('doi-bus');await tap('[data-m=all]');await till(()=>$$('#oL li').length>=2,15000)}],'chay that':['.stage.doi',async()=>{window.__ms=60;await go('doi-taxi2');await tap('[data-m=live]');await w(400);const m=$('#lvM');if(m)m.click();await till('.lv-big.go',12000)}],'nhan tin dang chay':['.chat',async()=>{await go('doi-nhan-lab');await till('.m.n .m-t',9000)}],'nghe ca bai':['.lines',async()=>{window.__ms=60;await go('listen-'+LISTENING[2].id);await tap('#playAll');await till('.line.cur')}]}}'''
 # Lam het mot phan
 END='''()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];const all=async n=>{for(let i=0;i<(n||90)&&!$('.aft');i++){if(!__adv()&&!$('.aft')){const b=$('#bN,#sX,#sY');if(b)b.click()}await w(20)}};
 const ear=id=>async()=>{await go('doi-'+id);await tap('#eG,#pQ');await till('.pk');await all()};
@@ -87,6 +93,11 @@ window.FIN={
  'luyen noi':['noi-first',async()=>{await go('noi-first');for(let i=0;i<20&&!$('.aft');i++){const b=$('#spN');if(b)b.click();await w(30)}}],
  'viet chu':['viet',async()=>{await go('viet');await tap('#vGo');for(let i=0;i<200&&!$('.aft');i++){const b=$('[data-skip]');if(b)b.click();await w(30)}}],
  'viet mot chu tu tu dien':['viet-6c34',async()=>{await go('viet-6c34');for(let i=0;i<200&&!$('.aft');i++){const b=$('[data-skip]');if(b)b.click();await w(30)}}],
+ 'dau tu':['dau',async()=>{await go('dau');await tap('[data-b=gau1]');for(let i=0;i<900&&!$('.aft');i++){const b=$('#dX')||$('.opt-btn:not([disabled])');if(b)b.click();await w(25)}}],
+ 'bang am':['am-hoi',async()=>{await go('am-hoi');await till('.pk');await all()}],'bang am: cap thanh':['am-cap',async()=>{await go('am-cap');await till('.pk');await all()}],
+ 'han viet':['hv-duoi',async()=>{await go('hv-duoi');await tap('#hvG');await till('.pk');await all()}],'han viet cuoi':['hv-nghe',async()=>{await go('hv-nghe');await till('.pk');await all()}],
+ 'nhai':['nhai-l-a1',async()=>{window.__ms=1;const t=setTimeout;window.setTimeout=(f,m,...a)=>t(f,Math.min(m||0,40),...a);await go('nhai-l-a1');await tap('#nP');await till('.aft',45000);window.setTimeout=t}],
+ 'so tay':['notes',async()=>{const n=Core.Store.state.notebooks[0];n.words='禮物 學生 老師 朋友 咖啡 電腦 手機 天氣 今天 明天 時間 公司 工作'.split(' ').map(w=>({w,t:1}));await go('notes');await tap('#nbPlay');await till('.pk');await all()}],
  'nhan tin':['doi-nhan-mei',async()=>{await go('doi-nhan-mei');await till('#cL');for(let i=0;i<600&&!$('.aft');i++){const b=$('#cN')||$('#cQ .pk:not([disabled])')||$('#cL');if(b)b.click();await w(12)}}],
  'nghe ca doan':['doi-bus',async()=>{window.__ms=1;await go('doi-bus');await tap('[data-m=all]');await till('.aft',40000)}],
  'bai hoc':['lesson-a1-1',async()=>{Core.Store.state.lessons['a1-1']={step:0,max:99,done:true,results:{},errors:[]};await go('lesson-a1-1');const b=$$('[data-step]');b[b.length-1].click();await w(100)}],
@@ -126,7 +137,7 @@ with sync_playwright() as p:
                 ck('dang chay: '+nm,not bad,bad); J("location.hash='home'"); g.wait_for_timeout(150)
         ck('khong loi trang',not g.errs,g.errs[:4]); b.close()
     if what=='cho':
-        b,c,g=boot(p); J=g.evaluate; J(TAPE); skip=('bai: chuyen mo dau','bien: dang mo mot tam','viet bai','tra tu','tu dien: mot tu','cau truc: cuon giua trang','tuan dau: cuon giua trang','cai dat','xong bai: man tong ket','nghe: xong','de thi: thi thu','viet chu')
+        b,c,g=boot(p); J=g.evaluate; J(TAPE); skip=('bai: chuyen mo dau','bien: dang mo mot tam','viet bai','tra tu','tu dien: mot tu','cau truc: cuon giua trang','tuan dau: cuon giua trang','cai dat','xong bai: man tong ket','nghe: xong','de thi: thi thu','viet chu','bang am: dang mo mot am')
         names=[x for i,x in enumerate(y for y in J('Object.keys(MID)') if y not in skip) if i%n==k]; WD="w-"+'-'.join('%x'%ord(ch) for ch in '朋友')
         for nm in names:
             try: J("n=>MID[n]()",nm)
@@ -140,13 +151,15 @@ with sync_playwright() as p:
             J("location.hash='path'"); g.wait_for_timeout(250); touch(g,'#keptGo'); g.wait_for_timeout(450); d=J('__diff()')
             if d or J('location.hash')!=at: bad.append('bam dai quay lai: '+d+J('location.hash'))
             if J("!document.querySelector('#kept').hidden"): bad.append('dai con treo')
-            J("()=>{window.__s0=__sig();const q=s=>[...document.querySelectorAll('#view '+s)].find(e=>!e.disabled&&e.offsetHeight);const b=q('.pk')||q('.mcard:not(.sel)')||q('.o-b .tile')||q('.bank .tile')||q('.xopt')||q('[data-o]')||q('#gNext')||q('#sX')||q('#bN')||q('#nF button')||q('.grades [data-g]')||q('[data-act=retry]')||q('.answer-zone .tile')||q('[data-act=check]')||q('#spN')||q('[data-r]')||q('#dictCheck')||q('.q input:not(:checked)')||q('[data-nav=next]')||q('[data-l=\"1\"]')||q('[data-step=\"1\"]');window.__hit=b?b.className+'#'+b.id:'';if(b)b.click()}"); g.wait_for_timeout(500)
+            J("()=>{window.__s0=__sig();const q=s=>[...document.querySelectorAll('#view '+s)].find(e=>!e.disabled&&e.offsetHeight);const b=q('.pk')||q('.mcard:not(.sel)')||q('.o-b .tile')||q('.bank .tile')||q('.xopt')||q('[data-o]')||q('#gNext')||q('#sX')||q('#bN')||q('#nF button')||q('#nP')||q('.am-s')||q('.grades [data-g]')||q('[data-act=retry]')||q('.answer-zone .tile')||q('[data-act=check]')||q('#spN')||q('[data-r]')||q('#dictCheck')||q('.q input:not(:checked)')||q('[data-nav=next]')||q('[data-l=\"1\"]')||q('[data-step=\"1\"]');window.__hit=b?b.className+'#'+b.id:'';if(b)b.click()}"); g.wait_for_timeout(500)
             if not J('__hit') or J('__sig()===__s0'): bad.append('quay lai roi bam khong an: '+str(J('__hit')))
             ck(nm,not bad,bad[:3])
         if k==0:
             J("async()=>{await go('doi-nhan-lab');await till('.typ')}"); n0=J("document.querySelectorAll('.m').length"); J("h=>{location.hash=h}",WD); g.wait_for_timeout(1500); J("history.back()"); ok=J("async()=>{for(let i=0;i<400&&!$1('#cQ .pk');i++){await w(25)}const t=[...document.querySelectorAll('#cL .m-t')].map(x=>x.textContent);return [!!$1('#cQ .pk'),t.length,new Set(t).size,document.querySelectorAll('.typ').length]}"); ck('nhan tin: roi luc ho dang go, quay lai chay tiep, khong lap tin',ok[0] and ok[1]==ok[2] and ok[3]==0,(n0,ok))
             J("async()=>{window.__ms=60;await go('doi-bus');await tap('[data-m=all]');await till(()=>$$('#oL li').length>=2,15000)}"); n0=J("$$('#oL li').length"); J("h=>{location.hash=h}",WD); g.wait_for_timeout(500); q0=J('__say.length'); g.wait_for_timeout(1200); ck('nghe ca doan: tra tu thi im',J('__say.length')==q0); J("history.back()"); g.wait_for_timeout(400); t=J("$1('[data-h=go]').innerText"); J("$1('[data-h=go]').click()"); g.wait_for_timeout(2500); ck('nghe ca doan: quay lai, bam nghe tiep',t=='Nghe tiếp' and J("$$('#oL li').length")>n0,(t,n0))
             J("async()=>{await go('doi-lab');await tap('[data-m=drill]');await till('.pk')}"); touch(g,'#dX'); g.wait_for_timeout(300); J("location.hash='path'"); g.wait_for_timeout(250); ck('bam Thoat: khong giu',J("document.querySelector('#kept').hidden"))
+            J("async()=>{await go('trip-khongco');await w(300);location.hash='home';await w(300)}"); ck('dia chi khong co that: khong giu trang rong',J("document.querySelector('#kept').hidden"))
+            J("async()=>{await go('doi-bien');await till('.sg-b');$$('.sg-b')[3].click();await till('.modal-wrap .w');$1('.modal-wrap .w').click();await till('.modal-wrap .wm');document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));await w(250)}"); ck('hai hop chong nhau: Esc chi dong hop tren',J("document.querySelectorAll('.modal-wrap').length")==1,J("document.querySelectorAll('.modal-wrap').length"))
             J("async()=>{await go('trip-boba');await till('.stage')}"); touch(g,'.back'); g.wait_for_timeout(400); ck('bam nut lui o dau bai: khong giu',J("document.querySelector('#kept').hidden"),J('location.hash'))
             J("async()=>{await go('doi-lab');await tap('[data-m=drill]');for(let i=0;i<9&&!$1('#sX');i++){(await till('.pk:not([disabled])')).click();await w(30)}}"); g.wait_for_timeout(400); J("__mark()"); touch(g,'.bub .w'); g.wait_for_timeout(300); ck('cham vao tu giua bai: mo nghia tai cho',J("!!document.querySelector('.modal-wrap .wm')")); g.tap('.modal-wrap a[href^="#w-"]'); g.wait_for_timeout(700); ck('mo tu dien tu hop nghia: co dai quay lai',J("location.hash.startsWith('#w-')&&!document.querySelector('#kept').hidden"),J('location.hash')); g.go_back(); g.wait_for_timeout(500); d=J('__diff()'); ck('bam lui mot lan la ve dung cau dang lam',not d,d)
         ck('khong loi trang',not g.errs,g.errs[:4]); b.close()

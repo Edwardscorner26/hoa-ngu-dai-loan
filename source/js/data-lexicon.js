@@ -3003,4 +3003,18 @@ N通道|N tōng dào|kênh N
 先量|xiān liáng|đo trước đã
 吊車尾|diào chē wěi|đội sổ, suýt trượt
 重機|zhòng jī|xe máy phân khối lớn
+表情|biǎo qíng|nét mặt, biểu cảm
+點心|diǎn xīn|món ăn nhẹ, bánh trái
+丈夫|zhàng fū|chồng
+出差|chū chāi|đi công tác
+罷工|bà gōng|đình công
+簡單|jiǎn dān|đơn giản
+語言|yǔ yán|ngôn ngữ
+命運|mìng yùn|số phận, vận mệnh
+感情|gǎn qíng|tình cảm
+心得|xīn dé|điều rút ra sau khi học, bài thu hoạch
+分數|fēn shù|điểm số
+對手|duì shǒu|đối thủ
+比賽|bǐ sài|thi đấu, trận đấu
+贏|yíng|thắng
 `;

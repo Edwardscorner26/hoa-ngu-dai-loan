@@ -15,6 +15,7 @@
   const real = (s, big) => `<span class="zh${big ? ' big' : ''}" lang="zh-Hant-TW">${s.split(/(\{[^}]+\})/).map(p => { const m = p.match(/^\{([^|]+)\|([^}]+)\}$/); return m ? `<span class="slur" title="nói dính"><ruby>${esc(m[1])}${C.rt(m[2])}</ruby></span>` : p ? C.ruby(p, { gloss: true }) : ''; }).join('')}</span>`;
   const you = zh => `https://youglish.com/pronounce/${encodeURIComponent(K.plain(zh).replace(/[。！？…，]/g, ''))}/chinese/tw`;
   const youLink = zh => `<a class="yg" href="${you(zh)}" target="_blank" rel="noopener">${icon('ear')} Nghe người thật nói</a>`;
+  A.realZh = s => real(s, true);
   const NP = (s, x) => x.who || s.npc, roleOf = (s, x) => 'n:' + NP(s, x), PH = s => s.bg === 'phone';
   const sayN = (s, x, label, o) => A.sayClip(roleOf(s, x), x.s, label, Object.assign({ real: opt.r ? 1 : 0 }, PH(s) ? { phone: 1 } : {}, o));
   const sayY = (zh, label) => A.sayClip('y', zh, label), sayB = zh => A.sayClip('b', zh);

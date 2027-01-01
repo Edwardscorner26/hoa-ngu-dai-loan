@@ -18,3 +18,8 @@ Vòng lặp: tìm lỗi → sửa → chạy thử lại → đưa lên mạng �
 ## Vòng 3: đổi bản từ điển mà không làm mất gì của người học
 - **Lỗi có từ trước:** mỗi lần từ điển Anh đổi tên tệp, máy đã tải sẵn để học ngoại tuyến bị xóa bản cũ mà không được tải bản mới. Giờ tải xong bản mới rồi mới xóa; đang mất mạng thì lần mở sau thử lại. Bài thử mới: `source/tests/doitep.py`.
 - **Thẻ ôn:** từ đã lưu giờ theo nghĩa mới của từ điển, không giữ nghĩa cũ lúc bấm lưu.
+
+## Vòng 4: thêm 7 bài tiếng Anh, chữ Hán nào cũng có pinyin
+- **Bài mới (21 → 28 bài):** Mua quần áo, Kể về gia đình và sở thích (A1); Đi taxi (A2); Bắt chuyện giờ giải lao hội nghị (B1); Đứng poster, Cùng gỡ lỗi bo mạch (B2); Trả giá với nhà cung cấp (C1). Cấp A1 trước chỉ có 3 bài.
+- **Lỗi có từ trước:** 88 cụm chữ Hán trong khu tiếng Anh hiện ra không có pinyin (高興, 烤鮭魚, 精神…), vài chữ đọc sai (重現). Đã thêm 94 từ vào kho từ; `anh.py noi` giờ kiểm việc này.
+- **Công cụ:** `en-ipa.py` chạy lại không còn làm mất cách đọc của các dạng chia khi thiếu `cmu.dict`.

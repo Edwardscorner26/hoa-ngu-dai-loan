@@ -3173,4 +3173,98 @@ N通道|N tōng dào|kênh N
 顯示|xiǎn shì|hiển thị, cho thấy
 天天|tiān tiān|ngày ngày
 前面|qián miàn|phía trước
+高興|gāo xìng|vui, mừng
+凱文|kǎi wén|Kevin (tên người)
+保暖|bǎo nuǎn|giữ ấm
+尺寸|chǐ cùn|cỡ, kích thước
+剩|shèng|còn lại
+空閒|kòng xián|rảnh rỗi
+羽毛球|yǔ máo qiú|cầu lông
+兄弟姊妹|xiōng dì jiě mèi|anh chị em
+姊姊|jiě jie|chị gái
+父母|fù mǔ|bố mẹ
+打球|dǎ qiú|chơi bóng
+體育館|tǐ yù guǎn|nhà thể thao
+窗邊|chuāng biān|cạnh cửa sổ
+烤|kǎo|nướng
+鮭魚|guī yú|cá hồi
+放鬆|fàng sōng|thư giãn
+鬆|sōng|lỏng
+鬆掉|sōng diào|bị lỏng ra
+犯罪|fàn zuì|phạm tội
+季|jì|mùa (phim), quý
+幾乎|jī hū|hầu như
+格蘭|gé lán|Grand (tên khách sạn)
+旅途|lǚ tú|chuyến đi
+愉快|yú kuài|vui vẻ
+捷徑|jié jìng|đường tắt
+發炎|fā yán|bị viêm
+回診|huí zhěn|tái khám
+感染|gǎn rǎn|nhiễm trùng
+簡短|jiǎn duǎn|ngắn gọn
+摘要|zhāi yào|bản tóm tắt
+振鈴|zhèn líng|dao động tắt dần (trên dạng sóng)
+旋鈕|xuán niǔ|núm xoay
+折扣|zhé kòu|giảm giá, chiết khấu
+分享|fēn xiǎng|chia sẻ
+麥克風|mài kè fēng|micro
+重複|chóng fù|lặp lại
+領域|lǐng yù|lĩnh vực
+瓦斯|wǎ sī|ga (khí đốt)
+架構|jià gòu|cấu trúc, kiến trúc
+柔性切換|róu xìng qiē huàn|chuyển mạch mềm
+徹底|chè dǐ|triệt để, kỹ lưỡng
+新穎|xīn yǐng|mới mẻ, chưa ai làm
+磁芯|cí xīn|lõi từ
+千瓦|qiān wǎ|kilôoát
+條碼|tiáo mǎ|mã vạch
+專攻|zhuān gōng|chuyên về
+間歇性|jiàn xiē xìng|lúc có lúc không
+重現|chóng xiàn|tái hiện, làm lặp lại được
+懷疑|huái yí|nghi ngờ
+偵測|zhēn cè|phát hiện, dò
+不敢|bù gǎn|không dám
+編號|biān hào|mã số
+快遞|kuài dì|chuyển phát nhanh
+標籤|biāo qiān|nhãn
+信箱|xìn xiāng|hòm thư
+瑕疵|xiá cī|lỗi, khiếm khuyết (hàng hóa)
+狀況|zhuàng kuàng|tình hình
+傾向|qīng xiàng|có xu hướng, nghiêng về
+通融|tōng róng|linh động cho
+坦白說|tǎn bái shuō|nói thẳng ra
+承諾|chéng nuò|cam kết, hứa
+核准|hé zhǔn|phê duyệt
+審稿人|shěn gǎo rén|người phản biện bài báo
+某種|mǒu zhǒng|một loại nào đó
+某種程度上|mǒu zhǒng chéng dù shàng|ở mức độ nào đó
+涵蓋|hán gài|bao trùm
+辯解|biàn jiě|biện bạch
+似乎|sì hū|dường như
+折衷|zhé zhōng|thỏa hiệp, dung hòa
+城裡|chéng lǐ|trong thành phố
+猜|cāi|đoán
+迷路|mí lù|lạc đường
+精神|jīng shén|tinh thần, sức sống
+救|jiù|cứu
+鄉下|xiāng xià|thôn quê
+博物館|bó wù guǎn|bảo tàng
+穿孔式|chuān kǒng shì|kiểu xuyên lỗ (linh kiện)
+表面黏著|biǎo miàn nián zhuó|dán bề mặt (linh kiện)
+盡量|jìn liàng|cố gắng hết mức
+裂開|liè kāi|nứt ra
+暫態|zhàn tài|quá độ
+諧振|xié zhèn|cộng hưởng
+崩潰電壓|bēng kuì diàn yā|điện áp đánh thủng
+護目鏡|hù mù jìng|kính bảo hộ
+文獻回顧|wén xiàn huí gù|tổng quan tài liệu
+優於|yōu yú|vượt trội hơn
+同儕審查|tóng chái shěn chá|bình duyệt
+吻合|wěn hé|khớp
+大綱|dà gāng|dàn ý
+軸|zhóu|trục
+截止日期|jié zhǐ rì qí|hạn chót
+詢問|xún wèn|hỏi thông tin
+窗戶|chuāng hù|cửa sổ
+草稿|cǎo gǎo|bản nháp
 `;

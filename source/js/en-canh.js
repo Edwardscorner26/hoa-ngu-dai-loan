@@ -70,6 +70,54 @@ N No problem. Have a good one! = Không có gì. Chúc bạn một ngày vui! = 
 * “How do I get to…?” là cách hỏi đường tự nhiên nhất; “get to” = đi tới.
 * Không nghe kịp thì nói “Sorry, could you say that again?”. Đừng nói “What?” với người lạ.
 * “Have a good one!” = chúc một ngày tốt lành, nói khi chia tay.
+# quanao|Mua quần áo|買衣服|Shopping for clothes|quanao|clerk|A1|Hỏi cỡ, xin mặc thử, hỏi giá, chốt mua
++ size = cỡ = 尺寸
++ medium = cỡ vừa = 中號
++ try on = mặc thử = 試穿
++ fitting room = phòng thử đồ = 試衣間
++ tight = chật = 緊的
++ color = màu = 顏色
++ on sale = đang giảm giá = 特價中
++ bag = túi = 袋子
+N Hi, are you looking for anything special? = Chào bạn, bạn đang tìm món gì ạ? = 你好，在找什麼嗎？
+Y Yes, I need a warm jacket. = Vâng, mình cần một cái áo khoác ấm. = 對，我想買一件保暖的外套。
+N These are new. What size are you? = Mấy cái này mới về. Bạn mặc cỡ nào? = 這些是新款，你穿什麼尺寸？
+Y Medium, I think. Can I try this on? = Chắc là cỡ vừa. Mình mặc thử cái này được không? = 應該是中號。這件可以試穿嗎？
+N Sure. The fitting room is over there. = Được chứ. Phòng thử đồ ở đằng kia. = 可以，試衣間在那邊。
+Y It's a little tight. Do you have a larger size? = Hơi chật. Có cỡ to hơn không? = 有點緊，有大一號的嗎？
+N Yes, but only in black. Is that color okay? = Có, nhưng chỉ còn màu đen. Màu đó được không? = 有，不過只剩黑色，這個顏色可以嗎？
+Y Black is fine. How much is it? = Màu đen được. Bao nhiêu tiền thế? = 黑色可以。多少錢？
+N It's on sale for sixty dollars. = Đang giảm giá, còn sáu mươi đô. = 現在特價，六十塊。
+Y Great, I'll take it. = Tuyệt, mình lấy cái này. = 太好了，我要這件。
+N Do you need a bag? = Bạn có cần túi không? = 需要袋子嗎？
+Y No, thanks. I have one. = Không, cảm ơn. Mình có rồi. = 不用，謝謝，我有帶。
+* Chỉ xem thôi thì đáp “I'm just looking, thanks”, nhân viên sẽ để bạn tự nhiên.
+* “Try on” = mặc thử. Có “it” thì “it” đứng giữa: “try it on”.
+* “I'll take it” = tôi lấy cái này, nói khi chốt mua.
+# sothich|Kể về gia đình và sở thích|聊家人和興趣|Family and hobbies|tamsui|mei|A1|Nói mình thích gì, kể về nhà, nhận lời rủ đi chơi
++ free time = thời gian rảnh = 空閒時間
++ cook = nấu ăn = 做菜
++ play badminton = chơi cầu lông = 打羽毛球
++ older sister = chị gái = 姊姊
++ parents = bố mẹ = 父母
++ miss = nhớ = 想念
++ every week = mỗi tuần = 每個星期
++ join = đi cùng, tham gia = 加入
+N So, what do you do in your free time? = Thế lúc rảnh bạn hay làm gì? = 你空閒時間都在做什麼？
+Y I like to cook and play badminton. How about you? = Mình thích nấu ăn và chơi cầu lông. Còn bạn? = 我喜歡做菜和打羽毛球，你呢？
+N I play badminton too! Do you have any brothers or sisters? = Mình cũng chơi cầu lông! Bạn có anh chị em không? = 我也打羽毛球！你有兄弟姊妹嗎？
+Y I have one older sister. She's a nurse. = Mình có một chị gái. Chị ấy là y tá. = 我有一個姊姊，她是護理師。
+N Does she live in Vietnam? = Chị ấy sống ở Việt Nam à? = 她住在越南嗎？
+Y Yes, with my parents. I miss them a lot. = Ừ, sống cùng bố mẹ mình. Mình nhớ họ lắm. = 對，跟我父母一起住。我很想他們。
+N How often do you call them? = Bao lâu bạn gọi về một lần? = 你多久打一次電話給他們？
+Y Every week, usually on Sunday. = Mỗi tuần một lần, thường là Chủ nhật. = 每個星期，通常是星期天。
+N That's nice. Hey, we play on Friday nights. Do you want to join us? = Thích thế. Này, tối thứ Sáu bọn mình hay chơi. Bạn đi cùng không? = 真好。欸，我們星期五晚上會打球，要不要一起來？
+Y I'd love to! What time? = Thích quá! Mấy giờ thế? = 好啊！幾點？
+N Seven o'clock, at the school gym. = Bảy giờ, ở nhà thể thao của trường. = 七點，在學校體育館。
+Y Perfect. See you there! = Được luôn. Gặp ở đó nhé! = 太好了，到時候見！
+* “How often…?” hỏi bao lâu một lần. Trả lời: “every week”, “twice a month”, “not very often”.
+* “I'd love to!” là nhận lời rất vui. Từ chối khéo: “I'd love to, but I can't make it”.
+* “I miss them” = nhớ họ, nhưng “I missed the bus” = lỡ xe buýt.
 # an|Đi ăn nhà hàng|在餐廳|At a restaurant|diner|waiter|A2|Xin bàn, hỏi món, báo dị ứng, tính tiền
 + recommend = gợi ý, giới thiệu = 推薦
 + popular = được ưa chuộng = 受歡迎的
@@ -140,6 +188,30 @@ N You're all set. Enjoy your stay. = Xong rồi. Chúc chuyến đi vui vẻ. = 
 * “Purpose of your visit” là câu chắc chắn bị hỏi. Trả lời ngắn: “for a conference / for vacation / to study”.
 * Hỏi kế hoạch đã xếp sẵn thì dùng thì hiện tại tiếp diễn: “How long are you staying?”
 * “You're all set” = xong xuôi rồi, đi được rồi.
+# taxi|Đi taxi|搭計程車|Taking a taxi|car|driver|A2|Nói nơi đến, hỏi mất bao lâu, chỉ chỗ dừng, trả tiền
++ trunk = cốp xe = 後車廂
++ rush hour = giờ cao điểm = 尖峰時間
++ traffic = xe cộ, giao thông = 交通
++ in a hurry = đang vội = 趕時間
++ shortcut = đường tắt = 捷徑
++ entrance = lối vào = 入口
++ pull over = tấp vào lề = 靠邊停
++ change = tiền thừa, tiền lẻ = 零錢
+N Hi. Where to? = Chào bạn. Đi đâu ạ? = 你好，要去哪裡？
+Y The convention center, please. Could you open the trunk? = Cho tôi tới trung tâm hội nghị. Bác mở cốp giúp tôi được không? = 麻煩到會議中心。可以開一下後車廂嗎？
+N Sure thing. Is this your first time here? = Có ngay. Lần đầu bạn tới đây à? = 沒問題。第一次來這裡嗎？
+Y Yes, it is. How long will it take to get there? = Vâng. Tới đó mất bao lâu ạ? = 對。到那邊要多久？
+N About half an hour. It's rush hour, so the traffic is pretty bad. = Khoảng nửa tiếng. Đang giờ cao điểm nên xe đông lắm. = 大概半小時。現在是尖峰時間，路上很塞。
+Y I'm in a hurry. Is there a faster way? = Tôi đang vội. Có đường nào nhanh hơn không? = 我趕時間，有比較快的路嗎？
+N I know a shortcut. It should save us ten minutes. = Tôi biết một đường tắt, chắc đỡ được mười phút. = 我知道一條捷徑，應該可以省十分鐘。
+Y That would be great, thanks. = Thế thì tốt quá, cảm ơn bác. = 那太好了，謝謝。
+N Here we are. Is this the right entrance? = Tới rồi. Đúng lối vào này không? = 到了，是這個入口嗎？
+Y It's actually the next one. You can pull over right there. = Thật ra là lối kế tiếp. Bác tấp vào lề ngay chỗ kia là được. = 其實是下一個，在那邊靠邊停就好。
+N That's twenty-two fifty. = Hết hai mươi hai đô rưỡi. = 一共二十二塊五。
+Y Here's twenty-five. Keep the change. = Gửi bác hai mươi lăm. Bác giữ tiền thừa nhé. = 這是二十五，不用找了。
+* “Where to?” là câu hỏi rút gọn của tài xế: bạn đi đâu. Chỉ cần nói tên nơi đến kèm “please”.
+* “Actually” dùng để sửa lại cho nhẹ nhàng: “It's actually the next one”.
+* “Keep the change” = khỏi thối lại, cũng là cách cho tiền típ.
 # ksan|Nhận phòng khách sạn|飯店入住|Checking in at a hotel|counter|host|A2|Nhận phòng, hỏi bữa sáng, báo sự cố
 + check in = nhận phòng = 辦理入住
 + check out = trả phòng = 退房
@@ -303,6 +375,30 @@ Y No, that's all from me. = Không ạ, em chỉ có vậy thôi. = 沒有，我
 * “You're on mute” = bạn đang tắt tiếng. “You're breaking up” = tiếng bị ngắt quãng (không phải chia tay!).
 * “Go ahead” = cứ nói đi, mời bạn.
 * “Wrap up” = kết thúc, gói lại cuộc họp.
+# giaolao|Bắt chuyện giờ giải lao|研討會茶敘|Coffee break at a conference|meeting|teller|B1|Mở lời với người lạ, nói mình làm gì, xin giữ liên lạc
++ presentation = bài thuyết trình = 演講
++ currently = hiện tại = 目前
++ charger = bộ sạc = 充電器
++ field = lĩnh vực = 領域
++ collaborate = hợp tác = 合作
++ by the way = nhân tiện = 對了
++ business card = danh thiếp = 名片
++ keep in touch = giữ liên lạc = 保持聯絡
+N Is anyone sitting here? = Chỗ này có ai ngồi chưa ạ? = 這裡有人坐嗎？
+Y No, go ahead. Did you see the first presentation? = Chưa, bạn ngồi đi. Bạn có xem bài thuyết trình đầu tiên không? = 沒有，請坐。你有聽第一場演講嗎？
+N I did. The part about cooling was really interesting. What do you work on? = Có. Phần nói về tản nhiệt hay thật. Bạn làm về mảng gì? = 有，講散熱的部分很有意思。你是做哪方面的？
+Y I'm in power electronics. I'm currently working on a fast charger. = Mình làm điện tử công suất. Hiện tại mình đang làm một bộ sạc nhanh. = 我做電力電子，目前在做一個快速充電器。
+N Oh, nice. That's close to my field. I design magnetic parts. = Ồ, hay quá. Gần với lĩnh vực của mình. Mình thiết kế linh kiện từ. = 喔，不錯，跟我的領域很近，我設計磁性元件。
+Y Really? We've been having trouble with our transformer. It runs too hot. = Thật à? Bọn mình đang gặp khó với biến áp. Nó chạy nóng quá. = 真的嗎？我們的變壓器一直有問題，溫度太高。
+N I'd be happy to take a look. Maybe we could collaborate. = Mình sẵn lòng xem giúp. Biết đâu mình hợp tác được. = 我很樂意幫忙看看，說不定我們可以合作。
+Y That would be amazing. By the way, I'm Anh, from Taiwan. = Thế thì tuyệt quá. Nhân tiện, mình là Anh, từ Đài Loan sang. = 那太棒了。對了，我叫小安，從台灣來的。
+N Nice to meet you, Anh. I'm Laura. Here's my business card. = Rất vui được gặp bạn, Anh. Mình là Laura. Danh thiếp của mình đây. = 很高興認識你，小安。我是 Laura，這是我的名片。
+Y Thanks. I don't have a card with me, but I'll email you tonight. = Cảm ơn bạn. Mình không mang danh thiếp, nhưng tối nay mình sẽ gửi email. = 謝謝。我沒帶名片，今天晚上會寄信給你。
+N Great. Let's keep in touch. = Hay quá. Giữ liên lạc nhé. = 好啊，保持聯絡。
+Y Definitely. Enjoy the rest of the conference! = Nhất định rồi. Chúc bạn dự hội nghị vui nhé! = 一定！祝你接下來的研討會順利！
+* Mở lời dễ nhất là hỏi về thứ cả hai vừa thấy: “Did you see the first presentation?”
+* Hỏi nghề ở hội nghị: “What do you work on?” tự nhiên hơn “What is your job?”.
+* “Is anyone sitting here?” nghĩa là xin ngồi. Còn trống thì đáp “No, go ahead”.
 # thuenha|Gọi hỏi thuê phòng|打電話問租屋|Calling about a room|room|landlord|B1|Hỏi giá, tiền cọc, hẹn xem phòng qua điện thoại
 + rent = tiền thuê nhà = 房租
 + deposit = tiền đặt cọc = 押金
@@ -350,6 +446,30 @@ Y The main reason is soft switching. I'd be happy to discuss it more after the s
 * “That's a good question” vừa lịch sự vừa cho bạn vài giây để nghĩ.
 * Không biết thì nói thẳng: “To be honest, we haven't tested that yet.” Nghe chuyên nghiệp hơn là vòng vo.
 * Chưa chắc hiểu câu hỏi: “If I understand correctly, you're asking…”.
+# poster|Đứng poster|海報發表|Presenting a poster|meeting|prof|B2|Tóm ý trong một câu, nói điểm mới, trả lời câu hỏi khó
++ walk someone through = giải thích từng bước cho ai = 一步一步說明
++ in a nutshell = nói gọn lại = 簡單來說
++ novel = mới, chưa ai làm = 新穎的
++ conventional = thông thường, truyền thống = 傳統的
++ compared to = so với = 相比
++ scale up = đưa lên quy mô lớn hơn = 放大規模
++ handout = tài liệu phát tay = 講義
++ stop by = ghé qua = 順道過來
+N Hi, could you walk me through your poster? = Chào bạn, bạn giải thích poster này cho tôi được không? = 你好，可以介紹一下你的海報嗎？
+Y Of course. In a nutshell, we made the converter much smaller without losing efficiency. = Tất nhiên ạ. Nói gọn lại, chúng tôi làm bộ biến đổi nhỏ đi nhiều mà không giảm hiệu suất. = 當然。簡單來說，我們讓轉換器小很多，效率也沒有下降。
+N What's novel about it? = Điểm mới là gì? = 新穎的地方在哪裡？
+Y Conventional designs use two separate cores. We combine them into one. = Thiết kế thông thường dùng hai lõi riêng. Chúng tôi gộp lại thành một. = 傳統設計用兩個分開的磁芯，我們把它們合成一個。
+N Doesn't that make the core harder to build? = Vậy lõi chẳng khó làm hơn sao? = 那磁芯不會比較難做嗎？
+Y A little, yes. But the total cost is still lower compared to two cores. = Có khó hơn một chút. Nhưng tổng chi phí vẫn thấp hơn so với dùng hai lõi. = 是難一點，不過跟兩個磁芯相比，總成本還是比較低。
+N Interesting. Would it scale up to higher power? = Hay đấy. Đưa lên công suất cao hơn thì có được không? = 有意思。放大到更高的功率也可行嗎？
+Y In theory, yes, but we've only tested it up to one kilowatt so far. = Về lý thuyết thì được, nhưng đến giờ chúng tôi mới thử tới một kilôoát. = 理論上可以，不過目前只測試到一千瓦。
+N Fair enough. Do you have a handout or a link to the paper? = Hợp lý. Bạn có tài liệu phát tay hay link bài báo không? = 了解。有講義或論文的連結嗎？
+Y Yes, you can scan this code. My email is on there too. = Có ạ, anh/chị quét mã này là được. Email của tôi cũng ở trong đó. = 有，掃這個條碼就可以，上面也有我的電子郵件。
+N Great work. Good luck with the rest of the session. = Làm tốt lắm. Chúc bạn phần còn lại suôn sẻ. = 做得很好，祝你接下來順利。
+Y Thank you for stopping by! = Cảm ơn anh/chị đã ghé qua! = 謝謝您過來看！
+* Chuẩn bị sẵn một câu “In a nutshell, we…”. Người xem poster quyết định ở lại hay đi trong vài giây.
+* Nói rõ giới hạn đã thử: “We've only tested it up to…”. Người hỏi sẽ tin bạn hơn.
+* “Doesn't that…?” là câu hỏi vặn nhẹ. Nhận phần đúng trước (“A little, yes”), rồi mới giải thích.
 # phongvan|Phỏng vấn xin việc|工作面試|Job interview|meeting|teller|B2|Giới thiệu bản thân, kể một lần vượt khó, hỏi lại
 + experience = kinh nghiệm = 經驗
 + specialize in = chuyên về = 專攻
@@ -396,6 +516,30 @@ Y Great. So just to confirm, we'll order fifty pieces this week. = Tốt. Để 
 * “I see your point, but…” công nhận trước rồi mới phản đối. Nói thẳng “You're wrong” rất nặng.
 * “What if we…?” = hay là ta…, đưa ý kiến mà không ép ai.
 * “Just to confirm” = để xác nhận lại. Nói cuối cuộc họp thì không ai hiểu nhầm.
+# goloi|Cùng gỡ lỗi bo mạch|一起除錯|Debugging a board together|lab|senior|B2|Tả lỗi lúc bị lúc không, loại trừ từng khả năng, tìm ra nguyên nhân
++ intermittent = lúc bị lúc không = 間歇性的
++ reproduce = làm lặp lại được = 重現
++ narrow down = thu hẹp phạm vi = 縮小範圍
++ rule out = loại trừ = 排除
++ suspect = nghi ngờ = 懷疑
++ spike = xung nhọn = 突波
++ loose = lỏng = 鬆的
++ root cause = nguyên nhân gốc = 根本原因
+N You look stuck. What's going on? = Trông bạn bí quá. Có chuyện gì thế? = 你看起來卡住了，怎麼了？
+Y The converter keeps shutting down. The fault is intermittent, so it's hard to catch. = Bộ biến đổi cứ tự tắt. Lỗi lúc bị lúc không nên khó bắt lắm. = 轉換器一直自己關機，問題是間歇性的，很難抓。
+N Can you reproduce it? = Bạn làm nó lặp lại được không? = 你有辦法重現嗎？
+Y Only above eighty percent load, and only after it warms up. = Chỉ khi tải trên tám mươi phần trăm, và chỉ sau khi máy nóng lên. = 只有負載超過八成，而且要等它熱了以後。
+N That narrows it down. Have you ruled out the input supply? = Thế là thu hẹp được phạm vi rồi. Bạn đã loại trừ nguồn vào chưa? = 這樣範圍就縮小了。輸入電源排除了嗎？
+Y Yes, I tried a different one yesterday, and nothing changed. = Rồi, hôm qua tôi thử nguồn khác mà vẫn thế. = 排除了，我昨天換了另一台，還是一樣。
+N Then I'd suspect the current sensing. Any spikes on that signal? = Vậy tôi nghi mạch đo dòng. Tín hiệu đó có xung nhọn không? = 那我會懷疑電流偵測。那個訊號有突波嗎？
+Y Now that you mention it, yes. There's a big one every time the switch turns on. = Bạn nhắc mới nhớ, có. Mỗi lần khóa đóng lại có một xung to. = 你這麼一說，有，每次開關導通都有一個很大的。
+N That's probably tripping the protection. How does the wiring look? = Chắc nó làm mạch bảo vệ nhảy. Dây nối trông thế nào? = 大概是它觸發了保護。接線看起來怎麼樣？
+Y Hang on. The ground wire is loose! = Khoan đã. Dây mass bị lỏng! = 等一下，地線鬆了！
+N There's your root cause. = Nguyên nhân gốc đây rồi. = 這就是根本原因。
+Y I can't believe I spent two days on a loose wire. Thanks for the fresh pair of eyes. = Không tin nổi là tôi mất hai ngày vì một sợi dây lỏng. Cảm ơn bạn đã nhìn giúp. = 真不敢相信，我為了一條鬆掉的線花了兩天。謝謝你幫我看。
+* “Have you ruled out…?” = đã loại trừ… chưa. Gỡ lỗi là loại trừ từng thứ một.
+* “Now that you mention it” = bạn nhắc mới nhớ, bạn nói mới để ý.
+* “A fresh pair of eyes” = con mắt của người mới nhìn vào, dễ thấy chỗ mình bỏ sót.
 # khieunai|Gọi đổi hàng lỗi|打電話換貨|Returning a faulty item|room|telecom|B2|Tả lỗi, nêu điều mình muốn, giữ bình tĩnh
 + order number = mã đơn hàng = 訂單編號
 + faulty = bị lỗi, hỏng = 有瑕疵的
@@ -444,6 +588,31 @@ Y I'll get it to you by the end of the day. Thanks for being flexible. = Tôi s�
 * “Give someone a heads-up” = báo trước cho ai biết. Tin xấu báo càng sớm càng tốt.
 * “I'd rather A than B” = thà A còn hơn B, giống 寧可 A 也不要 B.
 * “Push back” = lùi lại. “Copy me” = cho tôi vào CC.
+# tragia|Trả giá với nhà cung cấp|跟供應商議價|Negotiating with a supplier|parts|dealer|C1|Nói giá mình muốn, đưa lý do, đổi số lượng lấy giá, chốt bằng văn bản
++ quote = báo giá = 報價
++ budget = ngân sách = 預算
++ competitor = đối thủ cạnh tranh = 競爭對手
++ lead time = thời gian giao hàng = 交期
++ commit = cam kết = 承諾
++ bulk order = đơn hàng số lượng lớn = 大量訂單
++ meet halfway = mỗi bên nhường một bước = 各讓一步
++ in writing = bằng văn bản = 書面
+Y Thanks for the quote. To be frank, it's a bit over our budget. = Cảm ơn bên anh/chị đã báo giá. Nói thẳng thì hơi vượt ngân sách của chúng tôi. = 謝謝你們的報價。坦白說，有點超出我們的預算。
+N I see. What figure did you have in mind? = Tôi hiểu. Bên bạn dự tính mức nào? = 了解，您心裡的數字大概是多少？
+Y We were hoping for something closer to eight dollars a unit. = Chúng tôi mong một mức gần tám đô một cái hơn. = 我們希望單價可以接近八塊錢。
+N Eight is tough. Our material costs went up this year. = Tám đô thì khó. Năm nay giá nguyên liệu của chúng tôi tăng. = 八塊有困難，今年材料成本漲了。
+Y I appreciate that. However, one of your competitors quoted us eight fifty. = Tôi hiểu điều đó. Nhưng một đối thủ của bên anh/chị báo giá tám đô rưỡi. = 我理解，不過你們的一個競爭對手報給我們八塊五。
+N With the same lead time? = Cùng thời gian giao hàng à? = 交期也一樣嗎？
+Y Theirs is two weeks longer, which is why we'd rather work with you. = Bên đó lâu hơn hai tuần, nên chúng tôi vẫn muốn làm với anh/chị hơn. = 他們要多兩個星期，所以我們比較想跟你們合作。
+N If you could commit to a bulk order, I might be able to do something. = Nếu bên bạn cam kết đặt số lượng lớn, có thể tôi sẽ xem lại được. = 如果您能承諾大量訂單，我也許可以想想辦法。
+Y Suppose we ordered a thousand instead of five hundred. Where would that leave us? = Giả sử chúng tôi đặt một nghìn thay vì năm trăm thì giá sẽ ra sao? = 假設我們訂一千個，而不是五百個，價格會是多少？
+N Let's meet halfway: eight forty, delivered in four weeks. = Mỗi bên nhường một bước nhé: tám đô bốn mươi, giao trong bốn tuần. = 我們各讓一步：八塊四，四個星期交貨。
+Y That works for us, provided the warranty stays at two years. = Được, miễn là bảo hành vẫn giữ hai năm. = 可以，只要保固維持兩年。
+N Deal. I'll send you the revised quote. = Chốt nhé. Tôi sẽ gửi báo giá đã sửa. = 成交，我會把修改後的報價寄給您。
+Y Perfect. Once we have it in writing, I'll get it approved. = Tốt quá. Có văn bản là tôi trình duyệt ngay. = 太好了，收到書面報價後，我就送去核准。
+* “I appreciate that” ở đây = tôi hiểu điều đó, chưa phải là đồng ý.
+* “Suppose we ordered…” là giả định nên dùng quá khứ. Hỏi thử giá mà chưa cam kết gì.
+* “Provided (that)…” = miễn là…, trang trọng hơn “if”. Dùng để gài thêm điều kiện lúc sắp chốt.
 # phanbien|Trả lời phản biện bài báo|回覆審稿意見|Responding to reviewers|meeting|prof|C1|Bàn cách trả lời phản biện: nhận lỗi, giữ lập luận
 + reviewer = người phản biện = 審稿人
 + major revision = sửa lớn = 大幅修改

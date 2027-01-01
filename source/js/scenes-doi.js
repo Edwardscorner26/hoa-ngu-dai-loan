@@ -7,6 +7,11 @@
   const zh = (x, y, s, t, c, a) => `<text x="${x}" y="${y}" font-size="${s}" fill="${c}" ${F}${a ? ` text-anchor="${a}"` : ''}>${t}</text>`;
   const glass = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${c || '#bfe6f2'}"/><path d="M${x + w * .2} ${y}h${w * .16}l${-w * .22} ${h}h${-w * .1}z" fill="#fff" opacity=".35"/>`;
   Object.assign(SC, {
+    // Tiệm quần áo: hai giá treo, gương, quầy tính tiền
+    quanao: () => `<rect width="800" height="450" fill="#f7efe6"/><rect width="800" height="60" fill="#7a4fa3"/>${zh(400, 42, 30, '服飾店', '#fff', 'middle')}
+      ${seq(2, r => `<path d="M${36 + r * 300} 104h${r ? 220 : 260}" stroke="#8a7f78" stroke-width="7" stroke-linecap="round"/>${seq(r ? 3 : 4, i => { const X = 70 + r * 300 + i * 62, c = ['#e8482f', '#2f7df0', '#ffb01f', '#38b26a', '#c93a8a', '#3a4a5a', '#16a39a'][(i + r * 4) % 7]; return `<path d="M${X} 104v10" stroke="#8a7f78" stroke-width="4"/><path d="M${X - 12} 116l-16 10 7 26 9-4v62h24v-62l9 4 7-26-16-10q-12 9-24 0z" fill="${c}"/><path d="M${X} 124v84" stroke="#fff" stroke-width="2" opacity=".5"/>`; })}`)}
+      <rect x="610" y="92" width="110" height="220" rx="10" fill="#b98a5e"/>${glass(620, 102, 90, 200, '#d6eef5')}
+      <rect x="40" y="286" width="250" height="78" rx="6" fill="#e6d3bd"/>${seq(4, i => `<rect x="${56 + i * 58}" y="${262 - i % 2 * 8}" width="46" height="${24 + i % 2 * 8}" rx="4" fill="${['#2f7df0', '#ffb01f', '#e8482f', '#38b26a'][i]}"/>`)}${floor('#e3d5c5', '#c9b6a1', 362)}`,
     // Cửa hàng tiện lợi
     store: () => `<rect width="800" height="450" fill="#eef6f3"/><rect width="800" height="26" fill="#1d9a6c"/><rect y="26" width="800" height="12" fill="#ff8a2a"/><rect y="38" width="800" height="8" fill="#d8322b"/>${seq(3, i => `<rect x="${60 + i * 250}" y="62" width="180" height="12" rx="6" fill="#fff"/>`)}
       ${seq(3, r => `<rect x="20" y="${112 + r * 62}" width="250" height="8" fill="#9fb4ad"/>${seq(9, i => `<rect x="${28 + i * 27}" y="${76 + r * 62 + (i * 7 + r * 5) % 9}" width="20" height="${36 - (i * 7 + r * 5) % 9}" rx="3" fill="${['#ffb01f', '#e8482f', '#2f7df0', '#38b26a', '#c93a8a', '#ffd23f'][(i + r * 2) % 6]}"/>`)}`)}

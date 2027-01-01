@@ -24,7 +24,7 @@ Mở trang: <https://edwardscorner26.github.io/hoa-ngu-dai-loan/>
 
 ### Khu Tiếng Anh
 
-- **Lộ trình** 21 bài từ A1 đến C1, mỗi bài một tình huống có thật: gọi cà phê, khám bệnh, họp báo cáo tuần, hỏi đáp ở hội nghị, phỏng vấn, trả lời phản biện bài báo.
+- **Lộ trình** 28 bài từ A1 đến C1, mỗi bài một tình huống có thật: gọi cà phê, đi taxi, khám bệnh, họp báo cáo tuần, hỏi đáp ở hội nghị, đứng poster, gỡ lỗi bo mạch, phỏng vấn, trả giá với nhà cung cấp, trả lời phản biện bài báo.
 - **71 mẫu câu**, **184 từ có hình**, **tiếng Anh kỹ thuật** (điện tử công suất, bài báo, thuyết trình, email).
 - **Phát âm cho người Việt:** 13 cặp âm dễ lẫn, âm cuối, đuôi -s và -ed, trọng âm, nói lướt (gonna, wanna).
 - **Nghe chép, nhại theo** (cả video YouTube tiếng Anh), **đấu từ, ôn thẻ, đo vốn từ**.

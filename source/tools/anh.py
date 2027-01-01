@@ -1,14 +1,14 @@
-"""Dựng từ điển Anh – Việt – Trung cho khu Tiếng Anh: data/anh-1.txt
+"""Dựng từ điển Anh – Việt – Trung cho khu Tiếng Anh: data/anh-2.txt
     python source/tools/anh.py THƯ_MỤC     (thư mục chứa ecdict.csv, lemma.txt, cmu.dict, vi.jsonl; cần pip install opencc-python-reimplemented)
 Nguồn, tải về trước:
   ecdict.csv, lemma.en.txt   https://github.com/skywind3000/ECDICT (MIT): nghĩa tiếng Trung, thứ hạng tần suất, biến thể
   cmudict.dict               https://github.com/cmusphinx/cmudict (giấy phép kiểu BSD): cách đọc giọng Mỹ, đổi sang IPA ở đây
   vi.jsonl                   https://kaikki.org/viwiktionary/ mục Tiếng Anh (CC BY-SA 4.0): nghĩa tiếng Việt từ Wiktionary tiếng Việt
 Mỗi dòng: từ \\t IPA \\t nghĩa Việt \\t nghĩa Trung (phồn thể) \\t hạng tần suất \\t biến thể cách nhau bằng dấu phẩy. Xếp theo độ thông dụng.
-Sửa nội dung thì đổi tên tệp (anh-2.txt) ở đây và trong js/en.js, vì trình duyệt giữ tệp cũ mãi."""
+Sửa nội dung thì đổi tên tệp (anh-3.txt) ở đây, trong js/en-tudien.js, js/app-offline.js và tools/en-ipa.py, vì trình duyệt giữ tệp cũ mãi."""
 import collections, csv, io, json, os, re, sys
 from opencc import OpenCC
-SRC = sys.argv[1]; OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data', 'anh-1.txt'); csv.field_size_limit(10**7)
+SRC = sys.argv[1]; OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data', 'anh-2.txt'); csv.field_size_limit(10**7)
 sys.stdout.reconfigure(encoding='utf-8'); cc = OpenCC('s2twp'); P = lambda f: os.path.join(SRC, f)
 # ---------- ARPABET → IPA giọng Mỹ ----------
 V = {'AA': 'ɑ', 'AE': 'æ', 'AH': 'ʌ', 'AO': 'ɔ', 'AW': 'aʊ', 'AY': 'aɪ', 'EH': 'ɛ', 'ER': 'ɝ', 'EY': 'eɪ', 'IH': 'ɪ', 'IY': 'i', 'OW': 'oʊ', 'OY': 'ɔɪ', 'UH': 'ʊ', 'UW': 'u'}
@@ -52,6 +52,7 @@ for l in io.open(P('vi.jsonl'), encoding='utf-8'):
             if g not in L and not any(g in x for x in L): L.append(g)
 # Sửa tay: từ chức năng và từ mà Wiktionary ghi nghĩa hiếm lên đầu (từ|nghĩa Việt|nghĩa Trung)
 FIXF = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'anh-sua.txt'); FIX = {l.split('|')[0]: l.strip().split('|')[1:] for l in io.open(FIXF, encoding='utf-8') if '|' in l and l[0] != '#'}
+FIXL = {k.lower(): f for k, f in FIX.items()}   # “monday” sửa cho cả “Monday”
 PC = {'n': 'n.', 'v': 'v.', 'j': 'adj.', 'r': 'adv.', 'a': 'adj.'}
 def vmean(w, pos='', tr=''):
     d = vi.get(w) or vi.get(w.capitalize()) or {}; o = []; share = {PC[x[0]]: int(x[2:]) for x in pos.split('/') if x[:1] in PC and x[2:].isdigit()}
@@ -94,14 +95,23 @@ for w, rank, tag, tr, ex, ps in rows:
     if w[0].isupper() and not (vi.get(w) and rank and rank < 9000): continue
     if k in best and best[k][1] and (not rank or best[k][1] <= rank): continue
     best[k] = (w, rank, tr, ex, ps)
+# Từ sửa tay mà ECDICT bỏ sót hoặc không xếp hạng: thêm vào, miễn là có đủ nghĩa Trung
+seen = {r[0].lower(): r for r in rows}
+for w, f in FIX.items():
+    if w.lower() not in best and len(f) > 1 and f[1]: q = seen.get(w.lower()); best[w.lower()] = (w, (q and q[1]) or 7000, '', q[4] if q else {}, '')
+TAY = {'breadboard': 'ˈbrɛdˌbɔrd', 'through-hole': 'ˈθru hoʊl', 'overshoot': 'ˌoʊvɚˈʃut', 'topology': 'təˈpɑlədʒi', 'wi-fi': 'ˈwaɪˌfaɪ', 'heads-up': 'ˈhɛdzˌʌp', 'datasheet': 'ˈdeɪtəˌʃit', 'mosfet': 'ˈmɔsˌfɛt', 'multimeter': 'ˈmʌltiˌmitɚ', 'surface-mount': 'ˈsɝfəs maʊnt', 'inductor': 'ɪnˈdʌktɚ', 'oscilloscope': 'əˈsɪləˌskoʊp', 'kilohertz': 'ˈkɪləˌhɝts', 'overcurrent': 'ˌoʊvɚˈkɝənt', 'oolong': 'ˈuˌlɔŋ', 'derating': 'ˌdiˈreɪtɪŋ', 'electrolytic': 'ɪˌlɛktrəˈlɪtɪk', 'passbook': 'ˈpæsˌbʊk', 'teahouse': 'ˈtiˌhaʊs', 'firmware': 'ˈfɝmˌwɛr', 'barcode': 'ˈbɑrˌkoʊd', 'reschedule': 'riˈskɛdʒul', 'debug': 'diˈbʌɡ', 'taipei': 'ˌtaɪˈpeɪ', 'vietnam': 'viˌɛtˈnɑm', 'tainan': 'ˈtaɪˈnɑn'}
+CAP = set('monday tuesday wednesday thursday friday saturday sunday january february april june july september october november december vietnamese taiwanese chinese japanese english american british european french german russian korean spanish italian african asian australian canadian indian christmas taiwan vietnam japan china korea'.split())
 out, n = [], collections.Counter()
 for k, (w, rank, tr, ex, ps) in best.items():
     v, z = vmean(w, ps, tr), zmean(tr)
-    if w in FIX: v = FIX[w][0]; z = FIX[w][1] if len(FIX[w]) > 1 and FIX[w][1] else z
-    p = TWO.get(k) or cmu.get(k, '')
+    f = FIX.get(w) or FIXL.get(k)
+    if f: v = f[0]; z = f[1] if len(f) > 1 and f[1] else z
+    v, z = (re.sub(r'\s+', ' ', t) for t in (v, z))
+    p = TWO.get(k) or TAY.get(k) or cmu.get(k, '')
     if not p and '-' in k: q = [cmu.get(x) for x in k.split('-')]; p = ''.join(q) if all(q) else ''
     if not v and not z: continue
     fs = [x for t in 'pdi3srt' for x in [ex.get(t, '')] if x and x.lower() != k and re.match(r"^[A-Za-z'\-]+$", x)]
+    if k in CAP: w = k.capitalize()
     n['tu'] += 1; n['co Viet'] += bool(v); n['co IPA'] += bool(p); n['co Trung'] += bool(z); out.append((rank or 99999, w, p, v, z, ','.join(dict.fromkeys(fs))))
 out.sort(key=lambda x: (x[0], x[1]))
 with io.open(OUT, 'w', encoding='utf-8', newline='\n') as f:

@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="hn-version" content="613812bd86">
+<meta name="hn-version" content="377cd30a2b">
 <meta name="description" content="Tự học tiếng Hoa phồn thể Đài Loan và tiếng Anh cho người Việt, trên cùng một trang: hội thoại đời thật, từ điển ba thứ tiếng, luyện nghe nói, hướng tới TOCFL.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1114,6 +1114,7 @@ body.only-vi .t2, body.only-x .t1:not(.solo) { display: none !important; } body.
 .en-m .mcard small, .en-m .mcard small span { font-size: .9rem; font-weight: 400; line-height: 1.2; } .en-l .lc-word { font-family: var(--f-d); font-weight: 600; } .cheer b[lang="en"] { font-family: var(--f-d); font-weight: 700; }
 @media (max-width: 56em) { .tr-s, .brand-t { display: none; } } @media (max-width: 14em) { #annBtn { display: none; } .who-btn .face { width: 1.9rem; } } .en-day .say, .en-day .say .ic { color: #00514a; }
 .en-day > span:nth-child(2) { grid-template-columns: minmax(0, 1fr); } .f-w.en-w { font-family: var(--f-d); font-weight: 600; overflow-wrap: anywhere; } @media (max-width: 14em) { .en-day .day-i { display: none; } .ip, .en-pp { grid-template-columns: minmax(0, 1fr); } .ipa { white-space: normal; } .f-w.en-w { font-size: 1.6rem; } }
+.task-vi .t2 { font-size: .95em; font-style: italic; font-weight: 400; color: var(--muted); } body.only-x .task-vi .t2 { font-style: normal; font-weight: inherit; color: inherit; } #hL { margin-top: 1rem; } .greet b[lang="en"] { font-family: var(--f-d); font-weight: 700; } .bub .who b:not([lang]) { font-family: var(--f-ui); font-weight: 600; font-size: .95rem; }
 
 </style>
 </head>
@@ -1121,7 +1122,7 @@ body.only-vi .t2, body.only-x .t1:not(.solo) { display: none !important; } body.
 <div id="app"><header class="topbar"><span class="brand"><span class="seal" lang="zh-Hant-TW">華</span><span class="brand-t"><b>Học Hoa Ngữ</b><small>phồn thể · Đài Loan</small></span></span></header>
 <div class="pre" role="status"><svg viewBox="-4 -4 168 122" aria-hidden="true"><circle cx="40" cy="27" r="16" fill="#2b2a34"/><circle cx="120" cy="27" r="16" fill="#2b2a34"/><circle cx="40" cy="28" r="8" fill="#7b5a58"/><circle cx="120" cy="28" r="8" fill="#7b5a58"/><path d="M80 14c36 0 56 20 56 44 0 26-22 44-56 44S24 84 24 58c0-24 20-44 56-44z" fill="#2b2a34"/><ellipse cx="80" cy="77" rx="25" ry="17" fill="#c99b6d"/><path d="M70 67q10-6 20 0-1 9-10 9t-10-9z" fill="#15141a"/><path d="M71 80q4.500 6 9 1 4.500 5 9-1" stroke="#15141a" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="57" cy="57" r="7.500" fill="#fff"/><circle cx="103" cy="57" r="7.500" fill="#fff"/><circle cx="58.500" cy="57" r="5" fill="#15141a"/><circle cx="101.500" cy="57" r="5" fill="#15141a"/><ellipse cx="42" cy="73" rx="8" ry="5" fill="#ef6b58"/><ellipse cx="118" cy="73" rx="8" ry="5" fill="#ef6b58"/></svg><h1 id="preT">Đang mở trang…</h1><p id="preP">Lần đầu mở mất vài giây. Từ lần sau là có ngay, cả khi mất mạng.</p><span class="load-b"><i></i></span></div></div>
 <script>(function () { var h = location.hash, t = /^#dau-/.test(h) ? ['Có người thách bạn đấu từ!', 'Đang mở trận đấu…'] : /^#bo-/.test(h) ? ['Có người gửi bạn một bộ từ', 'Đang mở…'] : /^#lop-/.test(h) ? ['Mời bạn vào lớp', 'Đang mở lớp học…'] : 0; if (t) { document.getElementById('preT').textContent = t[0]; document.getElementById('preP').textContent = t[1]; } })();</script>
-<script>window.CLOUD_CFG = null; window.GOI = { en: 'en-613812bd86.js' }; /* build.js thay bằng nội dung tai-khoan.json */</script>
+<script>window.CLOUD_CFG = null; window.GOI = { en: 'en-377cd30a2b.js' }; /* build.js thay bằng nội dung tai-khoan.json */</script>
 <script>
 /* Lõi: pinyin, chú âm, tách từ, hiển thị ruby, lưu trữ, SRS, giọng đọc */
 (function () {
@@ -6709,6 +6710,9 @@ Nếu bài không có lỗi, trả "edits": []. Giải thích phù hợp trình 
   App.tr = (vi, o) => vi ? `<p class="tr${o && o.inline ? ' inline' : ''}" title="Nhấn để hiện/ẩn bản dịch">${App.trIn(vi)}</p>` : '';
   // Nghĩa tiếng Anh (phụ, ẩn được trong Cài đặt)
   App.enOf = w => (window.LEX_EN && window.LEX_EN[w]) || (window.Dict && window.Dict.enFor ? window.Dict.enFor(w) : '');
+  // Học tiếng Hoa qua tiếng Anh (nút Dịch chọn “Anh”): nghĩa của từ, đề bài cũng hiện bằng tiếng Anh. Không có nghĩa Anh thì giữ tiếng Việt
+  const viaEn = () => { const s = S.state.settings; return s.noVi === true && s.en !== false; };
+  App.mean = (w, vi) => (viaEn() && String(App.enOf(w) || '').split(/[;/]/)[0].trim()) || vi || '';
   App.en = (w, inline) => { const t = App.enOf(w); return t ? (inline ? ` <span class="en" lang="en">${esc(t)}</span>` : `<div class="en v-en" lang="en">${esc(t)}</div>`) : ''; };
   App.say = (text, label) => `<button class="say" type="button" data-say="${esc(text)}" ${C.Speech.available() ? '' : 'disabled'} aria-label="Nghe">${icon('play')}${label ? `<span>${label}</span>` : ''}</button>`;
   // Nút nghe tiếng Anh
@@ -6930,7 +6934,7 @@ Nếu bài không có lỗi, trả "edits": []. Giải thích phù hợp trình 
     function render() {
       const showRoles = st.hint >= 3; const showFrame = st.hint >= 2 || st.frameShown;
       el.innerHTML = `
-        <div class="task-vi"><span class="muted small">Sắp xếp thành câu có nghĩa:</span><p>${esc(ex.vi)}</p></div>
+        <div class="task-vi"><span class="muted small">Sắp xếp thành câu có nghĩa:</span><p>${App.trIn(ex.vi)}</p></div>
         ${showFrame ? `<div class="frame" aria-label="Khung câu">${parts.map(p => `<span class="slot role-${roleOf(p.r).c}">${esc(roleOf(p.r).vi)}</span>`).join('<span class="arrow">→</span>')}</div>` : ''}
         <div class="answer-zone" data-zone="ans" aria-label="Câu của bạn">${st.ans.length ? st.ans.map(id => tileHTML(tiles.find(x => x.id === id), showRoles, true)).join('') : '<span class="placeholder">Chạm hoặc kéo các mảnh xuống đây theo thứ tự</span>'}</div>
         <div class="bank" data-zone="bank" aria-label="Các mảnh">${tiles.filter(x => !st.ans.includes(x.id)).map(x => tileHTML(x, showRoles, false)).join('') || '<span class="muted small">Đã dùng hết các mảnh</span>'}</div>
@@ -7034,7 +7038,7 @@ Nếu bài không có lỗi, trả "edits": []. Giải thích phù hợp trình 
     const words = C.shuffle(Array.from(new Set(C.segment(Gr.norm(ex.a[0])).filter(t => t.han).map(t => t.w))));
     const fid = 'type-' + C.uid();
     el.innerHTML = `
-      <div class="task-vi"><span class="muted small">Viết câu tiếng Hoa có nghĩa:</span><p>${esc(ex.vi)}</p></div>
+      <div class="task-vi"><span class="muted small">Viết câu tiếng Hoa có nghĩa:</span><p>${App.trIn(ex.vi)}</p></div>
       <div class="hints"></div>
       <label class="sr" for="${fid}">Câu trả lời</label>
       <input id="${fid}" class="zh-input" type="text" lang="zh-Hant-TW" autocomplete="off" placeholder="Câu trả lời bằng chữ phồn thể">
@@ -7491,10 +7495,10 @@ Nếu bài không có lỗi, trả "edits": []. Giải thích phù hợp trình 
       more();
     },
     warm(body, s, l, p, unlock) {
-      const ws = l.vocab.map(v => v[0]).filter(w => (C.lookup(w) || {}).vi), vi = w => C.lookup(w).vi, pick = C.shuffle(ws).slice(0, 5), voice = C.Speech.available(); if (p.wq) { s.unlocked = true; unlock(); }
+      const ws = l.vocab.map(v => v[0]).filter(w => (C.lookup(w) || {}).vi), vi = w => App.mean(w, C.lookup(w).vi), pick = C.shuffle(ws).slice(0, 5), voice = C.Speech.available(); if (p.wq) { s.unlocked = true; unlock(); }
       if (ws.length < 4) { s.unlocked = true; unlock(); body.innerHTML = '<p>Bài này ít từ, mời bạn sang bước sau.</p>'; return; }
-      App.quickQuiz(body, pick.map((w, i) => { const e = C.lookup(w), other = App.decoys(w, ws, 3), why = `<b lang="zh-Hant-TW">${esc(w)}</b> <span class="d-py">${esc(e.py)}</span> · ${esc(e.vi)}`;
-        return i % 2 ? { ask: 'Chọn chữ cho nghĩa này', html: `<p class="q-vi center-t">${esc(e.vi)}</p>`, after: w, why, ops: [w].concat(other).map((x, j) => ({ ok: !j, h: `<span class="pk-z" lang="zh-Hant-TW">${esc(x)}</span>` })) }
+      App.quickQuiz(body, pick.map((w, i) => { const e = C.lookup(w), other = App.decoys(w, ws, 3), why = `<b lang="zh-Hant-TW">${esc(w)}</b> <span class="d-py">${esc(e.py)}</span> · ${esc(vi(w))}`;
+        return i % 2 ? { ask: 'Chọn chữ cho nghĩa này', html: `<p class="q-vi center-t">${esc(vi(w))}</p>`, after: w, why, ops: [w].concat(other).map((x, j) => ({ ok: !j, h: `<span class="pk-z" lang="zh-Hant-TW">${esc(x)}</span>` })) }
           : { ask: voice ? 'Nghe và chọn nghĩa' : 'Chữ này nghĩa là gì?', say: voice ? w : '', html: voice ? `<div class="center-t"><button type="button" class="btn primary big-play" data-say="${esc(w)}">${icon('play')} Nghe lại</button></div>` : `<p class="q-zh" lang="zh-Hant-TW">${esc(w)}</p>`, why, ops: [w].concat(other).map((x, j) => ({ ok: !j, t: vi(x) })) }; }),
         (ok, all) => { s.unlocked = true; unlock(); if (!p.wq) { p.wq = 1; App.addXP(ok * 2, body); } S.save(); body.innerHTML = `${App.finish(ok >= 3, `Đúng ${ok}/${all}`, ok === all ? 'Bạn nhớ hết rồi. Sang phần ghép câu thôi!' : 'Từ nào quên cứ quay lại bước Từ vựng xem thêm.')}`; App.enter(body, 1); });
     },
@@ -8034,7 +8038,7 @@ window.EXTRA_PICS = {
   A.topicInfo = w => INFO[w];
   // Hai từ dễ lẫn khi đặt cạnh nhau (cùng hình, hoặc chung một nghĩa): không dùng làm đáp án nhiễu của nhau
   const bits = v => String(v || '').toLowerCase().replace(/\([^)]*\)/g, '').split(/[,;/]/).map(x => x.trim()).filter(Boolean), viOf = w => (INFO[w] || C.lookup(w) || {}).vi;
-  A.clash = (a, b) => a !== b && !!((PICMAP[a] && PICMAP[a] === PICMAP[b]) || bits(viOf(a)).some(x => bits(viOf(b)).includes(x)));
+  A.clash = (a, b) => a !== b && !!((PICMAP[a] && PICMAP[a] === PICMAP[b]) || (A.mean(a) && A.mean(a).toLowerCase() === A.mean(b).toLowerCase()) || bits(viOf(a)).some(x => bits(viOf(b)).includes(x)));
   A.decoys = (w, l, n) => { const out = []; for (const x of C.shuffle(l)) { if (out.length === n) break; if (x !== w && !out.includes(x) && ![w].concat(out).some(y => A.clash(x, y))) out.push(x); } return out; }; // mấy đáp án nhiễu cũng không được trùng nghĩa nhau
 
   /* ---------- Điểm kinh nghiệm, chuỗi ngày ---------- */
@@ -8132,7 +8136,7 @@ window.EXTRA_PICS = {
     const types = C.Speech.available() ? ['pic', 'listen', 'mean', 'pic', 'vi2zh'] : ['pic', 'mean', 'vi2zh'];
     let k = 0, score = 0, combo = 0, xp = 0; const missed = [];
     const box = shell(t, 'Trò chơi 10 câu');
-    const info = w => INFO[w] || { py: (C.lookup(w) || {}).py, vi: (C.lookup(w) || {}).vi };
+    const info = w => { const x = INFO[w] || { py: (C.lookup(w) || {}).py, vi: (C.lookup(w) || {}).vi }; return Object.assign({}, x, { vi: A.mean(w, x.vi) }); };
     function next() {
       if (k >= qs.length) return end();
       const w = qs[k]; const type = types[k % types.length];
@@ -9243,7 +9247,9 @@ window.FACTS = [
     o.push(['Theo cấp', lv.map(l => ['lv:' + l, 'Cấp ' + l])]); const mine = []; if (setOf('on').w.length >= MIN) mine.push(['on:', 'Từ tôi đang học']); (S.state.notebooks || []).forEach(n => { if (setOf('so:' + n.id).w.length >= MIN) mine.push(['so:' + n.id, 'Sổ: ' + n.name]); }); if (mine.length) o.push(['Của tôi', mine]);
     o.push(['Theo chủ đề', window.TOPICS.filter(t => (A.showPro() || !t.pro) && setOf('tp:' + t.id).w.length >= MIN).map(t => ['tp:' + t.id, t.title])]); return o;
   };
-  const info = (w, x) => { const e = (x && x[w]) || C.LEX.get(w) && C.lookup(w) || (A.wordInfo ? A.wordInfo(w) : null) || {}; return { py: e.py || '', vi: shortVi(e.vi) }; };
+  const info0 = (w, x) => { const e = (x && x[w]) || C.LEX.get(w) && C.lookup(w) || (A.wordInfo ? A.wordInfo(w) : null) || {}; return { py: e.py || '', vi: shortVi(e.vi) }; };
+
+  const info = (w, x) => { const e = info0(w, x); return { py: e.py, vi: A.mean(w, e.vi) }; }; // chọn học qua tiếng Anh thì hỏi nghĩa bằng tiếng Anh
 
   /* ---------- Hai thứ tiếng ----------
      Bộ của từng thứ tiếng: sets, setOf, info (như trên), same: hai từ dễ lẫn, hear, say, word: hiện một từ, miss / good: ghi vào thẻ ôn,
@@ -9345,7 +9351,7 @@ window.FACTS = [
   };
   A.pageURL = () => window.claude && window.claude.use ? 'https://edwardscorner26.github.io/hoa-ngu-dai-loan/' : location.origin + location.pathname;
   function challenge(m, r, win, btn) {
-    const K = m.K, me = A.me(), go = async name => { const x = {}; const w = m.w.slice(0, r.length); w.forEach(z => { if (!K.known(z)) { const e = K.info(z, m.x); x[z] = [e.py, e.vi].concat(e.zh || []); } }); const code = await A.pack({ v: 1, n: name, a: me.av, t: m.t, w, r, s: m.seed, x }); A.sendLink('Đấu từ ' + K.name, `${name} thách bạn đấu ${w.length} từ ${K.name} (${m.t}). Dám nhận không?`, A.pageURL() + '#' + K.r + '-' + code, btn); };
+    const K = m.K, me = A.me(), go = async name => { const x = {}; const w = m.w.slice(0, r.length); w.forEach(z => { if (!K.known(z)) { const e = (K === ZH ? info0 : K.info)(z, m.x); x[z] = [e.py, e.vi].concat(e.zh || []); } }); const code = await A.pack({ v: 1, n: name, a: me.av, t: m.t, w, r, s: m.seed, x }); A.sendLink('Đấu từ ' + K.name, `${name} thách bạn đấu ${w.length} từ ${K.name} (${m.t}). Dám nhận không?`, A.pageURL() + '#' + K.r + '-' + code, btn); };
     const d = A.modal(`<form id="cF"><label class="field">Tên hiện cho bạn bè thấy<input id="cN" type="text" maxlength="24" value="${esc(me.name)}" placeholder="Tên hoặc biệt danh" autocomplete="off"></label><p class="muted small">Link chứa tên này, ${r.length} từ và thời gian trả lời của bạn. Không có gì khác, và không gửi lên máy chủ nào.</p><button class="btn primary">Lấy link</button></form>`, { title: 'Thách bạn bè' });
     $('#cF', d.el).onsubmit = ev => { ev.preventDefault(); const nm = $('#cN', d.el).value.replace(/\s+/g, ' ').trim().slice(0, 24) || 'Một người bạn'; d.close(); go(nm); };
   }
@@ -9601,7 +9607,7 @@ window.FACTS = [
   const BOX = 'hn-data-v1', can = 'caches' in window && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol);
   const PACKS = [
     { id: 'dict', t: 'Từ điển', d: 'Tra từ, học từ ghi âm, nhận dạng chữ viết tay', mb: 8, f: ['dict.txt', 'hanviet.json', 'en-2.txt', 'chars.json', 'hw.txt'] },
-    { id: 'anh', t: 'Từ điển Anh', d: 'Tra từ tiếng Anh, chạm vào chữ để xem nghĩa, đo vốn từ', mb: 2, f: ['anh-1.txt'] },
+    { id: 'anh', t: 'Từ điển Anh', d: 'Tra từ tiếng Anh, chạm vào chữ để xem nghĩa, đo vốn từ', mb: 2, f: ['anh-2.txt'] },
     { id: 'net', t: 'Thứ tự nét chữ', d: 'Xem và luyện viết từng chữ Hán', mb: 13, f: Array.from({ length: 64 }, (_, i) => 'strokes/s' + String(i).padStart(2, '0') + '.json') }
   ];
   if (A.clip && A.clip.groups().length) PACKS.push({ id: 'doi', t: 'Giọng thu sẵn', d: 'Tiếng nói của khu Ngoài đời, bài Luyện nghe và truyện Phiêu lưu', mb: window.DOI_CLIPS.mb || 5, f: A.clip.groups().map(g => A.clip.file(g)) });
@@ -10135,7 +10141,7 @@ window.FACTS = [
 
 </script>
 <script>window.SAU = 1; App.start(); taiPhong();</script>
-<script src="sau-613812bd86.js" onerror="App.lateFail()"></script>
+<script src="sau-377cd30a2b.js" onerror="App.lateFail()"></script>
 <script>if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});</script>
 </body>
 </html>

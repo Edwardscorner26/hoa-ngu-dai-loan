@@ -33,6 +33,9 @@
   App.tr = (vi, o) => vi ? `<p class="tr${o && o.inline ? ' inline' : ''}" title="Nhấn để hiện/ẩn bản dịch">${App.trIn(vi)}</p>` : '';
   // Nghĩa tiếng Anh (phụ, ẩn được trong Cài đặt)
   App.enOf = w => (window.LEX_EN && window.LEX_EN[w]) || (window.Dict && window.Dict.enFor ? window.Dict.enFor(w) : '');
+  // Học tiếng Hoa qua tiếng Anh (nút Dịch chọn “Anh”): nghĩa của từ, đề bài cũng hiện bằng tiếng Anh. Không có nghĩa Anh thì giữ tiếng Việt
+  const viaEn = () => { const s = S.state.settings; return s.noVi === true && s.en !== false; };
+  App.mean = (w, vi) => (viaEn() && String(App.enOf(w) || '').split(/[;/]/)[0].trim()) || vi || '';
   App.en = (w, inline) => { const t = App.enOf(w); return t ? (inline ? ` <span class="en" lang="en">${esc(t)}</span>` : `<div class="en v-en" lang="en">${esc(t)}</div>`) : ''; };
   App.say = (text, label) => `<button class="say" type="button" data-say="${esc(text)}" ${C.Speech.available() ? '' : 'disabled'} aria-label="Nghe">${icon('play')}${label ? `<span>${label}</span>` : ''}</button>`;
   // Nút nghe tiếng Anh
@@ -254,7 +257,7 @@
     function render() {
       const showRoles = st.hint >= 3; const showFrame = st.hint >= 2 || st.frameShown;
       el.innerHTML = `
-        <div class="task-vi"><span class="muted small">Sắp xếp thành câu có nghĩa:</span><p>${esc(ex.vi)}</p></div>
+        <div class="task-vi"><span class="muted small">Sắp xếp thành câu có nghĩa:</span><p>${App.trIn(ex.vi)}</p></div>
         ${showFrame ? `<div class="frame" aria-label="Khung câu">${parts.map(p => `<span class="slot role-${roleOf(p.r).c}">${esc(roleOf(p.r).vi)}</span>`).join('<span class="arrow">→</span>')}</div>` : ''}
         <div class="answer-zone" data-zone="ans" aria-label="Câu của bạn">${st.ans.length ? st.ans.map(id => tileHTML(tiles.find(x => x.id === id), showRoles, true)).join('') : '<span class="placeholder">Chạm hoặc kéo các mảnh xuống đây theo thứ tự</span>'}</div>
         <div class="bank" data-zone="bank" aria-label="Các mảnh">${tiles.filter(x => !st.ans.includes(x.id)).map(x => tileHTML(x, showRoles, false)).join('') || '<span class="muted small">Đã dùng hết các mảnh</span>'}</div>
@@ -358,7 +361,7 @@
     const words = C.shuffle(Array.from(new Set(C.segment(Gr.norm(ex.a[0])).filter(t => t.han).map(t => t.w))));
     const fid = 'type-' + C.uid();
     el.innerHTML = `
-      <div class="task-vi"><span class="muted small">Viết câu tiếng Hoa có nghĩa:</span><p>${esc(ex.vi)}</p></div>
+      <div class="task-vi"><span class="muted small">Viết câu tiếng Hoa có nghĩa:</span><p>${App.trIn(ex.vi)}</p></div>
       <div class="hints"></div>
       <label class="sr" for="${fid}">Câu trả lời</label>
       <input id="${fid}" class="zh-input" type="text" lang="zh-Hant-TW" autocomplete="off" placeholder="Câu trả lời bằng chữ phồn thể">
@@ -815,10 +818,10 @@
       more();
     },
     warm(body, s, l, p, unlock) {
-      const ws = l.vocab.map(v => v[0]).filter(w => (C.lookup(w) || {}).vi), vi = w => C.lookup(w).vi, pick = C.shuffle(ws).slice(0, 5), voice = C.Speech.available(); if (p.wq) { s.unlocked = true; unlock(); }
+      const ws = l.vocab.map(v => v[0]).filter(w => (C.lookup(w) || {}).vi), vi = w => App.mean(w, C.lookup(w).vi), pick = C.shuffle(ws).slice(0, 5), voice = C.Speech.available(); if (p.wq) { s.unlocked = true; unlock(); }
       if (ws.length < 4) { s.unlocked = true; unlock(); body.innerHTML = '<p>Bài này ít từ, mời bạn sang bước sau.</p>'; return; }
-      App.quickQuiz(body, pick.map((w, i) => { const e = C.lookup(w), other = App.decoys(w, ws, 3), why = `<b lang="zh-Hant-TW">${esc(w)}</b> <span class="d-py">${esc(e.py)}</span> · ${esc(e.vi)}`;
-        return i % 2 ? { ask: 'Chọn chữ cho nghĩa này', html: `<p class="q-vi center-t">${esc(e.vi)}</p>`, after: w, why, ops: [w].concat(other).map((x, j) => ({ ok: !j, h: `<span class="pk-z" lang="zh-Hant-TW">${esc(x)}</span>` })) }
+      App.quickQuiz(body, pick.map((w, i) => { const e = C.lookup(w), other = App.decoys(w, ws, 3), why = `<b lang="zh-Hant-TW">${esc(w)}</b> <span class="d-py">${esc(e.py)}</span> · ${esc(vi(w))}`;
+        return i % 2 ? { ask: 'Chọn chữ cho nghĩa này', html: `<p class="q-vi center-t">${esc(vi(w))}</p>`, after: w, why, ops: [w].concat(other).map((x, j) => ({ ok: !j, h: `<span class="pk-z" lang="zh-Hant-TW">${esc(x)}</span>` })) }
           : { ask: voice ? 'Nghe và chọn nghĩa' : 'Chữ này nghĩa là gì?', say: voice ? w : '', html: voice ? `<div class="center-t"><button type="button" class="btn primary big-play" data-say="${esc(w)}">${icon('play')} Nghe lại</button></div>` : `<p class="q-zh" lang="zh-Hant-TW">${esc(w)}</p>`, why, ops: [w].concat(other).map((x, j) => ({ ok: !j, t: vi(x) })) }; }),
         (ok, all) => { s.unlocked = true; unlock(); if (!p.wq) { p.wq = 1; App.addXP(ok * 2, body); } S.save(); body.innerHTML = `${App.finish(ok >= 3, `Đúng ${ok}/${all}`, ok === all ? 'Bạn nhớ hết rồi. Sang phần ghép câu thôi!' : 'Từ nào quên cứ quay lại bước Từ vựng xem thêm.')}`; App.enter(body, 1); });
     },

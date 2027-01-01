@@ -22,7 +22,7 @@
   A.topicInfo = w => INFO[w];
   // Hai từ dễ lẫn khi đặt cạnh nhau (cùng hình, hoặc chung một nghĩa): không dùng làm đáp án nhiễu của nhau
   const bits = v => String(v || '').toLowerCase().replace(/\([^)]*\)/g, '').split(/[,;/]/).map(x => x.trim()).filter(Boolean), viOf = w => (INFO[w] || C.lookup(w) || {}).vi;
-  A.clash = (a, b) => a !== b && !!((PICMAP[a] && PICMAP[a] === PICMAP[b]) || bits(viOf(a)).some(x => bits(viOf(b)).includes(x)));
+  A.clash = (a, b) => a !== b && !!((PICMAP[a] && PICMAP[a] === PICMAP[b]) || (A.mean(a) && A.mean(a).toLowerCase() === A.mean(b).toLowerCase()) || bits(viOf(a)).some(x => bits(viOf(b)).includes(x)));
   A.decoys = (w, l, n) => { const out = []; for (const x of C.shuffle(l)) { if (out.length === n) break; if (x !== w && !out.includes(x) && ![w].concat(out).some(y => A.clash(x, y))) out.push(x); } return out; }; // mấy đáp án nhiễu cũng không được trùng nghĩa nhau
 
   /* ---------- Điểm kinh nghiệm, chuỗi ngày ---------- */
@@ -120,7 +120,7 @@
     const types = C.Speech.available() ? ['pic', 'listen', 'mean', 'pic', 'vi2zh'] : ['pic', 'mean', 'vi2zh'];
     let k = 0, score = 0, combo = 0, xp = 0; const missed = [];
     const box = shell(t, 'Trò chơi 10 câu');
-    const info = w => INFO[w] || { py: (C.lookup(w) || {}).py, vi: (C.lookup(w) || {}).vi };
+    const info = w => { const x = INFO[w] || { py: (C.lookup(w) || {}).py, vi: (C.lookup(w) || {}).vi }; return Object.assign({}, x, { vi: A.mean(w, x.vi) }); };
     function next() {
       if (k >= qs.length) return end();
       const w = qs[k]; const type = types[k % types.length];

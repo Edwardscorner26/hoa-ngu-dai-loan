@@ -3,7 +3,7 @@
    .vow, .con: bảng âm [IPA, từ mẫu, mẹo so với tiếng Việt]   .end: âm cuối và đuôi -s, -ed   .stress: trọng âm [từ tách âm tiết, âm tiết nhấn]   .link: nói nối, nói lướt */
 window.EN_AM = {
   pairs: [
-    ['i', 'ship hay sheep', ['ɪ', 'i'], '“ɪ” ngắn và lỏng, miệng gần như “ê”. “i” dài, kéo khóe miệng ra như đang cười.', 'ship sheep|sit seat|fill feel|live leave|bit beat|chip cheap|slip sleep|it eat|hit heat|rich reach'],
+    ['i', 'ship hay sheep', ['ɪ', 'i'], '“ɪ” ngắn và lỏng, miệng gần như “ê”. “i” dài, kéo khóe miệng ra như đang cười.', 'ship sheep|sit seat|fill feel|pick peak|bit beat|chip cheap|slip sleep|it eat|hit heat|rich reach'],
     ['e', 'bed hay bad', ['ɛ', 'æ'], '“ɛ” như “e” tiếng Việt. “æ” phải hạ hàm xuống thấp hơn, miệng bè ra, gần giữa “a” và “e”.', 'bed bad|men man|pen pan|said sad|head had|guess gas|send sand|lend land|dead dad|met mat'],
     ['u', 'full hay fool', ['ʊ', 'u'], '“ʊ” ngắn, môi hơi tròn, gần “ư”. “u” dài, môi chu ra.', 'full fool|pull pool|look Luke|could cooed|wood wooed|soot suit'],
     ['a', 'cut, cat hay cot', ['ʌ', 'æ'], '“ʌ” như “ơ” ngắn, gần “â”. “æ” há to và bè.', 'cut cat|cup cap|but bat|fun fan|much match|bug bag|hut hat|run ran|uncle ankle|truck track'],
@@ -13,7 +13,7 @@ window.EN_AM = {
     ['sh', 'see hay she', ['s', 'ʃ'], '“s” lưỡi sát răng, tiếng xì sắc. “ʃ” chu môi, lưỡi lùi vào, tiếng trầm hơn.', 'see she|sip ship|seat sheet|sell shell|save shave|mess mesh|sign shine|so show|same shame|gas gash'],
     ['ch', 'share hay chair', ['ʃ', 'tʃ'], '“tʃ” có chặn hơi rồi mới bật, “ʃ” thì xì liên tục. “ch” tiếng Việt nhẹ hơn “tʃ” nhiều.', 'share chair|ship chip|shoes choose|sheep cheap|wash watch|cash catch|shop chop|wish witch|mash match'],
     ['z', 'price hay prize', ['s', 'z'], '“z” là “s” có rung cổ. Đặt tay lên cổ: “s” không rung, “z” rung. Nguyên âm trước “z” cũng dài hơn.', 'price prize|ice eyes|bus buzz|rice rise|loose lose|peace peas|place plays|race raise|advice advise|once ones'],
-    ['l', 'light hay right', ['l', 'r'], '“l” chạm đầu lưỡi lên lợi. “r” cong lưỡi lơ lửng, không chạm đâu cả, môi hơi chu. Không rung lưỡi như “r” tiếng Việt.', 'light right|lead read|long wrong|glass grass|fly fry|collect correct|play pray|lock rock|cloud crowd|load road'],
+    ['l', 'light hay right', ['l', 'r'], '“l” chạm đầu lưỡi lên lợi. “r” cong lưỡi lơ lửng, không chạm đâu cả, môi hơi chu. Không rung lưỡi như “r” tiếng Việt.', 'light right|lamp ramp|long wrong|glass grass|fly fry|collect correct|play pray|lock rock|cloud crowd|load road'],
     ['v', 'vest hay west', ['v', 'w'], '“v” cắn môi dưới. “w” chu tròn môi, không chạm răng. Người Đài Loan hay lẫn hai âm này.', 'vest west|vine wine|very wary|vet wet|veil whale|verse worse|vent went|vow wow'],
     ['ng', 'sin hay sing', ['n', 'ŋ'], 'Giống “n” và “ng” cuối từ trong tiếng Việt. “ŋ” không bật thêm “g”.', 'sin sing|thin thing|ran rang|win wing|sun sung|ton tongue|ban bang|kin king']
   ],
@@ -21,7 +21,7 @@ window.EN_AM = {
   con: [['p', 'pen', 'Đầu từ phải bật hơi mạnh. Tiếng Việt không có “p” bật hơi.'], ['b', 'bad', 'Rung cổ, như “b”.'], ['t', 'tea', 'Bật hơi, gần “th” trong “thầy”, không phải “t” tiếng Việt.'], ['d', 'dog', 'Đầu lưỡi chạm lợi trên, rung cổ, như “đ”.'], ['k', 'key', 'Bật hơi, gần “kh” mà chặn lại trước.'], ['ɡ', 'go', 'Như “g” trong “gà” nhưng chặn hẳn rồi bật.'], ['f', 'five', 'Như “ph”.'], ['v', 'very', 'Cắn môi dưới, rung cổ.'], ['θ', 'think', 'Thò đầu lưỡi giữa hai hàm răng, thổi hơi.'], ['ð', 'this', 'Như θ nhưng rung cổ.'], ['s', 'see', 'Xì sắc, lưỡi sát răng.'], ['z', 'zoo', 'Như s nhưng rung cổ. “d” giọng Bắc gần giống.'], ['ʃ', 'she', 'Chu môi, xì trầm.'], ['ʒ', 'usually', 'Như ʃ nhưng rung cổ. Ít từ có.'], ['tʃ', 'chair', 'Chặn rồi bật thành ʃ.'], ['dʒ', 'job', 'Như tʃ nhưng rung cổ. Không phải “gi”.'], ['h', 'house', 'Như “h”.'], ['m', 'man', 'Như “m”.'], ['n', 'no', 'Như “n”.'], ['ŋ', 'sing', 'Như “ng” cuối từ.'], ['l', 'light', 'Đầu từ như “l”. Cuối từ (“feel”) lưỡi vẫn phải chạm lợi.'], ['r', 'red', 'Cong lưỡi, không chạm, không rung.'], ['w', 'wet', 'Chu tròn môi rồi mở ra.'], ['j', 'yes', 'Như “i” lướt nhanh sang nguyên âm.']],
   end: {
     tip: 'Tiếng Việt nuốt âm cuối, tiếng Anh thì không. Mất âm cuối là thành từ khác: “work” không có “k” chẳng ai hiểu. Đọc nhẹ cũng được, nhưng phải có.',
-    pairs: 'cap cat|cap cab|bet bed|back bag|seat seed|rice right|wife wise|life live|car card|fine find|ten tent|war warm|how house|no nose|see seat|why wide|four fork|play place',
+    pairs: 'cap cat|cap cab|bet bed|back bag|seat seed|rice right|wife wise|leaf leave|car card|fine find|ten tent|war warm|how house|no nose|see seat|why wide|four fork|play place',
     s: 'Đuôi -s có ba cách đọc. Sau p, t, k, f, θ đọc là “s”. Sau s, z, ʃ, tʃ, dʒ đọc là “ɪz”, thành thêm một âm tiết. Còn lại đọc là “z”.',
     sw: 'works:s|cups:s|cats:s|laughs:s|stops:s|parts:s|boxes:ɪz|watches:ɪz|buses:ɪz|changes:ɪz|switches:ɪz|uses:ɪz|dogs:z|cars:z|plays:z|phones:z|goes:z|loads:z',
     d: 'Đuôi -ed cũng có ba cách đọc. Sau p, k, f, s, ʃ, tʃ đọc là “t”. Sau t, d đọc là “ɪd”, thêm một âm tiết. Còn lại đọc là “d”.',

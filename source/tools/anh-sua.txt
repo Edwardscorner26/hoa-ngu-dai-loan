@@ -1047,3 +1047,2024 @@ bye|int. tạm biệt
 sorry|adj. xin lỗi; tiếc
 excuse|v. bỏ qua, tha lỗi / n. lời bào chữa
 welcome|int. chào mừng / v. chào đón
+# Mọi từ có trong câu của bài học, và 2.200 từ thông dụng nhất (soát tay)
+study|v. học; nghiên cứu / n. việc học, bài nghiên cứu
+shall|v. sẽ (trang trọng); “Shall we…?” = ta… nhé?
+administration|n. sự quản lý, hành chính; chính quyền
+final|adj. cuối cùng / n. trận chung kết; bài thi cuối kỳ
+function|n. chức năng; hàm số / v. hoạt động
+character|n. tính cách; nhân vật; chữ, ký tự
+wonder|v. tự hỏi / n. điều kỳ diệu
+box|n. cái hộp, thùng / v. đấm bốc
+pretty|adv. khá / adj. xinh
+skill|n. kỹ năng
+user|n. người dùng
+outside|prep. bên ngoài / adv. ở ngoài
+normal|adj. bình thường
+environmental|adj. thuộc về môi trường
+glass|n. thủy tinh; cái ly / (glasses) mắt kính
+sister|n. chị gái, em gái
+previous|adj. trước, trước đó
+maintain|v. duy trì; bảo dưỡng; khẳng định
+crime|n. tội phạm, tội ác
+responsibility|n. trách nhiệm
+total|n. tổng số / adj. toàn bộ
+miss|v. lỡ, bỏ lỡ; nhớ (ai) / n. cô (Miss)
+anyway|adv. dù sao thì
+avoid|v. tránh
+bill|n. hóa đơn; dự luật; tờ tiền
+express|v. diễn tả, bày tỏ / adj. nhanh, tốc hành
+finish|v. làm xong, kết thúc
+duty|n. nhiệm vụ, bổn phận; thuế
+tend|v. có xu hướng (tend to)
+song|n. bài hát
+park|n. công viên / v. đậu xe
+check|v. kiểm tra / n. hóa đơn tính tiền; séc
+suddenly|adv. đột nhiên
+treat|v. đối xử; điều trị; đãi, khao / n. món đãi
+discussion|n. cuộc thảo luận
+guess|v. đoán; nghĩ là / n. sự phỏng đoán
+visit|v. thăm, đến / n. chuyến thăm
+hang|v. treo; “hang out” = đi chơi, tụ tập
+sun|n. mặt trời, nắng
+exist|v. tồn tại
+river|n. con sông
+encourage|v. khuyến khích
+green|adj. xanh lá
+division|n. sự chia; bộ phận, phòng ban; phép chia
+card|n. thẻ; tấm thiệp; lá bài
+smile|v. mỉm cười / n. nụ cười
+replace|v. thay thế
+seat|n. chỗ ngồi, ghế
+post|n. bài đăng; thư từ; cột / v. đăng
+expert|n. chuyên gia
+spring|n. mùa xuân; lò xo; suối
+client|n. khách hàng
+direction|n. hướng; (directions) chỉ dẫn
+basic|adj. cơ bản
+ball|n. quả bóng
+yourself|pron. chính bạn
+original|adj. ban đầu, gốc; độc đáo
+attitude|n. thái độ
+popular|adj. được ưa chuộng, phổ biến
+employee|n. nhân viên
+peace|n. hòa bình; sự yên tĩnh
+affair|n. việc, vụ việc; chuyện ngoại tình
+heavy|adj. nặng; to, dày đặc
+fly|v. bay / n. con ruồi
+regard|v. coi như / n. (regards) lời chào
+chair|n. cái ghế; chủ tọa
+fish|n. cá / v. câu cá
+camera|n. máy ảnh, máy quay
+item|n. món, mục
+medium|adj. trung bình, cỡ vừa / n. phương tiện
+version|n. phiên bản
+weight|n. cân nặng, trọng lượng
+direct|adj. trực tiếp, thẳng / v. chỉ đạo
+press|v. ấn, bấm / n. báo chí
+trip|n. chuyến đi / v. vấp
+inside|prep. bên trong / adv. ở trong
+library|n. thư viện
+advantage|n. lợi thế, ưu điểm
+adult|n. người lớn
+worry|v. lo lắng / n. nỗi lo
+operate|v. vận hành, hoạt động; mổ
+surface|n. bề mặt
+immediately|adv. ngay lập tức
+worth|adj. đáng giá, đáng để / n. giá trị
+trouble|n. rắc rối, khó khăn / v. làm phiền
+challenge|n. thử thách / v. thách thức
+useful|adj. hữu ích
+depend|v. phụ thuộc, tùy vào (depend on)
+middle|n. giữa / adj. ở giữa
+extent|n. mức độ, phạm vi
+dream|n. giấc mơ / v. mơ
+instead|adv. thay vào đó
+stuff|n. đồ đạc, thứ / v. nhồi
+complete|adj. đầy đủ, hoàn toàn / v. hoàn thành
+text|n. văn bản; tin nhắn / v. nhắn tin
+thirty|num. ba mươi
+easily|adv. một cách dễ dàng
+bag|n. túi, bao
+heat|n. nhiệt, hơi nóng / v. làm nóng
+mouth|n. miệng
+ah|int. à, a
+sing|v. hát
+reference|n. sự tham khảo; tài liệu tham khảo; thư giới thiệu
+skin|n. da
+owner|n. chủ, chủ sở hữu
+extend|v. kéo dài, mở rộng; gia hạn
+ahead|adv. phía trước; trước (thời hạn)
+generation|n. thế hệ; sự tạo ra
+earth|n. trái đất; đất
+address|n. địa chỉ / v. giải quyết; phát biểu
+means|n. phương tiện, cách thức
+notice|v. nhận thấy / n. thông báo
+communication|n. giao tiếp, truyền thông
+fifty|num. năm mươi
+finger|n. ngón tay
+fit|v. vừa, hợp / adj. khỏe mạnh
+supply|v. cung cấp / n. nguồn cung
+kitchen|n. nhà bếp
+document|n. tài liệu / v. ghi chép lại
+safe|adj. an toàn / n. két sắt
+bear|n. con gấu / v. chịu đựng
+damage|n. thiệt hại / v. làm hỏng
+audience|n. khán giả
+requirement|n. yêu cầu
+extra|adj. thêm, phụ
+exchange|v. trao đổi, đổi / n. sự trao đổi
+option|n. lựa chọn
+none|pron. không ai, không cái nào
+front|n. phía trước / adj. trước
+eventually|adv. cuối cùng thì, rồi cũng
+wind|n. gió / v. quấn, lên dây (đọc là /waɪnd/)
+key|n. chìa khóa; phím / adj. then chốt
+alone|adv. một mình
+match|n. trận đấu; que diêm / v. khớp, hợp
+speech|n. bài phát biểu; lời nói
+corner|n. góc
+fresh|adj. tươi, mới
+slightly|adv. hơi, một chút
+restaurant|n. nhà hàng
+fully|adv. hoàn toàn
+afternoon|n. buổi chiều
+release|v. phát hành; thả ra / n. bản phát hành
+labor|n. lao động
+credit|n. tín dụng; công lao / v. ghi nhận
+stare|v. nhìn chằm chằm
+interested|adj. quan tâm, thích (interested in)
+safety|n. sự an toàn
+below|prep. bên dưới
+directly|adv. trực tiếp, thẳng
+tea|n. trà
+hurt|v. làm đau; đau
+sale|n. việc bán; đợt giảm giá
+strike|v. đánh / n. cuộc đình công
+failure|n. sự thất bại, hỏng hóc
+sky|n. bầu trời
+reader|n. người đọc, độc giả
+fair|adj. công bằng; khá / n. hội chợ
+plane|n. máy bay; mặt phẳng
+adopt|v. áp dụng; nhận nuôi
+perfect|adj. hoàn hảo
+trust|v. tin tưởng / n. lòng tin
+touch|v. chạm / n. sự chạm
+sleep|v. ngủ / n. giấc ngủ
+copy|v. sao chép / n. bản sao
+balance|n. sự cân bằng; số dư / v. cân bằng
+branch|n. cành cây; chi nhánh
+train|n. tàu hỏa / v. đào tạo, tập luyện
+dozen|n. tá (12 cái)
+contact|n. liên lạc; tiếp điểm / v. liên hệ
+insurance|n. bảo hiểm
+shape|n. hình dạng / v. định hình
+contribution|n. sự đóng góp
+cash|n. tiền mặt
+fan|n. cái quạt; người hâm mộ
+museum|n. bảo tàng
+protection|n. sự bảo vệ
+slowly|adv. chậm rãi
+master|n. thạc sĩ; bậc thầy / v. thành thạo
+driver|n. tài xế; mạch lái; trình điều khiển
+meaning|n. ý nghĩa
+ice|n. đá, băng
+boat|n. thuyền
+drink|v. uống / n. đồ uống
+exercise|n. bài tập; việc tập thể dục / v. tập thể dục
+truck|n. xe tải
+handle|v. xử lý / n. tay cầm
+mountain|n. núi
+supposed|adj. được cho là; “be supposed to” = đáng lẽ phải
+winter|n. mùa đông
+speed|n. tốc độ / v. chạy nhanh
+resident|n. cư dân
+mark|n. dấu; điểm số / v. đánh dấu; chấm điểm
+separate|adj. riêng biệt / v. tách ra
+practical|adj. thực tế
+understanding|n. sự hiểu biết
+danger|n. sự nguy hiểm
+progress|n. tiến độ, tiến bộ / v. tiến triển
+flower|n. hoa
+willing|adj. sẵn lòng
+regular|adj. đều đặn, thường xuyên; cỡ thường
+link|n. đường dẫn; mối liên hệ / v. liên kết
+due|adj. đến hạn; do (due to)
+ride|v. đi, cưỡi (xe, ngựa) / n. chuyến đi xe
+terms|n. điều khoản; (in terms of) xét về
+deliver|v. giao hàng; trình bày
+vehicle|n. xe cộ, phương tiện
+quick|adj. nhanh
+ring|n. chiếc nhẫn; tiếng chuông / v. reo
+sample|n. mẫu / v. lấy mẫu
+dad|n. bố
+tiny|adj. nhỏ xíu
+block|n. dãy phố; khối / v. chặn
+clothes|n. quần áo
+feed|v. cho ăn; cấp (vật liệu)
+arrange|v. sắp xếp
+photo|n. bức ảnh
+living|n. cuộc sống; kế sinh nhai / adj. đang sống
+injury|n. vết thương
+package|n. gói hàng, kiện; vỏ (linh kiện)
+ear|n. tai
+impossible|adj. không thể
+mainly|adv. chủ yếu
+limit|n. giới hạn / v. hạn chế
+forty|num. bốn mươi
+plus|prep. cộng; thêm nữa
+somewhere|adv. ở đâu đó
+currently|adv. hiện nay
+entirely|adv. hoàn toàn
+spread|v. lan ra; phết / n. sự lan rộng
+soft|adj. mềm; nhẹ
+egg|n. trứng
+prefer|v. thích hơn
+technical|adj. thuộc về kỹ thuật
+grant|n. tiền tài trợ / v. cấp, cho phép
+repeat|v. lặp lại, nhắc lại
+bus|n. xe buýt
+afraid|adj. sợ; “I'm afraid…” = e là
+regulation|n. quy định; sự điều chỉnh, ổn định (điện áp)
+wonderful|adj. tuyệt vời
+twice|adv. hai lần
+growing|adj. đang tăng, đang lớn
+blow|v. thổi; làm nổ (cầu chì) / n. cú đánh
+meal|n. bữa ăn
+cook|v. nấu ăn / n. đầu bếp
+burn|v. cháy, đốt / n. vết bỏng
+traffic|n. giao thông
+shoe|n. giày
+neighbor|n. hàng xóm
+hey|int. này, ê
+sheet|n. tờ (giấy); tấm; ga giường
+location|n. vị trí, địa điểm
+promise|v. hứa / n. lời hứa
+session|n. phiên, buổi
+twelve|num. mười hai
+cool|adj. mát; hay, ngầu / v. làm mát
+gentleman|n. quý ông
+learning|n. việc học
+famous|adj. nổi tiếng
+internet|n. mạng internet
+code|n. mã; mã nguồn
+medicine|n. thuốc; y học
+unable|adj. không thể
+belong|v. thuộc về (belong to)
+finding|n. phát hiện, kết quả nghiên cứu
+grab|v. chộp lấy; mua nhanh
+limited|adj. có hạn
+writing|n. việc viết, bài viết
+joint|n. khớp; mối nối / adj. chung
+plate|n. cái đĩa; tấm
+lovely|adj. đáng yêu, dễ thương
+invite|v. mời
+factory|n. nhà máy
+plastic|n. nhựa / adj. bằng nhựa
+tall|adj. cao
+initial|adj. ban đầu / n. chữ cái đầu
+hate|v. ghét
+thanks|int. cảm ơn
+declare|v. tuyên bố; khai báo
+chicken|n. gà, thịt gà
+output|n. ngõ ra, đầu ra; sản lượng
+shut|v. đóng; “shut down” = tắt máy
+suitable|adj. phù hợp
+reasonable|adj. hợp lý, phải chăng
+literature|n. văn học; tài liệu (khoa học)
+working|adj. đang làm việc, đang hoạt động
+leaf|n. lá cây
+dry|adj. khô / v. làm khô
+sweet|adj. ngọt; dễ thương
+fat|adj. béo / n. chất béo
+recommend|v. giới thiệu, khuyên
+disappear|v. biến mất
+reading|n. việc đọc; số đo
+sugar|n. đường
+favorite|adj. yêu thích nhất
+transfer|v. chuyển; chuyển khoản; đổi tàu / n. sự chuyển
+straight|adj. thẳng / adv. thẳng
+panel|n. tấm; bảng điều khiển; nhóm chuyên gia
+mom|n. mẹ
+channel|n. kênh
+fee|n. phí
+thin|adj. mỏng; gầy
+temperature|n. nhiệt độ
+waste|v. lãng phí / n. rác thải
+seriously|adv. nghiêm túc; nghiêm trọng; thật đấy
+properly|adv. đúng cách
+connect|v. kết nối
+double|adj. gấp đôi / v. tăng gấp đôi
+necessarily|adv. nhất thiết
+organize|v. tổ chức, sắp xếp
+empty|adj. trống, rỗng / v. đổ hết
+nurse|n. y tá
+sixty|num. sáu mươi
+desk|n. bàn làm việc
+fruit|n. trái cây
+yellow|adj. màu vàng
+sum|n. tổng; “sum up” = tóm lại
+dance|v. nhảy / n. điệu nhảy
+being|n. sự tồn tại; sinh vật / v. đang là
+captain|n. thuyền trưởng, đội trưởng; cơ trưởng
+generate|v. tạo ra, phát (điện)
+assumption|n. giả định
+anymore|adv. nữa (trong câu phủ định)
+trend|n. xu hướng
+hearing|n. thính giác; phiên điều trần
+cat|n. con mèo
+ministry|n. bộ (của chính phủ)
+opening|n. sự khai trương; chỗ trống, khe hở
+nose|n. mũi
+fifteen|num. mười lăm
+appreciate|v. trân trọng, biết ơn
+succeed|v. thành công
+sick|adj. ốm
+tooth|n. răng
+alternative|n. phương án khác / adj. thay thế
+flow|n. dòng chảy / v. chảy
+airport|n. sân bay
+ourselves|pron. chính chúng ta
+shirt|n. áo sơ mi
+suggestion|n. gợi ý, đề nghị
+careful|adj. cẩn thận
+snow|n. tuyết / v. tuyết rơi
+attractive|adj. hấp dẫn
+slip|v. trượt / n. mảnh giấy, phiếu
+meat|n. thịt
+estimate|v. ước tính / n. con số ước tính
+effectively|adv. một cách hiệu quả; trên thực tế
+lake|n. hồ
+rating|n. xếp hạng; thông số định mức
+request|n. yêu cầu / v. đề nghị
+bowl|n. cái bát
+except|prep. ngoại trừ
+fix|v. sửa; cố định
+grand|adj. hoành tráng
+wash|v. rửa, giặt
+smart|adj. thông minh
+mass|n. khối lượng; số đông
+complain|v. phàn nàn
+topic|n. chủ đề
+roof|n. mái nhà
+advance|n. sự tiến bộ / v. tiến lên; “in advance” = trước
+milk|n. sữa
+bind|v. buộc, trói; ràng buộc
+fun|n. niềm vui / adj. vui
+drawing|n. bức vẽ; bản vẽ
+beach|n. bãi biển
+judgment|n. sự phán đoán; phán quyết
+height|n. chiều cao
+cloud|n. mây; đám mây (lưu trữ)
+ideal|adj. lý tưởng
+surprised|adj. ngạc nhiên
+terrible|adj. tệ kinh khủng
+dish|n. món ăn; cái đĩa
+eighty|num. tám mươi
+afterwards|adv. sau đó
+ill|adj. ốm
+rush|v. vội vàng / n. sự gấp gáp
+justify|v. nêu lý do, biện minh
+rail|n. đường ray; đường nguồn (mạch)
+comparison|n. sự so sánh
+apart|adv. cách nhau; rời ra
+mine|pron. cái của tôi / n. mỏ
+barely|adv. hầu như không, vừa đủ
+plenty|n. nhiều, dồi dào (plenty of)
+gap|n. khoảng trống; khe hở không khí
+permanent|adj. vĩnh viễn, lâu dài
+complaint|n. lời phàn nàn, khiếu nại
+shock|n. cú sốc; điện giật
+decline|v. giảm; từ chối / n. sự suy giảm
+passenger|n. hành khách
+invest|v. đầu tư
+cream|n. kem
+permit|n. giấy phép / v. cho phép
+taste|n. vị / v. nếm, có vị
+unusual|adj. khác thường
+quote|v. trích dẫn; báo giá / n. câu trích dẫn
+addition|n. sự thêm vào; phép cộng; “in addition” = ngoài ra
+lower|adj. thấp hơn / v. hạ xuống
+supporter|n. người ủng hộ
+fault|n. lỗi; sự cố
+badly|adv. tệ; rất (cần, muốn)
+phrase|n. cụm từ
+wrap|v. gói, bọc; “wrap up” = kết thúc
+cheese|n. phô mai
+proceeding|n. (proceedings) kỷ yếu hội nghị; thủ tục tố tụng
+bread|n. bánh mì
+graduate|v. tốt nghiệp / n. người đã tốt nghiệp
+tower|n. tòa tháp
+bother|v. làm phiền; bận tâm
+yours|pron. cái của bạn
+heavily|adv. nặng nề; rất nhiều
+silent|adj. im lặng
+saving|n. sự tiết kiệm; (savings) tiền tiết kiệm
+bike|n. xe đạp
+port|n. cảng; cổng kết nối
+dear|adj. thân mến; đắt
+layer|n. lớp
+opponent|n. đối thủ
+glance|v. liếc nhìn / n. cái liếc
+cycle|n. chu kỳ / v. đạp xe
+print|v. in / n. bản in
+mode|n. chế độ
+lock|v. khóa / n. ổ khóa
+stairs|n. cầu thang
+approval|n. sự chấp thuận, phê duyệt
+export|v. xuất khẩu; xuất (tệp) / n. hàng xuất khẩu
+pot|n. cái nồi; chậu
+slight|adj. nhẹ, hơi
+habit|n. thói quen
+friendly|adj. thân thiện
+convert|v. chuyển đổi, biến đổi
+countryside|n. vùng quê
+autumn|n. mùa thu
+conventional|adj. thông thường, truyền thống
+jacket|n. áo khoác
+input|n. ngõ vào, đầu vào; ý kiến đóng góp
+intense|adj. mạnh, dữ dội
+electricity|n. điện
+adjust|v. điều chỉnh
+cake|n. bánh ngọt
+peak|n. đỉnh, mức cao nhất / adj. cao điểm
+parking|n. việc đậu xe
+owe|v. nợ
+gradually|adv. dần dần
+dollar|n. đô la
+certificate|n. giấy chứng nhận, chứng chỉ
+wet|adj. ướt
+lifespan|n. tuổi thọ
+fixed|adj. cố định
+smell|n. mùi / v. ngửi; có mùi
+tomato|n. cà chua
+rapid|adj. nhanh
+awareness|n. nhận thức
+electronic|adj. điện tử
+resist|v. chống lại; cưỡng lại
+fifth|adj. thứ năm (số thứ tự)
+absolute|adj. tuyệt đối
+nearby|adj. gần đây / adv. ở gần
+peer|n. người ngang hàng, đồng nghiệp cùng cấp
+instance|n. ví dụ; “for instance” = ví dụ như
+landlord|n. chủ nhà cho thuê
+throat|n. cổ họng
+behave|v. cư xử; hoạt động (máy móc)
+entrance|n. lối vào
+anxiety|n. sự lo âu
+electric|adj. chạy bằng điện
+scope|n. phạm vi; máy hiện sóng (nói tắt)
+platform|n. sân ga; nền tảng
+buck|n. đô la (nói tắt); mạch hạ áp; hươu đực
+paragraph|n. đoạn văn
+testing|n. việc thử nghiệm
+stomach|n. dạ dày, bụng
+install|v. lắp đặt, cài đặt
+curve|n. đường cong
+infection|n. sự nhiễm trùng, lây nhiễm
+honest|adj. thành thật
+altogether|adv. tổng cộng; hoàn toàn
+utility|n. tiện ích; (utilities) điện, nước, ga
+confident|adj. tự tin
+label|n. nhãn / v. dán nhãn
+fortune|n. vận may; gia tài
+personally|adv. cá nhân tôi thì; đích thân
+sweep|v. quét / n. sự quét (tần số)
+stable|adj. ổn định / n. chuồng ngựa
+satisfied|adj. hài lòng
+button|n. nút bấm; cúc áo
+bell|n. cái chuông
+super|adv. cực kỳ / adj. tuyệt vời
+yield|n. tỉ lệ đạt; sản lượng / v. cho ra; nhường
+cooperation|n. sự hợp tác
+impressive|adj. ấn tượng
+remote|adj. từ xa; hẻo lánh / n. điều khiển từ xa
+eighteen|num. mười tám
+broken|adj. hỏng, vỡ
+operator|n. người vận hành; tổng đài viên
+storage|n. sự lưu trữ; kho
+shopping|n. việc mua sắm
+exceed|v. vượt quá
+ha|int. ha
+complicated|adj. phức tạp
+dirt|n. bụi bẩn; đất
+tight|adj. chặt; sát sao
+replacement|n. vật thay thế; sự thay thế
+proof|n. bằng chứng
+solar|adj. thuộc mặt trời
+admission|n. sự nhận vào học; phí vào cửa
+raw|adj. sống (chưa nấu); thô
+percent|n. phần trăm
+standing|adj. đứng
+automatically|adv. một cách tự động
+counter|n. quầy; bộ đếm
+crash|v. đâm, va chạm; treo (máy) / n. vụ tai nạn
+outline|n. dàn ý
+mouse|n. con chuột
+episode|n. tập phim
+swim|v. bơi
+weakness|n. điểm yếu
+trace|n. đường mạch in; dấu vết / v. lần theo
+license|n. giấy phép, bằng lái
+pleasant|adj. dễ chịu
+defensive|adj. phòng thủ; chống chế
+sixteen|num. mười sáu
+mask|n. khẩu trang, mặt nạ
+limitation|n. hạn chế
+thereby|adv. nhờ đó, do đó
+steady|adj. ổn định, đều đặn
+continuous|adj. liên tục
+clerk|n. nhân viên (quầy, văn phòng)
+stability|n. sự ổn định
+coin|n. đồng xu
+scared|adj. sợ hãi
+guideline|n. hướng dẫn, nguyên tắc chung
+soup|n. canh, súp
+besides|prep. ngoài ra, bên cạnh
+pen|n. cây bút
+meter|n. mét; đồng hồ đo
+clever|adj. thông minh, khéo
+asleep|adj. đang ngủ
+reservation|n. sự đặt chỗ trước
+lease|n. hợp đồng thuê / v. thuê
+equivalent|adj. tương đương / n. thứ tương đương
+sharply|adv. mạnh, đột ngột
+hurry|v. vội / n. sự vội vàng
+printer|n. máy in
+ease|n. sự dễ dàng / v. làm dịu
+downtown|n. trung tâm thành phố
+junction|n. mối nối; ngã ba
+flexible|adj. linh hoạt
+conversion|n. sự chuyển đổi
+experimental|adj. thực nghiệm
+medication|n. thuốc men
+bite|v. cắn / n. miếng cắn
+seller|n. người bán
+lemon|n. quả chanh vàng
+shower|n. vòi sen, việc tắm; mưa rào
+disposal|n. sự vứt bỏ, xử lý
+calculation|n. phép tính
+valid|adj. hợp lệ, có lý
+brush|n. bàn chải / v. chải, đánh (răng)
+modify|v. chỉnh sửa
+running|n. việc chạy / adj. đang chạy
+basket|n. cái rổ, giỏ
+hypothesis|n. giả thuyết
+urgent|adj. khẩn cấp
+cooking|n. việc nấu ăn
+reliable|adj. đáng tin cậy
+carrier|n. hãng vận chuyển; sóng mang; hạt dẫn
+pet|n. thú cưng
+grocery|n. thực phẩm, tạp hóa
+chase|v. đuổi theo
+taxi|n. xe taxi
+shine|v. tỏa sáng
+server|n. máy chủ; người phục vụ
+thoroughly|adv. kỹ lưỡng
+interrupt|v. ngắt lời, làm gián đoạn / n. ngắt (vi điều khiển)
+forgive|v. tha thứ
+expected|adj. được mong đợi, dự kiến
+shortage|n. sự thiếu hụt
+salmon|n. cá hồi
+drinking|n. việc uống
+specification|n. thông số kỹ thuật
+midnight|n. nửa đêm
+improved|adj. được cải thiện
+harsh|adj. gay gắt, khắc nghiệt
+closed|adj. đóng cửa; khép kín
+convenient|adj. tiện lợi
+missing|adj. bị thiếu, mất tích
+beef|n. thịt bò
+monthly|adj. hằng tháng
+drift|n. sự trôi / v. trôi
+known|adj. được biết đến
+frankly|adv. nói thẳng ra là
+filter|n. bộ lọc / v. lọc
+correctly|adv. đúng, chính xác
+weird|adj. kỳ lạ
+ridiculous|adj. lố bịch, vô lý
+walking|n. việc đi bộ
+flying|n. việc bay / adj. đang bay
+heading|n. đề mục; hướng đi
+dancer|n. vũ công
+trigger|v. kích hoạt / n. tín hiệu kích; cò súng
+isolation|n. sự cách ly, cô lập
+compromise|n. sự thỏa hiệp / v. thỏa hiệp
+boost|v. thúc đẩy, tăng / n. mạch tăng áp
+accent|n. giọng (vùng miền)
+praise|v. khen ngợi / n. lời khen
+apologize|v. xin lỗi
+density|n. mật độ
+appendix|n. phụ lục; ruột thừa
+sooner|adv. sớm hơn
+separately|adv. riêng ra
+signature|n. chữ ký
+regret|v. hối tiếc / n. sự hối tiếc
+wow|int. ồ, chà
+panic|n. sự hoảng loạn / v. hoảng loạn
+click|v. bấm chuột / n. tiếng tách
+exit|n. lối ra / v. thoát
+pickup|n. việc đến lấy; xe bán tải
+partial|adj. một phần
+packet|n. gói nhỏ
+swimming|n. việc bơi lội
+noon|n. buổi trưa, 12 giờ trưa
+handsome|adj. đẹp trai
+lonely|adj. cô đơn
+diagram|n. sơ đồ
+holding|n. việc nắm giữ; cổ phần
+parallel|adj. song song
+elevator|n. thang máy
+starting|adj. khởi đầu
+eating|n. việc ăn
+subsidy|n. tiền trợ cấp
+faster|adj. nhanh hơn
+stamp|n. con tem; con dấu / v. đóng dấu
+huh|int. hả, nhỉ
+fierce|adj. dữ dội, quyết liệt
+garbage|n. rác
+productive|adj. năng suất, làm được nhiều việc
+scary|adj. đáng sợ
+forecast|n. dự báo / v. dự báo
+gathering|n. buổi tụ họp
+lately|adv. dạo này
+scan|v. quét / n. bản quét
+downstairs|adv. dưới nhà, tầng dưới
+o'clock|adv. giờ (đúng)
+genius|n. thiên tài
+supermarket|n. siêu thị
+cutting|n. việc cắt / adj. sắc
+breakdown|n. sự hỏng hóc; sự đánh thủng (điện áp)
+bubble|n. bong bóng
+isolated|adj. cô lập, lẻ loi; được cách ly
+specialize|v. chuyên về (specialize in)
+washing|n. việc giặt giũ
+exam|n. kỳ thi
+patience|n. sự kiên nhẫn
+reliability|n. độ tin cậy
+clip|n. cái kẹp; đoạn video ngắn / v. kẹp
+tender|adj. mềm; dịu dàng
+whoever|pron. bất cứ ai
+earthquake|n. động đất
+pork|n. thịt heo
+zero|num. số không
+helmet|n. mũ bảo hiểm
+discharge|v. xả, phóng điện / n. sự xả
+pulse|n. xung; mạch đập
+cute|adj. dễ thương
+pin|n. chân (IC); cái ghim / v. ghim
+fever|n. cơn sốt
+reminder|n. lời nhắc
+electronics|n. điện tử học; đồ điện tử
+trash|n. rác
+hike|v. đi bộ đường dài, leo núi / n. chuyến leo núi
+enthusiastic|adj. nhiệt tình
+making|n. việc làm ra
+risky|adj. rủi ro
+interference|n. nhiễu; sự can thiệp
+substitute|n. thứ thay thế / v. thay thế
+clarify|v. làm rõ
+revision|n. bản sửa, sự sửa đổi
+peanut|n. đậu phộng, lạc
+calendar|n. lịch
+grid|n. lưới; lưới điện
+fur|n. lông thú
+soar|v. tăng vọt; bay vút
+coming|adj. sắp tới / n. sự đến
+caution|n. sự thận trọng, cảnh báo
+stuck|adj. bị kẹt, bí
+chat|v. tán gẫu / n. cuộc trò chuyện
+crowded|adj. đông đúc
+headache|n. đau đầu
+balloon|n. bóng bay
+homework|n. bài tập về nhà
+greater|adj. lớn hơn
+foreigner|n. người nước ngoài
+convenience|n. sự tiện lợi
+bulb|n. bóng đèn
+sometime|adv. một lúc nào đó
+easier|adj. dễ hơn
+permanently|adv. vĩnh viễn
+laundry|n. đồ giặt, việc giặt giũ
+smoking|n. việc hút thuốc
+tech|n. công nghệ
+polite|adj. lịch sự
+aboard|adv. trên tàu, trên máy bay
+snack|n. đồ ăn vặt
+rising|adj. đang tăng, đang lên
+tenth|adj. thứ mười
+visiting|adj. đang thăm
+noisy|adj. ồn ào
+newcomer|n. người mới đến
+postpone|v. hoãn lại
+quotation|n. bảng báo giá; lời trích dẫn
+pudding|n. bánh pudding
+theirs|pron. cái của họ
+fridge|n. tủ lạnh
+waiter|n. bồi bàn nam
+jam|n. mứt; sự tắc nghẽn / v. kẹt
+methodology|n. phương pháp luận
+bump|v. va phải / n. chỗ gồ
+coincidence|n. sự trùng hợp
+repeated|adj. lặp đi lặp lại
+umbrella|n. cái ô, dù
+attachment|n. tệp đính kèm
+batch|n. lô, mẻ
+waiting|n. sự chờ đợi
+goodbye|int. tạm biệt
+axis|n. trục
+verify|v. xác minh, kiểm chứng
+trench|n. rãnh, hào
+broth|n. nước dùng
+rainbow|n. cầu vồng
+sunset|n. hoàng hôn
+cough|n. cơn ho / v. ho
+intersection|n. ngã tư; giao điểm
+ma'am|n. thưa bà, thưa cô
+shave|v. cạo râu
+closing|n. sự đóng cửa / adj. kết thúc
+sleeping|adj. đang ngủ
+failed|adj. thất bại, bị hỏng
+saying|n. câu nói, tục ngữ
+upgrade|v. nâng cấp / n. bản nâng cấp
+doing|n. việc làm
+recycling|n. việc tái chế
+paid|adj. được trả tiền
+forced|adj. bị ép buộc
+lottery|n. xổ số
+dentist|n. nha sĩ
+excerpt|n. đoạn trích
+soy|n. đậu nành
+dial|v. quay số, bấm số / n. mặt số
+zoo|n. sở thú
+stolen|adj. bị đánh cắp
+moving|adj. đang chuyển động; cảm động
+distraction|n. điều làm phân tâm
+foam|n. bọt; xốp
+turning|n. chỗ rẽ
+overview|n. tổng quan
+reported|adj. được báo cáo
+conditioning|n. sự điều hòa
+amp|n. ampe; bộ khuếch đại (nói tắt)
+understandable|adj. dễ hiểu, có thể thông cảm
+sore|adj. đau nhức
+enrollment|n. việc ghi danh
+finished|adj. đã xong
+backpack|n. ba lô
+scenery|n. phong cảnh
+interruption|n. sự gián đoạn
+thunder|n. sấm
+abnormal|adj. bất thường
+politely|adv. một cách lịch sự
+spoken|adj. được nói, thuộc văn nói
+learned|adj. uyên bác
+talking|n. việc nói chuyện
+interestingly|adv. điều thú vị là
+unlimited|adj. không giới hạn
+coconut|n. quả dừa
+algorithm|n. thuật toán
+buying|n. việc mua
+hybrid|adj. lai, kết hợp
+worse|adj. tệ hơn
+beforehand|adv. trước đó, từ trước
+heated|adj. được làm nóng; gay gắt
+commute|v. đi lại giữa nhà và chỗ làm / n. quãng đường đi làm
+sincere|adj. chân thành
+narrowly|adv. suýt soát
+saw|n. cái cưa / v. cưa
+shipment|n. lô hàng gửi đi
+unstable|adj. không ổn định
+grilled|adj. nướng
+simplify|v. đơn giản hóa
+cafeteria|n. căng tin
+metro|n. tàu điện ngầm
+equate|v. coi như bằng nhau
+daytime|n. ban ngày
+thermal|adj. thuộc về nhiệt
+cozy|adj. ấm cúng
+fifteenth|adj. thứ mười lăm
+dusk|n. lúc chạng vạng
+allergy|n. dị ứng
+cooker|n. nồi, bếp nấu
+sunrise|n. bình minh
+um|int. ừm
+listening|n. việc nghe
+rainy|adj. có mưa
+higher|adj. cao hơn
+taking|n. việc lấy
+shorten|v. rút ngắn
+empathy|n. sự đồng cảm
+said|adj. đã nói ở trên
+midday|n. giữa trưa
+exhausted|adj. kiệt sức
+elevated|adj. được nâng cao; trên cao
+literal|adj. theo nghĩa đen
+slippery|adj. trơn trượt
+congratulations|int. chúc mừng
+spicy|adj. cay
+winding|n. cuộn dây, dây quấn / adj. quanh co
+slower|adj. chậm hơn
+times|prep. nhân với / n. lần
+fireworks|n. pháo hoa
+handwriting|n. chữ viết tay
+suspended|adj. bị treo, bị đình chỉ
+knob|n. núm xoay
+affected|adj. bị ảnh hưởng
+resonance|n. sự cộng hưởng
+jelly|n. thạch; mứt dẻo
+pharmacy|n. hiệu thuốc
+cooler|adj. mát hơn / n. thùng lạnh; bộ tản nhiệt
+souvenir|n. quà lưu niệm
+differential|adj. vi sai; khác biệt
+disconnect|v. ngắt kết nối
+pronunciation|n. cách phát âm
+cycling|n. việc đạp xe
+growl|v. gầm gừ
+boarding|n. việc lên tàu, lên máy bay
+citation|n. trích dẫn
+silicon|n. silic
+reviewer|n. người phản biện, người đánh giá
+misunderstand|v. hiểu lầm
+annoying|adj. khó chịu, phiền phức
+dorm|n. ký túc xá
+overtime|n. giờ làm thêm
+lantern|n. đèn lồng
+faulty|adj. bị lỗi, hỏng
+tedious|adj. tẻ nhạt
+tasty|adj. ngon
+digit|n. chữ số
+rooftop|n. sân thượng, nóc nhà
+rectify|v. chỉnh lưu; sửa cho đúng
+scissors|n. cái kéo
+conditioner|n. dầu xả; “air conditioner” = máy lạnh
+popcorn|n. bỏng ngô
+id|n. giấy tờ tùy thân; mã số
+cilantro|n. rau mùi, ngò
+bun|n. bánh bao; búi tóc
+calling|n. sự gọi; thiên hướng nghề nghiệp
+fragrant|adj. thơm
+cohesion|n. sự gắn kết
+pineapple|n. quả dứa, thơm
+touching|adj. cảm động
+allergic|adj. bị dị ứng (allergic to)
+grandma|n. bà
+cracked|adj. bị nứt
+sweetness|n. vị ngọt
+inconvenience|n. sự bất tiện
+mango|n. quả xoài
+remotely|adv. từ xa
+breaking|n. sự vỡ
+fluent|adj. lưu loát
+relaxing|adj. thư giãn
+wiring|n. hệ thống dây điện, việc đi dây
+connected|adj. được kết nối
+logistics|n. hậu cần, vận chuyển
+runaway|adj. mất kiểm soát
+ringing|n. tiếng chuông; dao động tắt dần
+downstream|adj. phía hạ nguồn, phía sau
+riding|n. việc cưỡi, đi xe
+scold|v. mắng
+tofu|n. đậu phụ
+transient|adj. quá độ, thoáng qua / n. hiện tượng quá độ
+grad|n. người tốt nghiệp; “grad student” = học viên cao học
+verification|n. sự xác minh
+measured|adj. đo được; thận trọng
+electromagnetic|adj. điện từ
+thunderstorm|n. dông bão
+redesign|v. thiết kế lại
+hilarious|adj. cực kỳ buồn cười
+humid|adj. ẩm, nồm
+generalize|v. khái quát hóa, vơ đũa cả nắm
+mute|v. tắt tiếng / adj. câm
+hassle|n. sự phiền phức
+overdue|adj. quá hạn
+speaking|n. việc nói
+noticeably|adv. rõ rệt
+topping|n. đồ ăn rắc lên trên, topping
+iced|adj. có đá
+pricey|adj. hơi đắt
+settled|adj. ổn định
+delayed|adj. bị hoãn, bị trễ
+tiring|adj. mệt người
+lowest|adj. thấp nhất
+pouring|adj. mưa như trút
+mounted|adj. được gắn lên
+ordered|adj. có thứ tự
+fluctuate|v. dao động
+attached|adj. được đính kèm
+shutdown|n. sự ngừng hoạt động, tắt máy
+restroom|n. nhà vệ sinh (nơi công cộng)
+reimburse|v. hoàn trả chi phí
+restart|v. khởi động lại
+detour|n. đường vòng
+blindly|adv. một cách mù quáng
+soaked|adj. ướt sũng
+ambient|adj. thuộc môi trường xung quanh
+debit|n. khoản ghi nợ; “debit card” = thẻ ghi nợ
+missed|adj. bị lỡ
+saturation|n. sự bão hòa
+switching|n. sự chuyển mạch
+volt|n. vôn
+chassis|n. khung vỏ máy
+outperform|v. vượt trội hơn
+leakage|n. sự rò rỉ; dòng rò, điện cảm rò
+spec|n. thông số kỹ thuật (nói tắt)
+bandwidth|n. băng thông
+speechless|adj. cạn lời
+scooter|n. xe máy tay ga, xe scooter
+failing|n. nhược điểm / prep. nếu không được thì
+crepe|n. bánh crepe
+alternating|adj. xoay chiều, luân phiên
+received|adj. được nhận
+collected|adj. được thu thập; bình tĩnh
+calibrate|v. hiệu chuẩn
+checkout|n. quầy tính tiền; việc trả phòng
+pandemic|n. đại dịch
+dumpling|n. bánh há cảo, sủi cảo
+grounding|n. sự nối đất
+laughing|adj. đang cười
+grandpa|n. ông
+radish|n. củ cải
+hardest|adj. khó nhất
+lit|adj. được thắp sáng
+schematic|n. sơ đồ nguyên lý / adj. thuộc sơ đồ
+drowsy|adj. buồn ngủ
+invert|v. đảo ngược
+confirmed|adj. đã được xác nhận
+charger|n. bộ sạc
+younger|adj. trẻ hơn
+polarity|n. cực tính
+karaoke|n. karaoke
+sunburn|n. cháy nắng
+outlast|v. bền hơn, kéo dài hơn
+latte|n. cà phê sữa latte
+ugh|int. gớm, chán ghê
+salesperson|n. nhân viên bán hàng
+prepaid|adj. trả trước
+runny|adj. chảy nước; “runny nose” = sổ mũi
+fluently|adv. một cách lưu loát
+overheating|n. sự quá nhiệt
+staying|n. việc ở lại
+hardworking|adj. chăm chỉ
+highest|adj. cao nhất
+reissue|v. cấp lại, phát hành lại
+anytime|adv. bất cứ lúc nào
+included|adj. đã bao gồm
+expressway|n. đường cao tốc
+braised|adj. kho, om
+watching|n. việc xem
+decided|adj. rõ rệt, dứt khoát
+sorting|n. việc phân loại
+canceled|adj. đã bị hủy
+whoosh|n. tiếng vù vù
+stinky|adj. thối, hôi
+grounded|adj. được nối đất; bị cấm ra ngoài
+stopping|n. sự dừng lại
+unplug|v. rút phích cắm
+typhoon|n. bão nhiệt đới
+pagoda|n. chùa, tháp
+conduction|n. sự dẫn (điện, nhiệt)
+rechargeable|adj. sạc lại được
+troubleshoot|v. tìm và khắc phục sự cố
+stomachache|n. đau bụng
+upfront|adj. trả trước; thẳng thắn
+touched|adj. cảm động
+latest|adj. mới nhất
+cheaper|adj. rẻ hơn
+customs|n. hải quan
+publish|v. xuất bản, công bố
+argument|n. cuộc tranh cãi; lập luận
+prime|adj. chính, hàng đầu
+gun|n. súng
+suppose|v. cho rằng, giả sử
+blue|adj. xanh dương
+element|n. yếu tố, nguyên tố
+strategy|n. chiến lược
+truth|n. sự thật
+leg|n. chân; nhánh (mạch cầu)
+democratic|adj. dân chủ
+title|n. tiêu đề, chức danh
+dark|adj. tối, sẫm màu
+throughout|prep. khắp, suốt
+generally|adv. nói chung
+laugh|v. cười / n. tiếng cười
+aspect|n. khía cạnh
+executive|n. giám đốc điều hành / adj. thuộc điều hành
+industrial|adj. thuộc về công nghiệp
+chairman|n. chủ tịch
+remove|v. bỏ đi, tháo ra
+entire|adj. toàn bộ
+rock|n. đá; nhạc rock
+united|adj. thống nhất, liên hiệp
+institution|n. tổ chức, cơ quan
+network|n. mạng lưới
+specific|adj. cụ thể
+appropriate|adj. thích hợp
+profit|n. lợi nhuận
+religious|adj. thuộc tôn giáo
+reflect|v. phản ánh, phản chiếu; suy ngẫm
+assume|v. giả định, cho là
+admit|v. thừa nhận; cho vào
+stone|n. hòn đá
+memory|n. trí nhớ, ký ức; bộ nhớ
+procedure|n. quy trình, thủ tục
+commission|n. ủy ban; tiền hoa hồng
+trial|n. phiên tòa; sự thử
+proposal|n. đề xuất; lời cầu hôn
+mention|v. nhắc đến; “Don't mention it” = không có gì
+radio|n. đài, radio
+circumstance|n. hoàn cảnh
+obviously|adv. rõ ràng là
+imagine|v. tưởng tượng
+sector|n. lĩnh vực, khu vực
+huge|adj. khổng lồ
+successful|adj. thành công
+intend|v. dự định
+impact|n. tác động
+respond|v. trả lời, phản ứng
+aware|adj. nhận thức được (aware of)
+discover|v. khám phá ra
+traditional|adj. truyền thống
+onto|prep. lên trên
+reveal|v. tiết lộ
+weapon|n. vũ khí
+cultural|adj. thuộc văn hóa
+employment|n. việc làm
+refuse|v. từ chối
+pain|n. cơn đau
+prevent|v. ngăn chặn, phòng ngừa
+appeal|v. kháng cáo; hấp dẫn / n. sức hút; lời kêu gọi
+shake|v. lắc, rung; bắt (tay)
+professional|adj. chuyên nghiệp / n. người chuyên nghiệp
+technique|n. kỹ thuật, kỹ xảo
+politics|n. chính trị
+pupil|n. học sinh; đồng tử
+perform|v. biểu diễn; thực hiện, hoạt động
+candidate|n. ứng viên
+advice|n. lời khuyên (không đếm được)
+sales|n. doanh số; việc bán hàng
+deep|adj. sâu
+edge|n. mép, cạnh, sườn (xung)
+variety|n. sự đa dạng
+writer|n. nhà văn, người viết
+island|n. hòn đảo
+fear|n. nỗi sợ / v. sợ
+shoulder|n. vai
+majority|n. đa số
+bar|n. quán bar; thanh
+enable|v. cho phép, làm cho có thể; bật
+competition|n. sự cạnh tranh, cuộc thi
+parliament|n. quốc hội, nghị viện
+goods|n. hàng hóa
+speaker|n. người nói; cái loa
+access|n. quyền truy cập, lối vào / v. truy cập
+somebody|pron. ai đó
+magazine|n. tạp chí
+soldier|n. người lính
+sexual|adj. thuộc giới tính
+effective|adj. hiệu quả
+western|adj. thuộc phương Tây
+payment|n. sự thanh toán, khoản trả
+marriage|n. hôn nhân
+tough|adj. khó, gay go; dai
+independent|adj. độc lập
+facility|n. cơ sở, tiện nghi
+survey|n. cuộc khảo sát / v. khảo sát
+realise|v. nhận ra (Anh)
+context|n. ngữ cảnh, bối cảnh
+agent|n. đại lý, nhân viên; tác nhân
+gas|n. khí; xăng (Mỹ)
+importance|n. tầm quan trọng
+commercial|adj. thương mại / n. quảng cáo
+object|n. vật thể; tân ngữ / v. phản đối
+cancer|n. bệnh ung thư
+possibility|n. khả năng
+involved|adj. có liên quan, tham gia
+reality|n. thực tế
+coach|n. huấn luyện viên; xe khách
+yard|n. sân; thước Anh (0,91 m)
+beat|v. đánh bại; đập / n. nhịp
+planning|n. việc lập kế hoạch
+violence|n. bạo lực
+collection|n. bộ sưu tập; sự thu thập
+considerable|adj. đáng kể
+arise|v. phát sinh
+species|n. loài
+partner|n. đối tác; bạn đời
+positive|adj. tích cực; dương
+civil|adj. dân sự, công dân
+examine|v. xem xét, kiểm tra
+consumer|n. người tiêu dùng
+define|v. định nghĩa, xác định
+shot|n. phát bắn; mũi tiêm; cú chụp
+responsible|adj. chịu trách nhiệm
+painting|n. bức tranh, hội họa
+scientist|n. nhà khoa học
+influence|n. ảnh hưởng / v. ảnh hưởng
+victim|n. nạn nhân
+newspaper|n. tờ báo
+threat|n. mối đe dọa
+opinion|n. ý kiến
+attorney|n. luật sư
+score|n. điểm số / v. ghi điểm
+district|n. quận, khu
+bird|n. con chim
+rich|adj. giàu
+recognise|v. nhận ra, công nhận (Anh)
+vote|v. bỏ phiếu / n. lá phiếu
+travel|v. đi du lịch, di chuyển / n. việc đi lại
+debate|n. cuộc tranh luận / v. tranh luận
+citizen|n. công dân
+quarter|n. một phần tư; quý; 15 phút
+opposition|n. sự phản đối; phe đối lập
+occasion|n. dịp
+senior|adj. cấp cao, lâu năm / n. sinh viên năm cuối
+highly|adv. rất, hết sức
+arrangement|n. sự sắp xếp
+mission|n. nhiệm vụ, sứ mệnh
+target|n. mục tiêu
+aid|n. sự viện trợ / v. giúp đỡ
+railway|n. đường sắt
+attend|v. tham dự
+concept|n. khái niệm
+lack|n. sự thiếu / v. thiếu
+participant|n. người tham gia
+southern|adj. thuộc miền nam
+forest|n. rừng
+video|n. video
+global|adj. toàn cầu
+mum|n. mẹ (Anh)
+senate|n. thượng viện
+reform|n. cải cách
+gain|v. đạt được, tăng / n. độ lợi; lợi ích
+judge|n. thẩm phán / v. đánh giá
+scale|n. quy mô; thang đo; cái cân
+critical|adj. quan trọng, then chốt; phê phán
+male|n. nam, đực / adj. thuộc nam giới
+recall|v. nhớ lại; thu hồi
+otherwise|adv. nếu không thì; mặt khác
+hill|n. đồi
+neighborhood|n. khu phố, khu lân cận
+hardly|adv. hầu như không
+status|n. tình trạng; địa vị
+troop|n. (troops) quân đội
+expression|n. cách diễn đạt; vẻ mặt; biểu thức
+track|n. đường ray, đường đua; bài hát / v. theo dõi
+band|n. ban nhạc; dải (tần)
+freedom|n. sự tự do
+absolutely|adv. tuyệt đối, chắc chắn rồi
+nobody|pron. không ai
+essential|adj. thiết yếu
+powerful|adj. mạnh mẽ
+conduct|v. tiến hành; dẫn (điện, nhiệt) / n. hạnh kiểm
+completely|adv. hoàn toàn
+conversation|n. cuộc trò chuyện
+farm|n. nông trại
+sentence|n. câu; bản án
+primary|adj. chính, sơ cấp; tiểu học
+obvious|adj. rõ ràng, hiển nhiên
+length|n. chiều dài
+investigation|n. cuộc điều tra, nghiên cứu
+nuclear|adj. thuộc hạt nhân
+researcher|n. nhà nghiên cứu
+conflict|n. xung đột
+spirit|n. tinh thần; linh hồn
+league|n. liên đoàn, giải đấu
+doubt|n. sự nghi ngờ / v. nghi ngờ
+accident|n. tai nạn
+camp|n. trại / v. cắm trại
+brain|n. bộ não
+studio|n. xưởng, trường quay; căn hộ một phòng
+strength|n. sức mạnh, điểm mạnh
+normally|adv. bình thường thì
+battle|n. trận chiến
+beginning|n. sự bắt đầu, phần đầu
+transport|n. vận tải / v. vận chuyển
+crisis|n. khủng hoảng
+stick|n. que, gậy / v. dán, dính; “stick to” = theo đúng
+hole|n. cái lỗ
+pair|n. đôi, cặp
+annual|adj. hằng năm
+associate|v. liên kết, liên tưởng / n. cộng sự
+vision|n. thị lực; tầm nhìn
+marry|v. kết hôn
+presence|n. sự có mặt
+collect|v. thu thập, sưu tầm
+queen|n. nữ hoàng
+spot|n. chỗ; đốm / v. phát hiện ra
+employ|v. thuê, tuyển; sử dụng
+consequence|n. hậu quả
+distance|n. khoảng cách
+wood|n. gỗ
+relatively|adv. tương đối
+relevant|adj. có liên quan
+apparently|adv. hình như, nghe nói
+tradition|n. truyền thống
+route|n. tuyến đường
+proportion|n. tỉ lệ
+consideration|n. sự cân nhắc
+assessment|n. sự đánh giá
+roll|v. lăn, cuộn / n. cuộn; ổ bánh mì nhỏ
+latter|adj. cái sau (trong hai cái)
+emerge|v. nổi lên, xuất hiện
+regional|adj. thuộc khu vực
+fig|n. quả sung; hình (viết tắt của figure)
+hide|v. trốn, giấu
+gold|n. vàng
+deny|v. phủ nhận; từ chối
+potential|adj. tiềm năng / n. điện thế; tiềm năng
+aim|n. mục đích / v. nhắm tới
+path|n. con đường, lối đi
+reaction|n. phản ứng
+crowd|n. đám đông
+appoint|v. bổ nhiệm
+apartment|n. căn hộ
+merely|adv. chỉ là
+comment|n. lời bình luận / v. bình luận
+prison|n. nhà tù
+chief|n. người đứng đầu / adj. chính
+guard|n. người bảo vệ / v. canh gác
+reporter|n. phóng viên
+justice|n. công lý
+observe|v. quan sát
+etc|adv. vân vân
+belief|n. niềm tin
+wild|adj. hoang dã
+settle|v. ổn định; giải quyết
+ignore|v. phớt lờ, bỏ qua
+sight|n. thị lực; cảnh
+estate|n. bất động sản, điền trang
+leadership|n. khả năng lãnh đạo
+wine|n. rượu vang
+earn|v. kiếm được (tiền)
+bright|adj. sáng; thông minh
+additional|adj. thêm, bổ sung
+guest|n. khách
+contribute|v. đóng góp
+possibly|adv. có thể, có lẽ
+active|adj. năng động, tích cực
+employer|n. chủ, người sử dụng lao động
+debt|n. món nợ
+identity|n. danh tính
+objective|n. mục tiêu / adj. khách quan
+largely|adv. phần lớn
+mostly|adv. chủ yếu
+lesson|n. bài học
+survive|v. sống sót
+faith|n. niềm tin
+telephone|n. điện thoại
+carefully|adv. cẩn thận
+promote|v. thăng chức; quảng bá
+count|v. đếm; được tính
+farmer|n. nông dân
+nevertheless|adv. tuy nhiên, dù vậy
+complex|adj. phức tạp / n. khu liên hợp
+folk|n. người, dân / adj. dân gian
+concentrate|v. tập trung
+confidence|n. sự tự tin; độ tin cậy
+lift|v. nâng lên / n. thang máy (Anh)
+border|n. biên giới, viền
+jump|v. nhảy
+gather|v. tụ họp; thu thập
+cry|v. khóc; kêu
+cross|v. băng qua / n. dấu thập
+visitor|n. khách tham quan
+commitment|n. sự cam kết
+critic|n. nhà phê bình
+volume|n. âm lượng; thể tích; tập sách
+insist|v. khăng khăng, nhất quyết
+legislation|n. luật pháp
+manner|n. cách; (manners) phép lịch sự
+background|n. nền; lý lịch, bối cảnh
+baseball|n. bóng chày
+entry|n. lối vào; mục nhập
+engine|n. động cơ
+cabinet|n. tủ; nội các
+introduction|n. phần giới thiệu
+anybody|pron. bất cứ ai
+previously|adv. trước đó
+domestic|adj. trong nước; trong nhà
+murder|n. vụ giết người
+religion|n. tôn giáo
+editor|n. biên tập viên
+engage|v. tham gia, thu hút
+ordinary|adj. bình thường
+extremely|adv. cực kỳ
+threaten|v. đe dọa
+relief|n. sự nhẹ nhõm; cứu trợ
+commit|v. cam kết; phạm (tội)
+actual|adj. thực tế, thực sự
+female|n. nữ, cái / adj. thuộc nữ giới
+strange|adj. lạ
+youth|n. tuổi trẻ, thanh niên
+wave|n. sóng / v. vẫy tay
+native|adj. bản xứ, bản địa
+broad|adj. rộng
+wage|n. tiền công
+row|n. hàng / v. chèo thuyền
+acquire|v. đạt được, thu được; mua lại
+suit|n. bộ com-lê / v. hợp với
+perspective|n. góc nhìn
+fairly|adv. khá; một cách công bằng
+construction|n. việc xây dựng
+excellent|adj. xuất sắc
+intelligence|n. trí thông minh; tình báo
+destroy|v. phá hủy
+internal|adj. bên trong, nội bộ
+category|n. loại, hạng mục
+tour|n. chuyến tham quan
+connection|n. kết nối, mối liên hệ
+football|n. bóng đá; bóng bầu dục (Mỹ)
+exhibition|n. triển lãm
+grade|n. điểm số; lớp; cấp
+launch|v. ra mắt, phóng
+mistake|n. lỗi sai
+equally|adv. như nhau, ngang nhau
+bridge|n. cây cầu
+appearance|n. ngoại hình; sự xuất hiện
+dress|n. váy đầm / v. mặc đồ
+improvement|n. sự cải thiện
+description|n. sự mô tả
+bone|n. xương
+northern|adj. thuộc miền bắc
+housing|n. nhà ở; vỏ máy
+combine|v. kết hợp
+flat|adj. bằng phẳng / n. căn hộ (Anh)
+discipline|n. kỷ luật; ngành học
+contrast|n. sự tương phản / v. đối chiếu
+lip|n. môi
+voter|n. cử tri
+increasingly|adv. ngày càng
+existence|n. sự tồn tại
+distribution|n. sự phân phối, phân bố
+hell|n. địa ngục
+dangerous|adj. nguy hiểm
+proper|adj. đúng, thích hợp
+moral|adj. thuộc đạo đức
+retain|v. giữ lại
+victory|n. chiến thắng
+theatre|n. nhà hát (Anh)
+academic|adj. thuộc học thuật
+prince|n. hoàng tử
+healthy|adj. khỏe mạnh, lành mạnh
+loan|n. khoản vay
+negative|adj. tiêu cực; âm
+representative|n. người đại diện / adj. tiêu biểu
+historical|adj. thuộc lịch sử
+usual|adj. thường lệ
+respect|v. tôn trọng / n. sự tôn trọng
+attract|v. thu hút
+classroom|n. phòng học
+photograph|n. bức ảnh / v. chụp ảnh
+formal|adj. trang trọng, chính thức
+participate|v. tham gia
+daily|adj. hằng ngày
+reject|v. từ chối, bác bỏ
+assess|v. đánh giá
+knee|n. đầu gối
+pension|n. lương hưu
+tape|n. băng dính, băng ghi âm
+hire|v. thuê, tuyển dụng
+explanation|n. lời giải thích
+familiar|adj. quen thuộc
+consist|v. gồm có (consist of)
+unemployment|n. nạn thất nghiệp
+actor|n. diễn viên
+asset|n. tài sản
+birth|n. sự ra đời
+search|v. tìm kiếm / n. sự tìm kiếm
+tie|v. buộc / n. cà vạt; trận hòa
+democracy|n. nền dân chủ
+eastern|adj. thuộc phía đông
+circle|n. vòng tròn
+capacity|n. sức chứa, công suất, năng lực
+vary|v. thay đổi, khác nhau
+bottom|n. đáy, phía dưới
+selection|n. sự lựa chọn
+warn|v. cảnh báo
+finance|n. tài chính / v. cấp vốn
+surely|adv. chắc chắn
+impose|v. áp đặt
+rural|adj. thuộc nông thôn
+lean|v. dựa, nghiêng / adj. nạc, gầy
+neck|n. cái cổ
+intention|n. ý định
+examination|n. kỳ thi; sự kiểm tra
+alive|adj. còn sống
+definition|n. định nghĩa
+theater|n. nhà hát, rạp phim
+substantial|adj. đáng kể
+aircraft|n. máy bay
+abuse|n. sự lạm dụng, ngược đãi
+immediate|adj. ngay lập tức
+map|n. bản đồ
+fourth|adj. thứ tư (số thứ tự)
+divide|v. chia
+ought|v. nên (ought to)
+equal|adj. bằng nhau
+offence|n. hành vi phạm tội (Anh)
+desire|n. mong muốn / v. khao khát
+leading|adj. hàng đầu
+reduction|n. sự giảm
+paint|v. sơn, vẽ / n. sơn
+detailed|adj. chi tiết
+nod|v. gật đầu
+fuel|n. nhiên liệu
+concentration|n. sự tập trung; nồng độ
+overall|adj. tổng thể / adv. nhìn chung
+pool|n. bể bơi; vũng
+climb|v. leo, trèo
+enterprise|n. doanh nghiệp
+bedroom|n. phòng ngủ
+salt|n. muối
+expand|v. mở rộng
+metal|n. kim loại
+corporate|adj. thuộc công ty
+correct|adj. đúng / v. sửa
+sufficient|adj. đủ
+urban|adj. thuộc đô thị
+bottle|n. cái chai
+mental|adj. thuộc tinh thần
+absence|n. sự vắng mặt
+criticism|n. lời phê bình
+educational|adj. thuộc giáo dục
+teaching|n. việc dạy học
+shout|v. hét lên
+planet|n. hành tinh
+explore|v. khám phá
+assembly|n. hội đồng; sự lắp ráp
+enemy|n. kẻ thù
+acid|n. axit
+surround|v. bao quanh
+athlete|n. vận động viên
+settlement|n. sự dàn xếp; khu định cư
+scientific|adj. thuộc khoa học
+soul|n. tâm hồn
+undertake|v. đảm nhận
+module|n. mô-đun; học phần
+totally|adv. hoàn toàn
+married|adj. đã kết hôn
+instrument|n. nhạc cụ; dụng cụ đo
+pleasure|n. niềm vui; “My pleasure” = rất hân hạnh
+predict|v. dự đoán
+select|v. chọn
+emotional|adj. thuộc cảm xúc, dễ xúc động
+supreme|adj. tối cao
+pocket|n. túi áo, túi quần
+beside|prep. bên cạnh
+poll|n. cuộc thăm dò
+surprise|n. sự ngạc nhiên / v. làm ngạc nhiên
+frequently|adv. thường xuyên
+implication|n. hàm ý, hệ quả
+breath|n. hơi thở
+recognition|n. sự nhận ra, công nhận
+institute|n. viện, học viện
+republic|n. nước cộng hòa
+minority|n. thiểu số
+unlikely|adj. khó có khả năng
+partly|adv. một phần
+elsewhere|adv. ở nơi khác
+household|n. hộ gia đình
+guide|n. hướng dẫn viên; sách hướng dẫn / v. hướng dẫn
+trail|n. đường mòn
+novel|n. tiểu thuyết / adj. mới lạ
+somehow|adv. bằng cách nào đó
+jury|n. bồi thẩm đoàn
+breast|n. ngực
+silence|n. sự im lặng
+acknowledge|v. thừa nhận; báo đã nhận
+secure|adj. an toàn, chắc chắn / v. bảo đảm
+theme|n. chủ đề
+publication|n. ấn phẩm, sự công bố
+storm|n. cơn bão
+expenditure|n. chi tiêu
+treaty|n. hiệp ước
+journey|n. hành trình
+shadow|n. cái bóng
+struggle|v. vật lộn, chật vật / n. cuộc đấu tranh
+conclude|v. kết luận
+analyst|n. nhà phân tích
+organise|v. tổ chức (Anh)
+imply|v. ngụ ý
+illustrate|v. minh họa
+shift|n. ca làm; sự thay đổi / v. chuyển
+revenue|n. doanh thu
+locate|v. xác định vị trí
+phase|n. giai đoạn; pha
+display|v. hiển thị, trưng bày / n. màn hình
+initiative|n. sáng kiến; thế chủ động
+basically|adv. về cơ bản
+sequence|n. trình tự, chuỗi
+widely|adv. rộng rãi
+curriculum|n. chương trình học
+thinking|n. tư duy
+escape|v. trốn thoát
+investor|n. nhà đầu tư
+crew|n. đội, phi hành đoàn
+muscle|n. cơ bắp
+gallery|n. phòng tranh; bộ sưu tập ảnh
+notion|n. khái niệm, ý niệm
+capture|v. bắt, ghi lại
+closely|adv. chặt chẽ, sát sao
+chest|n. ngực; cái rương
+emphasis|n. sự nhấn mạnh
+truly|adv. thật sự
+increasing|adj. đang tăng
+neither|det. không cái nào (trong hai) / adv. cũng không
+thick|adj. dày, đặc
+afford|v. đủ tiền, đủ sức để
+beauty|n. vẻ đẹp
+prospect|n. triển vọng
+emergency|n. trường hợp khẩn cấp
+narrow|adj. hẹp
+inform|v. thông báo
+unique|adj. độc nhất, đặc biệt
+advise|v. khuyên
+ethnic|adj. thuộc dân tộc
+priority|n. sự ưu tiên
+stress|n. căng thẳng, áp lực; trọng âm / v. nhấn mạnh
+combination|n. sự kết hợp
+rely|v. dựa vào, tin cậy (rely on)
+root|n. rễ; gốc; căn bậc
+liberal|adj. tự do, phóng khoáng
+setting|n. bối cảnh; cài đặt
+upper|adj. phía trên
+interpretation|n. sự diễn giải
+outcome|n. kết quả
+ad|n. quảng cáo
+defend|v. bảo vệ
+wing|n. cánh
+catholic|adj. thuộc Công giáo
+lane|n. làn đường, ngõ
+mix|v. trộn / n. hỗn hợp
+crown|n. vương miện
+coal|n. than đá
+approve|v. phê duyệt, tán thành
+bloody|adj. đẫm máu; chết tiệt (Anh)
+zone|n. khu vực, vùng
+variation|n. sự biến đổi, biến thể
+wake|v. thức dậy, đánh thức (wake up)
+castle|n. lâu đài
+motion|n. sự chuyển động
+brown|adj. màu nâu
+apparent|adj. rõ ràng; có vẻ
+membership|n. tư cách thành viên
+pilot|n. phi công / adj. thí điểm
+ultimately|adv. rốt cuộc
+persuade|v. thuyết phục
+cope|v. đối phó, xoay xở (cope with)
+passage|n. đoạn văn; lối đi
+politician|n. chính trị gia
+steal|v. ăn cắp
+incident|n. sự cố, vụ việc
+pursue|v. theo đuổi
+percentage|n. tỉ lệ phần trăm
+funny|adj. buồn cười; kỳ lạ
+winner|n. người thắng
+soil|n. đất trồng
+index|n. chỉ số; mục lục
+surgery|n. ca phẫu thuật
+elect|v. bầu chọn
+valley|n. thung lũng
+blame|v. đổ lỗi / n. lỗi
+derive|v. bắt nguồn; suy ra, dẫn ra (công thức)
+basketball|n. bóng rổ
+criterion|n. tiêu chí
+golf|n. môn gôn
+square|n. hình vuông; quảng trường; bình phương
+crazy|adj. điên, khùng
+vital|adj. sống còn, rất quan trọng
+recover|v. hồi phục, lấy lại
+chain|n. dây xích, chuỗi
+specialist|n. chuyên gia
+characteristic|n. đặc tính / adj. đặc trưng
+governor|n. thống đốc
+tone|n. giọng điệu; thanh điệu; âm sắc
+kick|v. đá / n. cú đá
+ancient|adj. cổ xưa
+pub|n. quán rượu (Anh)
+golden|adj. bằng vàng, vàng óng
+foundation|n. nền móng; quỹ
+gender|n. giới tính
+deputy|n. phó, cấp phó
+landscape|n. phong cảnh
+representation|n. sự đại diện, biểu diễn
+rare|adj. hiếm; tái (thịt)
+frame|n. khung
+forth|adv. ra, về phía trước
+typical|adj. điển hình
+elderly|adj. cao tuổi
+eliminate|v. loại bỏ
+host|n. chủ nhà; người dẫn / v. tổ chức
+observation|n. sự quan sát
+ocean|n. đại dương
+creation|n. sự sáng tạo
+producer|n. nhà sản xuất
+impression|n. ấn tượng
+meanwhile|adv. trong lúc đó
+neighbour|n. hàng xóm (Anh)
+capable|adj. có khả năng (capable of)
+regime|n. chế độ
+fashion|n. thời trang
+mirror|n. cái gương
+coast|n. bờ biển
+atmosphere|n. bầu không khí
+revolution|n. cách mạng; vòng quay
+tear|v. xé / n. nước mắt (đọc là /tɪr/)
+variable|n. biến số / adj. thay đổi được
+brief|adj. ngắn gọn
+distinction|n. sự khác biệt
+perception|n. nhận thức, cảm nhận
+secret|n. bí mật / adj. bí mật
+mechanism|n. cơ chế
+external|adj. bên ngoài
+clause|n. mệnh đề; điều khoản
+marketing|n. tiếp thị
+championship|n. giải vô địch
+tank|n. bể chứa; xe tăng
+defendant|n. bị cáo
+coverage|n. phạm vi bao phủ; việc đưa tin
+iron|n. sắt; bàn ủi
+aside|adv. sang một bên
+servant|n. người hầu; “civil servant” = công chức
+anywhere|adv. bất cứ đâu
+bond|n. trái phiếu; mối gắn kết
+welfare|n. phúc lợi
+era|n. thời đại
+beneath|prep. bên dưới
+expectation|n. sự kỳ vọng
+accuse|v. buộc tội
+somewhat|adv. phần nào, hơi
+origin|n. nguồn gốc
+pour|v. rót, đổ; mưa như trút
+grey|adj. màu xám (Anh)
+gray|adj. màu xám
+stir|v. khuấy
+negotiation|n. cuộc đàm phán
+accompany|v. đi cùng, kèm theo
+beer|n. bia
+establishment|n. cơ sở; sự thành lập
+hence|adv. do đó
+nineteen|num. mười chín
+liability|n. trách nhiệm pháp lý; khoản nợ
+unfortunately|adv. đáng tiếc là
+warning|n. lời cảnh báo
+hero|n. người hùng
+minor|adj. nhỏ, không quan trọng / n. môn phụ
+constant|adj. không đổi, liên tục / n. hằng số
+stretch|v. duỗi, kéo giãn
+pleased|adj. vui, hài lòng
+expense|n. chi phí
+seed|n. hạt giống
+withdraw|v. rút (tiền), rút lui
+significance|n. ý nghĩa, tầm quan trọng
+pepper|n. tiêu, ớt
+severe|adj. nghiêm trọng, gay gắt
+intervention|n. sự can thiệp
+tip|n. mẹo; tiền típ; đầu mút
+cite|v. trích dẫn
+prisoner|n. tù nhân
+vegetable|n. rau
+palace|n. cung điện
+vast|adj. rộng lớn
+champion|n. nhà vô địch
+everywhere|adv. khắp nơi
+exclude|v. loại trừ
+oppose|v. phản đối
+contemporary|adj. đương đại
+convention|n. hội nghị; quy ước
+multiple|adj. nhiều / n. bội số
+ninety|num. chín mươi
+criminal|n. tội phạm / adj. hình sự
+knock|v. gõ (cửa), va phải
+specifically|adv. cụ thể là
+parish|n. giáo xứ
+diet|n. chế độ ăn
+strongly|adv. mạnh mẽ
+fewer|det. ít hơn (đếm được)
+rapidly|adv. nhanh chóng
+resolution|n. độ phân giải; nghị quyết; quyết tâm
+abortion|n. sự phá thai
+witness|n. nhân chứng / v. chứng kiến
+emphasize|v. nhấn mạnh
+achievement|n. thành tựu
+proud|adj. tự hào
+faculty|n. khoa; giảng viên
+weak|adj. yếu
+definitely|adv. chắc chắn
+occupy|v. chiếm, ở
+bomb|n. quả bom
+enormous|adj. to lớn, khổng lồ
+originally|adv. ban đầu
+massive|adj. đồ sộ
+amongst|prep. giữa, trong số (Anh)
+wheel|n. bánh xe
+odd|adj. kỳ lạ; (số) lẻ
+grass|n. cỏ
+via|prep. qua, thông qua / n. lỗ xuyên lớp (mạch in)
+expose|v. phơi ra, để lộ
+column|n. cột; chuyên mục
+charity|n. từ thiện
+territory|n. lãnh thổ
+independence|n. sự độc lập
+solid|adj. rắn, chắc chắn / n. chất rắn
+crucial|adj. cốt yếu
+typically|adv. thông thường
+inner|adj. bên trong
+hat|n. cái mũ
+manufacturer|n. nhà sản xuất
+celebrate|v. ăn mừng, kỷ niệm
+fishing|n. việc câu cá
+similarly|adv. tương tự
+corporation|n. tập đoàn
+tenant|n. người thuê nhà
+inflation|n. lạm phát
+talent|n. tài năng
+fundamental|adj. cơ bản, nền tảng
+virtually|adv. gần như; qua mạng
+cast|v. ném; phân vai; đúc / n. dàn diễn viên
+sharp|adj. sắc, nhọn; đúng (giờ)
+perfectly|adv. một cách hoàn hảo
+convince|v. thuyết phục
+dominate|v. chi phối, thống trị
+physician|n. bác sĩ
+exception|n. ngoại lệ
+accommodation|n. chỗ ở
+boundary|n. ranh giới
+creative|adj. sáng tạo
+licence|n. giấy phép (Anh)
+buyer|n. người mua
+gay|adj. đồng tính
+abandon|v. bỏ rơi, từ bỏ
+honor|n. danh dự, vinh dự
+construct|v. xây dựng
+campus|n. khuôn viên trường
+guilty|adj. có tội; áy náy
+formation|n. sự hình thành
+compete|v. cạnh tranh, thi đấu
+transaction|n. giao dịch
+dispute|n. tranh chấp
+inquiry|n. sự hỏi, cuộc điều tra
+immigrant|n. người nhập cư
+kingdom|n. vương quốc
+illegal|adj. bất hợp pháp
+database|n. cơ sở dữ liệu
+interaction|n. sự tương tác
+personality|n. tính cách
+assistance|n. sự trợ giúp
+# Thêm từ mà ECDICT không xếp hạng (cần đủ nghĩa Trung)
+north|n. phía bắc|n. 北、北方 / adj. 北方的
+December|n. tháng mười hai|n. 十二月
+oscilloscope|n. máy hiện sóng|n. 示波器
+inductor|n. cuộn cảm|n. 電感、電感器
+multimeter|n. đồng hồ vạn năng|n. 三用電表
+breadboard|n. bảng cắm thử mạch|n. 麵包板
+topology|n. cấu trúc mạch, tô pô|n. 架構、拓撲
+datasheet|n. tài liệu thông số linh kiện|n. 規格書
+overshoot|n. vọt lố / v. vượt quá|n. 過衝 / v. 超過
+debug|v. gỡ lỗi|v. 除錯
+trade-off|n. sự đánh đổi|n. 取捨、權衡
+reschedule|v. dời lịch|v. 改時間、重新安排
+core|n. lõi, phần cốt lõi|n. 核心、磁芯
+coworker|n. đồng nghiệp|n. 同事
+barcode|n. mã vạch|n. 條碼
+passbook|n. sổ ngân hàng|n. 存摺
+firmware|n. phần mềm nhúng, firmware|n. 韌體
+demo|n. buổi chạy thử, bản mẫu|n. 展示、示範
+carbide|n. cacbua|n. 碳化物
+electrolytic|adj. điện phân; “electrolytic capacitor” = tụ hóa|adj. 電解的
+kilohertz|n. kilôhéc|n. 千赫
+overcurrent|n. quá dòng|n. 過電流
+teahouse|n. quán trà|n. 茶館
+face-to-face|adj. trực tiếp, mặt đối mặt|adj. 面對面的
+one-way|adj. một chiều|adj. 單程的、單向的
+round-trip|adj. khứ hồi|adj. 來回的
+high-speed|adj. tốc độ cao|adj. 高速的
+high-voltage|adj. cao áp|adj. 高壓的
+high-frequency|adj. tần số cao|adj. 高頻的
+late-night|adj. đêm khuya|adj. 深夜的
+multiple-choice|adj. trắc nghiệm|adj. 選擇題的
+MOSFET|n. tranzito trường MOSFET|n. 金氧半場效電晶體
+Wi-Fi|n. mạng không dây|n. 無線網路
+OK|int. được, ổn|int. 好、可以
+Mr|n. ông (đứng trước họ)|n. 先生
+Ms|n. cô, bà (đứng trước họ)|n. 女士
+Japan|n. Nhật Bản|n. 日本
+Vietnam|n. Việt Nam|n. 越南
+Taipei|n. Đài Bắc|n. 台北
+Taiwan|n. Đài Loan|n. 台灣
+Tainan|n. Đài Nam|n. 台南
+heads-up|n. lời báo trước|n. 事先提醒
+surface-mount|adj. dán bề mặt (linh kiện)|adj. 表面黏著的
+through-hole|adj. xuyên lỗ (linh kiện)|adj. 穿孔式的
+derating|n. sự giảm định mức|n. 降額
+hot-air|adj. bằng khí nóng; “hot-air balloon” = khinh khí cầu|adj. 熱氣的
+oolong|n. trà ô long|n. 烏龍茶
+am|v. là, thì, ở (đi với I)|v. 是（第一人稱單數）
+were|v. đã là, đã ở (quá khứ của are)|v. 是（are 的過去式）
+# Từ thông dụng mà Wiktionary tiếng Việt chưa có nghĩa
+himself|pron. chính anh ấy
+organisation|n. tổ chức (Anh)
+judgement|n. sự phán đoán (Anh)
+judgment|n. sự phán đoán, phán quyết
+versus|prep. so với, đấu với
+deliberately|adv. cố ý
+potentially|adv. có khả năng
+invitation|n. lời mời, thiệp mời
+dining|n. việc ăn uống; “dining room” = phòng ăn
+opera|n. nhạc kịch
+designer|n. nhà thiết kế
+teen|n. thiếu niên
+tablespoon|n. muỗng canh
+teaspoon|n. muỗng cà phê
+hers|pron. cái của cô ấy
+ours|pron. cái của chúng ta
+yourselves|pron. chính các bạn
+oneself|pron. chính mình
+lifestyle|n. lối sống
+makeup|n. đồ trang điểm; sự trang điểm
+counseling|n. sự tư vấn tâm lý
+traditionally|adv. theo truyền thống
+longtime|adj. lâu năm
+southeast|n. phía đông nam
+northwestern|adj. thuộc tây bắc
+freshman|n. sinh viên năm nhất
+behavioral|adj. thuộc hành vi
+teenage|adj. tuổi thiếu niên
+regulatory|adj. thuộc quản lý, quy định
+exclusively|adv. dành riêng, chỉ
+carer|n. người chăm sóc
+caregiver|n. người chăm sóc
+impressed|adj. bị ấn tượng
+nonsense|n. chuyện vô nghĩa
+courtroom|n. phòng xử án
+teammate|n. đồng đội
+workplace|n. nơi làm việc
+stove|n. bếp lò
+texture|n. kết cấu, cảm giác bề mặt
+catalog|n. danh mục, ca-ta-lô
+worldwide|adv. trên toàn thế giới
+uh|int. ờ, à
+yep|int. ừ, đúng rồi
+emotionally|adv. về mặt cảm xúc
+allegedly|adv. được cho là
+grandparent|n. ông hoặc bà
+grandchildren|n. các cháu
+temporarily|adv. tạm thời
+homeowner|n. chủ nhà
+referral|n. sự giới thiệu, chuyển tuyến
+appalling|adj. kinh khủng
+hometown|n. quê nhà
+fireplace|n. lò sưởi
+whatsoever|adv. chút nào (nhấn mạnh phủ định)
+harbor|n. bến cảng
+telecom|n. viễn thông
+cafe|n. quán cà phê
+rebound|v. bật lại; phục hồi
+lineup|n. đội hình; hàng người
+amazed|adj. kinh ngạc
+amused|adj. thấy buồn cười
+urgently|adv. một cách khẩn cấp
+vulnerability|n. điểm yếu, lỗ hổng
+coordination|n. sự phối hợp
+filmmaker|n. nhà làm phim
+mains|n. điện lưới (Anh)
+homemade|adj. tự làm ở nhà
+standardized|adj. được chuẩn hóa
+flashlight|n. đèn pin
+collaborative|adj. mang tính hợp tác
+obsessed|adj. bị ám ảnh, mê mẩn
+comeback|n. sự trở lại
+farmhouse|n. nhà ở nông trại
+landfill|n. bãi chôn rác
+systematically|adv. một cách có hệ thống
+realisation|n. sự nhận ra (Anh)
+retiree|n. người về hưu
+burger|n. bánh kẹp burger
+showcase|v. trưng bày, giới thiệu
+competency|n. năng lực
+negatively|adv. một cách tiêu cực
+payoff|n. thành quả, kết quả
+paycheck|n. tiền lương
+reconsider|v. cân nhắc lại
+horrified|adj. kinh hoàng
+drunken|adj. say rượu
+stunned|adj. sững sờ
+despise|v. khinh ghét
+turnout|n. số người tham dự
+wavelength|n. bước sóng
+instalment|n. kỳ trả góp (Anh)
+mustache|n. ria mép
+addictive|adj. gây nghiện
+patiently|adv. một cách kiên nhẫn
+memorize|v. học thuộc, ghi nhớ
+upscale|adj. cao cấp
+nightclub|n. hộp đêm
+goodnight|int. chúc ngủ ngon
+unnecessarily|adv. một cách không cần thiết
+haircut|n. kiểu tóc; việc cắt tóc
+terrifying|adj. đáng sợ
+downside|n. mặt trái, nhược điểm
+inverted|adj. bị đảo ngược
+nonexistent|adj. không tồn tại
+outspoken|adj. thẳng thắn
+bewildered|adj. bối rối
+billing|n. việc lập hóa đơn
+blender|n. máy xay sinh tố
+storytelling|n. việc kể chuyện
+soybean|n. đậu nành
+workload|n. khối lượng công việc
+sustainability|n. tính bền vững
+realistically|adv. một cách thực tế
+unease|n. sự bất an
+thrilled|adj. vô cùng vui sướng
+nighttime|n. ban đêm
+decor|n. cách trang trí
+soundtrack|n. nhạc phim
+downplay|v. xem nhẹ
+waterfront|n. khu ven sông, ven biển
+superbly|adv. một cách tuyệt vời
+sunscreen|n. kem chống nắng
+midtown|n. khu giữa thành phố
+electronically|adv. bằng phương tiện điện tử
+daycare|n. nhà trẻ
+pixel|n. điểm ảnh
+gymnastics|n. thể dục dụng cụ
+adrenaline|n. adrenaline
+cellphone|n. điện thoại di động
+takeoff|n. sự cất cánh
+lookout|n. sự canh chừng
+dues|n. hội phí
+makeover|n. sự lột xác, tân trang
+ponytail|n. tóc đuôi ngựa
+sweatshirt|n. áo nỉ
+backseat|n. ghế sau
+modestly|adv. một cách khiêm tốn
+mysteriously|adv. một cách bí ẩn
+superficially|adv. một cách hời hợt
+teamwork|n. tinh thần đồng đội
+fieldwork|n. khảo sát thực địa
+roadblock|n. rào cản
+tablecloth|n. khăn trải bàn
+kilo|n. ki-lô-gam
+counterproductive|adj. phản tác dụng
+sushi|n. sushi
+campground|n. khu cắm trại
+timescale|n. khung thời gian
+millimeter|n. mi-li-mét
+vibe|n. không khí, cảm giác
+checkup|n. việc khám sức khỏe định kỳ
+countertop|n. mặt bếp, mặt quầy
+heartbreaking|adj. đau lòng
+faraway|adj. xa xôi
+alleyway|n. ngõ hẻm
+kinda|adv. hơi, kiểu như (kind of)
+taiwanese|adj. thuộc Đài Loan / n. người Đài Loan
+taiwan|n. Đài Loan
+vietnamese|adj. thuộc Việt Nam / n. người Việt, tiếng Việt
+chinese|adj. thuộc Trung Quốc / n. tiếng Trung; người Hoa
+japanese|adj. thuộc Nhật Bản / n. tiếng Nhật, người Nhật
+english|adj. thuộc nước Anh / n. tiếng Anh
+setup|n. sự cài đặt, bố trí
+projector|n. máy chiếu
+destination|n. điểm đến
+princess|n. công chúa
+surrender|v. đầu hàng
+funded|adj. được tài trợ
+waterfall|n. thác nước
+faucet|n. vòi nước
+goalkeeper|n. thủ môn
+sidewalk|n. vỉa hè
+biscuit|n. bánh quy
+purchaser|n. người mua
+cart|n. xe đẩy
+deposit|n. tiền đặt cọc; tiền gửi / v. gửi tiền
+compass|n. la bàn; com-pa
+monday|n. thứ Hai
+tuesday|n. thứ Ba
+wednesday|n. thứ Tư
+thursday|n. thứ Năm
+friday|n. thứ Sáu
+saturday|n. thứ Bảy
+sunday|n. Chủ nhật
+january|n. tháng một
+february|n. tháng hai
+april|n. tháng tư
+june|n. tháng sáu
+july|n. tháng bảy
+august|n. tháng tám
+september|n. tháng chín
+october|n. tháng mười
+november|n. tháng mười một
+december|n. tháng mười hai
+april|n. tháng tư|n. 四月
+august|n. tháng tám|n. 八月
+june|n. tháng sáu|n. 六月
+july|n. tháng bảy|n. 七月
+september|n. tháng chín|n. 九月
+october|n. tháng mười|n. 十月
+november|n. tháng mười một|n. 十一月
+january|n. tháng một|n. 一月
+february|n. tháng hai|n. 二月
+march|v. diễu hành / n. (March) tháng ba|v. 行進 / n. 三月
+may|v. có thể; được phép / n. (May) tháng năm|v. 可能、可以 / n. 五月

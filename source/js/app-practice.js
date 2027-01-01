@@ -93,7 +93,7 @@
     const e = C.lookup(w) || { py: '', vi: '' };
     const ex = findExample(w);
     if (C.SRS.isMastered(w)) { el.innerHTML = `<div class="flash"><div class="f-w" lang="zh-Hant-TW">${esc(w)}</div><p class="muted">Bạn đã đánh dấu thuộc từ này, nên bỏ qua.</p></div>`; onGrade(3); return; }
-    el.innerHTML = `<div class="flash"><div class="f-front">${reverse ? `<p class="f-vi">${esc(e.vi)}</p>${A.en(w)}<p class="muted small">Nhớ lại chữ Hán và cách đọc</p>` : `<div class="f-w" lang="zh-Hant-TW">${esc(w)}</div>${A.say(w)}<p class="muted small">Bạn có nhớ cách đọc và nghĩa không?</p>`}</div>
+    el.innerHTML = `<div class="flash"><div class="f-front">${reverse ? `<p class="f-vi">${esc(A.mean(w, e.vi))}</p>${A.en(w)}<p class="muted small">Nhớ lại chữ Hán và cách đọc</p>` : `<div class="f-w" lang="zh-Hant-TW">${esc(w)}</div>${A.say(w)}<p class="muted small">Bạn có nhớ cách đọc và nghĩa không?</p>`}</div>
       <div class="f-back" hidden>${A.pic ? A.pic(w, 'lg') : ''}<div class="f-w" lang="zh-Hant-TW">${esc(w)}</div><div class="v-py">${esc(e.py)} ${A.say(w)} <span class="zy">${esc(C.toZhuyin(e.py))}</span></div>${A.hvTag(w)}<div class="v-vi">${esc(e.vi)}</div>${A.en(w)}${ex ? `<div class="v-ex">${A.zh(ex.zh)}${A.tr(ex.vi)}</div>` : ''}</div>
       <div class="row gap wrap center"><button class="btn primary" data-flip>Xem đáp án</button><button class="btn ghost" data-g="m">Đã thuộc, bỏ qua</button></div>
       <div class="grades" hidden><button class="btn g0" data-g="0">Quên</button><button class="btn g1" data-g="1">Khó</button><button class="btn g2" data-g="2">Nhớ</button><button class="btn g3" data-g="3">Dễ</button></div>

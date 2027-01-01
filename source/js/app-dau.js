@@ -25,7 +25,9 @@
     o.push(['Theo cấp', lv.map(l => ['lv:' + l, 'Cấp ' + l])]); const mine = []; if (setOf('on').w.length >= MIN) mine.push(['on:', 'Từ tôi đang học']); (S.state.notebooks || []).forEach(n => { if (setOf('so:' + n.id).w.length >= MIN) mine.push(['so:' + n.id, 'Sổ: ' + n.name]); }); if (mine.length) o.push(['Của tôi', mine]);
     o.push(['Theo chủ đề', window.TOPICS.filter(t => (A.showPro() || !t.pro) && setOf('tp:' + t.id).w.length >= MIN).map(t => ['tp:' + t.id, t.title])]); return o;
   };
-  const info = (w, x) => { const e = (x && x[w]) || C.LEX.get(w) && C.lookup(w) || (A.wordInfo ? A.wordInfo(w) : null) || {}; return { py: e.py || '', vi: shortVi(e.vi) }; };
+  const info0 = (w, x) => { const e = (x && x[w]) || C.LEX.get(w) && C.lookup(w) || (A.wordInfo ? A.wordInfo(w) : null) || {}; return { py: e.py || '', vi: shortVi(e.vi) }; };
+
+  const info = (w, x) => { const e = info0(w, x); return { py: e.py, vi: A.mean(w, e.vi) }; }; // chọn học qua tiếng Anh thì hỏi nghĩa bằng tiếng Anh
 
   /* ---------- Hai thứ tiếng ----------
      Bộ của từng thứ tiếng: sets, setOf, info (như trên), same: hai từ dễ lẫn, hear, say, word: hiện một từ, miss / good: ghi vào thẻ ôn,
@@ -127,7 +129,7 @@
   };
   A.pageURL = () => window.claude && window.claude.use ? 'https://edwardscorner26.github.io/hoa-ngu-dai-loan/' : location.origin + location.pathname;
   function challenge(m, r, win, btn) {
-    const K = m.K, me = A.me(), go = async name => { const x = {}; const w = m.w.slice(0, r.length); w.forEach(z => { if (!K.known(z)) { const e = K.info(z, m.x); x[z] = [e.py, e.vi].concat(e.zh || []); } }); const code = await A.pack({ v: 1, n: name, a: me.av, t: m.t, w, r, s: m.seed, x }); A.sendLink('Đấu từ ' + K.name, `${name} thách bạn đấu ${w.length} từ ${K.name} (${m.t}). Dám nhận không?`, A.pageURL() + '#' + K.r + '-' + code, btn); };
+    const K = m.K, me = A.me(), go = async name => { const x = {}; const w = m.w.slice(0, r.length); w.forEach(z => { if (!K.known(z)) { const e = (K === ZH ? info0 : K.info)(z, m.x); x[z] = [e.py, e.vi].concat(e.zh || []); } }); const code = await A.pack({ v: 1, n: name, a: me.av, t: m.t, w, r, s: m.seed, x }); A.sendLink('Đấu từ ' + K.name, `${name} thách bạn đấu ${w.length} từ ${K.name} (${m.t}). Dám nhận không?`, A.pageURL() + '#' + K.r + '-' + code, btn); };
     const d = A.modal(`<form id="cF"><label class="field">Tên hiện cho bạn bè thấy<input id="cN" type="text" maxlength="24" value="${esc(me.name)}" placeholder="Tên hoặc biệt danh" autocomplete="off"></label><p class="muted small">Link chứa tên này, ${r.length} từ và thời gian trả lời của bạn. Không có gì khác, và không gửi lên máy chủ nào.</p><button class="btn primary">Lấy link</button></form>`, { title: 'Thách bạn bè' });
     $('#cF', d.el).onsubmit = ev => { ev.preventDefault(); const nm = $('#cN', d.el).value.replace(/\s+/g, ' ').trim().slice(0, 24) || 'Một người bạn'; d.close(); go(nm); };
   }

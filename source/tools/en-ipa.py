@@ -1,10 +1,10 @@
-"""Cách đọc (IPA) của từ khóa trong khu Tiếng Anh: js/en-ipa.js, lấy từ data/anh-1.txt.  python tools/en-ipa.py
+"""Cách đọc (IPA) của từ khóa trong khu Tiếng Anh: js/en-ipa.js, lấy từ data/anh-2.txt.  python tools/en-ipa.py
 Chạy lại sau khi thêm từ vào en-tu, en-canh (+), en-nganh, en-am. In ra từ chưa có cách đọc để ghi tay vào TAY bên dưới."""
 import io, json, os, re, sys
 sys.stdout.reconfigure(encoding='utf-8'); H = os.path.dirname(os.path.abspath(__file__)); J = lambda f: io.open(os.path.join(H, '..', 'js', f), encoding='utf-8').read()
 TAY = {'inverter': 'ɪnˈvɝtɚ', 'multimeter': 'ˈmʌltiˌmitɚ', 'surface-mount': 'ˈsɝfəs maʊnt', 'breadboard': 'ˈbrɛdˌbɔrd', 'through-hole': 'ˈθru hoʊl', 'overshoot': 'ˌoʊvɚˈʃut', 'troubleshoot': 'ˈtrʌbəlˌʃut', 'topology': 'təˈpɑlədʒi', 'wi-fi': 'ˈwaɪˌfaɪ', 'led': 'ˌɛl i ˈdi', 'tv': 'ˌtiˈvi', 'photograph': 'ˈfoʊtəˌɡræf', 'heads-up': 'ˈhɛdzˌʌp', 'id': 'ˌaɪˈdi', 'datasheet': 'ˈdeɪtəˌʃit', 'mosfet': 'ˈmɔsˌfɛt'}
 ipa, base = {}, {}
-for l in io.open(os.path.join(H, '..', '..', 'data', 'anh-1.txt'), encoding='utf-8'):
+for l in io.open(os.path.join(H, '..', '..', 'data', 'anh-2.txt'), encoding='utf-8'):
     c = l.rstrip('\n').split('\t')
     if l[0] == '#' or len(c) < 6: continue
     ipa[c[0].lower()] = c[1]

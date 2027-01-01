@@ -1,6 +1,6 @@
 # Hoa Ngữ Đài Loan (bản web riêng)
 
-Trang tự học tiếng Hoa phồn thể theo cách dùng ở Đài Loan, hướng tới TOCFL. Bản này chạy hoàn toàn trên trình duyệt: không cần tài khoản Claude, không tốn lượt dùng Claude.
+Trang tự học tiếng Hoa phồn thể theo cách dùng ở Đài Loan, hướng tới TOCFL, và tiếng Anh, trên cùng một trang. Bấm **中文 | English** ở đầu trang để đổi bên; điểm, chuỗi ngày và tài khoản là một. Bản này chạy hoàn toàn trên trình duyệt: không cần tài khoản Claude, không tốn lượt dùng Claude.
 
 Mở trang: <https://edwardscorner26.github.io/hoa-ngu-dai-loan/>
 
@@ -21,6 +21,15 @@ Mở trang: <https://edwardscorner26.github.io/hoa-ngu-dai-loan/>
 - **Đố vui mỗi ngày:** năm câu, ai cũng cùng một đề.
 - **Tự đánh giá:** mỗi tuần một phút, trang so với lần trước và gợi ý ba việc nên luyện.
 - **Từ điển** Trung – Việt – Anh, từ vựng có hình, học từ bản ghi âm.
+
+### Khu Tiếng Anh
+
+- **Lộ trình** 21 bài từ A1 đến C1, mỗi bài một tình huống có thật: gọi cà phê, khám bệnh, họp báo cáo tuần, hỏi đáp ở hội nghị, phỏng vấn, trả lời phản biện bài báo.
+- **71 mẫu câu**, **184 từ có hình**, **tiếng Anh kỹ thuật** (điện tử công suất, bài báo, thuyết trình, email).
+- **Phát âm cho người Việt:** 13 cặp âm dễ lẫn, âm cuối, đuôi -s và -ed, trọng âm, nói lướt (gonna, wanna).
+- **Nghe chép, nhại theo** (cả video YouTube tiếng Anh), **đấu từ, ôn thẻ, đo vốn từ**.
+- **Từ điển Anh – Việt – Trung** 25.000 từ có phiên âm; chạm vào một từ tiếng Anh ở bất kỳ đâu là ra nghĩa.
+- **Học tiếng này bằng tiếng kia:** câu tiếng Hoa trong bài học, hội thoại, truyện, bài nghe và bài đọc đều có dòng tiếng Anh; câu tiếng Anh nào cũng có dòng tiếng Trung. Nút **Dịch** chọn hiện dòng nào.
 
 ## Nhiều người cùng học
 
@@ -55,13 +64,15 @@ rồi mở `http://localhost:8000`.
 
 ## Nguồn dữ liệu
 
-Xem `data/ATTRIBUTION.md` (CVDICT, Make Me a Hanzi, hanzi-writer-data, giọng đọc BreezyVoice) và giấy phép đi kèm.
+Xem `data/ATTRIBUTION.md` (CVDICT, Make Me a Hanzi, hanzi-writer-data, giọng đọc BreezyVoice, Wiktionary tiếng Việt, ECDICT, CMUdict) và giấy phép đi kèm.
 
 ## Mã nguồn
 
-Thư mục `source/` chứa mã nguồn (`js/`, `css/`, `index.html`). Sau khi sửa, chạy `node source/tools/build.js` rồi chép nội dung `source/dist/site/` ra thư mục gốc của kho. Trang gồm hai phần: `index.html` (đủ để hiện trang chủ ngay) và `sau-<bản>.js` (phần còn lại, tải tiếp sau đó); khi đưa bản mới lên, giữ thêm tệp `sau-….js` của bản ngay trước để ai đang mở dở không bị thiếu tệp, các tệp cũ hơn thì xóa.
+Thư mục `source/` chứa mã nguồn (`js/`, `css/`, `index.html`). Sau khi sửa, chạy `node source/tools/build.js` rồi chép nội dung `source/dist/site/` ra thư mục gốc của kho. Trang gồm ba phần: `index.html` (đủ để hiện trang chủ ngay), `sau-<bản>.js` (phần còn lại, tải tiếp sau đó) và `en-<bản>.js` (khu Tiếng Anh, chỉ tải khi mở tới); khi đưa bản mới lên, giữ thêm tệp `sau-….js`, `en-….js` của bản ngay trước để ai đang mở dở không bị thiếu tệp, các tệp cũ hơn thì xóa.
 
 Thêm từ mới: ghi mỗi dòng `từ|pinyin|nghĩa Việt|nghĩa Anh` vào một tệp rồi chạy `python source/tools/them-tu.py tệp.txt` và `python source/tools/am.py`. Thêm tiếng đọc: xem `source/tools/giong/README.md`.
+
+Nội dung tiếng Anh nằm ở `source/js/en-canh.js` (hội thoại), `en-mau.js` (mẫu câu), `en-nganh.js` (kỹ thuật), `en-tu.js` (từ có hình), `en-am.js` (phát âm); thêm từ khóa mới thì chạy `python source/tools/en-ipa.py`. Bản tiếng Anh của câu tiếng Hoa: `source/tools/sen.json` rồi chạy `python source/tools/sen.py`. Dựng lại từ điển Anh: `source/tools/anh.py`, sửa nghĩa ở `source/tools/anh-sua.txt`.
 
 ## Dùng ở mọi nơi
 

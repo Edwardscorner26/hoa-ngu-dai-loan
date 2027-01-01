@@ -9,7 +9,8 @@
 
   /* ---------- Màu của từng mục: tên lớp h-… (màu khai báo trong app.css) ---------- */
   const SAME = { w: 'dict', c: 'dict', lesson: 'path', topic: 'topics', skills: 'more', basic: 'path', check: 'path', facts: 'day' };
-  A.hueOf = base => SAME[base] || base;
+  const SAME_EN = { en: 'home', 'en-w': 'dict', 'en-bai': 'path', 'en-topic': 'topics', 'en-canh': 'doi', 'en-mau': 'grammar', 'en-nghe': 'listen', 'en-doc': 'read', 'en-test': 'self' }; // bên tiếng Anh: mục nào ứng với mục nào thì cùng màu
+  A.hueOf = base => SAME[base] || SAME_EN[base] || (/^en-/.test(base) ? base.slice(3) : base);
   A.lvl = (id, big) => `<span class="lvl l-${esc(id)}${big ? ' big' : ''}">${esc(id)}</span>`;
   const TOPIC_HUE = { food: '#c24300', transport: '#0a66b5', daily: '#7443c2', weather: '#00788f', office: '#4a4fc9', shopping: '#b92a78', health: '#c0322b', people: '#a0461f', feelings: '#8a5a00', places: '#1d7f3f', parts: '#00766b', power: '#2861d0' };
   A.topicHue = id => TOPIC_HUE[id] || '#00766b';
@@ -47,10 +48,12 @@
   const YES = [['太棒了！', 'Tài bàng le!', 'Tuyệt quá!'], ['答對了！', 'Dá duì le!', 'Đúng rồi!'], ['好厲害！', 'Hǎo lìhài!', 'Giỏi thật!'], ['真不錯！', 'Zhēn búcuò!', 'Khá lắm!'], ['你好強！', 'Nǐ hǎo qiáng!', 'Bạn giỏi quá!'], ['讚！', 'Zàn!', 'Quá hay!']];
   const NO = [['加油！', 'Jiāyóu!', 'Cố lên!'], ['慢慢來！', 'Mànmàn lái!', 'Cứ từ từ!']], AGAIN = NO.concat([['再試一次！', 'Zài shì yí cì!', 'Thử lại lần nữa nhé!'], ['再想一想！', 'Zài xiǎng yì xiǎng!', 'Nghĩ lại một chút nhé!']]);
   const DONE = [['辛苦了！', 'Xīnkǔ le!', 'Bạn vất vả rồi!'], ['太棒了！', 'Tài bàng le!', 'Tuyệt quá!'], ['進步很多！', 'Jìnbù hěn duō!', 'Tiến bộ nhiều lắm!']];
-  const line = x => `<p class="cheer"><b lang="zh-Hant-TW">${x[0]}</b> <span class="d-py">${x[1]}</span> <span class="ch-vi">${x[2]}</span></p>`;
-  A.cheer = (ok, again) => line(pick(ok ? YES : again ? AGAIN : NO)); // again: câu này còn được làm lại
+  // Đang ở bên tiếng Anh thì gấu khen bằng tiếng Anh
+  const YES_E = [['Nice!', '', 'Hay lắm!'], ['You got it!', '', 'Đúng rồi!'], ['Well done!', '', 'Làm tốt lắm!'], ['Exactly!', '', 'Chính xác!'], ['Good job!', '', 'Giỏi lắm!'], ['Spot on!', '', 'Trúng phóc!']], NO_E = [['Almost!', '', 'Gần đúng rồi!'], ['Keep going!', '', 'Cứ tiếp tục nhé!'], ['No worries!', '', 'Không sao đâu!']], AGAIN_E = NO_E.concat([['Try again!', '', 'Thử lại lần nữa nhé!']]), DONE_E = [['Great work!', '', 'Làm tốt lắm!'], ['You did it!', '', 'Bạn làm được rồi!'], ['You\'re getting better!', '', 'Bạn tiến bộ rồi đấy!']];
+  const line = x => `<p class="cheer"><b lang="${x[1] ? 'zh-Hant-TW' : 'en'}">${x[0]}</b> ${x[1] ? `<span class="d-py">${x[1]}</span> ` : ''}<span class="ch-vi">${x[2]}</span></p>`, en = () => A.lang === 'en';
+  A.cheer = (ok, again) => line(pick(en() ? (ok ? YES_E : again ? AGAIN_E : NO_E) : ok ? YES : again ? AGAIN : NO)); // again: câu này còn được làm lại
   // Khung kết thúc một buổi học: gấu + lời khen
-  A.finish = (ok, title, sub) => `<div class="finish${ok ? '' : ' soft'}">${A.bear(ok ? 'yay' : 'hi')}<div>${line(pick(ok ? DONE : NO))}${title ? `<h2>${title}</h2>` : ''}${sub ? `<p>${sub}</p>` : ''}</div></div>`;
+  A.finish = (ok, title, sub) => `<div class="finish${ok ? '' : ' soft'}">${A.bear(ok ? 'yay' : 'hi')}<div>${line(pick(en() ? (ok ? DONE_E : NO_E) : ok ? DONE : NO))}${title ? `<h2>${title}</h2>` : ''}${sub ? `<p>${sub}</p>` : ''}</div></div>`;
 
   /* ---------- Giấy màu: chỉ dịch chuyển và xoay (không vẽ lại trang), tự dọn sau 1,6 giây ---------- */
   A.party = () => {
@@ -74,7 +77,8 @@
   const lantern = (x, y, k, fill, ch, i) => `<g transform="translate(${x} ${y}) scale(${k})"><g class="fly f${i}"><path d="M7 6Q22-4 37 6L43 45Q22 56 1 45Z" fill="${fill}"/><path d="M29 2Q34 3 37 6L43 45Q38 48 32 50Z" fill="#000" opacity=".12"/><ellipse cx="22" cy="47" rx="17" ry="4.500" fill="#ffe9a3"/><text x="22" y="33" text-anchor="middle" font-size="19" fill="#fff" font-family="Huninn,'Noto Sans TC',sans-serif">${ch}</text></g></g>`;
   const T101 = (() => { let s = ''; for (let i = 0; i < 8; i++) { const y = 206 - i * 14; s += `<path d="M349 ${y + 14}L345 ${y}H379L375 ${y + 14}Z" fill="var(--t1)"/><path d="M362 ${y + 14}V${y}H379L375 ${y + 14}Z" fill="var(--t2)"/>`; } return `<path d="M362 108V58" stroke="var(--t1)" stroke-width="3" stroke-linecap="round"/><path d="M356 108V92h12v16z" fill="var(--t1)"/><path d="M362 108V92h6v16z" fill="var(--t2)"/>${s}<path d="M336 268v-34l7-14h38l7 14v34z" fill="var(--t1)"/><path d="M362 268v-48h19l7 14v34z" fill="var(--t2)"/>`; })();
   const win = (x, y, c, r) => { let s = ''; for (let i = 0; i < r; i++) for (let j = 0; j < c; j++) if ((i * 3 + j * 5 + x) % 4) s += `<rect x="${x + j * 8}" y="${y + i * 11}" width="4" height="5" rx="1" fill="var(--wn)"/>`; return s; };
-  A.hero = (title, lead, btns) => {
+  // gr: lời chào riêng [chữ, dòng nhỏ, nghĩa] cho bên tiếng Anh
+  A.hero = (title, lead, btns, gr) => {
     const [ph, zh, py, vi] = phase(), late = zh[0] === '早' && ph === 'night';
     return `<section class="hero sky-${ph}"><svg class="scene" viewBox="-400 0 1000 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
       <g fill="#fff" class="sk-star"><circle cx="40" cy="40" r="1.800"/><circle cx="92" cy="22" r="1.200"/><circle cx="150" cy="58" r="1.500"/><circle cx="228" cy="24" r="1.800"/><circle cx="330" cy="36" r="1.300"/><circle cx="404" cy="70" r="1.800"/><circle cx="452" cy="24" r="1.300"/><circle cx="560" cy="44" r="1.800"/><circle cx="24" cy="120" r="1.300"/><circle cx="-60" cy="30" r="1.500"/><circle cx="-150" cy="18" r="1.200"/><circle cx="-230" cy="40" r="1.500"/><circle cx="-330" cy="22" r="1.300"/><circle cx="300" cy="96" r="1.200"/></g>
@@ -87,7 +91,7 @@
       <path d="M-400 300V288C-260 268 -130 290 0 280C84 262 168 262 250 268C338 276 396 240 478 235C530 232 574 244 600 254V300Z" fill="var(--h1)"/>
       <g fill="none" stroke="var(--h2)" stroke-width="7" stroke-linecap="round"><path d="M-6 290C84 266 170 274 252 283"/><path d="M296 287C352 283 400 268 440 260"/><path d="M330 302C400 296 470 282 610 288"/><path d="M-6 306C80 288 180 292 260 300"/></g>
       <ellipse cx="512" cy="272" rx="62" ry="9" fill="#000" opacity=".16"/></svg>
-      <div class="hero-b">${A.bear(late ? 'zzz' : 'tea')}<button type="button" class="greet" data-say="${zh}" aria-label="Nghe ${zh}"><b lang="zh-Hant-TW">${zh}</b><span>${py}</span><small>${vi}</small></button></div>
+      <div class="hero-b">${A.bear(late ? 'zzz' : 'tea')}${gr ? `<button type="button" class="greet" data-l="en" data-say="${esc(gr[0])}" aria-label="Nghe ${esc(gr[0])}"><b lang="en">${esc(gr[0])}</b><small>${gr[1]}</small></button>` : `<button type="button" class="greet" data-say="${zh}" aria-label="Nghe ${zh}"><b lang="zh-Hant-TW">${zh}</b><span>${py}</span><small>${vi}</small></button>`}</div>
       <div class="hero-t"><h1>${title}</h1><p class="lead">${lead}</p><div class="row gap wrap">${btns}</div></div></section>`;
   };
 
@@ -146,7 +150,7 @@
   A.checkStamps = ms => { clearTimeout(chk); chk = setTimeout(checkStamps, ms || 500); };
   // Có điểm: xem đạt mục tiêu ngày chưa, có tem mới chưa
   const addXP = A.addXP;
-  A.addXP = (n, el) => { const a = A.xpToday(); addXP(n, el); const b = $('#xpBadge.week'); if (b) b.innerHTML = A.weekStrip(); if (a < GOAL && A.xpToday() >= GOAL) { A.toast('Đạt mục tiêu hôm nay! 今天很棒！'); A.party(); } A.checkStamps(); };
+  A.addXP = (n, el) => { const a = A.xpToday(); addXP(n, el); const b = $('#xpBadge.week'); if (b) b.innerHTML = A.weekStrip(); if (a < GOAL && A.xpToday() >= GOAL) { A.toast('Đạt mục tiêu hôm nay! ' + (en() ? 'Great job today!' : '今天很棒！')); A.party(); } A.checkStamps(); };
 
   /* ---------- Đầu trang có màu và hình riêng ----------
      Trang nào bắt đầu bằng <h1> thì tự được gói vào khung màu, kể cả khi trang tự vẽ lại. */

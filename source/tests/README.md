@@ -9,6 +9,8 @@ Chạy sau khi dựng trang (`node source/tools/build.js`). Cần Python, `pip i
 | `play.py trip`, `basic`, `day`, `check` | Chơi hết 13 truyện, 8 chặng nhập môn, 400 đề đố vui, bài kiểm tra trình độ |
 | `chu.py data`, `chat`, `do`, `long`, `bien 320x640` | Đọc chữ ngoài đời: nhắn tin hết mọi đoạn (chọn sai trước, chọn đúng ngay), đố ấm lạnh, chữ tắt; mở từng tấm biển, không tấm nào tràn khung |
 | `lien.py giu 0 4`, `cho 0 4`, `het 0 3`, `tai`, `chuoi` | Học liền mạch: đổi phiên âm, ẩn dịch giữa chừng không mất bài; tra từ rồi quay lại đúng chỗ; xong phần nào cũng có lối sang phần kế; đi theo nút là qua đủ mọi phần. Số thứ hai là chia làm mấy lượt chạy song song |
+| `anh.py noi`, `trang`, `hoc`, `choi`, `dau`, `tra`, `doi` | Khu Tiếng Anh: nội dung đủ câu, câu tiếng Hoa nào cũng có bản tiếng Anh, mọi trang mở được, chơi trọn bài, từ điển Anh, đổi bên, nút Dịch, tải lại giữa bài |
+| `BEN=en` trước `sizes.py`, `contrast.py`, `monkey.py` | Chạy ba bộ thử đó trên các trang tiếng Anh |
 | `mo.py` | Mở trang nhanh: phần tải sau đến trễ, không đến, sai tên; trang chủ và link thách đấu vẫn dùng được ngay |
 | `tudien.py` | Từ điển tải chậm: tra được ngay khi có phần từ thông dụng, tải đủ thì hiện thêm; đứt mạng giữa chừng, tải tiếp không trùng |
 | `moi.py am`, `hv`, `dau`, `so`, `nhai`, `mau`, `in` | Kho mẫu câu, bảng âm và tập tai, Cầu Hán Việt, Đấu từ (kể cả link thách đấu, link hỏng), dán và chia sẻ bộ từ, Nhại theo (đọc lời YouTube, SRT), giấy tập viết |

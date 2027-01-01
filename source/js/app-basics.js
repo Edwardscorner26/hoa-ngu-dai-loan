@@ -3,7 +3,7 @@
   'use strict';
   const C = window.Core, S = C.Store, esc = C.esc, A = window.App, B = window.BASICS;
   const { $, $$ } = A; const view = () => $('#view'), icon = A.icon;
-  const voice = () => C.Speech.available(), say = (t, r) => { if (voice()) C.Speech.speak(t, r); };
+  const voice = () => C.Speech.available(), say = (t, r, l) => { if (C.Speech.available(l)) C.Speech.speak(t, r, 0, l); };
   const bestOf = id => (A.playOf('basic:' + id) || {}).best || 0;
   // Chặng nhập môn kế tiếp, chỉ cho người chưa vào bài học nào và chưa được xếp cấp cao hơn
   A.nextBasic = () => Object.keys(S.state.lessons || {}).length || A.levelOf() > '0' ? null : B.find(b => !bestOf(b.id)) || null;
@@ -29,7 +29,7 @@
   // o: { marks: kết quả những câu đã làm của chính chuỗi này (làm tiếp sau khi trang bị tải lại), save(marks): gọi sau mỗi câu,
   //      pre: kết quả các câu trước đó, total: tổng số câu của cả lượt } để các chấm tròn chạy liền mạch qua nhiều phần
   const dots = (marks, total) => `<span class="dots" aria-label="Câu ${Math.min(total, marks.length + 1)} trên ${total}">${Array.from({ length: total }, (x, n) => `<i class="${n < marks.length ? (marks[n] ? 'ok' : 'no') : n === marks.length ? 'cur' : ''}"></i>`).join('')}</span>`;
-  const snd = q => q.play ? q.play() : say(q.say, q.rate);
+  const snd = q => q.play ? q.play() : say(q.say, q.rate, q.l); // q.l: 'en' thì đọc bằng giọng tiếng Anh
   function quiz(box, qs, done, head, o) {
     const marks = ((o && o.marks) || []).slice(); let k = marks.length, ok = marks.reduce((a, b) => a + b, 0); const pre = (o && o.pre) || [], total = (o && o.total) || qs.length;
     const draw = () => {
@@ -38,7 +38,7 @@
       A.enter([$('.q-body', box), $('.picks', box)], k ? 1 : 0); A.hold(); if (q.say || q.play) setTimeout(() => { if (box.isConnected && qs[k] === q && first) snd(q); }, 240);
       box.onclick = ev => {
         const b = ev.target.closest('.pk'); if (!b || b.disabled) return; const p = ops[+b.dataset.n];
-        if (!first) return; first = false; marks.push(p.ok ? 1 : 0); if (o && o.save) o.save(marks); const dt = $$('.dots i', box)[pre.length + k]; if (dt) dt.className = p.ok ? 'ok' : 'no'; if (p.ok) { ok++; if (q.xp) A.addXP(q.xp, b); } $$('.pk', box).forEach((z, n) => { z.disabled = true; if (ops[n].ok) z.classList.add('yes'); }); if (!p.ok) b.classList.add('no'); if (q.say || q.play) snd(q); else if (q.after) say(q.after);
+        if (!first) return; first = false; marks.push(p.ok ? 1 : 0); if (o && o.save) o.save(marks); const dt = $$('.dots i', box)[pre.length + k]; if (dt) dt.className = p.ok ? 'ok' : 'no'; if (p.ok) { ok++; if (q.xp) A.addXP(q.xp, b); } $$('.pk', box).forEach((z, n) => { z.disabled = true; if (ops[n].ok) z.classList.add('yes'); }); if (!p.ok) b.classList.add('no'); if (q.say || q.play) snd(q); else if (q.after) say(q.after, 0, q.l);
         $('.hx', box).innerHTML = `<div class="fb ${p.ok ? 'ok' : 'bad'}">${A.bear(p.ok ? 'yay' : 'oops', 'sm')}<div>${A.cheer(p.ok)}${q.why ? `<p>${q.why}</p>` : ''}</div></div><div class="stg-x"><button class="btn primary" id="bN">${k < qs.length - 1 ? 'Câu tiếp' : 'Tiếp'} ${icon('next')}</button></div>`; wireNext(box, () => { k++; draw(); }); A.reveal($('.hx', box));
       };
     };

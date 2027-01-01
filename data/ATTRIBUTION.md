@@ -10,3 +10,6 @@
 | Thứ tự xếp hạng trong `dict.txt` | Tần suất từ và chữ SUBTLEX-CH (Cai & Brysbaert, 2010), chỉ dùng để sắp xếp | Theo điều khoản của SUBTLEX-CH |
 | `doi/*.mp3` | Giọng đọc khu Ngoài đời, bài Luyện nghe và truyện Phiêu lưu: giọng tổng hợp bằng mô hình BreezyVoice-300M của MediaTek Research (https://huggingface.co/MediaTek-Research/BreezyVoice-300M), không phải giọng của một người thật | Mô hình theo Apache License 2.0 |
 | `en-2.txt`, `../source/js/data-en.js` | Nghĩa tiếng Anh từ CC-CEDICT (https://cc-cedict.org, qua gói npm cedict-json 1.3.20251213), một số thuật ngữ bổ sung thủ công | CC BY-SA 4.0 |
+| `anh-1.txt`, `../source/js/en-ipa.js`: nghĩa tiếng Việt | Wiktionary tiếng Việt (https://vi.wiktionary.org, qua https://kaikki.org/viwiktionary/), đã rút gọn, khoảng 1.200 từ thông dụng và kỹ thuật viết lại bằng tay | CC BY-SA 4.0 (cả tệp `anh-1.txt` theo giấy phép này) |
+| `anh-1.txt`: nghĩa tiếng Trung, thứ hạng tần suất, dạng chia | ECDICT của skywind3000 (https://github.com/skywind3000/ECDICT), chuyển sang phồn thể Đài Loan bằng OpenCC | MIT |
+| `anh-1.txt`, `../source/js/en-ipa.js`: cách đọc | CMU Pronouncing Dictionary (https://github.com/cmusphinx/cmudict), đổi sang IPA giọng Mỹ | BSD 2 điều khoản, Carnegie Mellon University |

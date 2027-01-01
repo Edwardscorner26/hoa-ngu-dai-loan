@@ -33,7 +33,8 @@
     // Khu Ngoài đời: tình huống, rồi tin nhắn, đọc chữ, tập tai, từ và câu
     doi: { k: 'Phần tiếp theo', out: 'doi', l: () => W.DOI.scenes.map(s => s.id).concat(W.CHATS.chats.map(c => 'nhan-' + c.id), ['lanh', 'tat', 'bien'], A.doiEars(), ['cap', 'mach', 'dai']).map(id => ['doi-' + id, NAME[id] || A.doiItem(id).t, play('doi:' + id)]) }
   };
-  const kindOf = r => KIND[String(r).split('-')[0]];
+  A.addKind = o => Object.assign(KIND, o); // khu Tiếng Anh khai báo thêm: 'en-bai', 'en-canh'…
+  const kindOf = r => { const p = String(r).split('-'); return KIND[p[0] === 'en' ? p.slice(0, 2).join('-') : p[0]]; };
   A.nextOf = route => {
     const K = kindOf(route); if (!K) return null;
     if (route.startsWith('doi-') && A.weekStep) { const w = A.weekStep(route.slice(4)); if (w) return w; } // đang theo Tuần đầu ở Đài Loan thì đi theo tuần đó

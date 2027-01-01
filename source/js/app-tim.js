@@ -11,7 +11,7 @@
   let IDX = null;
   function build() {
     const o = [], add = (k, r, t, s, w) => o.push({ k, r, t, f: fold(t), s: ' ' + fold(t + ' ' + (s || '')) + ' ', w });
-    A.GROUPS.forEach(g => g[1].forEach(n => { if (n[0] !== 'dict' && (n[0] !== 'pro' || A.showPro())) add('Mục', n[0], n[1], (MORE[n[0]] || ''), 5); })); PAGES.forEach(p => add('Mục', p[0], p[1], p[2], 5));
+    A.GROUPS.forEach(g => g[1].forEach(n => { if (n[0] !== 'dict' && (n[0] !== 'pro' || A.showPro())) add('Mục', n[0], n[1], (MORE[n[0]] || ''), 5); })); A.GROUPS_EN.forEach(g => g[1].forEach(n => { if (/^en/.test(n[0])) add('Tiếng Anh', n[0], n[1], 'tiếng anh english ' + (MORE[n[0].slice(3)] || ''), 1); })); PAGES.forEach(p => add('Mục', p[0], p[1], p[2], 5));
     W.LESSONS.filter(l => A.showPro() || !l.pro).forEach(l => add('Bài ' + l.level, 'lesson-' + l.id, l.title, '', 3)); W.DOI.scenes.forEach(s => add('Ngoài đời', 'doi-' + s.id, s.t, s.zh + ' ' + s.goal, 3)); W.TOPICS.filter(t => A.showPro() || !t.pro).forEach(t => add('Chủ đề', 'topic-' + t.id, t.title, '', 3)); W.TRIPS.forEach(t => add('Phiêu lưu', 'trip-' + t.id, t.place, t.zh + ' ' + t.t, 2));
     W.GRAMMAR.forEach(g => add('Cấu trúc', 'grammar-' + g.id, g.name, g.zh + ' ' + (GRAM[g.id] || ''), 2)); A.MAU.forEach(m => add('Mẫu câu', 'mau-q-' + encodeURIComponent(m.p), m.p + ': ' + m.vi, m.k, 2)); return o;
   }
@@ -19,5 +19,7 @@
     const f = fold(q); if (f.length < 2 && !/[㐀-鿿]/.test(f)) return []; IDX = IDX || build(); const ws = f.split(' '), han = /^[㐀-鿿]+$/.test(f);
     return IDX.map(x => { let p = 0; if (han) { if (f.length > 1 ? x.s.includes(f) : x.s.includes(' ' + f + ' ')) p = 4; } else p = x.f === f ? 9 : f.length > 2 && x.f.startsWith(f) ? 6 : x.s.includes(' ' + f + ' ') ? 4 : ws.length > 1 && ws.every(w => x.s.includes(' ' + w + ' ')) ? 2 : 0; return p ? { x, p: p + x.w / 10 } : null; }).filter(Boolean).sort((a, b) => b.p - a.p).slice(0, n || 4).map(z => z.x);
   };
-  A.findHTML = q => { const l = A.find(q); return l.length ? `<nav class="hits" aria-label="Trong trang này"><span class="small muted">Trong trang này</span>${l.map(x => `<a class="chip-btn" href="#${esc(x.r)}"><small>${esc(x.k)}</small>${A.vz(x.t)}</a>`).join('')}</nav>` : ''; };
+  // Gõ một từ tiếng Anh ở ô tra tiếng Hoa: mời sang từ điển Anh. Chữ trông như pinyin thì thôi
+  const PIN = /^(?:(?:zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?[aeiouvü]{1,3}(?:ng|n|r)?\d?\s?)+$/i, engl = q => /^[a-z][a-z' -]{2,}$/i.test(q.trim()) && !PIN.test(q.trim());
+  A.findHTML = q => { const l = A.find(q).concat(engl(q) ? [{ r: 'en-dict-' + encodeURIComponent(q.trim()), k: 'Từ điển Anh', t: q.trim() }] : []); return l.length ? `<nav class="hits" aria-label="Trong trang này"><span class="small muted">Trong trang này</span>${l.map(x => `<a class="chip-btn" href="#${esc(x.r)}"><small>${esc(x.k)}</small>${A.vz(x.t)}</a>`).join('')}</nav>` : ''; };
 })();

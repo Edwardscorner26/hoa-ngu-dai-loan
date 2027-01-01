@@ -50,7 +50,7 @@
   const stop0 = C.Speech.stop; C.Speech.stop = function () { clip.halt(); return stop0.apply(this, arguments); };
   // Nút nghe: dùng tiếng thu sẵn nếu có
   A.sayClip = (role, s, label, o) => { const k = clip.key(role, s), a = Object.entries(o || {}).map(x => ` data-${x[0]}="${x[1]}"`).join(''); return `<button class="say" type="button" data-say="${C.esc(spoken(s))}" data-clip="${k}"${a} ${clip.has(k) || C.Speech.available() ? '' : 'disabled'} aria-label="Nghe">${A.icon(o && o.slow ? 'slow' : 'play')}${label ? `<span>${label}</span>` : ''}</button>`; };
-  A.playEl = el => { const d = el.dataset; return d.clip && clip.has(d.clip) ? clip.play(d.clip, d.say, { rate: d.slow ? .72 : +d.rate || 1, real: d.real === '1', phone: d.phone === '1' }) : C.Speech.speak(d.say, d.slow ? .7 : d.rate ? +d.rate : undefined); };
+  A.playEl = el => { const d = el.dataset; return d.clip && clip.has(d.clip) ? clip.play(d.clip, d.say, { rate: d.slow ? .72 : +d.rate || 1, real: d.real === '1', phone: d.phone === '1' }) : C.Speech.speak(d.say, d.slow ? .7 : d.rate ? +d.rate : undefined, 0, d.l); };
 
   /* ---------- Giọng nhân vật (truyện phiêu lưu, bài nghe) ---------- */
   // Người trong truyện → giọng thu sẵn; 't' là gấu 阿熊, 'y' là người học

@@ -68,7 +68,7 @@
     // Đổi chữ/phiên âm/bản dịch hay thẻ chỉ vẽ lại đúng phần đó, không làm mất đáp án và bài chép đang làm
     const tabs = () => { $$('[data-tab]').forEach(b => { const on = b.dataset.tab === st.tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); $('#tab-' + b.dataset.tab).hidden = !on; }); };
     function drawLines() {
-      $('.lines').innerHTML = it.lines.map((x, i) => `<li class="line" data-i="${i}"><span class="spk">${esc(x[0])}</span><div class="l-body">${lineText(x)}${st.tr ? `<p class="small muted">${esc(x[2])}</p>` : ''}</div><div class="l-act"><button class="icon-btn" data-play="${i}" aria-label="Nghe câu ${i + 1}" ${noVoice() ? 'disabled' : ''}>${icon('play')}</button><button class="icon-btn" data-rep="${i}" aria-label="Lặp câu ${i + 1} ba lần" title="Lặp 3 lần" ${noVoice() ? 'disabled' : ''}>${icon('review')}</button></div></li>`).join(''); mark();
+      $('.lines').innerHTML = it.lines.map((x, i) => `<li class="line" data-i="${i}"><span class="spk">${esc(x[0])}</span><div class="l-body">${lineText(x)}${st.tr ? `<p class="small muted">${A.trIn(x[2])}</p>` : ''}</div><div class="l-act"><button class="icon-btn" data-play="${i}" aria-label="Nghe câu ${i + 1}" ${noVoice() ? 'disabled' : ''}>${icon('play')}</button><button class="icon-btn" data-rep="${i}" aria-label="Lặp câu ${i + 1} ba lần" title="Lặp 3 lần" ${noVoice() ? 'disabled' : ''}>${icon('review')}</button></div></li>`).join(''); mark();
     }
     const mark = () => { const r = st.run; $$('.line').forEach(l => l.classList.toggle('cur', !!r && +l.dataset.i === r.i)); const b = $('#playAll'); if (b) b.textContent = r && r.all ? 'Dừng' : 'Nghe cả bài'; if (!r) A.noise.stop(); };
     // Mỗi lượt nghe có thẻ riêng: bấm câu khác, bấm dừng hay rời trang thì lượt cũ dừng hẳn
@@ -137,7 +137,7 @@
     const s = textStats(it.paras);
     view().innerHTML = `<a class="back" href="#read">${icon('back')} Luyện đọc</a>
       <h1>${esc(it.title)} ${window.App.lvl(it.level)}</h1><p class="muted small">${esc(it.genre)} · ${s.chars} chữ · ${s.uniq} từ khác nhau · từ mới ${s.fresh}%</p>
-      <article class="reader">${it.paras.map((p, i) => `<div class="para"><div class="para-zh">${A.zh(p, { gloss: true })}</div><div class="para-act"><button class="btn sm ghost" data-tr="${i}">Dịch đoạn</button>${A.say(p)}</div><p class="para-vi" data-vi="${i}" hidden>${esc(it.vi[i] || '')}</p></div>`).join('')}</article>
+      <article class="reader">${it.paras.map((p, i) => `<div class="para"><div class="para-zh">${A.zh(p, { gloss: true })}</div><div class="para-act"><button class="btn sm ghost" data-tr="${i}">Dịch đoạn</button>${A.say(p)}</div><p class="para-vi" data-vi="${i}" hidden>${A.trIn(it.vi[i] || '')}</p></div>`).join('')}</article>
       <h2>Câu hỏi đọc hiểu</h2><div id="rdQ"><div id="quiz-${id}"></div></div>${A.pager('read-' + id)}`;
     quiz($('#quiz-' + id), shuffleQs(it.questions), (sc, t) => { S.state.reading[id] = { score: sc, total: t, t: Date.now() }; S.save(); A.doneBox($('#rdQ'), 'read-' + id, sc, t); });
     view().onclick = ev => {
@@ -272,8 +272,8 @@
       <section class="panel"><h2>Hiển thị</h2>
         <label class="field">Phiên âm<select id="pAnn"><option value="pinyin">Pinyin (Hanyu Pinyin, cách đọc Đài Loan)</option><option value="zhuyin">Chú âm ㄅㄆㄇㄈ</option><option value="both">Pinyin + chú âm</option><option value="none">Ẩn (bấm vào câu để xem)</option></select></label>
         <label class="check"><input type="checkbox" id="pHv" ${s.hv !== false ? 'checked' : ''}> Hiện âm Hán Việt trên thẻ từ (電影 → điện ảnh), giúp đoán nghĩa và nhớ chữ</label>
-        <label class="check"><input type="checkbox" id="pEn" ${s.en !== false ? 'checked' : ''}> Hiện nghĩa tiếng Anh bên dưới nghĩa tiếng Việt (chữ nhỏ, để học thêm tiếng Anh)</label>
-        <label class="check"><input type="checkbox" id="pTr" ${s.showTrans ? 'checked' : ''}> Hiện bản dịch tiếng Việt (tắt để tự kiểm tra; bấm vào bản dịch bị che để xem)</label>
+        <label class="check"><input type="checkbox" id="pTr" ${s.showTrans ? 'checked' : ''}> Hiện bản dịch (tắt để tự kiểm tra; bấm vào bản dịch bị che để xem)</label>
+        ${[['zh', 'Câu tiếng Hoa dịch ra'], ['en', 'Câu tiếng Anh dịch ra']].map(l => `<label class="field">${l[1]}<select id="pT-${l[0]}">${A.trOpts(l[0]).slice(0, 3).map(o => `<option value="${o[0]}">${o[1]}${o[0] === 'x' ? (l[0] === 'zh' ? ' (học tiếng Hoa qua tiếng Anh)' : ' (học tiếng Anh qua tiếng Trung)') : ''}</option>`).join('')}</select></label>`).join('')}
         <label class="check"><input type="checkbox" id="pPro" ${A.showPro() ? 'checked' : ''}> Hiện phần chuyên ngành điện tử công suất</label>
         <label class="field">Gợi ý trong bài tập<select id="pHint"><option value="auto">Tự động giảm dần theo tiến bộ</option><option value="always">Luôn hiện đầy đủ</option><option value="off">Không gợi ý (tự kiểm tra)</option></select></label></section>
       <section class="panel"><h2>Giọng đọc</h2>
@@ -282,7 +282,8 @@
         ${voices.length ? `<label class="field">Chọn giọng<select id="pVoice">${voices.map(v => `<option value="${esc(v.voiceURI)}">${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select></label>` : ''}
         <label class="field">Tốc độ đọc mặc định<select id="pRate">${A.rateOpts(s.rate)}</select></label><p class="muted small">Áp dụng cho nút nghe ở mọi trang. Mới học nên để 0.75× đến 1×; luyện nghe nhanh thì chọn 1.25× trở lên. Nút “Chậm” luôn đọc 0.6×.${C.Speech.mode === 'claude' ? ' Giọng đọc của Claude nhanh nhất là 1.5×.' : ''}</p>
         ${W_CLAUDE ? `<label class="check"><input type="checkbox" id="pCV" ${s.claudeVoice ? 'checked' : ''}> Khi máy không có giọng tiếng Hoa, dùng giọng đọc của Claude (có thể tính vào lượt dùng Claude)</label>` : ''}
-        <button class="btn" data-say="你好，歡迎來到台灣！今天天氣很好。">${icon('play')} Nghe thử</button></section>
+        <button class="btn" data-say="你好，歡迎來到台灣！今天天氣很好。">${icon('play')} Nghe thử</button>
+        ${C.Speech.enVoices.length ? `<label class="field">Giọng tiếng Anh<select id="pVoiceEn">${C.Speech.enVoices.map(v => `<option value="${esc(v.voiceURI)}">${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select></label><button class="btn" data-l="en" data-say="Hi! Nice to meet you. How's it going?">${icon('play')} Nghe thử</button>` : A.speechNoteEn()}</section>
       <section class="panel"><h2>Chữa bài bằng AI (tùy chọn)</h2>
         <p class="muted small">Chấm câu tự do và bài viết về độ tự nhiên, lựa chọn từ và ngữ cảnh cần một mô hình ngôn ngữ. Trên claude.ai trang dùng Claude qua tài khoản của bạn (sẽ hỏi quyền lần đầu). Khi mở bản tự lưu trữ, bạn có thể nhập khóa Claude API; khóa chỉ lưu trong trình duyệt này và gửi thẳng tới api.anthropic.com. Khi tắt AI, mọi phần khác vẫn hoạt động với bộ chấm theo quy tắc.</p>
         <div class="notice"><b>Học có tốn lượt dùng Claude không?</b> Không. Bài học, bài tập, chấm theo quy tắc, từ điển, trò chơi, đề luyện TOCFL, ôn tập và lưu tiến độ đều chạy trên trình duyệt của bạn. Chỉ khi bạn tự bấm các nút <b>Claude chữa bài</b>, <b>Dịch cả câu</b>, <b>Đặt câu ví dụ bằng Claude</b> (và giọng đọc Claude nếu bạn bật bên dưới) thì mới tính vào lượt dùng Claude. Tắt ô dưới đây để ẩn hẳn các nút đó.</div>
@@ -294,19 +295,20 @@
         <div class="row gap wrap"><a class="btn primary" href="#sync">Đồng bộ giữa các thiết bị</a><button class="btn" id="exp">Sao lưu (xuất JSON)</button><button class="btn" id="imp">Khôi phục từ bản sao lưu</button><button class="btn danger" id="rst">Xóa toàn bộ tiến độ</button></div>
         <div id="bk"></div></section>
       <section class="panel"><h2>Dịch vụ bên ngoài và phương án dự phòng</h2><ul class="small">
-        <li><b>Tổng hợp giọng nói:</b> dùng giọng có sẵn của trình duyệt (ưu tiên giọng zh-TW). Dự phòng 1: giọng đọc của Claude trên claude.ai (chỉ khi bạn bật trong mục Giọng đọc). Dự phòng 2: chế độ đọc pinyin, chép chính tả từ pinyin.</li>
+        <li><b>Tổng hợp giọng nói:</b> dùng giọng có sẵn của trình duyệt (ưu tiên giọng zh-TW; bên tiếng Anh ưu tiên giọng en-US). Dự phòng 1: giọng đọc của Claude trên claude.ai (chỉ khi bạn bật trong mục Giọng đọc). Dự phòng 2: chế độ đọc pinyin, chép chính tả từ pinyin.</li>
         ${A.clip.groups().length ? '<li><b>Tiếng thu sẵn ở khu Ngoài đời và bài Luyện nghe:</b> giọng tổng hợp kiểu Đài Loan, tạo bằng mô hình BreezyVoice của MediaTek Research (Apache 2.0), không phải giọng của một người thật. Mất mạng mà chưa tải về thì dùng giọng của máy.</li>' : ''}
         <li><b>Nhận dạng giọng nói:</b> tắt sẵn. Khi luyện nói, giọng bạn chỉ ghi tạm trong trang để nghe lại rồi tự chấm. Muốn máy chấm giúp thì bật trong phần Luyện nói; lúc đó trình duyệt có thể gửi tiếng nói tới máy chủ của hãng làm trình duyệt.</li>
         <li><b>Chữa bài bằng AI:</b> tùy chọn. Dự phòng: bộ chấm theo quy tắc (chữ giản thể, từ đại lục, trật tự từ, trợ từ, cấu trúc) và so sánh với câu mẫu.</li>
         <li><b>Bộ gõ:</b> bộ gõ pinyin tích hợp chạy hoàn toàn trên máy, gồm ${C.LEX_LIST.length} mục từ của khóa học. Khi viết tự do, bạn có thể dùng bộ gõ tiếng Hoa phồn thể của hệ điều hành.</li></ul></section>`;
-    $('#pAnn').value = s.ann; $('#pHint').value = s.hints;
+    $('#pAnn').value = s.ann; $('#pHint').value = s.hints; ['zh', 'en'].forEach(l => { const t = s.showTrans; s.showTrans = true; $('#pT-' + l).value = A.trMode('', l); s.showTrans = t; }); if ($('#pVoiceEn') && C.Speech.enVoice) $('#pVoiceEn').value = C.Speech.enVoice.voiceURI;
     if ($('#pVoice') && C.Speech.voice) $('#pVoice').value = C.Speech.voice.voiceURI;
     view().onchange = ev => {
       const id = ev.target.id;
       if (id === 'pAnn') { s.ann = ev.target.value; }
       if (id === 'pTr') s.showTrans = ev.target.checked;
       if (id === 'pHv') s.hv = ev.target.checked;
-      if (id === 'pEn') { s.en = ev.target.checked; if (s.en && window.Dict && window.Dict.ready) window.Dict.loadEn(); }
+      if (id === 'pT-zh' || id === 'pT-en') { const t = s.showTrans; A.trMode(ev.target.value, id.slice(3)); s.showTrans = t; }
+      if (id === 'pVoiceEn') { s.voiceEn = ev.target.value; C.Speech.enVoice = C.Speech.enVoices.find(v => v.voiceURI === s.voiceEn) || C.Speech.enVoice; }
       if (id === 'pPro') s.pro = ev.target.checked;
       if (id === 'pHint') s.hints = ev.target.value;
       if (id === 'pRate') s.rate = +ev.target.value;

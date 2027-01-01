@@ -16,12 +16,15 @@ with sync_playwright() as p:
         if z: cdp=c.new_cdp_session(g); cdp.send('Page.enable'); cdp.send('Page.setFontSizes',{'fontSizes':{'standard':int(16*float(z)),'fixed':int(13*float(z))}})
         g.goto(u+'#home'); g.wait_for_selector('#view h1'); g.evaluate("()=>{const S=Core.Store.state;LESSONS.slice(0,6).forEach(l=>{S.lessons[l.id]={step:0,max:99,done:true,results:{},errors:[]};l.structures.forEach(s=>S.structures[s]={mastery:40,attempts:3,correct:2,introduced:1});l.vocab.forEach(v=>Core.SRS.card(v[0]))});S.plan={target:'B',examDate:'2027-03-15',minutes:45,days:[1,2,3,4,5,6,7],time:'20:00',tz:'Asia/Taipei',savedAt:1};const x=Object.values(App.EX)[0];App.logError({kind:'order',ref:x.id,sid:x.s,lesson:x.lesson,user:'我學生是',correct:'我是學生',cats:['order'],msgs:['Sai.']});Core.Store.save()}")
         ids=g.evaluate("[LISTENING[0].id,READING[0].id,WRITING[0].id,EXAMS[0].id,EXAMS[1].id,TOPICS[0].id,PRO_TOPICS[0].id]"); R=['home','dict','notes','path','topics','review','grammar','vocab','listen','rec','read','viet','write','pro','exam','plan','errors','sync','prefs','more','offline','trip','day','check','facts','me','lop','self','noi','noi-first','am','am-thanh','mau','mau-B1','hv','hv-duoi','hv-dau','hv-am','hv-bay','dau','nhai','nhai-l-a1','nhai-doi-lab','in-tp-food','notes','doi','doi-lab','doi-gia','doi-nuot','doi-giong','doi-y','doi-cap','doi-chu','doi-loa','doi-lanh','doi-tat','doi-nhan','doi-nhan-lab','doi-bien','doi-tuan','doi-cuu','doi-mach','doi-dai','doi-so','doi-arrive','noi-doi-cvs','grammar-shi','listen-'+ids[0],'read-'+ids[1],'write-'+ids[2],'topic-'+ids[5],'pro-'+ids[6],'w-96fb-58d3','c-8b8a','viet-8b8a']
+        if BEN: R=ENR; en_ready(g)
         out=[]
         def chk(n):
             g.evaluate("document.getAnimations().forEach(a=>{try{a.finish()}catch(e){}})")
             for x in g.evaluate(CHK): out.append(n+': '+x)
         g.evaluate("()=>{const S=Core.Store.state;for(let i=0;i<9;i++)S.errors.push({id:'e'+i,t:Date.now(),count:1,box:0,due:1,resolved:false,kind:'order',ref:Object.keys(App.EX)[i],cats:['order','vocab','particle'].slice(0,1+i%3),msgs:[]});App.rerender()}"); g.wait_for_timeout(250); chk('home nguoi da hoc')
-        for r in R: g.evaluate("h=>{location.hash=h}",r); g.wait_for_timeout(420 if r[1]=='-' else 45); chk(r)
+        for r in R: g.evaluate("h=>{location.hash=h}",r); g.wait_for_timeout(420 if r[1]=='-' else 160 if BEN else 45); chk(r)
+        if BEN:
+            en_steps(g,chk); out=list(dict.fromkeys(out)); bad+=len(out); print(f'{a:12} {"sach" if not out else str(len(out))+" cho vo"}'); [print('    ',x[:150]) for x in out[:int(os.environ.get("N",7))]]; c.close(); continue
         for k in range(g.evaluate("App.buildSteps(LESSONS[4]).length")):
             g.evaluate("k=>{location.hash='x';setTimeout(()=>{Core.Store.state.lessons[LESSONS[4].id].step=k;location.hash='lesson-'+LESSONS[4].id},0)}",k); g.wait_for_timeout(60); chk('buoc%d'%k)
         g.evaluate(ADV)

@@ -250,8 +250,8 @@
   function freshState() {
     return {
       v: 1, gen: 2, updatedAt: 0,
-      settings: { ann: 'pinyin', showTrans: true, hints: 'auto', rate: 0.9, voiceURI: '', ai: true, claudeVoice: false, en: true, theme: '' },
-      lessons: {}, structures: {}, vocab: {}, errors: [], ex: {}, listening: {}, reading: {}, writing: {}, created: [],
+      settings: { ann: 'pinyin', showTrans: true, hints: 'auto', rate: 0.9, voiceURI: '', ai: true, claudeVoice: false, en: true, theme: '', voiceEn: '', zh2: true },
+      lessons: {}, structures: {}, vocab: {}, evocab: {}, errors: [], ex: {}, listening: {}, reading: {}, writing: {}, created: [],
       notebooks: [{ id: 'nb-main', name: 'Sổ tay của tôi', words: [] }], history: [], wordInfo: {}, aiCache: {},
       last: null, days: {}, play: {}, cls: {}
     };
@@ -264,7 +264,7 @@
     const each = (obj, fn) => Object.keys(obj || {}).forEach(k => fn(k, obj[k]));
     each(b.lessons, (id, r) => { const l = o.lessons[id]; if (!l) { o.lessons[id] = r; return; } if (tm(r.max) > tm(l.max)) l.step = r.step; l.max = Math.max(tm(l.max), tm(r.max)); l.done = !!(l.done || r.done); l.doneAt = l.doneAt || r.doneAt; if (tm(r.rt) > tm(l.rt)) { l.r = r.r; l.rt = r.rt; } l.results = Object.assign({}, r.results, l.results); l.errors = Array.from(new Set((l.errors || []).concat(r.errors || []))); });
     each(b.structures, (id, r) => { const l = o.structures[id]; if (!l) { o.structures[id] = r; return; } const intro = [l.introduced, r.introduced].filter(Boolean); if (tm(r.attempts) > tm(l.attempts)) Object.assign(l, { mastery: r.mastery, attempts: r.attempts, correct: r.correct }); l.introduced = intro.length ? Math.min(...intro) : l.introduced; });
-    each(b.vocab, (w, r) => { const l = o.vocab[w]; if (!l || cardMod(r) > cardMod(l)) o.vocab[w] = r; });
+    ['vocab', 'evocab'].forEach(k => each(b[k], (w, r) => { const l = (o[k] = o[k] || {})[w]; if (!l || cardMod(r) > cardMod(l)) o[k][w] = l && l.i && !r.i ? Object.assign({ i: l.i }, r) : r; }));
     const errs = new Map(); (o.errors || []).forEach(e => errs.set(e.id, e));
     (b.errors || []).forEach(e => { const l = errs.get(e.id); if (!l || Math.max(tm(e.mod), tm(e.t)) > Math.max(tm(l.mod), tm(l.t))) errs.set(e.id, e); });
     o.errors = Array.from(errs.values()).sort((x, y) => tm(x.t) - tm(y.t));
@@ -273,7 +273,7 @@
     each(b.writing, (id, r) => { const l = (o.writing = o.writing || {})[id]; if (!l) { o.writing[id] = r; return; } const vs = new Map(); (l.versions || []).concat(r.versions || []).forEach(v => vs.set(v.t, v)); l.versions = Array.from(vs.values()).sort((x, y) => x.t - y.t).slice(-20); if (!l.draft) l.draft = r.draft; });
     const cr = new Map(); (o.created || []).concat(b.created || []).forEach(c => cr.set(c.t + '|' + c.text, c)); o.created = Array.from(cr.values()).sort((x, y) => x.t - y.t).slice(-200);
     // những thứ người học đã xóa (từ trong sổ, cả sổ, lịch sử tra): nhớ giờ xóa để máy khác không chép ngược trở lại
-    const gone = o.gone = Object.assign({}, o.gone); each(b.gone, (k, t) => { gone[k] = Math.max(tm(gone[k]), t); });
+    const gone = o.gone = Object.assign({}, o.gone); each(b.gone, (k, t) => { gone[k] = Math.max(tm(gone[k]), t); }); Object.keys(o.evocab || {}).forEach(w => { if (tm(gone['e|' + w]) >= cardMod(o.evocab[w])) delete o.evocab[w]; });
     const nbs = new Map(); (o.notebooks || []).forEach(n => nbs.set(n.id, n));
     (b.notebooks || []).forEach(n => { const l = nbs.get(n.id); if (!l) { nbs.set(n.id, JSON.parse(JSON.stringify(n))); return; } if (tm(n.mod) > tm(l.mod)) { l.name = n.name; l.mod = n.mod; } const have = new Map(l.words.map(x => [x.w, x])); n.words.forEach(x => { const h = have.get(x.w); if (!h) l.words.push(x); else if (tm(x.t) > tm(h.t)) h.t = x.t; }); });
     const kept = Array.from(nbs.values()).filter(n => !gone['n|' + n.id]); kept.forEach(n => { n.words = n.words.filter(x => !(gone['w|' + n.id + '|' + x.w] >= tm(x.t))); });
@@ -401,8 +401,9 @@
   const DAY = 86400000;
   // Ngày theo giờ của máy (không theo UTC: ở Đài Loan học lúc 7 giờ sáng vẫn phải tính là hôm nay)
   function day(ago) { const d = new Date(); if (ago) d.setDate(d.getDate() - ago); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-  const SRS = {
-    card(word) { const v = Store.state.vocab; if (!v[word]) v[word] = { ease: 2.4, ivl: 0, reps: 0, lapses: 0, due: Date.now(), added: Date.now(), mod: Date.now() }; return v[word]; },
+  // key: 'vocab' là thẻ tiếng Hoa, 'evocab' là thẻ tiếng Anh (khóa là từ viết thường)
+  const deck = key => ({
+    card(word) { const v = Store.state[key]; if (!v[word]) v[word] = { ease: 2.4, ivl: 0, reps: 0, lapses: 0, due: Date.now(), added: Date.now(), mod: Date.now() }; return v[word]; },
     // g: 0 quên, 1 khó, 2 nhớ, 3 dễ
     grade(word, g) {
       const c = this.card(word);
@@ -415,16 +416,17 @@
       }
       c.last = Date.now(); c.mod = Date.now();
     },
-    status(word) { const c = Store.state.vocab[word]; if (!c) return 'new'; if (c.mastered) return 'mastered'; if (c.ivl >= 7) return 'known'; return 'learning'; },
+    status(word) { const c = Store.state[key][word]; if (!c) return 'new'; if (c.mastered) return 'mastered'; if (c.ivl >= 7) return 'known'; return 'learning'; },
     // Từ đã thuộc: không đưa vào ôn tập nữa (có thể bỏ đánh dấu để học lại)
-    isMastered(word) { const c = Store.state.vocab[word]; return !!(c && c.mastered); },
+    isMastered(word) { const c = Store.state[key][word]; return !!(c && c.mastered); },
     master(word, on) { const c = this.card(word); if (on) c.mastered = Date.now(); else { delete c.mastered; c.due = Date.now(); } c.mod = Date.now(); },
-    due() { const now = Date.now(); return Object.keys(Store.state.vocab).filter(w => !Store.state.vocab[w].mastered && Store.state.vocab[w].due <= now); }
-  };
+    due() { const now = Date.now(); const v = Store.state[key]; return Object.keys(v).filter(w => !v[w].mastered && v[w].due <= now); }
+  });
+  const SRS = deck('vocab'), ESRS = deck('evocab');
 
   /* ---------- Giọng đọc ---------- */
   const Speech = {
-    mode: 'none', voice: null, voices: [], claudeTTS: null, ready: false, note: '',
+    mode: 'none', voice: null, voices: [], enVoice: null, enVoices: [], claudeTTS: null, ready: false, note: '',
     init() {
       const synth = W.speechSynthesis;
       const pick = () => {
@@ -437,12 +439,14 @@
         if (!v) v = this.voices.find(x => /zh[-_]CN|cmn/i.test(x.lang));
         if (!v) v = this.voices[0];
         this.voice = v || null;
+        // Giọng tiếng Anh: giọng Mỹ tự nhiên trước, rồi giọng Mỹ bất kỳ, rồi giọng Anh
+        const E = this.enVoices = synth.getVoices().filter(x => /^en/i.test(x.lang)), US = x => /en[-_]US/i.test(x.lang); this.enVoice = E.find(x => x.voiceURI === Store.state.settings.voiceEn) || E.find(x => US(x) && /natural|google|samantha|aria|jenny|ava|enhanced|premium/i.test(x.name)) || E.find(US) || E.find(x => /en[-_]GB/i.test(x.lang)) || E[0] || null;
         if (v) { this.mode = 'web'; this.note = /TW|Taiwan|台灣|Hant/i.test(v.lang + v.name) ? '' : 'Giọng hiện có không phải giọng Đài Loan (' + v.lang + '). Thanh điệu vẫn đúng nhưng ngữ điệu khác.'; }
         this.ready = true;
         if (W.App) App.onSpeechChange();
       };
       if (synth) { // iPhone và vài máy Android trả danh sách giọng chậm mà không báo: hỏi lại vài lần
-        pick(); synth.onvoiceschanged = pick; let n = 0; const again = setInterval(() => { if (this.voice || ++n > 12) return clearInterval(again); if (synth.getVoices().length) pick(); }, 700);
+        pick(); synth.onvoiceschanged = pick; let n = 0; const again = setInterval(() => { if ((this.voice && this.enVoice) || ++n > 12) return clearInterval(again); if (synth.getVoices().length) pick(); }, 700);
       }
       // phương án dự phòng: giọng Claude trên claude.ai
       if (W.claude && W.claude.use) {
@@ -450,29 +454,32 @@
       }
       setTimeout(() => { this.ready = true; if (W.App) App.onSpeechChange(); }, 1500);
     },
-    available() { return this.mode !== 'none'; },
+    available(lang) { return lang === 'en' ? !!this.enVoice || (this.mode === 'claude' && !!this.claudeTTS) : this.mode !== 'none'; },
     RATES: [0.6, 0.75, 0.9, 1, 1.25, 1.5, 1.75, 2],
     job: null,
     stop() { const j = this.job; this.job = null; if (j) j.end(false); try { W.speechSynthesis && W.speechSynthesis.cancel(); } catch (e) { } if (this.mode === 'claude') try { this.claudeTTS.stop(); } catch (e) { } },
     // Đoạn dài: đọc theo từng cụm câu, vì vài trình duyệt tự ngắt giọng sau khoảng 15 giây
+    partsEn(t) { const o = []; (t.length <= 160 ? [t] : t.match(/[^.!?;\n]+(?:[.!?;](?!\s|$)[^.!?;\n]*)*[.!?;\n"”)]*\s*|[.!?;\n]+/g) || [t]).forEach(s => { if (o.length && o[o.length - 1].length + s.length <= 160) o[o.length - 1] += s; else o.push(s); }); return o.filter(s => s.trim()); },
     parts(t) { if (t.length <= 80) return [t]; const o = []; (t.match(/[^。！？；!?;\n]+[。！？；!?;\n」』”）]*|[。！？；!?;\n]+/g) || [t]).forEach(s => { if (o.length && o[o.length - 1].length + s.length <= 80) o[o.length - 1] += s; else o.push(s); }); return o.filter(s => s.trim()); },
     // trả về Promise kết thúc khi đọc xong: true nếu đọc hết, false nếu bị ngắt (bấm dừng, đọc câu khác, rời trang) hoặc lỗi
     // who: người nói thứ mấy trong hội thoại. Máy có nhiều giọng Đài Loan thì mỗi người một giọng, không thì đổi cao thấp cho dễ phân biệt
-    speak(text, rate, who) {
+    // lang: 'en' thì đọc bằng giọng tiếng Anh, bỏ trống là tiếng Hoa
+    speak(text, rate, who, lang) {
+      const en = lang === 'en', main = en ? this.enVoice : this.voice;
       rate = rate || Store.state.settings.rate || 0.9;
-      const clean = text.replace(/[A-Za-z]+:/g, '');
-      const synth = W.speechSynthesis, was = this.mode === 'web' && synth && (synth.speaking || synth.pending);
+      const clean = en ? text : text.replace(/[A-Za-z]+:/g, '');
+      const synth = W.speechSynthesis, was = synth && (synth.speaking || synth.pending);
       this.stop();
-      if (!(this.mode === 'web' && this.voice) && !(this.mode === 'claude' && this.claudeTTS)) return Promise.resolve(false);
+      const claude = !(en && main) && this.mode === 'claude' && this.claudeTTS; if (!(main && (en || this.mode === 'web')) && !claude) return Promise.resolve(false);
       return new Promise(res => {
         let over = false, wd = 0; const job = this.job = { end: ok => { if (over) return; over = true; clearInterval(wd); if (this.job === job) this.job = null; res(ok); } };
-        if (this.mode === 'claude') { this.claudeTTS.speak(clean, { language: 'zh-TW', rate: Math.max(0.7, Math.min(1.5, rate)) }).then(() => job.end(true), () => job.end(false)); return; }
-        const ps = this.parts(clean); let k = 0, since = 0, idle = 0, max = 0;
+        if (claude) { this.claudeTTS.speak(clean, { language: en ? 'en-US' : 'zh-TW', rate: Math.max(0.7, Math.min(1.5, rate)) }).then(() => job.end(true), () => job.end(false)); return; }
+        const ps = en ? this.partsEn(clean) : this.parts(clean); let k = 0, since = 0, idle = 0, max = 0;
         const next = () => {
           if (over) return; if (k >= ps.length) return job.end(true);
           try {
             const t = ps[k++], u = job.u = new SpeechSynthesisUtterance(t); // giữ tham chiếu, nếu không Chrome có thể quên báo “đọc xong”
-            const alt = who ? this.voices.filter(v => v !== this.voice && /TW|Hant/i.test(v.lang))[who - 1] : null; u.voice = alt || this.voice; u.lang = u.voice.lang; u.rate = rate; if (who && !alt) u.pitch = [1, .78, 1.25][who % 3]; since = Date.now(); idle = 0; max = 8000 + t.length * 900 / rate;
+            const alt = who ? (en ? this.enVoices.filter(v => v !== main && /en[-_](US|GB)/i.test(v.lang)) : this.voices.filter(v => v !== main && /TW|Hant/i.test(v.lang)))[who - 1] : null; u.voice = alt || main; u.lang = u.voice.lang; u.rate = rate; if (who && !alt) u.pitch = [1, .78, 1.25][who % 3]; since = Date.now(); idle = 0; max = 8000 + t.length * 900 / rate;
             u.onend = () => { if (job.u === u) next(); }; u.onerror = () => { if (job.u === u) job.end(false); };
             synth.speak(u);
           } catch (e) { job.end(false); }
@@ -498,6 +505,6 @@
   const stripPunct = s => (s || '').replace(/[\s，。！？、；：「」『』（）,.!?;:"'()…—\-]/g, '');
   const uid = () => Math.random().toString(36).slice(2, 10);
 
-  W.Core = { People, local: ls, device: raw, sandhi, segmentShow, parseSyl, sylls, mark, numToMarked, toneless, tonesOf, sylToZhuyin, toZhuyin, loadLexicon, addEntry, lookup, LEX, LEX_LIST, segment, pinyinOf, esc, ruby, rt, ann2, isHan, imeCandidates, imeConsume, typedTones, Store, SRS, Speech, mergeState, gz, gunz, b64, portable, lcs, shuffle, cut, stripPunct, uid, DAY, day };
+  W.Core = { People, local: ls, device: raw, sandhi, segmentShow, parseSyl, sylls, mark, numToMarked, toneless, tonesOf, sylToZhuyin, toZhuyin, loadLexicon, addEntry, lookup, LEX, LEX_LIST, segment, pinyinOf, esc, ruby, rt, ann2, isHan, imeCandidates, imeConsume, typedTones, Store, SRS, ESRS, Speech, mergeState, gz, gunz, b64, portable, lcs, shuffle, cut, stripPunct, uid, DAY, day };
 })();
 

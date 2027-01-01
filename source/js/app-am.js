@@ -64,7 +64,7 @@
   }
   // Khung chung cho bài trắc nghiệm ngắn: bảng âm và Hán Việt dùng chung
   A.drill = o => {
-    const own = /-/.test(o.route), sp = own && A.spot.take(o.route), qs = sp ? sp.qs : o.qs; if (own) A.setLast(o.route, o.title); A.focus(true); view().onclick = null;
+    const own = /-/.test(o.route), sp = own && A.spot.take(o.route), qs = sp ? sp.qs : o.qs; if (own) (o.last || A.setLast)(o.route, o.title); A.focus(true); view().onclick = null;
     view().innerHTML = `<div class="lesson-head"><a class="back" href="#${o.back[0]}">${icon('back')} ${o.back[1]}</a><div><b>${esc(o.title)}</b></div></div><section class="step bs" id="bS"></section>`;
     A.quickQuiz($('#bS'), qs, (ok, all) => {
       if (own) A.spot.clear(o.route); A.focus(false); const st = ok >= all * .9 ? 3 : ok >= all * .7 ? 2 : 1, first = A.playSave(o.key, st); A.addXP(ok * 2 + (first ? 10 : 3)); if (A.markDaily) A.markDaily('game'); if (st > 1) A.party();

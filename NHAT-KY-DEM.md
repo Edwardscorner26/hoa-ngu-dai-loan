@@ -45,3 +45,8 @@ Vòng lặp: tìm lỗi → sửa → chạy thử lại → đưa lên mạng �
 - **Phòng đọc** (`#docbai`): dán bài bất kỳ, chạm từ ra nghĩa, pinyin chỉ hiện ở từ chưa biết, ước lượng cỡ bài, lọc từ đáng học, cộng dồn số chữ đã đọc.
 - **Nội dung cấp C:** thêm 1 bài đọc C1, 2 bài đọc C2, 1 bài nghe C2 (trước chưa có), 46 từ và thành ngữ văn viết.
 - Bài thử mới: `source/tests/kho.py`.
+
+## Vòng 9: thêm nội dung B2–C2
+- **9 bài:** đọc B2 (quán không nhận tiền mặt, văn hóa xếp hàng), C1 (ngủ bù, thư gửi ban quản lý), C2 (đọc chậm, tiếng của bà ngoại); nghe B2 (bản tin bão), C1 (podcast nghỉ việc), C2 (tranh luận AI chấm bài).
+- Thêm 89 từ. Sửa 10 chỗ đọc sai chữ nhiều âm trong bài mới (假日, 更換, 長者, 反應, 時差…).
+- **Công cụ:** `source/tools/them-bai.py` nhập bài đọc, bài nghe từ tệp chữ; cách viết ghi ở đầu tệp.

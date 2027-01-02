@@ -3417,4 +3417,93 @@ N通道|N tōng dào|kênh N
 少子化|shǎo zǐ huà|tình trạng ít sinh con
 退場|tuì chǎng|rút lui, rời sân khấu
 違反直覺|wéi fǎn zhí jué|trái với trực giác
+貼|tiē|dán
+長輩|zhǎng bèi|người lớn tuổi, bề trên
+擋|dǎng|chặn
+隔壁|gé bì|bên cạnh, hàng xóm
+補眠|bǔ mián|ngủ bù
+寄託|jì tuō|gửi gắm
+疲勞|pí láo|mệt mỏi
+暫時|zhàn shí|tạm thời
+睡眠不足|shuì mián bù zú|thiếu ngủ
+記憶|jì yì|trí nhớ, ký ức
+忽早忽晚|hū zǎo hū wǎn|lúc sớm lúc muộn
+還債|huán zhài|trả nợ
+管理委員會|guǎn lǐ wěi yuán huì|ban quản lý (tòa nhà)
+諸位|zhū wèi|thưa quý vị
+委員|wěi yuán|ủy viên
+茲|zī|nay (văn thư)
+謹|jǐn|kính, trân trọng (văn thư)
+反映|fǎn yìng|phản ánh
+停擺|tíng bǎi|ngưng hoạt động
+不堪設想|bù kān shè xiǎng|khó lường, không dám nghĩ tới
+逾|yú|vượt quá (văn viết)
+根治|gēn zhì|chữa tận gốc
+懇請|kěn qǐng|kính mong, khẩn khoản đề nghị
+如蒙採納|rú méng cǎi nà|nếu được tiếp thu (văn thư)
+採納|cǎi nà|tiếp thu, chấp nhận
+不勝感激|bú shèng gǎn jī|vô cùng cảm kích
+時祺|shí qí|an lành (lời chúc cuối thư)
+閱讀|yuè dú|đọc
+拇指|mǔ zhǐ|ngón cái
+掠過|lüè guò|lướt qua
+彷彿|fǎng fú|tưởng chừng, như thể
+闔上|hé shàng|gập lại
+極妙|jí miào|cực khéo, cực hay
+動詞|dòng cí|động từ
+忙碌|máng lù|bận rộn
+奢侈|shē chǐ|xa xỉ
+勝過|shèng guò|hơn hẳn
+走馬看花|zǒu mǎ kàn huā|cưỡi ngựa xem hoa
+翻完|fān wán|lật hết
+外婆|wài pó|bà ngoại
+一輩子|yí bèi zi|cả đời
+華語|huá yǔ|tiếng Hoa
+過世|guò shì|qua đời
+詞|cí|từ
+消逝|xiāo shì|tan biến, mất dần
+轟然倒塌|hōng rán dǎo tā|sụp đổ ầm ầm
+退潮|tuì cháo|thủy triều rút
+沙灘|shā tān|bãi cát
+貝殼|bèi ké|vỏ sò
+彆扭|biè niǔ|gượng gạo
+惹|rě|làm cho, chọc
+不以為意|bù yǐ wéi yì|không để bụng
+登陸|dēng lù|đổ bộ
+氣象署|qì xiàng shǔ|cơ quan khí tượng
+警報|jǐng bào|cảnh báo
+浪|làng|sóng
+公尺|gōng chǐ|mét
+漁船|yú chuán|tàu cá
+縣政府|xiàn zhèng fǔ|chính quyền huyện
+停班停課|tíng bān tíng kè|cho nghỉ làm nghỉ học
+羨慕|xiàn mù|ao ước, ngưỡng mộ
+小雯|xiǎo wén|Tiểu Văn (tên người)
+戲劇性|xì jù xìng|kịch tính
+在乎|zài hū|để tâm
+警覺|jǐng jué|cảnh giác, giật mình nhận ra
+擠破頭|jǐ pò tóu|chen vỡ đầu (tranh nhau)
+敢走|gǎn zǒu|dám rời đi
+勇氣|yǒng qì|dũng khí
+李|lǐ|Lý (họ)
+葬禮|zàng lǐ|đám tang
+悲|bēi|buồn
+鼻酸|bí suān|cay sống mũi
+前緊後鬆|qián jǐn hòu sōng|đầu chặt cuối lỏng
+樂觀其成|lè guān qí chéng|vui lòng nhìn nó thành
+批改|pī gǎi|chấm, sửa bài
+語病|yǔ bìng|lỗi diễn đạt
+難免|nán miǎn|khó tránh khỏi
+假日|jià rì|ngày nghỉ
+更換|gēng huàn|thay, đổi
+更新|gēng xīn|cập nhật, thay mới
+長者|zhǎng zhě|người cao tuổi
+反應|fǎn yìng|phản ứng
+時差|shí chā|lệch múi giờ
+得知|dé zhī|được biết
+為何|wèi hé|vì sao (văn viết)
+願意為|yuàn yì wèi|sẵn lòng vì
+卻得|què děi|lại phải
+得不斷|děi bú duàn|phải liên tục
+培育|péi yù|đào tạo, bồi dưỡng
 `;

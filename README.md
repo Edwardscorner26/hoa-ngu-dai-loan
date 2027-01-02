@@ -72,6 +72,8 @@ Xem `data/ATTRIBUTION.md` (CVDICT, Make Me a Hanzi, hanzi-writer-data, giọng �
 
 Thư mục `source/` chứa mã nguồn (`js/`, `css/`, `index.html`). Sau khi sửa, chạy `node source/tools/build.js` rồi chép nội dung `source/dist/site/` ra thư mục gốc của kho. Trang gồm ba phần: `index.html` (đủ để hiện trang chủ ngay), `sau-<bản>.js` (phần còn lại, tải tiếp sau đó) và `en-<bản>.js` (khu Tiếng Anh, chỉ tải khi mở tới); khi đưa bản mới lên, giữ thêm tệp `sau-….js`, `en-….js` của bản ngay trước để ai đang mở dở không bị thiếu tệp, các tệp cũ hơn thì xóa.
 
+Thêm bài đọc, bài nghe: viết theo khuôn ghi ở đầu `source/tools/them-bai.py` rồi chạy tệp đó.
+
 Thêm từ mới: ghi mỗi dòng `từ|pinyin|nghĩa Việt|nghĩa Anh` vào một tệp rồi chạy `python source/tools/them-tu.py tệp.txt` và `python source/tools/am.py`. Thêm tiếng đọc: xem `source/tools/giong/README.md`.
 
 Nội dung tiếng Anh nằm ở `source/js/en-canh.js` (hội thoại), `en-mau.js` (mẫu câu), `en-nganh.js` (kỹ thuật), `en-tu.js` (từ có hình), `en-am.js` (phát âm); thêm từ khóa mới thì chạy `python source/tools/en-ipa.py`. Bản tiếng Anh của câu tiếng Hoa: `source/tools/sen.json` rồi chạy `python source/tools/sen.py`. Dựng lại từ điển Anh: `source/tools/anh.py`, sửa nghĩa ở `source/tools/anh-sua.txt` rồi chạy `python source/tools/anh-va.py TỆP-CŨ TỆP-MỚI` (không cần tải lại nguồn).

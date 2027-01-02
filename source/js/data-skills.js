@@ -102,6 +102,59 @@ window.LISTENING = [
     ]
   },
   {
+    id: "l-b2-c", level: "B2", title: "Bản tin: bão đang tới gần", kind: "Tin tức", speakers: {"主播": "Phát thanh viên", "記者": "Phóng viên"},
+    lines: [
+      ["主播", "今年第八號颱風預計明天晚上登陸東部，氣象署已經發布海上警報。", "Cơn bão số tám năm nay dự kiến tối mai đổ bộ miền Đông, cơ quan khí tượng đã phát cảnh báo trên biển."],
+      ["主播", "我們連線到花蓮的記者。現在當地的情況怎麼樣？", "Chúng tôi nối máy với phóng viên ở Hoa Liên. Tình hình ở đó hiện giờ thế nào?"],
+      ["記者", "目前風還不大，但是浪已經有三公尺高，漁船都回到港口了。", "Hiện gió chưa lớn, nhưng sóng đã cao ba mét, tàu cá đều đã về cảng."],
+      ["記者", "超市裡的泡麵跟飲用水賣得特別快，不少民眾也忙著用膠帶貼窗戶。", "Trong siêu thị, mì gói và nước uống bán đặc biệt nhanh, nhiều người dân cũng bận dán băng keo lên cửa sổ."],
+      ["主播", "請問明天會不會停班停課？", "Xin hỏi ngày mai có cho nghỉ làm nghỉ học không?"],
+      ["記者", "縣政府說最晚今天晚上八點會宣布，請大家不要相信網路上的假消息。", "Chính quyền huyện nói muộn nhất tám giờ tối nay sẽ công bố, mong mọi người đừng tin tin giả trên mạng."]
+    ],
+    questions: [
+      {"t": "main", "q": "Bản tin nói về việc gì?", "o": ["Bão sắp đổ bộ và người dân chuẩn bị", "Siêu thị giảm giá", "Lễ hội ở Hoa Liên"], "a": 0, "why": "颱風預計明天晚上登陸東部."},
+      {"t": "detail", "q": "Khi nào có thông báo nghỉ làm, nghỉ học?", "o": ["Muộn nhất tám giờ tối nay", "Sáng mai", "Đã công bố rồi"], "a": 0, "why": "最晚今天晚上八點會宣布."},
+      {"t": "detail", "q": "Tàu cá hiện ở đâu?", "o": ["Đã về cảng", "Đang ra khơi", "Mắc cạn"], "a": 0, "why": "漁船都回到港口了."}
+    ]
+  },
+  {
+    id: "l-c1-b", level: "C1", title: "Podcast: nghỉ việc không cần lý do", kind: "Podcast", speakers: {"主持人": "Người dẫn chương trình", "小雯": "Tiểu Văn"},
+    lines: [
+      ["主持人", "今天的來賓半年前離開了人人羨慕的工作。小雯，你當時是怎麼下定決心的？", "Khách mời hôm nay nửa năm trước đã rời một công việc ai cũng ao ước. Tiểu Văn, hồi đó bạn hạ quyết tâm thế nào?"],
+      ["小雯", "說實話，沒有什麼戲劇性的時刻，就是有一天發現自己連抱怨都懶得抱怨了。", "Nói thật thì chẳng có khoảnh khắc kịch tính nào, chỉ là một hôm nhận ra mình đến than phiền cũng lười than phiền."],
+      ["主持人", "這反而比生氣更嚴重。", "Cái đó lại nghiêm trọng hơn cả tức giận."],
+      ["小雯", "對，生氣表示你還在乎。那種什麼都無所謂的感覺，才讓我警覺。", "Đúng, tức giận nghĩa là bạn còn để tâm. Chính cái cảm giác sao cũng được mới khiến tôi giật mình."],
+      ["主持人", "家人沒有反對嗎？", "Gia đình không phản đối à?"],
+      ["小雯", "當然有。我媽說，多少人擠破頭想進去。我跟她說，那正好，我把位子讓出來。", "Có chứ. Mẹ tôi bảo biết bao người chen vỡ đầu để vào. Tôi nói với mẹ, thế thì vừa hay, con nhường chỗ ra."],
+      ["主持人", "那你會建議聽眾跟你一樣嗎？", "Vậy bạn có khuyên thính giả làm như bạn không?"],
+      ["小雯", "不會。我存了一年的生活費才敢走。勇氣很重要，但是帳戶裡的數字也很重要。", "Không. Tôi để dành được một năm sinh hoạt phí rồi mới dám đi. Dũng khí rất quan trọng, nhưng con số trong tài khoản cũng quan trọng."]
+    ],
+    questions: [
+      {"t": "main", "q": "Vì sao Tiểu Văn nghỉ việc?", "o": ["Nhận ra mình không còn để tâm gì nữa", "Bị sếp mắng", "Lương quá thấp"], "a": 0, "why": "連抱怨都懶得抱怨了…什麼都無所謂的感覺，才讓我警覺."},
+      {"t": "infer", "q": "“那正好，我把位子讓出來” thể hiện điều gì?", "o": ["Đáp lại lời phản đối bằng sự hài hước", "Giận mẹ", "Hối hận"], "a": 0, "why": "Nói đùa nhẹ để giảm căng thẳng."},
+      {"t": "detail", "q": "Cô chuẩn bị gì trước khi nghỉ?", "o": ["Để dành một năm sinh hoạt phí", "Tìm được việc mới", "Vay tiền gia đình"], "a": 0, "why": "我存了一年的生活費才敢走."}
+    ]
+  },
+  {
+    id: "l-c2-b", level: "C2", title: "Tranh luận: có nên để AI chấm bài luận?", kind: "Tranh luận", speakers: {"主持人": "Người dẫn chương trình", "王老師": "Thầy Vương", "李博士": "Tiến sĩ Lý"},
+    lines: [
+      ["主持人", "有學校開始用人工智慧批改作文。兩位怎麼看？先請李博士。", "Có trường bắt đầu dùng trí tuệ nhân tạo chấm bài văn. Hai vị nghĩ sao? Xin mời tiến sĩ Lý trước."],
+      ["李博士", "我持保留但開放的態度。老師一個晚上要改四十篇，難免前緊後鬆，機器至少標準一致。", "Tôi dè dặt nhưng cởi mở. Một tối thầy cô phải chấm bốn mươi bài, khó tránh khỏi đầu chặt cuối lỏng, máy thì ít nhất tiêu chuẩn cũng nhất quán."],
+      ["王老師", "標準一致我不否認，問題是一致地錯，也是一種一致。", "Nhất quán thì tôi không phủ nhận, vấn đề là sai một cách nhất quán thì cũng là nhất quán."],
+      ["李博士", "您是說，它看不出學生真正想說的話？", "Ý thầy là nó không nhìn ra điều học sinh thật sự muốn nói?"],
+      ["王老師", "正是。有個孩子寫阿公的葬禮，通篇沒有一個「悲」字，我讀了鼻酸，機器卻說情感不足。", "Đúng vậy. Có một em viết về đám tang ông nội, cả bài không có một chữ “buồn”, tôi đọc mà cay sống mũi, máy lại bảo thiếu cảm xúc."],
+      ["李博士", "這個例子很有說服力。那麼，由機器先挑語病，情感與結構仍交給老師，您能接受嗎？", "Ví dụ này rất thuyết phục. Vậy để máy bắt lỗi câu trước, còn cảm xúc và bố cục vẫn giao cho thầy cô, thầy có chấp nhận được không?"],
+      ["王老師", "倘若省下來的時間真的還給學生，而不是拿去開更多的會，我樂觀其成。", "Nếu thời gian tiết kiệm được thật sự trả lại cho học sinh, chứ không phải đem đi họp thêm, thì tôi vui lòng nhìn nó thành."],
+      ["主持人", "看來兩位的距離，比想像中近得多。", "Xem ra khoảng cách giữa hai vị gần hơn tưởng tượng nhiều."]
+    ],
+    questions: [
+      {"t": "main", "q": "Cuối cùng hai người gần nhau ở điểm nào?", "o": ["Máy bắt lỗi câu, thầy cô chấm cảm xúc và bố cục", "Bỏ hẳn máy chấm", "Để máy chấm toàn bộ"], "a": 0, "why": "由機器先挑語病，情感與結構仍交給老師."},
+      {"t": "infer", "q": "“一致地錯，也是一種一致” ý nói gì?", "o": ["Nhất quán chưa chắc đã đúng", "Máy luôn đúng", "Thầy cô hay sai"], "a": 0, "why": "Câu phản bác châm biếm."},
+      {"t": "infer", "q": "“前緊後鬆” ở đây chỉ điều gì?", "o": ["Lúc đầu chấm chặt, về sau chấm lỏng", "Ghế ngồi không thoải mái", "Học sinh làm vội"], "a": 0, "why": "Mô tả người chấm mệt dần."},
+      {"t": "detail", "q": "Thầy Vương đặt điều kiện gì?", "o": ["Thời gian tiết kiệm phải trả lại cho học sinh", "Tăng lương", "Mua máy mới"], "a": 0, "why": "倘若省下來的時間真的還給學生…."}
+    ]
+  },
+  {
     id: 'l-pe1', level: 'B1', pro: 'measure', title: 'Đo hiệu suất trong phòng lab', kind: 'Chuyên ngành', speakers: { 明: 'Minh', 張工程師: 'Kỹ sư Trương (đàn anh)' },
     lines: [
       ['明', '學長，這是新版降壓轉換器的量測結果。', 'Anh ơi, đây là kết quả đo của bộ hạ áp phiên bản mới.'],
@@ -230,13 +283,76 @@ window.READING = [
   },
   {
     id: "r-c5", level: "C2", genre: "Xã luận", title: "Trường đại học trong thời ít trẻ em",
-    paras: ["少子化浪潮下的大學", "少子化的衝擊早已不是預言，而是現實。近年來，私立大學停辦的消息時有所聞，招生不足的科系更是比比皆是。面對此一困境，有人主張加速退場，讓資源集中於體質良好的學校；也有人憂心，偏鄉學生的受教權將因此受到損害。", "兩種立場看似對立，其實都預設了同一件事：大學的任務是教十八歲到二十二歲的年輕人。倘若跳脫這個框架，空出來的教室未必是負擔，也可能是轉機。在職進修、高齡學習，乃至來自海外的學生，都是過去未曾被認真看待的需求。", "誠然，轉型談何容易。然而，與其把問題歸咎於出生率，不如反問：除了文憑以外，大學還能給人什麼？答得出這個問題的學校，自然不必擔心沒有學生。"],
+    paras: ["少子化浪潮下的大學", "少子化的衝擊早已不是預言，而是現實。近年來，私立大學停辦的消息時有所聞，招生不足的科系更是比比皆是。面對此一困境，有人主張加速退場，讓資源集中於體質良好的學校；也有人憂心，偏鄉學生的受教權將因此受到損害。", "兩種立場看似對立，其實都預設了同一件事：大學的任務是培育十八歲到二十二歲的年輕人。倘若跳脫這個框架，空出來的教室未必是負擔，也可能是轉機。在職進修、高齡學習，乃至來自海外的學生，都是過去未曾被認真看待的需求。", "誠然，轉型談何容易。然而，與其把問題歸咎於出生率，不如反問：除了文憑以外，大學還能給人什麼？答得出這個問題的學校，自然不必擔心沒有學生。"],
     vi: ["Trường đại học giữa làn sóng ít sinh con", "Cú sốc ít sinh con từ lâu đã không còn là lời dự báo mà là hiện thực. Những năm gần đây, thỉnh thoảng lại nghe tin trường tư đóng cửa, các khoa tuyển không đủ sinh viên thì đâu đâu cũng có. Trước cảnh khó này, có người chủ trương đẩy nhanh việc rút lui để dồn nguồn lực cho trường còn khỏe; cũng có người lo rằng quyền được học của sinh viên vùng xa sẽ vì thế mà bị tổn hại.", "Hai lập trường trông như đối lập, thật ra đều ngầm định cùng một điều: nhiệm vụ của đại học là dạy thanh niên từ mười tám đến hai mươi hai tuổi. Nếu thoát ra khỏi khung ấy, những phòng học bỏ trống chưa chắc là gánh nặng, cũng có thể là cơ hội xoay chuyển. Học thêm khi đang đi làm, người cao tuổi đi học, cho đến sinh viên từ nước ngoài đều là những nhu cầu trước đây chưa từng được nhìn nhận nghiêm túc.", "Đành rằng chuyển mình đâu có dễ. Nhưng thay vì đổ lỗi cho tỉ lệ sinh, chi bằng hỏi ngược lại: ngoài tấm bằng ra, đại học còn cho người ta được gì? Trường nào trả lời được câu hỏi đó thì tự nhiên chẳng phải lo thiếu sinh viên."],
     questions: [
-      {"t": "argument", "q": "Theo bài, hai lập trường đối lập có chung ngầm định nào?", "o": ["Đại học chỉ dành cho người mười tám đến hai mươi hai tuổi", "Mọi trường tư đều nên đóng cửa", "Tỉ lệ sinh sẽ tăng lại"], "a": 0, "why": "都預設了同一件事：大學的任務是教十八歲到二十二歲的年輕人."},
+      {"t": "argument", "q": "Theo bài, hai lập trường đối lập có chung ngầm định nào?", "o": ["Đại học chỉ dành cho người mười tám đến hai mươi hai tuổi", "Mọi trường tư đều nên đóng cửa", "Tỉ lệ sinh sẽ tăng lại"], "a": 0, "why": "都預設了同一件事：大學的任務是培育十八歲到二十二歲的年輕人."},
       {"t": "content", "q": "Bài nêu những nhóm người học nào từng bị bỏ qua?", "o": ["Người đi làm, người cao tuổi, sinh viên nước ngoài", "Học sinh tiểu học", "Giáo viên về hưu"], "a": 0, "why": "在職進修、高齡學習，乃至來自海外的學生."},
       {"t": "nuance", "q": "“談何容易” nghĩa là gì?", "o": ["Nói thì dễ, làm đâu có dễ", "Rất dễ làm", "Không cần bàn"], "a": 0, "why": "談何容易 là câu hỏi tu từ: đâu có dễ."},
       {"t": "intent", "q": "Vì sao tác giả kết bài bằng một câu hỏi dành cho các trường?", "o": ["Chuyển trách nhiệm từ tỉ lệ sinh sang giá trị của chính trường học", "Khảo sát ý kiến sinh viên", "Quảng cáo tuyển sinh"], "a": 0, "why": "與其把問題歸咎於出生率，不如反問…."}
+    ]
+  },
+  {
+    id: "r-b2-e", level: "B2", genre: "Tin tức (mô phỏng)", title: "Quán ăn không nhận tiền mặt",
+    paras: ["小吃店也開始不收現金", "近來，不少年輕人開的小吃店貼出了「只收行動支付」的告示。老闆們表示，這麼做不但省下找錢的時間，結帳也比較不容易出錯。", "然而，這項改變並非人人歡迎。七十二歲的張先生說，他不會用手機付款，走了三家店都吃不到想吃的麵，覺得自己好像被社會丟下了。", "專家建議，店家可以保留一個收現金的櫃檯，或者請店員協助長輩操作。科技應該讓生活更方便，而不是把一部分的人擋在門外。"],
+    vi: ["Quán ăn vặt cũng bắt đầu không nhận tiền mặt", "Gần đây, không ít quán ăn vặt do người trẻ mở dán thông báo “chỉ nhận thanh toán bằng điện thoại”. Các chủ quán cho biết làm vậy không những đỡ thời gian thối tiền mà tính tiền cũng ít nhầm hơn.", "Tuy nhiên, thay đổi này không phải ai cũng hoan nghênh. Ông Trương, bảy mươi hai tuổi, nói ông không biết trả tiền bằng điện thoại, đi ba quán mà vẫn không ăn được tô mì mình muốn, cảm thấy như bị xã hội bỏ lại.", "Chuyên gia gợi ý quán có thể giữ lại một quầy nhận tiền mặt, hoặc nhờ nhân viên giúp người lớn tuổi thao tác. Công nghệ nên làm cuộc sống tiện hơn, chứ không phải chặn một bộ phận người ở ngoài cửa."],
+    questions: [
+      {"t": "content", "q": "Chủ quán thích cách này vì sao?", "o": ["Đỡ thời gian thối tiền, ít nhầm", "Được giảm thuế", "Khách trả nhiều hơn"], "a": 0, "why": "省下找錢的時間，結帳也比較不容易出錯."},
+      {"t": "content", "q": "Ông Trương gặp chuyện gì?", "o": ["Không biết trả bằng điện thoại nên không mua được mì", "Quên mang ví", "Quán đóng cửa"], "a": 0, "why": "他不會用手機付款."},
+      {"t": "argument", "q": "Chuyên gia gợi ý điều gì?", "o": ["Giữ một quầy nhận tiền mặt hoặc giúp người lớn tuổi", "Cấm thanh toán điện thoại", "Người già nên ở nhà"], "a": 0, "why": "保留一個收現金的櫃檯，或者請店員協助長輩操作."}
+    ]
+  },
+  {
+    id: "r-b2-f", level: "B2", genre: "Bài viết đời sống", title: "Vì sao người Đài Loan thích xếp hàng",
+    paras: ["台灣人為什麼愛排隊", "剛來台灣的時候，我最不能理解的就是排隊。一碗冰要等四十分鐘，大家居然還有說有笑，一點也不著急。", "後來朋友告訴我，排隊其實是一種保證：既然這麼多人願意等，東西應該不會太差。況且，跟朋友一起等，等待的時間也變成聊天的時間。", "現在我也學會了排隊。不過我有一個原則：超過半小時，我就去隔壁那家。說也奇怪，隔壁往往一樣好吃。"],
+    vi: ["Vì sao người Đài Loan thích xếp hàng", "Hồi mới sang Đài Loan, điều tôi khó hiểu nhất là xếp hàng. Một bát đá bào phải chờ bốn mươi phút, thế mà mọi người vẫn cười nói vui vẻ, chẳng sốt ruột chút nào.", "Về sau bạn tôi bảo, xếp hàng thật ra là một kiểu bảo đảm: đã có nhiều người chịu chờ như thế thì món chắc không đến nỗi tệ. Hơn nữa, chờ cùng bạn bè thì thời gian chờ cũng thành thời gian trò chuyện.", "Giờ tôi cũng học được cách xếp hàng. Nhưng tôi có một nguyên tắc: quá nửa tiếng thì tôi sang quán bên cạnh. Kể cũng lạ, quán bên cạnh thường ngon chẳng kém."],
+    questions: [
+      {"t": "content", "q": "Bạn của tác giả giải thích xếp hàng là gì?", "o": ["Một kiểu bảo đảm món không tệ", "Một quy định của quán", "Cách để tiết kiệm tiền"], "a": 0, "why": "排隊其實是一種保證."},
+      {"t": "content", "q": "Quá nửa tiếng thì tác giả làm gì?", "o": ["Sang quán bên cạnh", "Về nhà nấu ăn", "Gọi giao đồ ăn"], "a": 0, "why": "超過半小時，我就去隔壁那家."},
+      {"t": "nuance", "q": "“說也奇怪，隔壁往往一樣好吃” có giọng điệu gì?", "o": ["Hài hước, ngầm trêu chuyện chạy theo đám đông", "Tức giận", "Buồn bã"], "a": 0, "why": "Ngầm ý: đông khách chưa chắc ngon hơn."}
+    ]
+  },
+  {
+    id: "r-c6", level: "C1", genre: "Khoa học thường thức", title: "Cuối tuần ngủ bù có ích không?",
+    paras: ["週末補眠有用嗎", "許多上班族平日睡不到六小時，便把希望寄託在週末，以為一覺睡到中午就能把欠的都補回來。研究顯示，事情恐怕沒那麼簡單。", "補眠確實能減輕疲勞，讓反應速度暫時恢復；但長期睡眠不足對代謝與記憶造成的影響，並不會因為兩天的懶覺而消失。更麻煩的是，作息忽早忽晚，身體就像每週出國一趟，得不斷調整時差。", "因此，與其等到週末再還債，不如每天提早半小時上床。若實在需要補眠，也以多睡一至兩小時為限，並盡量在同一時間起床。"],
+    vi: ["Cuối tuần ngủ bù có ích không?", "Nhiều người đi làm ngày thường ngủ chưa tới sáu tiếng, bèn gửi hy vọng vào cuối tuần, tưởng ngủ một giấc tới trưa là bù lại được hết phần còn nợ. Nghiên cứu cho thấy e rằng chuyện không đơn giản như vậy.", "Ngủ bù đúng là giảm được mệt mỏi, khiến tốc độ phản ứng tạm thời hồi phục; nhưng ảnh hưởng của việc thiếu ngủ lâu ngày tới trao đổi chất và trí nhớ sẽ không biến mất chỉ vì hai hôm ngủ nướng. Phiền hơn là giờ giấc lúc sớm lúc muộn, cơ thể như thể mỗi tuần đi nước ngoài một chuyến, phải liên tục chỉnh lệch múi giờ.", "Vì vậy, thay vì đợi tới cuối tuần mới trả nợ, chi bằng mỗi ngày lên giường sớm nửa tiếng. Nếu thật sự cần ngủ bù thì cũng chỉ nên ngủ thêm một đến hai tiếng, và cố dậy vào cùng một giờ."],
+    questions: [
+      {"t": "argument", "q": "Kết luận của bài là gì?", "o": ["Ngủ sớm đều mỗi ngày tốt hơn dồn vào cuối tuần", "Cuối tuần nên ngủ tới trưa", "Ngủ bao nhiêu cũng được"], "a": 0, "why": "與其等到週末再還債，不如每天提早半小時上床."},
+      {"t": "content", "q": "Ngủ bù làm được gì?", "o": ["Giảm mệt, phản ứng tạm hồi phục", "Xóa hết ảnh hưởng của thiếu ngủ", "Cải thiện trí nhớ lâu dài"], "a": 0, "why": "補眠確實能減輕疲勞，讓反應速度暫時恢復."},
+      {"t": "nuance", "q": "“身體就像每週出國一趟” ví với điều gì?", "o": ["Lệch múi giờ do giờ giấc thất thường", "Niềm vui đi du lịch", "Chi phí tốn kém"], "a": 0, "why": "作息忽早忽晚…不斷調整時差."}
+    ]
+  },
+  {
+    id: "r-c7", level: "C1", genre: "Thư chính thức", title: "Thư gửi ban quản lý tòa nhà",
+    paras: ["致社區管理委員會的一封信", "管理委員會諸位委員您好：本人為五樓住戶，茲就近日電梯頻繁故障一事，謹向貴會反映如下。", "過去一個月內，電梯已停擺四次，其中兩次有住戶受困長達二十分鐘。本棟長者眾多，若於夜間發生意外，後果恐怕不堪設想。經詢問維修廠商，得知控制系統已逾使用年限，僅靠更換零件難以根治。", "懇請貴會於下次住戶大會提出更新計畫，並於會前公布三家以上廠商之報價，以利住戶討論。如蒙採納，不勝感激。敬祝　時祺"],
+    vi: ["Một bức thư gửi ban quản lý khu nhà", "Kính gửi các vị trong ban quản lý: tôi là hộ dân ở tầng năm, nay xin phản ánh với quý ban như sau về việc thang máy gần đây liên tục hỏng.", "Trong vòng một tháng qua, thang máy đã ngưng hoạt động bốn lần, trong đó hai lần có cư dân bị kẹt tới hai mươi phút. Tòa nhà có nhiều người cao tuổi, nếu sự cố xảy ra ban đêm thì e rằng hậu quả khó lường. Hỏi bên bảo trì thì được biết hệ thống điều khiển đã quá niên hạn sử dụng, chỉ thay linh kiện thì khó chữa tận gốc.", "Kính mong quý ban đưa ra kế hoạch thay mới tại cuộc họp cư dân lần tới, và công bố báo giá của từ ba đơn vị trở lên trước cuộc họp để cư dân tiện thảo luận. Nếu được tiếp thu, tôi vô cùng cảm kích. Kính chúc an lành."],
+    questions: [
+      {"t": "content", "q": "Người viết đề nghị điều gì?", "o": ["Đưa kế hoạch thay mới và công bố báo giá trước cuộc họp", "Đổi người quản lý", "Giảm phí quản lý"], "a": 0, "why": "提出更新計畫，並於會前公布三家以上廠商之報價."},
+      {"t": "content", "q": "Vì sao chỉ thay linh kiện thì chưa đủ?", "o": ["Hệ thống điều khiển đã quá niên hạn", "Linh kiện hết hàng", "Thợ không tới"], "a": 0, "why": "控制系統已逾使用年限."},
+      {"t": "nuance", "q": "“不堪設想” nghĩa là gì?", "o": ["Hậu quả nghiêm trọng tới mức không dám nghĩ", "Không cần suy nghĩ", "Rất dễ đoán"], "a": 0, "why": "後果不堪設想 = hậu quả khó lường."},
+      {"t": "intent", "q": "Các chữ “茲、謹、貴會、如蒙採納” cho biết gì?", "o": ["Đây là văn thư trang trọng", "Người viết đang đùa", "Thư gửi bạn thân"], "a": 0, "why": "Từ ngữ quen dùng trong công văn, thư chính thức."}
+    ]
+  },
+  {
+    id: "r-c8", level: "C2", genre: "Tiểu luận", title: "Đọc chậm trong thời đại lướt nhanh",
+    paras: ["慢讀", "我們從未像今天這樣大量閱讀，也從未像今天這樣不會閱讀。拇指一滑，數十則標題掠過眼前，彷彿什麼都知道了，闔上手機卻說不出半句心得。", "慢讀並不是故意讀得慢，而是容許自己停下來。停在一個用得極妙的動詞上，停在一段令人不安的論證前，甚至停在自己為何感到不耐煩的念頭裡。速度給我們資訊，停頓才給我們判斷。", "有人或許會說，生活如此忙碌，慢讀無異於奢侈。此話不假，然而奢侈的東西往往正說明了我們缺少什麼。一天一頁，讀懂了，記住了，勝過走馬看花地翻完一整本。"],
+    vi: ["Đọc chậm", "Chưa bao giờ ta đọc nhiều như hôm nay, cũng chưa bao giờ ta không biết đọc như hôm nay. Ngón cái vừa lướt, mấy chục dòng tít vụt qua trước mắt, tưởng chừng cái gì cũng biết, vậy mà gập điện thoại lại thì chẳng nói nổi nửa câu cảm nhận.", "Đọc chậm không phải là cố tình đọc cho chậm, mà là cho phép mình dừng lại. Dừng ở một động từ dùng cực khéo, dừng trước một đoạn lập luận khiến ta bất an, thậm chí dừng ngay trong ý nghĩ vì sao mình thấy sốt ruột. Tốc độ cho ta thông tin, khoảng dừng mới cho ta phán đoán.", "Có lẽ sẽ có người nói, cuộc sống bận rộn thế này, đọc chậm chẳng khác gì xa xỉ. Lời ấy không sai, nhưng thứ xa xỉ thường lại cho thấy đúng điều ta đang thiếu. Mỗi ngày một trang, đọc hiểu, nhớ được, còn hơn cưỡi ngựa xem hoa lật hết cả cuốn."],
+    questions: [
+      {"t": "argument", "q": "Tác giả hiểu “đọc chậm” là gì?", "o": ["Cho phép mình dừng lại để suy nghĩ", "Cố đọc từng chữ thật chậm", "Chỉ đọc sách giấy"], "a": 0, "why": "慢讀並不是故意讀得慢，而是容許自己停下來."},
+      {"t": "nuance", "q": "“速度給我們資訊，停頓才給我們判斷” đối lập hai điều nào?", "o": ["Biết nhiều và hiểu sâu để phán đoán", "Sách và điện thoại", "Người trẻ và người già"], "a": 0, "why": "資訊 so với 判斷."},
+      {"t": "intent", "q": "Tác giả đáp lại ý “đọc chậm là xa xỉ” ra sao?", "o": ["Thừa nhận, rồi lật lại: điều xa xỉ là điều ta đang thiếu", "Bác bỏ hoàn toàn", "Bỏ qua, không đáp"], "a": 0, "why": "此話不假，然而…."},
+      {"t": "content", "q": "Thành ngữ “走馬看花” trong bài chê điều gì?", "o": ["Xem lướt, hời hợt", "Cưỡi ngựa kém", "Đọc quá kỹ"], "a": 0, "why": "走馬看花 = cưỡi ngựa xem hoa."}
+    ]
+  },
+  {
+    id: "r-c9", level: "C2", genre: "Tản văn", title: "Tiếng của bà ngoại",
+    paras: ["外婆的語言", "外婆一輩子只說台語。小時候我聽得懂，卻總用華語回答；她也不以為意，笑笑地又說了一遍。我們就這樣隔著兩種語言，說了二十年的話。", "她過世以後，我才驚覺有些詞再也沒有人對我說了。那些詞查得到，寫得出，唯獨少了她的語氣。語言的消逝從來不是轟然倒塌，而是像退潮一般，等你回頭，沙灘上只剩下貝殼。", "如今我重新學起台語，發音彆扭，常惹得菜市場的阿姨發笑。可是每當她們放慢速度，又說了一遍，我便覺得外婆還在，仍舊不以為意地，等著我回答。"],
+    vi: ["Tiếng của bà ngoại", "Cả đời bà ngoại chỉ nói tiếng Đài. Hồi nhỏ tôi nghe hiểu, nhưng lần nào cũng đáp bằng tiếng Hoa; bà cũng chẳng để bụng, cười cười rồi nói lại lần nữa. Cứ như thế, cách nhau hai thứ tiếng, bà cháu tôi trò chuyện suốt hai mươi năm.", "Bà mất rồi, tôi mới giật mình nhận ra có những từ không còn ai nói với tôi nữa. Những từ ấy tra được, viết ra được, chỉ riêng thiếu giọng điệu của bà. Sự mất đi của một ngôn ngữ chưa bao giờ là sụp đổ ầm ầm, mà như thủy triều rút, khi ta ngoảnh lại thì trên bãi cát chỉ còn vỏ sò.", "Giờ tôi học lại tiếng Đài, phát âm gượng gạo, hay làm mấy cô ngoài chợ bật cười. Nhưng mỗi khi các cô nói chậm lại, nhắc thêm một lần, tôi lại thấy như bà ngoại vẫn còn đó, vẫn chẳng để bụng, chờ tôi trả lời."],
+    questions: [
+      {"t": "content", "q": "Hồi nhỏ tác giả nói chuyện với bà thế nào?", "o": ["Nghe tiếng Đài, đáp bằng tiếng Hoa", "Hai người cùng nói tiếng Đài", "Không hiểu nhau"], "a": 0, "why": "我聽得懂，卻總用華語回答."},
+      {"t": "nuance", "q": "Hình ảnh “退潮…貝殼” nói về điều gì?", "o": ["Ngôn ngữ mất dần lặng lẽ, khi nhận ra chỉ còn mảnh vụn", "Kỷ niệm đi biển", "Bà thích vỏ sò"], "a": 0, "why": "語言的消逝…像退潮一般."},
+      {"t": "intent", "q": "Đoạn cuối nhắc lại “又說了一遍” và “不以為意” để làm gì?", "o": ["Gợi lại hình ảnh bà ở đoạn đầu", "Chê mấy cô ngoài chợ", "Giải thích ngữ pháp"], "a": 0, "why": "Lặp từ tạo vòng khép kín, bộc lộ nỗi nhớ."},
+      {"t": "argument", "q": "Theo bài, thứ không thể tra lại được là gì?", "o": ["Giọng điệu của người đã nói những từ ấy", "Cách viết chữ", "Nghĩa của từ"], "a": 0, "why": "唯獨少了她的語氣."}
     ]
   },
   {
